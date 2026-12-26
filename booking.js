@@ -1,5 +1,5 @@
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const URL="YOUR_SUPABASE_PROJECT_URL",KEY="YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const status=document.getElementById("bookingStatus"),form=document.getElementById("bookingForm");
 const configured=URL.startsWith("https://")&&!URL.includes("YOUR_")&&!KEY.includes("YOUR_");
 if(!configured){status.textContent="Private tutoring requests are prepared, but parent accounts must be connected before requests can be sent.";throw new Error("Supabase is not configured.");}
