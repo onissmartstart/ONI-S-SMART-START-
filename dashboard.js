@@ -12,8 +12,11 @@ async function loadDashboard(){
  const {data:profile}=await supabase.from("parent_profiles").select("parent_name").eq("id",user.id).maybeSingle();
  document.getElementById("parentGreeting").textContent="Welcome, "+(profile?.parent_name||user.email);
  await loadChildren(user.id);
- const {data:membership}=await supabase.from("memberships").select("plan_code,status").eq("parent_id",user.id).eq("status","active").order("created_at",{ascending:false}).limit(1).maybeSingle();
- document.getElementById("membershipStatus").textContent=membership?"Active premium plan: "+membership.plan_code:"You are using Smart Start Explorer. Free learning activities remain available.";
+ const {data:membership}=await supabase.from("memberships").select("plan_code,status").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(1).maybeSingle();
+ document.getElementById("membershipStatus").textContent=membership?"Active premium access: "+membership.plan_code.replaceAll("_"," ")+" until "+new Date(membership.ends_at).toLocaleDateString():"You are using Smart Start Explorer. Free learning activities remain available.";
+ const {data:packs}=await supabase.from("learning_pack_purchases").select("pack_code,purchased_at").eq("parent_id",user.id).eq("status","active").order("purchased_at",{ascending:false});
+ const packNames={english_pack:"English & Phonics",maths_pack:"Maths",reading_pack:"Reading"};
+ document.getElementById("learningPacksStatus").textContent=packs?.length?"Purchased learning packs: "+packs.map(p=>packNames[p.pack_code]||p.pack_code).join(", "):"No individual learning packs purchased yet.";
 }
 async function loadChildren(parentId){
  const list=document.getElementById("childrenList");list.replaceChildren();
