@@ -31,3 +31,11 @@ The current sample function contains placeholder example amounts of NGN 3,500 mo
 - Add privacy policy, terms, refund/cancellation terms and parent consent process.
 
 Never store card details. Never trust a browser success message as proof of payment. Always verify on the server with Paystack before unlocking premium content.
+
+## Tutor admin dashboard
+1. Create your own parent login through the website's account page and confirm the email.
+2. In Supabase SQL Editor, run the additional tutor admin and availability table statements from the end of `schema.sql` if they have not already been applied.
+3. In Supabase Authentication > Users, copy the UUID for your tutor account.
+4. In SQL Editor, run: `insert into public.tutor_admins (user_id) values ('YOUR-AUTH-USER-UUID');` replacing the placeholder with your own UUID.
+5. Deploy the Edge Function in `supabase/functions/admin-bookings/index.ts` as `admin-bookings`. Ensure it has access to the Supabase project URL, anon key and service-role key as server environment variables. Keep the service-role key private and never put it in website JavaScript or GitHub.
+6. Open `admin.html` and log in using the authorised tutor account. Parent accounts are denied by the server.
