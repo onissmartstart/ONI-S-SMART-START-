@@ -23,3 +23,9 @@ button:disabled{cursor:not-allowed}
 
 .topic-start{display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important}
 .topic-start:hover{text-decoration:none!important}
+
+.age-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 17px;border:1px solid #cfe2f2;border-radius:16px;background:#fff;color:#173b5b;font-size:14px;font-weight:900;cursor:pointer}
+.age-button.active,.age-button[aria-pressed="true"]{background:#2878b9;border-color:#2878b9;color:#fff}
+.topic-start{min-height:40px;gap:6px}
+.account-tab,.mode-button,.admin-filters button,.admin-actions button{min-height:40px;cursor:pointer}
+.button:active,button:not(:disabled):active{transform:translateY(0);box-shadow:none}
