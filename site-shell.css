@@ -1,0 +1,19 @@
+/* Shared site header and logo only. Page layouts stay in their own stylesheets. */
+.site-header{min-height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #edf2f6}
+.brand{display:flex;align-items:center;gap:0;min-width:0;text-decoration:none;color:#173b5b;line-height:1}
+.brand-logo{display:block;width:44px;height:44px;max-width:44px;object-fit:contain;object-position:center;flex:0 0 44px;border:0;background:transparent}
+.site-header nav{display:flex;align-items:center;gap:30px}
+.site-header nav a{font-weight:800;color:#173b5b;text-decoration:none;font-size:14px}
+.site-header nav a.nav-cta{background:#2878b9;color:#fff;padding:11px 20px;border-radius:30px}
+.menu-toggle{display:none;border:0;background:none;font-size:25px;color:#173b5b}
+footer{padding:25px 8%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff}
+footer p{font-weight:900;color:#173b5b}
+footer>a{color:#2878b9;font-size:13px}
+@media(max-width:760px){
+.site-header{min-height:70px;padding:0 5%}
+.brand-logo{width:40px;height:40px;max-width:40px;flex-basis:40px}
+.menu-toggle{display:block}
+.site-header nav{display:none;position:absolute;top:69px;left:0;right:0;background:#fff;padding:20px 7%;box-shadow:0 10px 20px #193c5815;flex-direction:column;align-items:flex-start;gap:18px}
+.site-header nav.open{display:flex;max-height:calc(100vh - 70px);overflow-y:auto}
+footer{justify-content:center;text-align:center;flex-direction:column}
+}
