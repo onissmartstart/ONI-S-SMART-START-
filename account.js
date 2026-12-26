@@ -17,8 +17,8 @@ document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener
 form.addEventListener("submit",async event=>{
  event.preventDefault();
  if(!configured){message.textContent="Parent accounts are not live yet. The Supabase project URL and public anon key must be added after the project is created. No information has been sent.";return;}
- const {data:supabase}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
- const client=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const { createClient }=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+ const client=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
  message.textContent="Please wait…";
  const result=mode==="signup"?await client.auth.signUp({email,password,options:{data:{parent_name:document.getElementById("parentName").value.trim()}}}):await client.auth.signInWithPassword({email,password});
