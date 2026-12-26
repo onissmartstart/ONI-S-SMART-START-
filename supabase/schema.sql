@@ -53,3 +53,18 @@ create policy "Parents manage progress for own children" on public.activity_prog
 create policy "Parents read own memberships" on public.memberships for select using (parent_id = auth.uid());
 create policy "Parents read own payments" on public.payment_events for select using (parent_id = auth.uid());
 -- Membership/payment writes must happen through trusted Edge Functions using server secrets, never from browser code.
+
+-- Automatically create a parent profile when a new auth account is registered.
+create or replace function public.handle_new_parent()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+ insert into public.parent_profiles (id, parent_name)
+ values (new.id, coalesce(new.raw_user_meta_data->>'parent_name',''));
+ return new;
+end;
+$$;
+drop trigger if exists on_auth_user_created_parent on auth.users;
+create trigger on_auth_user_created_parent
+ after insert on auth.users
+ for each row execute procedure public.handle_new_parent();
