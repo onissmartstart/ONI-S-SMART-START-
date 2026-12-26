@@ -51,7 +51,7 @@ function renderChoices(choices=item[2],correctIndex=item[3]){
 function renderFill(){
  const wrap=document.createElement("div");wrap.className="typed-answer";
  const label=document.createElement("label");label.htmlFor="activityAnswer";label.textContent=interaction.label||"Type your answer";
- const input=document.createElement("input");input.id="activityAnswer";input.type="text";input.autocomplete="off";input.setAttribute("aria-label",label.textContent);input.placeholder=interaction.placeholder||"Your answer";
+ const input=document.createElement("input");input.id="activityAnswer";input.type="text";input.inputMode=interaction.inputMode||"text";input.autocomplete="off";input.setAttribute("aria-label",label.textContent);input.placeholder=interaction.placeholder||"Your answer";
  const check=document.createElement("button");check.type="button";check.className="option-button check-answer";check.textContent="Check answer";
  const accepted=(interaction.answers||[]).map(x=>String(x).trim().toLocaleLowerCase());
  const submit=()=>{const value=input.value.trim().toLocaleLowerCase().replace(/\s+/g," ");if(!value){sayFeedback("Type an answer first, then check it.",false);input.focus();return;}if(accepted.includes(value))finishCorrect();else wrong();};
