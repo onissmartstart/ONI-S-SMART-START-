@@ -61,7 +61,7 @@ function renderFill(){
 function renderMatching(){
  const wrap=document.createElement("div");wrap.className="matching-task";
  const selects=[];
- interaction.pairs.forEach((pair,i)=>{
+ interaction.pairs.forEach(pair=>{
   const row=document.createElement("label");row.className="matching-row";
   const left=document.createElement("span");left.textContent=pair.left;
   const select=document.createElement("select");select.setAttribute("aria-label","Match for "+pair.left);
@@ -76,6 +76,10 @@ function renderMatching(){
   else wrong();
  });
  wrap.append(check);options.append(wrap);
+}
+if(age==="2-3"){
+ const support=document.createElement("p");support.className="task-guidance";support.textContent="Grown-up guide: Read the question and choices aloud. Let your child point, say the answer or tap with help. Keep it playful and stop when your child loses interest.";
+ options.append(support);
 }
 if(interaction.type==="blend"){
  const guide=document.createElement("p");guide.className="task-guidance";guide.textContent="Say each sound aloud, then say the sounds together to make a word. Choose the word you made.";
