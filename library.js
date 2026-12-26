@@ -1,5 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-(function(){
+(async function(){
 const path = location.pathname.toLowerCase();
 const department = path.includes("maths") ? "maths" : path.includes("reading") ? "reading" : "english";
 const labels = {english:"English & Phonics",maths:"Maths",reading:"Reading"};
@@ -7,7 +6,8 @@ const requestedAge = new URLSearchParams(location.search).get("age");
 const selectedChild = new URLSearchParams(location.search).get("child");
 const SUPABASE_URL="https://osowkxxfntwpauajaarc.supabase.co",SUPABASE_ANON_KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const supabaseReady=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
-const supabase=supabaseReady?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let supabase=null;
+if(supabaseReady){try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}catch(error){console.warn("Optional progress sync is unavailable; activities will still work.",error);}}
 let age = ["2-3","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "2-3", selectedQuestions = [], position = 0, stars = 0, answered = new Set(), activityMode="quiz";
 const $ = id => document.getElementById(id);
 const topicGrid = $("topicGrid"), panel = $("practiceArea");
@@ -34,7 +34,7 @@ function renderTopics(){
    const meta=document.createElement("div");meta.className="topic-meta";meta.textContent="Activity "+(index+1);
    const h=document.createElement("h3");h.textContent=item[0];
    const p=document.createElement("p");p.textContent=item[1];
-   const btn=document.createElement("button");btn.className="topic-start";btn.textContent="Start activity →";btn.addEventListener("click",()=>start(index));
+   const btn=document.createElement("a");btn.className="topic-start";btn.textContent="Start activity →";btn.href="activity.html?department="+encodeURIComponent(department)+"&age="+encodeURIComponent(age)+"&activity="+index;btn.setAttribute("aria-label","Open "+item[0]+" activity for ages "+age);
    card.append(meta,h,p,btn);cards.append(card);
   });
   topicGrid.append(section);
@@ -67,7 +67,7 @@ function renderQuestion(){
  prompt.textContent=item[1];
  item[2].forEach((value,i)=>{const b=document.createElement("button");b.className="option-button";b.type="button";b.textContent=value;b.addEventListener("click",()=>{if(i===item[3])markCorrect(item,activityMode,options);else{$("practiceFeedback").textContent="Good try. Have another look and try again.";$("practiceFeedback").style.color="#b76532";}});options.append(b);});
 }
-document.querySelectorAll("[data-age]").forEach(btn=>btn.addEventListener("click",()=>{age=btn.dataset.age;document.querySelectorAll("[data-age]").forEach(x=>x.classList.toggle("active",x===btn));renderTopics();panel.hidden=true;}));
+document.querySelectorAll("[data-age]").forEach(btn=>{btn.setAttribute("aria-pressed",String(btn.dataset.age===age));btn.addEventListener("click",()=>{age=btn.dataset.age;document.querySelectorAll("[data-age]").forEach(x=>{const active=x===btn;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});renderTopics();panel.hidden=true;const url=new URL(location.href);url.searchParams.set("age",age);history.replaceState({}, "", url);});});
 $("nextQuestion").addEventListener("click",()=>{position=(position+1)%selectedQuestions.length;renderQuestion();});
 document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("click",()=>{activityMode=btn.dataset.mode;renderQuestion();}));
 $("closePractice").addEventListener("click",()=>panel.hidden=true);
