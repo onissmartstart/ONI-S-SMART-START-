@@ -33,3 +33,22 @@ Recommended setup: Supabase Auth and database with Row Level Security for parent
 The next step is to create the Supabase project and Paystack account, then connect their safe public configuration and server-side secrets.
 
 Contact: onissmartstart@gmail.com
+
+
+SPECIALISED LEARNING PAGES
+- english.html: English and phonics library
+- maths.html: Maths activity library
+- reading.html: Reading and comprehension library
+- library-data.js: age-banded activity bank
+- library.js and library.css: shared activity browser and practice interface
+- pricing.html: free, premium and guided-learning plan descriptions
+- account.html: parent registration and login interface
+- dashboard.html: parent dashboard and child profile management (requires Supabase setup)
+- payment-return.html: secure payment verification return page (requires Supabase and Paystack setup)
+
+ACCOUNT AND PAYMENT STARTER
+- supabase/schema.sql: parent, child, progress, membership and payment tables with row-level security
+- supabase/functions: server-side Paystack checkout and payment verification
+- supabase/SETUP.md: setup instructions
+
+IMPORTANT: Prices are intentionally not set. Configure PAYSTACK_PLUS_MONTHLY_AMOUNT_KOBO and PAYSTACK_PLUS_YEARLY_AMOUNT_KOBO as Supabase Edge Function secrets only after deciding the actual prices. Do not launch checkout until the callback URL, Paystack webhook verification, renewal/cancellation handling, privacy terms and live tests are complete. Parent dashboard currently supports child profile creation; saved activity progress and a full payment checkout UI still need to be connected.
