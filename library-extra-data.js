@@ -6,7 +6,7 @@ add("english","2-3",[
 ["Letter recognition","Which one is the letter B?",["D","B","P"],1],
 ["Vocabulary","Which word names something you wear on your feet?",["Socks","Plate","Cup"],0],
 ["Pre-writing","Which shape is round?",["Circle","Straight line","Square"],0],
-["Rhyming words","Which word sounds like cat at the end?",["Hat","Sun","Dog"],0]
+["Rhyming words","Which word rhymes with cat?",["Hat","Sun","Dog"],0]
 ]);
 add("english","4-5",[
 ["Letter sounds","Which letter makes the first sound in fish?",["F","M","T"],0],
