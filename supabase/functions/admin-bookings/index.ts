@@ -20,8 +20,11 @@ Deno.serve(async(req)=>{
  }
  if(body.action==="update_booking"){
   if(!["confirmed","declined"].includes(body.status)||typeof body.booking_id!=="string")return reply({error:"Invalid booking update."},400);
+  const {data:booking,error:readError}=await admin.from("tutoring_bookings").select("slot_id").eq("id",body.booking_id).maybeSingle();
+  if(readError||!booking)return reply({error:"Could not find this booking."},404);
   const {error}=await admin.from("tutoring_bookings").update({status:body.status,tutor_response:String(body.tutor_response||"").slice(0,500)}).eq("id",body.booking_id);
   if(error)return reply({error:"Could not update the booking."},500);
+  if(body.status==="declined"&&booking.slot_id){const {error:slotError}=await admin.from("tutor_availability").update({status:"available"}).eq("id",booking.slot_id);if(slotError)return reply({error:"Booking was declined, but its time could not be reopened. Please check availability."},500);}
   return reply({success:true});
  }
  if(body.action==="add_slot"){
@@ -37,7 +40,7 @@ Deno.serve(async(req)=>{
  if(body.action==="delete_slot"){
   if(typeof body.slot_id!=="string")return reply({error:"Invalid slot."},400);
   const {error}=await admin.from("tutor_availability").delete().eq("id",body.slot_id).eq("status","available");
-  if(error)return reply({error:"Could not remove this slot."},500);
+  if(error)return reply({error:"Could not remove slot."},500);
   return reply({success:true});
  }
  return reply({error:"Unknown action."},400);
