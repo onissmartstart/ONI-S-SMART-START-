@@ -1,0 +1,55 @@
+-- ONI'S Smart Start starter schema. Run in Supabase SQL Editor only after creating your project.
+create extension if not exists pgcrypto;
+create table if not exists public.parent_profiles (
+ id uuid primary key references auth.users(id) on delete cascade,
+ parent_name text not null default '',
+ created_at timestamptz not null default now()
+);
+create table if not exists public.child_profiles (
+ id uuid primary key default gen_random_uuid(),
+ parent_id uuid not null references public.parent_profiles(id) on delete cascade,
+ nickname text not null,
+ age_band text not null check (age_band in ('2-3','4-5','5-6','7-8')),
+ created_at timestamptz not null default now()
+);
+create table if not exists public.activity_progress (
+ id uuid primary key default gen_random_uuid(),
+ child_id uuid not null references public.child_profiles(id) on delete cascade,
+ department text not null check (department in ('english','maths','reading')),
+ activity_key text not null,
+ completed_at timestamptz not null default now(),
+ score integer not null default 0 check (score >= 0),
+ unique(child_id, activity_key)
+);
+create table if not exists public.memberships (
+ id uuid primary key default gen_random_uuid(),
+ parent_id uuid not null references public.parent_profiles(id) on delete cascade,
+ plan_code text not null check (plan_code in ('plus_monthly','plus_yearly','guided_learning')),
+ status text not null default 'pending' check (status in ('pending','active','cancelled','expired')),
+ starts_at timestamptz,
+ ends_at timestamptz,
+ paystack_reference text unique,
+ created_at timestamptz not null default now()
+);
+create table if not exists public.payment_events (
+ id uuid primary key default gen_random_uuid(),
+ parent_id uuid not null references public.parent_profiles(id) on delete cascade,
+ paystack_reference text not null unique,
+ amount_kobo integer not null,
+ currency text not null default 'NGN',
+ status text not null default 'pending',
+ created_at timestamptz not null default now()
+);
+alter table public.parent_profiles enable row level security;
+alter table public.child_profiles enable row level security;
+alter table public.activity_progress enable row level security;
+alter table public.memberships enable row level security;
+alter table public.payment_events enable row level security;
+create policy "Parents can read own profile" on public.parent_profiles for select using (id = auth.uid());
+create policy "Parents can insert own profile" on public.parent_profiles for insert with check (id = auth.uid());
+create policy "Parents can update own profile" on public.parent_profiles for update using (id = auth.uid()) with check (id = auth.uid());
+create policy "Parents manage own children" on public.child_profiles for all using (parent_id = auth.uid()) with check (parent_id = auth.uid());
+create policy "Parents manage progress for own children" on public.activity_progress for all using (exists(select 1 from public.child_profiles c where c.id=child_id and c.parent_id=auth.uid())) with check (exists(select 1 from public.child_profiles c where c.id=child_id and c.parent_id=auth.uid()));
+create policy "Parents read own memberships" on public.memberships for select using (parent_id = auth.uid());
+create policy "Parents read own payments" on public.payment_events for select using (parent_id = auth.uid());
+-- Membership/payment writes must happen through trusted Edge Functions using server secrets, never from browser code.
