@@ -38,3 +38,25 @@ end;
 $$;
 revoke all on function public.request_tutoring_slot(uuid,uuid,text,text,text,text) from public;
 grant execute on function public.request_tutoring_slot(uuid,uuid,text,text,text,text) to authenticated;
+
+-- When the tutor declines a pending request, release its slot for other parents.
+create or replace function public.release_declined_tutoring_slot()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+ if new.status = 'declined' and old.status is distinct from new.status and new.slot_id is not null then
+   update public.tutor_availability
+   set status = 'available'
+   where id = new.slot_id and starts_at > now();
+ end if;
+ return new;
+end;
+$$;
+
+drop trigger if exists tutoring_booking_release_slot on public.tutoring_bookings;
+create trigger tutoring_booking_release_slot
+ after update of status on public.tutoring_bookings
+ for each row execute function public.release_declined_tutoring_slot();
