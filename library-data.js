@@ -1,0 +1,96 @@
+/* Original activity bank for ONI'S Smart Start. Add new questions by topic and age band. */
+window.LIBRARY_DATA = {
+english: {
+"2-3":[
+["Listening and speaking","Listen to a grown-up say 'clap'. What should you do?",["Clap your hands","Go to sleep","Drink water"],0],
+["Letter recognition","Find the letter A.",["M","A","S"],1],
+["Beginning sounds","Which word starts with /b/?",["Ball","Sun","Fish"],0],
+["Vocabulary","Which one is a fruit?",["Chair","Mango","Shoe"],1],
+["Pre-writing","Which mark goes up and down?",["Straight standing line","Round circle","Zigzag"],0]],
+"4-5":[
+["Letter sounds","Which word begins with /sh/?",["Ship","Sun","Cat"],0],
+["CVC blending","Blend c-a-t.",["Cot","Cat","Cut"],1],
+["Rhyming words","Which word rhymes with hen?",["Pen","Dog","Cup"],0],
+["Digraphs","Which word has the /ch/ sound?",["Chip","Sip","Tip"],0],
+["Vocabulary","What is the opposite of hot?",["Warm","Cold","Tall"],1],
+["Sentence building","Choose the complete sentence.",["The little dog.","The dog can run.","Can the."],1]],
+"5-6":[
+["Blending","Blend sh-i-p.",["Ship","Shop","Sheep"],0],
+["Long and short vowels","Which word has a long a sound?",["Cake","Cat","Can"],0],
+["Spelling","Choose the correct spelling.",["Frend","Friend","Freind"],1],
+["Nouns and verbs","Which word is an action?",["Table","Jump","Blue"],1],
+["Punctuation","Which mark ends a question?",["Full stop","Question mark","Comma"],1],
+["Writing","Which sentence starts correctly?",["my mum is kind.","My mum is kind.","my Mum is kind."],1]],
+"7-8":[
+["Adjectives","Find the adjective: 'The bright star shines.'",["Bright","Star","Shines"],0],
+["Verbs","Find the verb: 'Mina carefully opened the box.'",["Carefully","Opened","Box"],1],
+["Adverbs","Which word tells how Tunde ran?",["Quickly","Tunde","Ran"],0],
+["Pronouns","Replace 'Ada and I' with a pronoun.",["They","We","She"],1],
+["Conjunctions","Choose the best joining word: 'I was tired ___ I finished my work.'",["but","or","because"],0],
+["Commas in a list","Which sentence is punctuated correctly?",["I bought rice beans and yam.","I bought rice, beans and yam.","I bought, rice beans and yam."],1],
+["Comprehension skills","What does 'infer' mean?",["Copy every word","Use clues to work something out","Read only the title"],1]]
+},
+maths: {
+"2-3":[
+["Counting objects","How many stars? ★ ★ ★",["2","3","4"],1],
+["Number recognition","Tap number 2.",["5","2","4"],1],
+["More or fewer","Which group has more: ★★ or ★★★★?",["Two stars","Four stars"],1],
+["Shapes","Which shape is round?",["Circle","Square","Triangle"],0],
+["Sorting","Which is not a fruit?",["Apple","Banana","Shoe"],2],
+["Patterns","Complete: red, blue, red, blue, __.",["Red","Green","Yellow"],0]],
+"4-5":[
+["Number sequence","What comes after 9?",["8","10","11"],1],
+["Counting on","Count on: 5, 6, 7, __.",["8","9","10"],0],
+["Addition","2 oranges and 3 more make…",["4","5","6"],1],
+["Subtraction","You have 5 blocks. Give away 2. How many remain?",["2","3","4"],1],
+["Shapes","How many sides has a triangle?",["3","4","5"],0],
+["Patterns","Complete: 2, 4, 2, 4, __.",["2","3","5"],0],
+["Comparing numbers","Which number is greater?",["6","9","3"],1]],
+"5-6":[
+["Addition","What is 8 + 5?",["12","13","14"],1],
+["Subtraction","What is 14 − 6?",["7","8","9"],1],
+["Number bonds","7 + __ = 10.",["2","3","4"],1],
+["Tens and units","How many tens are in 34?",["3","4","34"],0],
+["Money","You have ₦20 and spend ₦5. What remains?",["₦10","₦15","₦25"],1],
+["Time","How many days are in a week?",["5","7","10"],1],
+["Measurement","Which is heavier?",["A feather","A school bag","A leaf"],1],
+["2D shapes","How many corners has a rectangle?",["3","4","5"],1]],
+"7-8":[
+["Multiplication","What is 7 × 4?",["24","28","32"],1],
+["Division","Share 24 sweets among 6 children. Each gets…",["3","4","6"],1],
+["Fractions","What is half of 18?",["8","9","10"],1],
+["Place value","What is the value of 6 in 364?",["6","60","600"],1],
+["Word problems","A box holds 8 pencils. How many in 3 boxes?",["16","24","32"],1],
+["Perimeter","A square has sides of 5 cm. Its perimeter is…",["10 cm","20 cm","25 cm"],1],
+["Time","A lesson starts at 2:00 and lasts 1 hour. It ends at…",["2:30","3:00","4:00"],1],
+["Data handling","A class has 8 boys and 7 girls. How many pupils?",["14","15","16"],1],
+["Odd and even","Which number is odd?",["12","18","15"],2]]
+},
+reading: {
+"2-3":[
+["Picture and word talk","A cat says…",["Meow","Moo","Quack"],0],
+["Listening to a story","Which animal can fly?",["Bird","Fish","Cow"],0],
+["Book handling","Where do we start reading an English book?",["Back cover","Front cover","Middle"],1],
+["Naming pictures","Which one is a vehicle?",["Bus","Banana","Pillow"],0]],
+"4-5":[
+["Simple sentences","Read: 'The dog is big.' Which animal is big?",["Dog","Bird","Ant"],0],
+["Finding details","Tola has a blue cup. What colour is it?",["Red","Blue","Yellow"],1],
+["Story sequence","What usually comes first in a story?",["The ending","The beginning","The last page"],1],
+["Vocabulary","What does tiny mean?",["Very small","Very loud","Very old"],0],
+["Prediction","The sky is dark and rain clouds gather. What may happen?",["It may rain","It will snow indoors","The sun is setting at noon"],0]],
+"5-6":[
+["Retrieval","Ada has a red bag. What colour is her bag?",["Blue","Red","Green"],1],
+["Inference","Kemi wore a coat and carried an umbrella. What might the weather be?",["Rainy or cold","Very hot","Dry and dusty"],0],
+["Sequencing","First Sade washed the apples. Then she cut them. What did she do first?",["Cut them","Wash them","Eat them"],1],
+["Main idea","A passage tells how bees help flowers. What is it mostly about?",["Bees helping flowers","How to cook","A football match"],0],
+["Vocabulary in context","The puppy was exhausted after the long walk. Exhausted means…",["Very tired","Very hungry","Very excited"],0]],
+"7-8":[
+["Inference","Tomi watered the plant daily. Soon a new leaf appeared. What helped it grow?",["Watering it","Hiding it","Painting it"],0],
+["Vocabulary","The tiny kitten slept in a basket. Tiny means…",["Very small","Very noisy","Very old"],0],
+["Sequencing","First, Bisi packed her bag. Next, she put on her shoes. What happened second?",["Packed her bag","Put on her shoes","Went to bed"],1],
+["Cause and effect","The road was wet because it rained. What made the road wet?",["The rain","The sun","The wind"],0],
+["Prediction","A character hears a loud knock at the door. What might happen next?",["Someone may be at the door","The house will fly","The story is over"],0],
+["Main idea","A paragraph explains ways to save water. What is its main idea?",["Saving water","Buying toys","Growing taller"],0],
+["Fact and opinion","Which is an opinion?",["A week has seven days.","Blue is the prettiest colour.","Water can be frozen."],1]]
+}
+};
