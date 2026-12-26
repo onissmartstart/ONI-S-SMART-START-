@@ -12,16 +12,32 @@ let age = ["2-3","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "2-3
 const $ = id => document.getElementById(id);
 const topicGrid = $("topicGrid"), panel = $("practiceArea");
 function topicsForAge(){return window.LIBRARY_DATA[department][age];}
+function familyFor(topic){
+ const maps={
+ english:[["Phonics and sounds",/sound|letter|blending|digraph|vowel|rhym|beginning/i],["Vocabulary and communication",/vocabulary|listening|speaking/i],["Grammar and sentence building",/noun|verb|adjective|adverb|pronoun|conjunction|sentence/i],["Spelling and punctuation",/spelling|punctuation|comma|writing/i],["Early writing skills",/pre-writing/i]],
+ maths:[["Numbers and place value",/count|number|sequence|comparing|bond|place value|odd|even/i],["Number operations",/addition|subtraction|multiplication|division|word problem/i],["Shapes and geometry",/shape|geometry|perimeter/i],["Measurement and everyday maths",/measurement|money|time|data/i],["Patterns and sorting",/pattern|sorting/i]],
+ reading:[["Books and early reading",/book handling|picture|naming|listening|simple sentences/i],["Understanding what you read",/retrieval|finding details|main idea|comprehension|fact and opinion/i],["Thinking beyond the text",/inference|prediction|cause and effect/i],["Vocabulary and story skills",/vocabulary|sequencing|story/i]]
+ };
+ return (maps[department]||[]).find(([name,pattern])=>pattern.test(topic))?.[0]||"More practice";
+}
 function renderTopics(){
  const topics=topicsForAge(); $("activityCount").textContent=topics.length;
  topicGrid.replaceChildren();
- topics.forEach((item,index)=>{
-  const card=document.createElement("article"); card.className="topic-card";
-  const meta=document.createElement("div");meta.className="topic-meta";meta.textContent="Activity "+(index+1);
-  const h=document.createElement("h3");h.textContent=item[0];
-  const p=document.createElement("p");p.textContent=item[1];
-  const btn=document.createElement("button");btn.className="topic-start";btn.textContent="Start activity →";btn.addEventListener("click",()=>start(index));
-  card.append(meta,h,p,btn);topicGrid.append(card);
+ const grouped=new Map();
+ topics.forEach((item,index)=>{const family=familyFor(item[0]);if(!grouped.has(family))grouped.set(family,[]);grouped.get(family).push({item,index});});
+ grouped.forEach((items,family)=>{
+  const section=document.createElement("section");section.className="topic-family";
+  const heading=document.createElement("h3");heading.className="topic-family-heading";heading.textContent=family+" · "+items.length+" activities";
+  const cards=document.createElement("div");cards.className="topic-family-grid";section.append(heading,cards);
+  items.forEach(({item,index})=>{
+   const card=document.createElement("article");card.className="topic-card";
+   const meta=document.createElement("div");meta.className="topic-meta";meta.textContent="Activity "+(index+1);
+   const h=document.createElement("h3");h.textContent=item[0];
+   const p=document.createElement("p");p.textContent=item[1];
+   const btn=document.createElement("button");btn.className="topic-start";btn.textContent="Start activity →";btn.addEventListener("click",()=>start(index));
+   card.append(meta,h,p,btn);cards.append(card);
+  });
+  topicGrid.append(section);
  });
 }
 function start(index){selectedQuestions=topicsForAge();position=index;renderQuestion();panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});}
