@@ -1,0 +1,22 @@
+/* Shared friendly visual system for every ONI'S Smart Start page. */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{--oss-font-body:'Nunito',Arial,sans-serif;--oss-font-heading:'Fredoka','Nunito',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--oss-font-body)!important}
+h1,h2,h3,h4,.eyebrow,.brand,.plan-label{font-family:var(--oss-font-heading)!important;letter-spacing:normal}
+button,.button,input,select,textarea{font-family:var(--oss-font-body)!important}
+a{transition:color .18s ease,background-color .18s ease,text-decoration-color .18s ease}
+a:not(.button):not(.brand):not(.nav-cta){text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:not(.button):not(.brand):not(.nav-cta):hover{color:#e48743}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffbf72;outline-offset:3px}
+button,.button,.nav-cta,.topic-start,.age-button,.option-button,.mode-button,.account-tab,.next-button,.account-actions button,.admin-actions button,.admin-filters button{font-family:var(--oss-font-body)!important;font-weight:800;border-radius:15px;transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease}
+button:not(:disabled):hover,.button:hover,.nav-cta:hover,.topic-start:hover,.age-button:hover,.option-button:hover,.mode-button:hover,.account-tab:hover,.next-button:hover{transform:translateY(-2px);box-shadow:0 6px 15px #173b5b18}
+button:disabled{cursor:not-allowed}
+.button,.nav-cta{border-radius:16px}
+.text-link,.card-link,.library-back a,footer a{font-weight:900;text-decoration:none}
+.text-link:hover,.card-link:hover,.library-back a:hover,footer a:hover{text-decoration:underline}
+.site-header nav a[aria-current="page"]{color:#2878b9;text-decoration:underline;text-underline-offset:7px}
+.age-button[aria-pressed="true"]{background:#2878b9;border-color:#2878b9;color:#fff}
+.topic-start{padding:10px 16px;background:#eaf5ff;color:#173b5b;border:1px solid #cfe4f5}
+.option-button{min-height:44px}
+@media(max-width:760px){.site-header nav a{width:100%}.site-header nav a.nav-cta{width:auto}}
