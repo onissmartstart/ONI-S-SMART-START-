@@ -14,7 +14,7 @@ Deno.serve(async(req)=>{
  if(!role)return reply({error:"This account is not authorised for the tutor dashboard."},403);
  const body=await req.json();
  if(body.action==="list"){
-  const [b,s]=await Promise.all([admin.from("tutoring_bookings").select("*,child_profiles(nickname,age_band)").order("created_at",{ascending:false}),admin.from("tutor_availability").select("*").order("starts_at",{ascending:true}).gte("starts_at",new Date().toISOString())]);
+  const [b,s]=await Promise.all([admin.from("tutoring_bookings").select("*,child_profiles(nickname,age_band),parent_profiles(parent_name)").order("created_at",{ascending:false}),admin.from("tutor_availability").select("*").order("starts_at",{ascending:true}).gte("starts_at",new Date().toISOString())]);
   if(b.error||s.error)return reply({error:"Could not load your tutor data."},500);
   return reply({bookings:b.data,slots:s.data});
  }
