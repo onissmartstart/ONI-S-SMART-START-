@@ -6,3 +6,5 @@
 
 .activity-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:var(--blue);font-size:13px;font-weight:900}.next-button{border:0;border-radius:22px;padding:10px 17px;background:var(--blue);color:#fff;font:800 13px 'Nunito',sans-serif;cursor:pointer}.next-button[hidden]{display:none}.option-button:disabled{opacity:.65;cursor:default}
 @media(max-width:480px){.activity-footer{align-items:flex-start;flex-direction:column}.next-button{width:100%}.activity-panel{padding:20px 17px}.option-button{flex:1 1 auto}}
+
+.card-link{text-decoration:none;display:inline-block}.card-link:hover{text-decoration:underline}
