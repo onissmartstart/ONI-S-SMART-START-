@@ -1,7 +1,7 @@
 /* Supabase browser client. Public anon key is safe only when database RLS is correctly enabled. */
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const SUPABASE_URL = "https://osowkxxfntwpauajaarc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const form=document.getElementById("accountForm"),message=document.getElementById("accountMessage");
 let mode="signup";
