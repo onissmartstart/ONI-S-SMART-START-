@@ -85,7 +85,7 @@ reading: {
 ["Main idea","A passage tells how bees help flowers. What is it mostly about?",["Bees helping flowers","How to cook","A football match"],0],
 ["Vocabulary in context","The puppy was exhausted after the long walk. Exhausted means…",["Very tired","Very hungry","Very excited"],0]],
 "7-8":[
-["Inference","Tomi watered the plant daily. Soon a new leaf appeared. What helped it grow?",["Watering it","Hiding it","Painting it"],0],
+["Inference","Tomi watered the plant daily. Soon a new leaf appeared. Which action may have helped it grow?",["Watering it","Hiding it","Painting it"],0],
 ["Vocabulary","The tiny kitten slept in a basket. Tiny means…",["Very small","Very noisy","Very old"],0],
 ["Sequencing","First, Bisi packed her bag. Next, she put on her shoes. What happened second?",["Packed her bag","Put on her shoes","Went to bed"],1],
 ["Cause and effect","The road was wet because it rained. What made the road wet?",["The rain","The sun","The wind"],0],
