@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/pricing.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/booking.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/pricing.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/booking.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/account.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/dashboard.html</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html?age=2-3</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html?age=4-5</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html?age=5-6</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html?age=7-8</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html?age=2-3</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html?age=4-5</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html?age=5-6</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html?age=7-8</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html?age=2-3</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html?age=4-5</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html?age=5-6</loc></url>
+<url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html?age=7-8</loc></url>
 </urlset>
