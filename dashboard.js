@@ -34,8 +34,8 @@ async function loadChildren(parentId){
   const note=document.createElement("small");note.textContent="Choose a focus and a realistic weekly target. You can change these at any time.";
   const links=document.createElement("div");links.className="child-learning-links";
   const departments=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];
-  departments.forEach(dep=>{const a=document.createElement("a");a.href=dep+".html?age="+encodeURIComponent(child.age_band);a.textContent=dep==="english"?"Practise English →":dep==="maths"?"Practise Maths →":"Practise Reading →";links.append(a);});
-  const progress=document.createElement("small");progress.className="child-progress";progress.textContent="Activity history will appear here when progress saving is connected.";
+  departments.forEach(dep=>{const a=document.createElement("a");a.href=dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);a.textContent=dep==="english"?"Practise English →":dep==="maths"?"Practise Maths →":"Practise Reading →";links.append(a);});
+  const progress=document.createElement("small");progress.className="child-progress";const {count}=await supabase.from("activity_progress").select("id",{count:"exact",head:true}).eq("child_id",child.id);progress.textContent=(count||0)+" activities completed and saved for this learner.";
   save.addEventListener("click",async()=>{save.disabled=true;save.textContent="Saving…";const {error}=await supabase.from("child_profiles").update({focus_department:focus.value,weekly_target:Number(goal.value)}).eq("id",child.id);save.disabled=false;save.textContent=error?"Try again":"Learning plan saved";if(error)note.textContent=error.message;});
   card.append(heading,focusLabel,goalLabel,save,note,links,progress);list.append(card);
  }
