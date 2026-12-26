@@ -20,3 +20,6 @@ button:disabled{cursor:not-allowed}
 .topic-start{padding:10px 16px;background:#eaf5ff;color:#173b5b;border:1px solid #cfe4f5}
 .option-button{min-height:44px}
 @media(max-width:760px){.site-header nav a{width:100%}.site-header nav a.nav-cta{width:auto}}
+
+.topic-start{display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important}
+.topic-start:hover{text-decoration:none!important}
