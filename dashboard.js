@@ -2,24 +2,43 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL",SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_PUBLIC_KEY";
 const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 const status=document.getElementById("dashboardStatus"),content=document.getElementById("dashboardContent");
-if(!configured){status.textContent="The parent dashboard is prepared, but it is not live yet. Connect the Supabase project URL and public anon key after project setup.";throw new Error("Supabase is not configured.");}
+if(!configured){status.textContent="The dashboard is ready, but parent accounts are not live until the Supabase project URL and public anon key are connected.";throw new Error("Supabase is not configured.");}
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const focusOptions=[["english","English & phonics"],["maths","Maths"],["reading","Reading"],["balanced","A little of everything"]];
 async function loadDashboard(){
  const {data:{user},error}=await supabase.auth.getUser();
- if(error||!user){status.textContent="Please log in to your parent account first.";const link=document.createElement("a");link.href="account.html";link.className="button primary";link.textContent="Go to parent login";status.append(" ",link);return;}
+ if(error||!user){status.textContent="Please log in to your parent account first.";const a=document.createElement("a");a.href="account.html";a.className="button primary";a.textContent="Go to parent login";status.append(" ",a);return;}
  status.hidden=true;content.hidden=false;
  const {data:profile}=await supabase.from("parent_profiles").select("parent_name").eq("id",user.id).maybeSingle();
  document.getElementById("parentGreeting").textContent="Welcome, "+(profile?.parent_name||user.email);
  await loadChildren(user.id);
- const {data:membership}=await supabase.from("memberships").select("plan_code,status,ends_at").eq("parent_id",user.id).eq("status","active").order("created_at",{ascending:false}).limit(1).maybeSingle();
- document.getElementById("membershipStatus").textContent=membership?"Active premium plan: "+membership.plan_code:"Free Explorer plan";
+ const {data:membership}=await supabase.from("memberships").select("plan_code,status").eq("parent_id",user.id).eq("status","active").order("created_at",{ascending:false}).limit(1).maybeSingle();
+ document.getElementById("membershipStatus").textContent=membership?"Active premium plan: "+membership.plan_code:"You are using Smart Start Explorer. Free learning activities remain available.";
 }
 async function loadChildren(parentId){
  const list=document.getElementById("childrenList");list.replaceChildren();
- const {data,error}=await supabase.from("child_profiles").select("id,nickname,age_band,created_at").eq("parent_id",parentId).order("created_at");
- if(error){list.textContent="Could not load child profiles. Please refresh.";return;}
+ const {data,error}=await supabase.from("child_profiles").select("id,nickname,age_band,focus_department,weekly_target").eq("parent_id",parentId).order("created_at");
+ if(error){list.textContent="Could not load child profiles. "+error.message;return;}
  if(!data.length){list.textContent="No child profiles yet. Add your first learner above.";return;}
- data.forEach(child=>{const card=document.createElement("article");card.className="child-card";const title=document.createElement("strong");title.textContent=child.nickname;const age=document.createElement("span");age.textContent=child.age_band+" years";const progress=document.createElement("small");progress.textContent="Learning progress will appear here as activities are connected to saved accounts.";card.append(title,age,progress);list.append(card);});
+ for(const child of data){
+  const card=document.createElement("article");card.className="child-card personalised-child";
+  const heading=document.createElement("div");heading.className="child-card-heading";
+  const title=document.createElement("strong");title.textContent=child.nickname;
+  const age=document.createElement("span");age.textContent=child.age_band+" years";heading.append(title,age);
+  const focusLabel=document.createElement("label");focusLabel.textContent="Learning focus";
+  const focus=document.createElement("select");focus.className="child-setting";
+  focusOptions.forEach(([value,label])=>{const opt=document.createElement("option");opt.value=value;opt.textContent=label;focus.append(opt);});focus.value=child.focus_department||"balanced";focusLabel.append(focus);
+  const goalLabel=document.createElement("label");goalLabel.textContent="Weekly activity goal";
+  const goal=document.createElement("select");goal.className="child-setting";[3,5,7,10].forEach(n=>{const opt=document.createElement("option");opt.value=n;opt.textContent=n+" activities";goal.append(opt);});goal.value=String(child.weekly_target||5);goalLabel.append(goal);
+  const save=document.createElement("button");save.type="button";save.className="topic-start";save.textContent="Save learning plan";
+  const note=document.createElement("small");note.textContent="Choose a focus and a realistic weekly target. You can change these at any time.";
+  const links=document.createElement("div");links.className="child-learning-links";
+  const departments=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];
+  departments.forEach(dep=>{const a=document.createElement("a");a.href=dep+".html?age="+encodeURIComponent(child.age_band);a.textContent=dep==="english"?"Practise English →":dep==="maths"?"Practise Maths →":"Practise Reading →";links.append(a);});
+  const progress=document.createElement("small");progress.className="child-progress";progress.textContent="Activity history will appear here when progress saving is connected.";
+  save.addEventListener("click",async()=>{save.disabled=true;save.textContent="Saving…";const {error}=await supabase.from("child_profiles").update({focus_department:focus.value,weekly_target:Number(goal.value)}).eq("id",child.id);save.disabled=false;save.textContent=error?"Try again":"Learning plan saved";if(error)note.textContent=error.message;});
+  card.append(heading,focusLabel,goalLabel,save,note,links,progress);list.append(card);
+ }
 }
 document.getElementById("childForm").addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();const nickname=document.getElementById("childNickname").value.trim(),age_band=document.getElementById("childAge").value;if(!nickname)return;const {error}=await supabase.from("child_profiles").insert({parent_id:user.id,nickname,age_band});if(error){status.hidden=false;status.textContent=error.message;return;}document.getElementById("childNickname").value="";await loadChildren(user.id);});
 document.getElementById("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="account.html";});
