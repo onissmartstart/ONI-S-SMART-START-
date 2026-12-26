@@ -1,0 +1,36 @@
+/* Responsive layout corrections for the homepage. Scoped to avoid changing other pages. */
+@media (max-width: 760px) {
+  body { overflow-x: hidden; }
+  .site-header { height: 70px; min-height: 70px; padding: 0 5%; gap: 12px; }
+  .site-header > .brand { flex: 0 0 auto; }
+  .site-header .brand-logo { width: 44px; height: 44px; max-width: 44px; flex-basis: 44px; object-fit: contain; }
+  .site-header .menu-toggle { display: block; margin-left: auto; padding: 8px; }
+  .site-header nav { display: none; position: absolute; top: 69px; left: 0; right: 0; z-index: 20; padding: 18px 7%; background: #fff; box-shadow: 0 10px 20px #193c5815; flex-direction: column; align-items: stretch; gap: 0; }
+  .site-header nav.open { display: flex; max-height: calc(100vh - 70px); overflow-y: auto; }
+  .site-header nav a { display: block; padding: 12px 0; font-size: 15px; }
+  .site-header nav a.nav-cta { align-self: flex-start; margin-top: 8px; padding: 11px 18px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 48px 7% 42px; }
+  .hero-copy { min-width: 0; }
+  .hero h1 { font-size: clamp(40px, 10vw, 54px); line-height: 1.12; overflow-wrap: normal; }
+  .hero-copy > p { font-size: 16px; line-height: 1.65; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; }
+  .hero-art { width: min(100%, 360px); height: 270px; margin: 4px auto 0; }
+  .trust-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; padding: 18px 7%; text-align: center; }
+  .section { padding: 56px 6%; }
+  .learning-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .learning-card { min-height: 0; padding: 23px; }
+  .about-section { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 52px 8%; }
+  .about-logo { width: 112px; }
+  .parent-section { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 52px 8%; }
+  .parent-section > div { min-width: 0; width: 100%; }
+  .parent-note { width: 100%; min-width: 0; margin: 0; }
+  footer { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 30px 7%; text-align: center; }
+  footer > small { width: 100%; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .site-header { padding-left: 4%; padding-right: 4%; }
+  .site-header nav { gap: 14px; }
+  .site-header nav a { font-size: 12px; }
+  .hero { padding-left: 6%; padding-right: 6%; gap: 28px; }
+  .parent-section { padding-left: 8%; padding-right: 8%; }
+}
