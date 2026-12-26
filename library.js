@@ -5,7 +5,7 @@ const department = path.includes("maths") ? "maths" : path.includes("reading") ?
 const labels = {english:"English & Phonics",maths:"Maths",reading:"Reading"};
 const requestedAge = new URLSearchParams(location.search).get("age");
 const selectedChild = new URLSearchParams(location.search).get("child");
-const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL",SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const SUPABASE_URL="https://osowkxxfntwpauajaarc.supabase.co",SUPABASE_ANON_KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const supabaseReady=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 const supabase=supabaseReady?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let age = ["2-3","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "2-3", selectedQuestions = [], position = 0, stars = 0, answered = new Set();
