@@ -96,3 +96,23 @@ create policy "Parents can create own tutoring requests" on public.tutoring_book
  parent_id = auth.uid() and exists(select 1 from public.child_profiles c where c.id=child_id and c.parent_id=auth.uid())
 );
 -- Parents cannot confirm or alter booking status. Tutor-side management will be added through a protected admin workflow.
+
+-- Tutor-only administration. Add the tutor's Auth user UUID to tutor_admins manually after creating the account.
+create table if not exists public.tutor_admins (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ created_at timestamptz not null default now()
+);
+alter table public.tutor_admins enable row level security;
+-- No browser policies: only the service-role Edge Function can inspect this allow-list.
+create table if not exists public.tutor_availability (
+ id uuid primary key default gen_random_uuid(),
+ starts_at timestamptz not null,
+ ends_at timestamptz not null,
+ lesson_mode text not null check (lesson_mode in ('Online','Home visit','Both')),
+ status text not null default 'available' check (status in ('available','unavailable')),
+ created_by uuid not null references auth.users(id),
+ created_at timestamptz not null default now(),
+ check (ends_at > starts_at)
+);
+alter table public.tutor_availability enable row level security;
+-- Availability management is restricted to the protected tutor Edge Function.
