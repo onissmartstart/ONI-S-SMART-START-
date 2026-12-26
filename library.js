@@ -51,6 +51,8 @@ function markCorrect(item,mode,options){
 function renderQuestion(){
  const item=selectedQuestions[position]; $("practiceTopic").textContent=labels[department]+" · "+item[0];$("practiceTitle").textContent=activityMode==="quiz"?"Quick quiz":activityMode==="fill"?"Fill in the gap":"Match the answer";$("practiceFeedback").textContent="";$("nextQuestion").hidden=true;
  const prompt=$("practiceQuestion"),options=$("practiceOptions");options.replaceChildren();
+ const passage=$("readingPassage");
+ if(passage){passage.hidden=!item[5];passage.textContent=item[5]||"";}
  if(activityMode==="fill"){
   prompt.textContent=item[1]+" (Type the answer below.)";
   const input=document.createElement("input");input.className="gap-answer";input.type="text";input.placeholder="Your answer";input.setAttribute("aria-label","Type your answer");
