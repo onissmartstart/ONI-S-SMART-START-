@@ -16,7 +16,7 @@ add("english","4-5",[
 ["Sentence building","Choose the sentence with spaces in the right places.",["Ilikemybook.","I like my book.","Il ikemy book."],1]
 ]);
 add("english","5-6",[
-["Digraphs","Which word begins with the /th/ sound?",["Thumb","Thumbs? no","Drum"],0],
+["Digraphs","Which word begins with the /th/ sound?",["Thumb","Thick","Drum"],0],
 ["Long and short vowels","Which word has a short i sound?",["Bike","Pin","Time"],1],
 ["Nouns and verbs","Which word is a naming word?",["Sing","Garden","Quickly"],1],
 ["Punctuation","Choose the sentence with the correct full stop.",["We can play.","We can play?","We can play,"],0],
