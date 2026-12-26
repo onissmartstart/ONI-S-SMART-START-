@@ -72,6 +72,6 @@ $("nextQuestion").addEventListener("click",()=>{position=(position+1)%selectedQu
 document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("click",()=>{activityMode=btn.dataset.mode;renderQuestion();}));
 $("closePractice").addEventListener("click",()=>panel.hidden=true);
 const menu=$("menuToggle"),nav=$("mainNav");menu?.addEventListener("click",()=>{const opened=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(opened));menu.setAttribute("aria-label",opened?"Close navigation":"Open navigation");});nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");menu?.setAttribute("aria-label","Open navigation");}));
-document.querySelectorAll("[data-age]").forEach(btn=>btn.classList.toggle("active",btn.dataset.age===age));
+document.querySelectorAll("[data-age]").forEach(btn=>{const active=btn.dataset.age===age;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});
 renderTopics();
 })();
