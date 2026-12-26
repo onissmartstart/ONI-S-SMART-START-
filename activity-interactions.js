@@ -1,4 +1,4 @@
-/* Task formats for selected activities. Matching uses accessible tap-to-select controls. */
+/* Age-aware interaction formats for ONI'S Smart Start activities. */
 window.ACTIVITY_INTERACTIONS={
  "english|4-5|1":{type:"blend",sounds:["c","a","t"]},
  "english|5-6|0":{type:"blend",sounds:["sh","i","p"]},
@@ -9,5 +9,27 @@ window.ACTIVITY_INTERACTIONS={
  "maths|4-5|1":{type:"fill",label:"Type the next number",placeholder:"Next number",inputMode:"numeric",answers:["8"]},
  "maths|5-6|2":{type:"fill",label:"Type the missing number",placeholder:"Missing number",inputMode:"numeric",answers:["3"]},
  "maths|7-8|0":{type:"fill",label:"Type the answer",placeholder:"Answer",inputMode:"numeric",answers:["28"]},
- "english|7-8|4":{type:"fill",label:"Type the joining word",placeholder:"Joining word",answers:["but"]}
+ "english|7-8|4":{type:"fill",label:"Type the joining word",placeholder:"Joining word",answers:["but"]},
+
+ /* Extra formats are assigned only where the question genuinely suits the task. */
+ "english|2-3|4":{type:"matching",prompt:"Match the word to a word that rhymes.",choices:["hat","sun"],pairs:[{left:"cat",right:"hat"}]},
+ "maths|2-3|5":{type:"order",prompt:"Put these numbers in counting order.",items:["3","1","2"],answer:["1","2","3"]},
+ "reading|2-3|0":{type:"truefalse",prompt:"Mimi has a red ball. True or false?",answer:true},
+ "english|4-5|5":{type:"truefalse",prompt:"A complete sentence tells a complete idea. True or false?",answer:true},
+ "maths|4-5|2":{type:"multi",prompt:"Select both groups that make 5 altogether.",choices:["2 + 3","1 + 2","4 + 1"],answers:["2 + 3","4 + 1"]},
+ "reading|4-5|1":{type:"fill",label:"Type the colour from the sentence",placeholder:"Colour",answers:["blue"]},
+ "english|5-6|4":{type:"truefalse",prompt:"A question mark is used at the end of a question. True or false?",answer:true},
+ "maths|5-6|5":{type:"order",prompt:"Put these units of time from shortest to longest.",items:["day","hour","minute"],answer:["minute","hour","day"]},
+ "reading|5-6|1":{type:"multi",prompt:"Select the two clues that suggest Ngozi may feel cold.",choices:["She rubbed her hands","She wore a thick sweater","She carried a lunch box"],answers:["She rubbed her hands","She wore a thick sweater"]},
+ "english|7-8|5":{type:"multi",prompt:"Select the two punctuation features used in this sentence: “I bought rice, beans and yam.”",choices:["Comma","Question mark","Full stop"],answers:["Comma","Full stop"]},
+ "maths|7-8|1":{type:"fill",label:"Type how many sweets each child gets",placeholder:"Answer",inputMode:"numeric",answers:["4"]},
+ "reading|7-8|0":{type:"truefalse",prompt:"Tomi watered the plant daily before a new leaf appeared. True or false?",answer:true},
+ "english|7-8|10":{type:"order",prompt:"Arrange these steps to make a clear sentence.",items:["the park","We","visited"],answer:["We","visited","the park"]},
+ "maths|7-8|8":{type:"sort",prompt:"Sort each number into the correct group.",categories:["Odd","Even"],items:[{label:"15",answer:"Odd"},{label:"12",answer:"Even"},{label:"18",answer:"Even"},{label:"21",answer:"Odd"}]},
+ "reading|7-8|6":{type:"multi",prompt:"Select the two statements that are facts.",choices:["A week has seven days.","Blue is the prettiest colour.","Water can be frozen."],answers:["A week has seven days.","Water can be frozen."]},
+ "maths|5-6|8":{type:"sort",prompt:"Sort each measurement into the correct group.",categories:["Length","Weight"],items:[{label:"Centimetre",answer:"Length"},{label:"Kilogram",answer:"Weight"}]},
+ "english|5-6|10":{type:"order",prompt:"Arrange the words to make a sentence.",items:["kind.","My mum is"],answer:["My mum is","kind."]},
+ "reading|4-5|4":{type:"truefalse",prompt:"A tiny thing is very small. True or false?",answer:true},
+ "maths|4-5|7":{type:"multi",prompt:"Choose both numbers that are greater than 5.",choices:["6","3","9"],answers:["6","9"]},
+ "english|7-8|8":{type:"sort",prompt:"Sort each word into the correct group.",categories:["Noun","Verb"],items:[{label:"garden",answer:"Noun"},{label:"jump",answer:"Verb"},{label:"teacher",answer:"Noun"},{label:"write",answer:"Verb"}]}
 };
