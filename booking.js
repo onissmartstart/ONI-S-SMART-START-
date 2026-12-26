@@ -23,7 +23,7 @@ async function init(){
  if(!allSlots.length){const note=document.getElementById("noSlotsMessage");note.hidden=false;note.textContent="There are no published lesson times at the moment. Please check again soon or contact Ms. Oni at onissmartstart@gmail.com.";}
 }
 form.addEventListener("submit",async e=>{
- e.preventDefault();const button=form.querySelector("button[type=submit>");
+ e.preventDefault();const button=form.querySelector('button[type="submit"]');
  if(!slotSelect.value){showStatus("Please choose one of the available lesson times.");return;}
  button.disabled=true;button.textContent="Sending request…";
  const {error}=await supabase.rpc("request_tutoring_slot",{p_child_id:document.getElementById("bookingChild").value,p_slot_id:slotSelect.value,p_subject:document.getElementById("bookingSubject").value,p_lesson_mode:modeSelect.value,p_frequency:document.getElementById("bookingFrequency").value,p_notes:document.getElementById("bookingNotes").value.trim()});
