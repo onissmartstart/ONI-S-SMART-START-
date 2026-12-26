@@ -1,10 +1,35 @@
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const status=document.getElementById("bookingStatus"),form=document.getElementById("bookingForm");
-const configured=URL.startsWith("https://")&&!URL.includes("YOUR_")&&!KEY.includes("YOUR_");
-if(!configured){status.textContent="Private tutoring requests are prepared, but parent accounts must be connected before requests can be sent.";throw new Error("Supabase is not configured.");}
-const supabase=createClient(URL,KEY);
-const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());document.getElementById("bookingDate").min=today.toISOString().slice(0,10);
-async function init(){const {data:{user}}=await supabase.auth.getUser();if(!user){status.textContent="Please log in first, then return here to request a tutoring slot.";const a=document.createElement("a");a.href="account.html";a.className="button primary";a.textContent="Parent login";status.append(" ",a);return;}const {data:children,error}=await supabase.from("child_profiles").select("id,nickname,age_band").eq("parent_id",user.id);if(error){status.textContent=error.message;return;}if(!children?.length){status.textContent="Please add your child's profile in the parent dashboard before booking.";const a=document.createElement("a");a.href="dashboard.html";a.className="button primary";a.textContent="Open dashboard";status.append(" ",a);return;}const select=document.getElementById("bookingChild");children.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.nickname+" ("+c.age_band+" years)";select.append(o);});status.hidden=true;form.hidden=false;}
-form.addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();const payload={parent_id:user.id,child_id:document.getElementById("bookingChild").value,subject:document.getElementById("bookingSubject").value,lesson_mode:document.getElementById("bookingMode").value,preferred_date:document.getElementById("bookingDate").value,preferred_time:document.getElementById("bookingTime").value,frequency:document.getElementById("bookingFrequency").value,notes:document.getElementById("bookingNotes").value.trim()};const button=form.querySelector("button[type=submit]");button.disabled=true;button.textContent="Sending request…";const {error}=await supabase.from("tutoring_bookings").insert(payload);button.disabled=false;button.textContent="Send lesson request";if(error){status.hidden=false;status.textContent="We could not send the request: "+error.message;return;}form.reset();status.hidden=false;status.textContent="Your tutoring request has been sent. It is pending review. Ms. Oni will contact you to confirm the slot.";});
+const slotSelect=document.getElementById("bookingSlot"),modeSelect=document.getElementById("bookingMode");
+const supabase=createClient(URL,KEY);let allSlots=[];
+function showStatus(message){status.hidden=false;status.textContent=message;}
+function renderSlots(){
+ const mode=modeSelect.value,matches=allSlots.filter(s=>s.lesson_mode==="Both"||s.lesson_mode===mode);
+ slotSelect.replaceChildren();const first=document.createElement("option");first.value="";first.textContent=matches.length?"Choose an available date and time":"No available slots for this lesson type";slotSelect.append(first);
+ matches.forEach(s=>{const a=new Date(s.starts_at),b=new Date(s.ends_at),o=document.createElement("option");o.value=s.id;o.textContent=a.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"Africa/Lagos"})+" · "+a.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"})+"–"+b.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"});slotSelect.append(o);});
+ slotSelect.disabled=!matches.length;
+}
+async function init(){
+ const {data:{user}}=await supabase.auth.getUser();
+ if(!user){showStatus("Please log in first, then return here to request a tutoring slot.");const a=document.createElement("a");a.href="account.html";a.className="button primary";a.textContent="Parent login";status.append(" ",a);return;}
+ const {data:children,error}=await supabase.from("child_profiles").select("id,nickname,age_band").eq("parent_id",user.id);
+ if(error){showStatus(error.message);return;}
+ if(!children?.length){showStatus("Please add your child's profile in the parent dashboard before booking.");const a=document.createElement("a");a.href="dashboard.html";a.className="button primary";a.textContent="Open dashboard";status.append(" ",a);return;}
+ const child=document.getElementById("bookingChild");children.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.nickname+" ("+c.age_band+" years)";child.append(o);});
+ const {data:slots,error:slotError}=await supabase.from("tutor_availability").select("id,starts_at,ends_at,lesson_mode").eq("status","available").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true});
+ if(slotError){showStatus("We couldn't load available lesson times. Please try again later.");return;}
+ allSlots=slots||[];renderSlots();modeSelect.addEventListener("change",renderSlots);status.hidden=true;form.hidden=false;
+ if(!allSlots.length){const note=document.getElementById("noSlotsMessage");note.hidden=false;note.textContent="There are no published lesson times at the moment. Please check again soon or contact Ms. Oni at onissmartstart@gmail.com.";}
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();const button=form.querySelector("button[type=submit>");
+ if(!slotSelect.value){showStatus("Please choose one of the available lesson times.");return;}
+ button.disabled=true;button.textContent="Sending request…";
+ const {error}=await supabase.rpc("request_tutoring_slot",{p_child_id:document.getElementById("bookingChild").value,p_slot_id:slotSelect.value,p_subject:document.getElementById("bookingSubject").value,p_lesson_mode:modeSelect.value,p_frequency:document.getElementById("bookingFrequency").value,p_notes:document.getElementById("bookingNotes").value.trim()});
+ button.disabled=false;button.textContent="Send lesson request";
+ if(error){showStatus(error.message.includes("slot")?"Sorry, that time has just been taken or is not available for this lesson type. Please choose another.":"We could not send the request: "+error.message);const {data:slots}=await supabase.from("tutor_availability").select("id,starts_at,ends_at,lesson_mode").eq("status","available").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true});allSlots=slots||[];renderSlots();return;}
+ showStatus("Your tutoring request has been sent. The selected time is now held while Ms. Oni reviews it. You will receive confirmation after she approves the request.");
+ form.reset();renderSlots();
+});
 init();
