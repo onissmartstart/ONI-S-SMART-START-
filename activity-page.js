@@ -21,11 +21,11 @@ const departmentUrl=department+".html?age="+encodeURIComponent(age);
 back.href=departmentUrl;
 $("activityMeta").textContent=labels[department]+" · Ages "+age;
 $("activityTitle").textContent=item[0];
-$("activityQuestion").textContent=item[1];
+const interaction=window.ACTIVITY_INTERACTIONS?.[department+"|"+age+"|"+index]||{type:"choice"};
+$("activityQuestion").textContent=interaction.prompt||item[1];
 const passage=$("readingPassage");
 if(item[5]){passage.hidden=false;passage.textContent=item[5];}
 const options=$("activityOptions"),feedback=$("activityFeedback");
-const interaction=window.ACTIVITY_INTERACTIONS?.[department+"|"+age+"|"+index]||{type:"choice"};
 let answered=false;
 function sayFeedback(message,correct){
  feedback.textContent=message;
