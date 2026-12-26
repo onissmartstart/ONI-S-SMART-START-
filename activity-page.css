@@ -10,3 +10,10 @@
 .sound-chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
 .sound-chip{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:8px 13px;border-radius:14px;background:#fff0c9;border:2px solid #f0d68f;color:#684c12;font-size:22px;font-weight:900}
 @media(max-width:480px){.matching-row{grid-template-columns:1fr;gap:7px}.typed-answer input{font-size:16px}}
+
+/* Full-width task layouts inside the two-column answer grid. */
+.activity-card .activity-options>.typed-answer,
+.activity-card .activity-options>.matching-task,
+.activity-card .activity-options>.task-guidance,
+.activity-card .activity-options>.sound-chips{grid-column:1/-1}
+.matching-row select:disabled,.typed-answer input:disabled{opacity:.75;background:#f4f8fb}
