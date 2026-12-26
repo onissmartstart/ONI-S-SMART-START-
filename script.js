@@ -149,16 +149,33 @@ function showActivity(subject) {
   activityPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+function syncDepartmentLinks() {
+  document.querySelectorAll(".learning-card").forEach((card) => {
+    const link = card.querySelector(".card-link");
+    if (link) {
+      const subject = link.getAttribute("href").split(".")[0];
+      link.href = subject + ".html?age=" + encodeURIComponent(selectedAge);
+      link.setAttribute("aria-label", "Explore " + subject + " activities for ages " + selectedAge);
+    }
+  });
+}
 ageButtons.forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.dataset.age === selectedAge));
   button.addEventListener("click", () => {
     selectedAge = button.dataset.age;
-    ageButtons.forEach((item) => item.classList.toggle("active", item === button));
+    ageButtons.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    syncDepartmentLinks();
     if (activityPanel.classList.contains("show") && currentSubject) {
       questionIndex = 0;
       renderQuestion();
     }
   });
 });
+syncDepartmentLinks();
 
 document.querySelectorAll("[data-activity]").forEach((button) => {
   button.addEventListener("click", () => showActivity(button.dataset.activity));
