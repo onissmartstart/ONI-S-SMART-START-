@@ -17,3 +17,11 @@
 .activity-card .activity-options>.task-guidance,
 .activity-card .activity-options>.sound-chips{grid-column:1/-1}
 .matching-row select:disabled,.typed-answer input:disabled{opacity:.75;background:#f4f8fb}
+
+.curriculum-note{margin:0 0 18px;padding:12px 15px;border-radius:14px;background:#f4f8ff;color:#426176;font-size:14px;line-height:1.5;font-weight:700}
+.task-choice-row{display:flex;gap:12px;flex-wrap:wrap}.multi-task,.order-task,.sort-task{display:grid;gap:10px}
+.multi-option,.order-row,.sort-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #d9eafb;border-radius:14px;color:#173b5b;font-weight:800}
+.multi-option input{width:22px;height:22px;accent-color:#2878b9}
+.order-row,.sort-row{justify-content:space-between}.order-row select,.sort-row select{min-width:145px;min-height:44px;border:2px solid #cfe2f2;border-radius:12px;padding:8px;background:#fff;color:#173b5b;font:inherit}
+.activity-card .activity-options>.multi-task,.activity-card .activity-options>.order-task,.activity-card .activity-options>.sort-task,.activity-card .activity-options>.task-choice-row{grid-column:1/-1}
+@media(max-width:480px){.order-row,.sort-row{align-items:stretch;flex-direction:column}.order-row select,.sort-row select{width:100%}}
