@@ -2,7 +2,7 @@
 (function(){
 const add=(department,age,items)=>window.LIBRARY_DATA[department][age].push(...items);
 add("english","2-3",[
-["Listening and speaking","Which sound do you hear at the start of 'mmmango'?",["/m/","/s/","/t/"],0],
+["Listening and speaking","What is the first sound in the word 'mango'?",["/m/","/s/","/t/"],0],
 ["Letter recognition","Which one is the letter B?",["D","B","P"],1],
 ["Vocabulary","Which word names something you wear on your feet?",["Socks","Plate","Cup"],0],
 ["Pre-writing","Which shape is round?",["Circle","Straight line","Square"],0],
@@ -16,7 +16,7 @@ add("english","4-5",[
 ["Sentence building","Choose the sentence with spaces in the right places.",["Ilikemybook.","I like my book.","Il ikemy book."],1]
 ]);
 add("english","5-6",[
-["Digraphs","Which word begins with the /th/ sound?",["Thumb","Thick","Drum"],0],
+["Digraphs","Which word begins with the /th/ sound?",["Thumb","Ship","Drum"],0],
 ["Long and short vowels","Which word has a short i sound?",["Bike","Pin","Time"],1],
 ["Nouns and verbs","Which word is a naming word?",["Sing","Garden","Quickly"],1],
 ["Punctuation","Choose the sentence with the correct full stop.",["We can play.","We can play?","We can play,"],0],
