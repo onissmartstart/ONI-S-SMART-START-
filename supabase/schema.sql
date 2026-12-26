@@ -68,3 +68,31 @@ drop trigger if exists on_auth_user_created_parent on auth.users;
 create trigger on_auth_user_created_parent
  after insert on auth.users
  for each row execute procedure public.handle_new_parent();
+
+-- Child dashboard personalisation settings.
+alter table public.child_profiles add column if not exists focus_department text not null default 'balanced' check (focus_department in ('english','maths','reading','balanced'));
+alter table public.child_profiles add column if not exists weekly_target integer not null default 5 check (weekly_target between 1 and 20);
+
+-- Private tutoring requests. A request is pending until the tutor confirms it.
+create table if not exists public.tutoring_bookings (
+ id uuid primary key default gen_random_uuid(),
+ parent_id uuid not null references public.parent_profiles(id) on delete cascade,
+ child_id uuid not null references public.child_profiles(id) on delete cascade,
+ subject text not null check (subject in ('English & phonics','Reading','Maths','Combined support')),
+ lesson_mode text not null check (lesson_mode in ('Online','Home visit')),
+ preferred_date date not null check (preferred_date >= current_date),
+ preferred_time text not null,
+ frequency text not null default 'One lesson',
+ notes text not null default '',
+ status text not null default 'pending' check (status in ('pending','confirmed','declined','cancelled')),
+ tutor_response text not null default '',
+ created_at timestamptz not null default now()
+);
+alter table public.tutoring_bookings enable row level security;
+drop policy if exists "Parents can view own tutoring requests" on public.tutoring_bookings;
+drop policy if exists "Parents can create own tutoring requests" on public.tutoring_bookings;
+create policy "Parents can view own tutoring requests" on public.tutoring_bookings for select using (parent_id = auth.uid());
+create policy "Parents can create own tutoring requests" on public.tutoring_bookings for insert with check (
+ parent_id = auth.uid() and exists(select 1 from public.child_profiles c where c.id=child_id and c.parent_id=auth.uid())
+);
+-- Parents cannot confirm or alter booking status. Tutor-side management will be added through a protected admin workflow.
