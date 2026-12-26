@@ -16,10 +16,14 @@ Deno.serve(async (req) => {
  if (!verify.ok || !result.status || result.data.status !== "success" || result.data.currency !== "NGN") return Response.json({ error: "Payment could not be verified." }, { status: 400 });
  const metadata = result.data.metadata || {};
  if (metadata.parent_id !== user.id) return Response.json({ error: "This payment does not belong to this account." }, { status: 403 });
- const expected = metadata.plan_code === "plus_monthly" ? 350000 : metadata.plan_code === "plus_yearly" ? 3500000 : 0;
- if (!expected || result.data.amount !== expected) return Response.json({ error: "Payment amount does not match the selected plan." }, { status: 400 });
+ const expected = metadata.plan_code === "plus_monthly" ? Number(Deno.env.get("PAYSTACK_PLUS_MONTHLY_AMOUNT_KOBO") || 0) : metadata.plan_code === "plus_yearly" ? Number(Deno.env.get("PAYSTACK_PLUS_YEARLY_AMOUNT_KOBO") || 0) : 0;
+ if (!Number.isSafeInteger(expected) || expected <= 0 || result.data.amount !== expected) return Response.json({ error: "Payment amount does not match the selected plan." }, { status: 400 });
  const admin = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
- const { error } = await admin.from("memberships").upsert({ parent_id: user.id, plan_code: metadata.plan_code, status: "active", starts_at: new Date().toISOString(), paystack_reference: reference }, { onConflict: "paystack_reference" });
+ const startsAt = new Date();
+ const endsAt = new Date(startsAt);
+ if (metadata.plan_code === "plus_monthly") endsAt.setMonth(endsAt.getMonth() + 1);
+ if (metadata.plan_code === "plus_yearly") endsAt.setFullYear(endsAt.getFullYear() + 1);
+ const { error } = await admin.from("memberships").upsert({ parent_id: user.id, plan_code: metadata.plan_code, status: "active", starts_at: startsAt.toISOString(), ends_at: endsAt.toISOString(), paystack_reference: reference }, { onConflict: "paystack_reference" });
  if (error) return Response.json({ error: "Payment verified, but membership update failed. Please contact support." }, { status: 500 });
  return Response.json({ success: true, message: "Payment verified. Premium access is active." });
 });
