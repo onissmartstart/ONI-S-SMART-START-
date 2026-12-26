@@ -1,28 +1,86 @@
-// Secure Paystack checkout. Prices are read only from Supabase Edge Function secrets.
+// Paystack checkout initializer. Never expose the Paystack secret or service-role key to the browser.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const catalogue = {
- plus_monthly:{amountEnv:"PAYSTACK_PLUS_MONTHLY_AMOUNT_KOBO",kind:"membership"},
- plus_yearly:{amountEnv:"PAYSTACK_PLUS_YEARLY_AMOUNT_KOBO",kind:"membership"},
- english_pack:{amountEnv:"PAYSTACK_ENGLISH_PACK_AMOUNT_KOBO",kind:"pack"},
- maths_pack:{amountEnv:"PAYSTACK_MATHS_PACK_AMOUNT_KOBO",kind:"pack"},
- reading_pack:{amountEnv:"PAYSTACK_READING_PACK_AMOUNT_KOBO",kind:"pack"}
+
+const allowedOrigin = "https://onissmartstart.github.io";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": allowedOrigin,
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin"
 };
-Deno.serve(async(req)=>{
- if(req.method!=="POST")return new Response("Method not allowed",{status:405});
- const auth=req.headers.get("Authorization")||"";
- const client=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_ANON_KEY")!,{global:{headers:{Authorization:auth}}});
- const {data:{user},error:authError}=await client.auth.getUser();
- if(authError||!user)return Response.json({error:"Please log in to your parent account first."},{status:401});
- let body;try{body=await req.json();}catch{return Response.json({error:"Invalid request."},{status:400});}
- const plan=catalogue[body.plan_code as keyof typeof catalogue];
- if(!plan)return Response.json({error:"Unknown learning plan."},{status:400});
- const secret=Deno.env.get("PAYSTACK_SECRET_KEY");
- const amount=Number(Deno.env.get(plan.amountEnv)||0);
- const callback=Deno.env.get("PAYSTACK_CALLBACK_URL");
- if(!secret||!callback)return Response.json({error:"Secure payment settings are not complete yet."},{status:503});
- if(!Number.isSafeInteger(amount)||amount<=0)return Response.json({error:"The price for this option has not been set yet."},{status:503});
- const response=await fetch("https://api.paystack.co/transaction/initialize",{method:"POST",headers:{Authorization:"Bearer "+secret,"Content-Type":"application/json"},body:JSON.stringify({email:user.email,amount,currency:"NGN",callback_url:callback,metadata:{parent_id:user.id,plan_code:body.plan_code,purchase_kind:plan.kind}})});
- const result=await response.json();
- if(!response.ok||!result.status)return Response.json({error:"Paystack could not start this payment. Please try again."},{status:502});
- return Response.json({authorization_url:result.data.authorization_url,reference:result.data.reference});
+const reply = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+const catalogue = {
+  plus_monthly: { amountEnv: "PAYSTACK_PLUS_MONTHLY_AMOUNT_KOBO", kind: "membership" },
+  plus_yearly: { amountEnv: "PAYSTACK_PLUS_YEARLY_AMOUNT_KOBO", kind: "membership" },
+  english_pack: { amountEnv: "PAYSTACK_ENGLISH_PACK_AMOUNT_KOBO", kind: "pack" },
+  maths_pack: { amountEnv: "PAYSTACK_MATHS_PACK_AMOUNT_KOBO", kind: "pack" },
+  reading_pack: { amountEnv: "PAYSTACK_READING_PACK_AMOUNT_KOBO", kind: "pack" }
+} as const;
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return reply({ error: "Method not allowed." }, 405);
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const secret = Deno.env.get("PAYSTACK_SECRET_KEY");
+  const callback = Deno.env.get("PAYSTACK_CALLBACK_URL");
+  if (!supabaseUrl || !anonKey || !serviceKey || !secret || !callback) {
+    return reply({ error: "Secure payment settings are not complete yet." }, 503);
+  }
+
+  const auth = req.headers.get("Authorization") || "";
+  const userClient = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: auth } } });
+  const { data: { user }, error: authError } = await userClient.auth.getUser();
+  if (authError || !user?.email) return reply({ error: "Please log in to your parent account first." }, 401);
+
+  let body: { plan_code?: string };
+  try { body = await req.json(); } catch { return reply({ error: "Invalid request." }, 400); }
+  const planCode = body.plan_code as keyof typeof catalogue;
+  const plan = catalogue[planCode];
+  if (!plan) return reply({ error: "Unknown learning plan." }, 400);
+
+  const amount = Number(Deno.env.get(plan.amountEnv) || 0);
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    return reply({ error: "The price for this option has not been set yet." }, 503);
+  }
+
+  let paystackResponse: Response;
+  try {
+    paystackResponse = await fetch("https://api.paystack.co/transaction/initialize", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + secret, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: user.email,
+        amount,
+        currency: "NGN",
+        callback_url: callback,
+        metadata: { parent_id: user.id, plan_code: planCode, purchase_kind: plan.kind }
+      })
+    });
+  } catch {
+    return reply({ error: "We could not connect to Paystack. Please try again." }, 502);
+  }
+
+  const result = await paystackResponse.json().catch(() => null);
+  if (!paystackResponse.ok || !result?.status || !result?.data?.reference || !result?.data?.authorization_url) {
+    return reply({ error: "Paystack could not start this payment. Please try again." }, 502);
+  }
+
+  const admin = createClient(supabaseUrl, serviceKey);
+  const { error: recordError } = await admin.from("payment_events").insert({
+    parent_id: user.id,
+    paystack_reference: result.data.reference,
+    amount_kobo: amount,
+    currency: "NGN",
+    status: "pending"
+  });
+  if (recordError) {
+    return reply({ error: "Checkout was created but could not be safely recorded. Please contact support before retrying." }, 500);
+  }
+
+  return reply({ authorization_url: result.data.authorization_url, reference: result.data.reference });
 });
