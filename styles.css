@@ -11,3 +11,6 @@
 
 .brand-icon{width:48px;height:48px;object-fit:contain;flex:none}.brand{gap:11px}.about-logo{width:170px;max-width:100%;background:#fff;border-radius:50%;padding:5px;box-shadow:0 8px 24px #173b5b18}.about-logo img{display:block;width:100%;height:auto;border-radius:50%}
 @media(max-width:760px){.brand-icon{width:43px;height:43px}.site-header nav.open{max-height:calc(100vh - 70px);overflow-y:auto}}
+
+/* Official ONI'S Smart Start logo */
+.brand-logo{width:54px;height:54px;object-fit:contain;flex-shrink:0}.about-logo img{width:min(100%,320px);height:auto;object-fit:contain}
