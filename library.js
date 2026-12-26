@@ -2,7 +2,8 @@
 const path = location.pathname.toLowerCase();
 const department = path.includes("maths") ? "maths" : path.includes("reading") ? "reading" : "english";
 const labels = {english:"English & Phonics",maths:"Maths",reading:"Reading"};
-let age = "2-3", selectedQuestions = [], position = 0, stars = 0, answered = new Set();
+const requestedAge = new URLSearchParams(location.search).get("age");
+let age = ["2-3","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "2-3", selectedQuestions = [], position = 0, stars = 0, answered = new Set();
 const $ = id => document.getElementById(id);
 const topicGrid = $("topicGrid"), panel = $("practiceArea");
 function topicsForAge(){return window.LIBRARY_DATA[department][age];}
@@ -32,5 +33,6 @@ document.querySelectorAll("[data-age]").forEach(btn=>btn.addEventListener("click
 $("nextQuestion").addEventListener("click",()=>{position=(position+1)%selectedQuestions.length;renderQuestion();});
 $("closePractice").addEventListener("click",()=>panel.hidden=true);
 const menu=$("menuToggle"),nav=$("mainNav");menu?.addEventListener("click",()=>nav.classList.toggle("open"));
+document.querySelectorAll("[data-age]").forEach(btn=>btn.classList.toggle("active",btn.dataset.age===age));
 renderTopics();
 })();
