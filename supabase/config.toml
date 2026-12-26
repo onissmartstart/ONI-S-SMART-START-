@@ -1,0 +1,4 @@
+# Paystack calls this endpoint directly, so it authenticates requests with
+# the x-paystack-signature HMAC rather than a Supabase user JWT.
+[functions.paystack-webhook]
+verify_jwt = false
