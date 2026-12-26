@@ -52,3 +52,10 @@ ACCOUNT AND PAYMENT STARTER
 - supabase/SETUP.md: setup instructions
 
 IMPORTANT: Prices are intentionally not set. Configure PAYSTACK_PLUS_MONTHLY_AMOUNT_KOBO and PAYSTACK_PLUS_YEARLY_AMOUNT_KOBO as Supabase Edge Function secrets only after deciding the actual prices. Do not launch checkout until the callback URL, Paystack webhook verification, renewal/cancellation handling, privacy terms and live tests are complete. Parent dashboard currently supports child profile creation; saved activity progress and a full payment checkout UI still need to be connected.
+
+
+PRIVATE TUTORING AND PERSONAL LEARNING
+- booking.html and booking.js: parent-only private tutoring request form with preferred dates, time windows, subject, online/home lesson type and frequency. Requests remain pending until Ms. Oni confirms; this is not a live availability calendar yet.
+- tutoring_bookings table: stores requests with parent/child ownership policies.
+- Child dashboard supports an individual learning focus and weekly activity goal for each child. Activities opened from a child's dashboard save completions to that child's activity history when Supabase is connected.
+- All 75 current starter activities remain free across all three departments and four age bands. Premium is intended to add expanded packs, personalised worksheets, saved family reports, audio practice, certificates, group workshops and parent guidance, not to remove the free starter library.
