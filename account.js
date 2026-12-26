@@ -23,5 +23,6 @@ form.addEventListener("submit",async event=>{
  message.textContent="Please wait…";
  const result=mode==="signup"?await client.auth.signUp({email,password,options:{data:{parent_name:document.getElementById("parentName").value.trim()}}}):await client.auth.signInWithPassword({email,password});
  if(result.error){message.textContent=result.error.message;return;}
- message.textContent=mode==="signup"?"Account created. Check your email to confirm your address, then log in.":"You are logged in. Your parent dashboard will appear when the child-profile area is connected.";
+ message.textContent=mode==="signup"?"Account created. Check your email to confirm your address, then log in.":"You are logged in. Opening your parent dashboard…";
+ if(mode==="login")setTimeout(()=>location.href="dashboard.html",700);
 });
