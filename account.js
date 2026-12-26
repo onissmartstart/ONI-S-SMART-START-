@@ -22,7 +22,14 @@ form.addEventListener("submit",async event=>{
  const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
  message.textContent="Please wait…";
  const result=mode==="signup"?await client.auth.signUp({email,password,options:{data:{parent_name:document.getElementById("parentName").value.trim()},emailRedirectTo:"https://onissmartstart.github.io/ONI-S-SMART-START-/account.html"}}):await client.auth.signInWithPassword({email,password});
- if(result.error){message.textContent=result.error.message;return;}
+ if(result.error){
+  if(mode==="login" && (result.error.code==="email_not_confirmed" || result.error.message?.toLowerCase().includes("email not confirmed"))){
+   const resent=await client.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://onissmartstart.github.io/ONI-S-SMART-START-/account.html"}});
+   message.textContent=resent.error?"Your email is not confirmed. "+resent.error.message:"A fresh confirmation email has been sent. Open the newest email and click its link once.";
+   return;
+  }
+  message.textContent=result.error.message;return;
+ }
  message.textContent=mode==="signup"?"Account created. Check your email to confirm your address, then log in.":"You are logged in. Opening your parent dashboard…";
  if(mode==="login")setTimeout(()=>location.href="dashboard.html",700);
 });
