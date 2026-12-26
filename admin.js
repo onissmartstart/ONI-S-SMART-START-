@@ -1,5 +1,5 @@
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const URL="YOUR_SUPABASE_PROJECT_URL",KEY="YOUR_SUPABASE_ANON_PUBLIC_KEY",FUNCTION_URL=URL+"/functions/v1/admin-bookings";
+const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",FUNCTION_URL=URL+"/functions/v1/admin-bookings";
 const msg=document.getElementById("adminMessage"),workspace=document.getElementById("adminWorkspace"),logout=document.getElementById("adminSignOut");
 const ready=URL.startsWith("https://")&&!URL.includes("YOUR_")&&!KEY.includes("YOUR_");
 if(!ready){msg.textContent="Tutor admin is built, but Supabase must be connected before secure sign-in can work.";throw new Error("Supabase not configured");}
