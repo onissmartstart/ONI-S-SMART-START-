@@ -13,7 +13,7 @@ window.ACTIVITY_INTERACTIONS={
 
  /* Extra formats are assigned only where the question genuinely suits the task. */
  "english|2-3|9":{type:"matching",prompt:"Match the word to a word that rhymes.",choices:["hat","sun"],pairs:[{left:"cat",right:"hat"}]},
- "maths|2-3|10":{type:"order",prompt:"Complete the repeating colour pattern by arranging the colours.",items:["red","blue","red","blue"],answer:["red","blue","red","blue"]},
+ "maths|2-3|10":{type:"order",prompt:"Arrange the actions to complete the repeating pattern.",items:["clap","tap","clap","tap"],answer:["clap","tap","clap","tap"]},
  "reading|2-3|4":{type:"truefalse",prompt:"A cow says moo. True or false?",answer:true},
  "english|4-5|5":{type:"truefalse",prompt:"A complete sentence tells a complete idea. True or false?",answer:true},
  "maths|4-5|2":{type:"multi",prompt:"Select both groups that make 5 altogether.",choices:["2 + 3","1 + 2","4 + 1"],answers:["2 + 3","4 + 1"]},
