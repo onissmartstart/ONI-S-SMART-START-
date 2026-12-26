@@ -1,5 +1,5 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL",SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const SUPABASE_URL="https://osowkxxfntwpauajaarc.supabase.co",SUPABASE_ANON_KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const message=document.getElementById("paymentMessage"),link=document.getElementById("dashboardLink");
 if(!SUPABASE_URL.startsWith("https://")||SUPABASE_URL.includes("YOUR_")||SUPABASE_ANON_KEY.includes("YOUR_")){message.textContent="Payment confirmation is not live yet because the secure account connection has not been configured.";throw new Error("Supabase is not configured.");}
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY),reference=new URLSearchParams(location.search).get("reference");
