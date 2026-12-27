@@ -1,0 +1,46 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { sendPaidEmail } from "../_shared/tutoring-payment.ts";
+const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json"}});
+Deno.serve(async req=>{
+ if(req.method!=="POST")return reply({error:"Method not allowed"},405);
+ const secret=Deno.env.get("WORKFLOW_RECOVERY_SECRET");
+ if(!secret||req.headers.get("x-recovery-secret")!==secret)return reply({error:"Not authorised."},401);
+ const url=Deno.env.get("SUPABASE_URL"),key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ if(!url||!key)return reply({error:"Server configuration is incomplete."},503);
+ const admin=createClient(url,key);
+ const now=Date.now();
+ const recentCutoff=new Date(now-20*60*1000).toISOString();
+ const safeWindowCutoff=new Date(now-23*60*60*1000).toISOString();
+ const {data:staleEmails,error}=await admin.from("tutoring_bookings")
+  .select("*,child_profiles(nickname)")
+  .eq("status","confirmed").eq("payment_status","paid").eq("payment_email_status","sending")
+  .lt("payment_email_started_at",recentCutoff).gt("payment_email_started_at",safeWindowCutoff)
+  .is("payment_email_recovery_claimed_at",null).limit(50);
+ if(error)return reply({error:"Could not inspect pending email tasks."},500);
+ const results=[];
+ for(const booking of staleEmails||[]){
+  const {data:claim}=await admin.from("tutoring_bookings").update({payment_email_recovery_claimed_at:new Date().toISOString()})
+   .eq("id",booking.id).eq("payment_email_status","sending")
+   .eq("payment_email_started_at",booking.payment_email_started_at)
+   .is("payment_email_recovery_claimed_at",null).select("id").maybeSingle();
+  if(!claim)continue;
+  const {data:user}=await admin.auth.admin.getUserById(booking.parent_id);
+  const email=user?.user?.email||"";
+  const result=email?await sendPaidEmail(admin,booking,email,booking.zoom_url||null):{sent:false,reason:"Parent email could not be found."};
+  await admin.from("tutoring_bookings").update({payment_email_status:result.sent?"sent":"failed"}).eq("id",booking.id).eq("payment_email_status","sending");
+  results.push({booking_id:booking.id,email_sent:result.sent});
+ }
+ // Zoom POST requests are not blindly replayed: Zoom may have created a meeting before a crashed
+ // function saved its ID. Those records are flagged for owner reconciliation to avoid duplicates.
+ const {data:staleZoom,error:zoomError}=await admin.from("tutoring_bookings")
+  .select("id").eq("status","confirmed").eq("payment_status","paid").eq("lesson_mode","Online")
+  .eq("zoom_creation_status","creating").lt("zoom_creation_started_at",recentCutoff).limit(50);
+ if(zoomError)return reply({error:"Could not inspect pending Zoom tasks."},500);
+ let flagged=0;
+ for(const item of staleZoom||[]){
+  const {data:updated}=await admin.from("tutoring_bookings").update({zoom_creation_status:"failed"})
+   .eq("id",item.id).eq("zoom_creation_status","creating").select("id").maybeSingle();
+  if(updated)flagged++;
+ }
+ return reply({success:true,recovered_emails:results,zoom_tasks_flagged_for_owner_review:flagged});
+});
