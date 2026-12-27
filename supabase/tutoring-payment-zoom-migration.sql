@@ -1,6 +1,7 @@
 -- Tutoring payments and Zoom automation.
 -- This migration adds workflow data only. It does not drop, replace, or weaken any RLS policy.
 alter table public.tutoring_bookings
+  add column if not exists zoom_url text,
   add column if not exists tutoring_fee_kobo integer,
   add column if not exists payment_status text not null default 'unpaid',
   add column if not exists paystack_reference text,
