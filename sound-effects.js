@@ -21,7 +21,7 @@
     try {
       audioContext = new AudioContextClass();
       masterGain = audioContext.createGain();
-      masterGain.gain.value = 0.85;
+      masterGain.gain.value = 0.95;
       masterGain.connect(audioContext.destination);
       return audioContext;
     } catch (_) {
@@ -88,14 +88,14 @@
   }
 
   const soundPatterns = {
-    click: [[560, 0.045, 0.035, 0, "sine"]],
+    click: [[560, 0.065, 0.16, 0, "sine"]],
     correct: [
-      [660, 0.12, 0.065, 0, "sine"],
-      [880, 0.16, 0.075, 0.11, "sine"]
+      [660, 0.14, 0.24, 0, "sine"],
+      [880, 0.19, 0.27, 0.13, "sine"]
     ],
     wrong: [
-      [260, 0.12, 0.060, 0, "triangle"],
-      [195, 0.15, 0.055, 0.12, "triangle"]
+      [260, 0.14, 0.22, 0, "triangle"],
+      [195, 0.18, 0.20, 0.14, "triangle"]
     ]
   };
 
