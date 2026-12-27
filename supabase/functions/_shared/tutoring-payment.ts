@@ -48,7 +48,7 @@ export async function sendPaidEmail(admin:any, booking:any, email:string, zoomUr
   const zoom=zoomUrl?'<p><a href="'+esc(zoomUrl)+'">Join your Zoom lesson</a></p>':'';
   const html='<div style="font-family:Arial,sans-serif;line-height:1.6;color:#243746"><h2>ONI\'S Smart Start</h2><p>Hello '+esc(profile?.parent_name||"there")+',</p><p>Your tutoring payment has been verified and the lesson for <strong>'+esc(child)+'</strong> is confirmed.</p><p><strong>Subject:</strong> '+esc(booking.subject)+'<br><strong>Date:</strong> '+esc(date)+'<br><strong>Time:</strong> '+esc(booking.preferred_time)+' (Lagos time)<br><strong>Lesson type:</strong> '+esc(booking.lesson_mode)+'</p>'+zoom+'<p>Warm regards,<br>Ms. Oni</p></div>';
   try {
-    const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({from,to:[email],subject:"Tutoring payment confirmed | ONI'S Smart Start",html})});
+    const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","Idempotency-Key":"onis-tutoring-confirmation-"+booking.id},body:JSON.stringify({from,to:[email],subject:"Tutoring payment confirmed | ONI'S Smart Start",html})});
     return response.ok?{sent:true}:{sent:false,reason:"Payment is confirmed, but the notification email could not be sent."};
   } catch { return {sent:false,reason:"Payment is confirmed, but the email service could not be reached."}; }
 }
@@ -70,7 +70,7 @@ export async function finalizeTutoringPayment(admin:any, bookingId:string, paren
   let zoomUrl=booking.zoom_url||null;
   let zoomError:string|null=null;
   if(booking.lesson_mode==="Online"&&!zoomUrl) {
-    const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_status:"creating"})
+    const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_status:"creating",zoom_creation_started_at:new Date().toISOString()})
       .eq("id",bookingId).eq("zoom_creation_status","not_started").select("id").maybeSingle();
     if(claim) {
       try { zoomUrl=await createZoomMeeting(booking,admin); }
@@ -84,7 +84,7 @@ export async function finalizeTutoringPayment(admin:any, bookingId:string, paren
       if(!zoomUrl&&latest?.zoom_creation_status==="failed") zoomError="Zoom meeting creation needs owner attention.";
     }
   }
-  const {data:emailClaim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending"})
+  const {data:emailClaim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending",payment_email_started_at:new Date().toISOString(),payment_email_recovery_claimed_at:null})
     .eq("id",bookingId).in("payment_email_status",["not_sent","failed"]).select("id").maybeSingle();
   let emailResult:any={sent:false,reason:"The payment notification is already being processed."};
   if(emailClaim) {
