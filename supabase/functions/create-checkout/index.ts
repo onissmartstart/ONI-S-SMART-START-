@@ -54,13 +54,11 @@ Deno.serve(async (req) => {
       return reply({ error: "This booking is not currently awaiting payment." }, 409);
     }
     if (booking.payment_status === "pending") {
-      const { data: attempts } = await admin.from("payment_events").select("paystack_reference,created_at")
+      const { data: attempts } = await admin.from("payment_events").select("authorization_url")
         .eq("booking_id", booking.id).eq("status", "pending").order("created_at", { ascending: false }).limit(1);
       const latest = attempts?.[0];
-      if (latest && Date.now() - new Date(latest.created_at).getTime() < 20 * 60 * 1000) {
-        return reply({ error: "A Paystack payment attempt is already in progress. If you cancelled it, please wait 20 minutes before trying again." }, 409);
-      }
-      if (latest) await admin.from("payment_events").update({ status: "expired" }).eq("paystack_reference", latest.paystack_reference);
+      if (latest?.authorization_url) return reply({ authorization_url: latest.authorization_url, reused: true });
+      if (latest) return reply({ error: "A payment attempt is already being prepared. Please refresh in a moment or contact support." }, 409);
     }
     amount = Number(booking.tutoring_fee_kobo || 0);
   } else {
@@ -101,7 +99,7 @@ Deno.serve(async (req) => {
     amount_kobo: amount,
     currency: "NGN",
     status: "pending",
-    ...(isTutoring ? { booking_id: booking.id } : {})
+    ...(isTutoring ? { booking_id: booking.id, authorization_url: result.data.authorization_url } : {})
   });
   if (recordError) {
     return reply({ error: "Checkout was created but could not be safely recorded. Please contact support before retrying." }, 500);
