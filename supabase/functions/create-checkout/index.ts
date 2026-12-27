@@ -37,13 +37,29 @@ Deno.serve(async (req) => {
   const { data: { user }, error: authError } = await userClient.auth.getUser();
   if (authError || !user?.email) return reply({ error: "Please log in to your parent account first." }, 401);
 
-  let body: { plan_code?: string };
+  let body: { plan_code?: string; booking_id?: string };
   try { body = await req.json(); } catch { return reply({ error: "Invalid request." }, 400); }
-  const planCode = body.plan_code as keyof typeof catalogue;
-  const plan = catalogue[planCode];
-  if (!plan) return reply({ error: "Unknown learning plan." }, 400);
-
-  const amount = Number(Deno.env.get(plan.amountEnv) || 0);
+  const admin = createClient(supabaseUrl, serviceKey);
+  const isTutoring = typeof body.booking_id === "string";
+  let planCode: keyof typeof catalogue | "tutoring" = "tutoring";
+  let plan: (typeof catalogue)[keyof typeof catalogue] | null = null;
+  let booking: any = null;
+  let amount = 0;
+  if (isTutoring) {
+    const { data, error } = await admin.from("tutoring_bookings").select("id,parent_id,status,payment_status,tutoring_fee_kobo")
+      .eq("id", body.booking_id).eq("parent_id", user.id).maybeSingle();
+    if (error || !data) return reply({ error: "We could not find this tutoring request." }, 404);
+    booking = data;
+    if (booking.status !== "awaiting_payment" || !["unpaid","pending","failed"].includes(booking.payment_status)) {
+      return reply({ error: "This booking is not currently awaiting payment." }, 409);
+    }
+    amount = Number(booking.tutoring_fee_kobo || 0);
+  } else {
+    planCode = body.plan_code as keyof typeof catalogue;
+    plan = catalogue[planCode as keyof typeof catalogue];
+    if (!plan) return reply({ error: "Unknown learning plan." }, 400);
+    amount = Number(Deno.env.get(plan.amountEnv) || 0);
+  }
   if (!Number.isSafeInteger(amount) || amount <= 0) {
     return reply({ error: "The price for this option has not been set yet." }, 503);
   }
@@ -58,7 +74,7 @@ Deno.serve(async (req) => {
         amount,
         currency: "NGN",
         callback_url: callback,
-        metadata: { parent_id: user.id, plan_code: planCode, purchase_kind: plan.kind }
+        metadata: { parent_id: user.id, plan_code: planCode, purchase_kind: isTutoring ? "tutoring" : plan!.kind, ...(isTutoring ? { booking_id: booking.id } : {}) }
       })
     });
   } catch {
@@ -70,17 +86,22 @@ Deno.serve(async (req) => {
     return reply({ error: "Paystack could not start this payment. Please try again." }, 502);
   }
 
-  const admin = createClient(supabaseUrl, serviceKey);
   const { error: recordError } = await admin.from("payment_events").insert({
     parent_id: user.id,
     paystack_reference: result.data.reference,
     amount_kobo: amount,
     currency: "NGN",
-    status: "pending"
+    status: "pending",
+    ...(isTutoring ? { booking_id: booking.id } : {})
   });
   if (recordError) {
     return reply({ error: "Checkout was created but could not be safely recorded. Please contact support before retrying." }, 500);
   }
 
+  if (isTutoring) {
+    const { error: bookingUpdateError } = await admin.from("tutoring_bookings").update({ payment_status: "pending" })
+      .eq("id", booking.id).eq("parent_id", user.id).eq("status", "awaiting_payment");
+    if (bookingUpdateError) return reply({ error: "Checkout was created but the booking could not be updated. Please contact support before retrying." }, 500);
+  }
   return reply({ authorization_url: result.data.authorization_url, reference: result.data.reference });
 });
