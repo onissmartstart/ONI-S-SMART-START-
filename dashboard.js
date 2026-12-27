@@ -12,6 +12,7 @@ async function loadDashboard(){
  const {data:profile}=await supabase.from("parent_profiles").select("parent_name").eq("id",user.id).maybeSingle();
  document.getElementById("parentGreeting").textContent="Welcome, "+(profile?.parent_name||user.email);
  await loadChildren(user.id);
+ await loadBookings(user.id);
  const {data:membership}=await supabase.from("memberships").select("plan_code,status,ends_at").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(1).maybeSingle();
  document.getElementById("membershipStatus").textContent=membership?"Active premium access: "+membership.plan_code.replaceAll("_"," ")+" until "+new Date(membership.ends_at).toLocaleDateString():"You are using Smart Start Explorer. Free learning activities remain available.";
  const {data:packs}=await supabase.from("learning_pack_purchases").select("pack_code,purchased_at").eq("parent_id",user.id).eq("status","active").order("purchased_at",{ascending:false});
@@ -46,3 +47,18 @@ async function loadChildren(parentId){
 document.getElementById("childForm").addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();const nickname=document.getElementById("childNickname").value.trim(),age_band=document.getElementById("childAge").value;if(!nickname)return;const {error}=await supabase.from("child_profiles").insert({parent_id:user.id,nickname,age_band});if(error){status.hidden=false;status.textContent=error.message;return;}document.getElementById("childNickname").value="";await loadChildren(user.id);});
 document.getElementById("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="account.html";});
 loadDashboard();
+async function loadBookings(parentId){
+ const list=document.getElementById("parentBookings");if(!list)return;list.replaceChildren();
+ const {data,error}=await supabase.from("tutoring_bookings").select("id,subject,lesson_mode,preferred_date,preferred_time,frequency,status,tutor_response,created_at,child_profiles(nickname)").eq("parent_id",parentId).order("created_at",{ascending:false}).limit(20);
+ if(error){list.textContent="Your booking status could not be loaded right now. Please refresh the dashboard.";return;}
+ if(!data?.length){list.textContent="You have no tutoring requests yet.";return;}
+ data.forEach(b=>{
+  const card=document.createElement("article");card.className="child-card";
+  const heading=document.createElement("strong");heading.textContent=(b.child_profiles?.nickname||"Child")+" · "+b.subject;
+  const status=document.createElement("p");status.className="privacy-note";status.textContent="Status: "+({pending:"Awaiting Ms. Oni's approval",confirmed:"Confirmed",declined:"Declined"}[b.status]||b.status);
+  const details=document.createElement("p");details.textContent=b.lesson_mode+" · "+new Date(b.preferred_date+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · "+b.preferred_time+" · "+b.frequency;
+  card.append(heading,status,details);
+  if(b.tutor_response){const response=document.createElement("p");response.textContent="Ms. Oni's response: "+b.tutor_response;card.append(response);}
+  list.append(card);
+ });
+}
