@@ -53,6 +53,15 @@ Deno.serve(async (req) => {
     if (booking.status !== "awaiting_payment" || !["unpaid","pending","failed"].includes(booking.payment_status)) {
       return reply({ error: "This booking is not currently awaiting payment." }, 409);
     }
+    if (booking.payment_status === "pending") {
+      const { data: attempts } = await admin.from("payment_events").select("paystack_reference,created_at")
+        .eq("booking_id", booking.id).eq("status", "pending").order("created_at", { ascending: false }).limit(1);
+      const latest = attempts?.[0];
+      if (latest && Date.now() - new Date(latest.created_at).getTime() < 20 * 60 * 1000) {
+        return reply({ error: "A Paystack payment attempt is already in progress. If you cancelled it, please wait 20 minutes before trying again." }, 409);
+      }
+      if (latest) await admin.from("payment_events").update({ status: "expired" }).eq("paystack_reference", latest.paystack_reference);
+    }
     amount = Number(booking.tutoring_fee_kobo || 0);
   } else {
     planCode = body.plan_code as keyof typeof catalogue;
