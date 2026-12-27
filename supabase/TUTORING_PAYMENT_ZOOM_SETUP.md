@@ -38,7 +38,7 @@ Add Zoom Server-to-Server OAuth credentials:
 - `ZOOM_CLIENT_SECRET`
 - `ZOOM_HOST_USER_ID` (the Zoom user ID or email address that should host the lessons)
 
-Create and activate a Zoom Server-to-Server OAuth app in the Zoom App Marketplace, grant the least-privilege meeting creation scope for the Create a meeting endpoint (granular `meeting:write:meeting:admin`, or the corresponding classic `meeting:write:admin` scope where applicable). Activate the app, then copy its account ID, client ID, and client secret into Supabase secrets. Set `ZOOM_HOST_USER_ID` to the Zoom user ID or email address of the host account. Server-to-Server OAuth meeting requests must identify the host user in the `/users/{userId}/meetings` endpoint; the `me` alias is not used for this app type. Do not share the secret with the website. The function creates a scheduled meeting using the reserved slot start and end times in the Africa/Lagos time zone. It enables the waiting room and disables join-before-host.
+Create and activate a Zoom Server-to-Server OAuth app in the Zoom App Marketplace, grant the least-privilege meeting creation scope for the Create a meeting endpoint (granular `meeting:write:meeting:admin`, or the corresponding classic `meeting:write:admin` scope where applicable), plus the List meetings scope (`meeting:read:list_meetings:admin` or the corresponding account-level scope). The read scope lets recovery check for an existing meeting before creating another one. Activate the app, then copy its account ID, client ID, and client secret into Supabase secrets. Set `ZOOM_HOST_USER_ID` to the Zoom user ID or email address of the host account. Server-to-Server OAuth meeting requests must identify the host user in the `/users/{userId}/meetings` endpoint; the `me` alias is not used for this app type. Do not share the secret with the website. The function creates a scheduled meeting using the reserved slot start and end times in the Africa/Lagos time zone. It enables the waiting room and disables join-before-host.
 
 ## Deploy updated Edge Functions
 
@@ -48,7 +48,7 @@ From the repository root, deploy these updated functions to project `osowkxxfntw
 supabase functions deploy create-checkout --project-ref osowkxxfntwpauajaarc
 supabase functions deploy verify-payment --project-ref osowkxxfntwpauajaarc
 supabase functions deploy paystack-webhook --project-ref osowkxxfntwpauajaarc
-supabase functions deploy smooth-endpoint --project-ref osowkxxfntwpauajaarc
+supabase functions deploy smooth-endpoint --project-ref osowkxxfntwpauajaarc\nsupabase functions deploy child-access --project-ref osowkxxfntwpauajaarc\nsupabase functions deploy recover-tutoring-workflows --project-ref osowkxxfntwpauajaarc
 ```
 
 The shared helper at `supabase/functions/_shared/tutoring-payment.ts` is imported by the payment functions. Keep it in the repository when deploying.
@@ -74,3 +74,4 @@ If Zoom credentials are missing or Zoom is temporarily unavailable, Paystack pay
 ## Current limitation
 
 The owner enters the tutoring fee when approving each booking. The system does not yet calculate recurring weekly/monthly tuition automatically. Zoom meeting creation requires an active Zoom Server-to-Server OAuth app and the credentials above.
+\n\n## Child Learning Mode and automatic recovery\n\nFollow `supabase/CHILD_MODE_RECOVERY_SETUP.md` for the additional child-session migration, Edge Function secrets, Cron schedule and deployment order. Do not enable the recovery schedule until all listed functions and secrets are deployed.\n
