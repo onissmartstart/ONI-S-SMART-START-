@@ -45,10 +45,12 @@ Create and activate a Zoom Server-to-Server OAuth app in the Zoom App Marketplac
 From the repository root, deploy these updated functions to project `osowkxxfntwpauajaarc`:
 
 ```sh
-supabase functions deploy create-checkout --project-ref osowkxxfntwpauajaarc
-supabase functions deploy verify-payment --project-ref osowkxxfntwpauajaarc
-supabase functions deploy paystack-webhook --project-ref osowkxxfntwpauajaarc
-supabase functions deploy smooth-endpoint --project-ref osowkxxfntwpauajaarc\nsupabase functions deploy child-access --project-ref osowkxxfntwpauajaarc\nsupabase functions deploy recover-tutoring-workflows --project-ref osowkxxfntwpauajaarc
+supabase functions deploy create-checkout --project-ref osowkxxfntwpauajaarc --yes
+supabase functions deploy smooth-endpoint --project-ref osowkxxfntwpauajaarc --yes
+supabase functions deploy verify-payment --project-ref osowkxxfntwpauajaarc --yes
+supabase functions deploy paystack-webhook --project-ref osowkxxfntwpauajaarc --yes
+supabase functions deploy child-access --project-ref osowkxxfntwpauajaarc --yes
+supabase functions deploy recover-tutoring-workflows --project-ref osowkxxfntwpauajaarc --yes
 ```
 
 The shared helper at `supabase/functions/_shared/tutoring-payment.ts` is imported by the payment functions. Keep it in the repository when deploying.
@@ -74,4 +76,6 @@ If Zoom credentials are missing or Zoom is temporarily unavailable, Paystack pay
 ## Current limitation
 
 The owner enters the tutoring fee when approving each booking. The system does not yet calculate recurring weekly/monthly tuition automatically. Zoom meeting creation requires an active Zoom Server-to-Server OAuth app and the credentials above.
-\n\n## Child Learning Mode and automatic recovery\n\nFollow `supabase/CHILD_MODE_RECOVERY_SETUP.md` for the additional child-session migration, Edge Function secrets, Cron schedule and deployment order. Do not enable the recovery schedule until all listed functions and secrets are deployed.\n
+## Child Learning Mode and automatic recovery
+
+Follow `supabase/CHILD_MODE_RECOVERY_SETUP.md` for child-session setup, required Edge Function secrets and the Cron schedule. Do not enable the recovery schedule until all listed functions and secrets are configured.
