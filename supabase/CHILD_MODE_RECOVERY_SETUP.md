@@ -4,7 +4,8 @@ This implementation is committed but is not active until the database migration 
 
 ## Child Learning Mode
 
-1. First run `supabase/tutoring-payment-zoom-migration.sql` to add the payment and Zoom workflow columns. Your preflight showed that these columns are not present yet. This migration extends the existing booking status constraint but does not change RLS policies.\n2. Then run `supabase/child-learning-recovery-migration.sql` after reviewing it.
+1. First run `supabase/tutoring-payment-zoom-migration.sql` to add the payment and Zoom workflow columns. Your preflight showed that these columns are not present yet. This migration extends the existing booking status constraint but does not change RLS policies.
+2. Then run `supabase/child-learning-recovery-migration.sql` after reviewing it.
 3. Deploy the `child-access` Edge Function.
 4. The parent signs in on their own device, opens the Parent Dashboard, and selects **Connect another device** for the relevant child.
 5. On the child's device, open `child-mode.html` and enter the eight-digit code. The code expires after five minutes and can be used once.
