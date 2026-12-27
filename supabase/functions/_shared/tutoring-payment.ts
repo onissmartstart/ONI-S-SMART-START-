@@ -81,6 +81,12 @@ export async function finalizeTutoringPayment(admin:any, bookingId:string, paren
       if(!zoomUrl&&latest?.zoom_creation_status==="failed") zoomError="Zoom meeting creation needs owner attention.";
     }
   }
-  const emailResult=await sendPaidEmail(admin,booking,email,zoomUrl);
+  const {data:emailClaim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending"})
+    .eq("id",bookingId).in("payment_email_status",["not_sent","failed"]).select("id").maybeSingle();
+  let emailResult:any={sent:false,reason:"The payment notification is already being processed."};
+  if(emailClaim) {
+    emailResult=await sendPaidEmail(admin,booking,email,zoomUrl);
+    await admin.from("tutoring_bookings").update({payment_email_status:emailResult.sent?"sent":"failed"}).eq("id",bookingId);
+  }
   return {zoom_created:!!zoomUrl,zoom_error:zoomError,email:emailResult};
 }
