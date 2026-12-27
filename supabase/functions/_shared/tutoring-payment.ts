@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
 
-async function createZoomMeeting(booking: any, admin: any) {
+export async function createZoomMeeting(booking: any, admin: any) {
   const accountId=Deno.env.get("ZOOM_ACCOUNT_ID");
   const clientId=Deno.env.get("ZOOM_CLIENT_ID");
   const clientSecret=Deno.env.get("ZOOM_CLIENT_SECRET");
@@ -38,7 +38,7 @@ async function createZoomMeeting(booking: any, admin: any) {
   return meeting.join_url as string;
 }
 
-async function sendPaidEmail(admin:any, booking:any, email:string, zoomUrl:string|null) {
+export async function sendPaidEmail(admin:any, booking:any, email:string, zoomUrl:string|null) {
   const key=Deno.env.get("RESEND_API_KEY"),from=Deno.env.get("EMAIL_FROM");
   if(!key||!from) return {sent:false,reason:"Email sender is not configured."};
   const {data:profile}=await admin.from("parent_profiles").select("parent_name").eq("id",booking.parent_id).maybeSingle();
