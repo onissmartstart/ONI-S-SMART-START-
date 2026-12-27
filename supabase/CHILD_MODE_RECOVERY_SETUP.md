@@ -4,12 +4,12 @@ This implementation is committed but is not active until the database migration 
 
 ## Child Learning Mode
 
-1. Run `supabase/child-learning-recovery-migration.sql` after reviewing it.
-2. Deploy the `child-access` Edge Function.
-3. The parent signs in on their own device, opens the Parent Dashboard, and selects **Connect another device** for the relevant child.
-4. On the child's device, open `child-mode.html` and enter the eight-digit code. The code expires after five minutes and can be used once.
-5. The child device receives a 30-day, child-specific session token. It does not receive the parent's login. The parent can revoke all sessions for that child from the Parent Dashboard.
-6. Progress writes go through the `child-access` Edge Function. The service role is never exposed to the browser. Existing parent RLS policies are not changed.
+1. First run `supabase/tutoring-payment-zoom-migration.sql` to add the payment and Zoom workflow columns. Your preflight showed that these columns are not present yet. This migration extends the existing booking status constraint but does not change RLS policies.\n2. Then run `supabase/child-learning-recovery-migration.sql` after reviewing it.
+3. Deploy the `child-access` Edge Function.
+4. The parent signs in on their own device, opens the Parent Dashboard, and selects **Connect another device** for the relevant child.
+5. On the child's device, open `child-mode.html` and enter the eight-digit code. The code expires after five minutes and can be used once.
+6. The child device receives a 30-day, child-specific session token. It does not receive the parent's login. The parent can revoke all sessions for that child from the Parent Dashboard.
+7. Progress writes go through the `child-access` Edge Function. The service role is never exposed to the browser. Existing parent RLS policies are not changed.
 
 The child token is held in sessionStorage for that browser tab session. Closing the tab ends the local session; the parent can also revoke server-side access.
 
