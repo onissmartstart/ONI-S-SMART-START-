@@ -8,7 +8,7 @@ function showError(message){$("activityMeta").textContent="Activity unavailable"
 if(!validDepartments.includes(department)||!validAges.includes(age)||!Number.isInteger(index)||index<0){showError("We couldn't find that activity. Please return to the learning library and choose another one.");return;}
 const list=window.LIBRARY_DATA?.[department]?.[age]||[],item=list[index];
 if(!item){showError("This activity may have moved. Please choose another activity from the department page.");return;}
-back.href=department+".html?age="+encodeURIComponent(age);
+back.href=department+".html?age="+encodeURIComponent(age)+(params.get("child")?"&child="+encodeURIComponent(params.get("child")):"");
 $("activityMeta").textContent=labels[department]+" · Ages "+age;
 $("activityTitle").textContent=item[0];
 const interaction=window.ACTIVITY_INTERACTIONS?.[department+"|"+age+"|"+index]||{type:"choice"};
@@ -29,7 +29,7 @@ function renderSort(){const wrap=document.createElement("div");wrap.className="s
 if(age==="2-3"){const support=document.createElement("p");support.className="task-guidance";support.textContent="Grown-up guide: Read the question and choices aloud. Let your child point, say the answer or tap with help. Keep it playful and stop when your child loses interest.";options.append(support);}
 if(interaction.type==="blend"){const guide=document.createElement("p");guide.className="task-guidance";guide.textContent="Say each sound aloud, then say the sounds together to make a word. Choose the word you made.";const chips=document.createElement("div");chips.className="sound-chips";chips.setAttribute("aria-label","Sounds to blend");(interaction.sounds||[]).forEach(sound=>{const chip=document.createElement("span");chip.className="sound-chip";chip.textContent=sound;chips.append(chip);});options.append(guide,chips);renderChoices();}
 else if(interaction.type==="fill")renderFill();else if(interaction.type==="matching")renderMatching();else if(interaction.type==="truefalse")renderTrueFalse();else if(interaction.type==="multi")renderMulti();else if(interaction.type==="order")renderOrder();else if(interaction.type==="sort")renderSort();else renderChoices();
-$("nextActivity").href="activity.html?department="+encodeURIComponent(department)+"&age="+encodeURIComponent(age)+"&activity="+((index+1)%list.length);
+$("nextActivity").href="activity.html?department="+encodeURIComponent(department)+"&age="+encodeURIComponent(age)+"&activity="+((index+1)%list.length)+(params.get("child")?"&child="+encodeURIComponent(params.get("child")):"");
 document.title=item[0]+" | "+labels[department]+" | ONI'S Smart Start";
 const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=item[1]+" Try this "+labels[department]+" activity for ages "+age+" at ONI'S Smart Start.";
 const canonical=document.createElement("link");canonical.rel="canonical";canonical.href=location.href;document.head.append(canonical);
