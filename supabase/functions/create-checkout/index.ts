@@ -54,11 +54,12 @@ Deno.serve(async (req) => {
       return reply({ error: "This booking is not currently awaiting payment." }, 409);
     }
     if (booking.payment_status === "pending") {
-      const { data: attempts } = await admin.from("payment_events").select("authorization_url")
+      const { data: attempts, error: attemptsError } = await admin.from("payment_events").select("authorization_url")
         .eq("booking_id", booking.id).eq("status", "pending").order("created_at", { ascending: false }).limit(1);
+      if (attemptsError) return reply({ error: "We could not check the existing payment attempt. Please try again." }, 503);
       const latest = attempts?.[0];
       if (latest?.authorization_url) return reply({ authorization_url: latest.authorization_url, reused: true });
-      if (latest) return reply({ error: "A payment attempt is already being prepared. Please refresh in a moment or contact support." }, 409);
+      return reply({ error: "A payment attempt is already being prepared. Please refresh in a moment or contact support." }, 409);
     }
     amount = Number(booking.tutoring_fee_kobo || 0);
   } else {
@@ -69,6 +70,19 @@ Deno.serve(async (req) => {
   }
   if (!Number.isSafeInteger(amount) || amount <= 0) {
     return reply({ error: "The price for this option has not been set yet." }, 503);
+  }
+
+  // Atomically claim a tutoring checkout before contacting Paystack.
+  // Only one concurrent request can change unpaid/failed to pending.
+  let claimedFrom: "unpaid" | "failed" | null = null;
+  if (isTutoring) {
+    claimedFrom = booking.payment_status as "unpaid" | "failed";
+    const { data: claim, error: claimError } = await admin.from("tutoring_bookings")
+      .update({ payment_status: "pending" })
+      .eq("id", booking.id).eq("parent_id", user.id).eq("status", "awaiting_payment")
+      .eq("payment_status", claimedFrom).select("id").maybeSingle();
+    if (claimError) return reply({ error: "We could not safely prepare checkout. Please try again." }, 503);
+    if (!claim) return reply({ error: "A payment attempt is already being prepared. Please refresh your dashboard." }, 409);
   }
 
   let paystackResponse: Response;
@@ -85,11 +99,19 @@ Deno.serve(async (req) => {
       })
     });
   } catch {
+    if (isTutoring && claimedFrom) {
+      await admin.from("tutoring_bookings").update({ payment_status: claimedFrom })
+        .eq("id", booking.id).eq("parent_id", user.id).eq("status", "awaiting_payment").eq("payment_status", "pending");
+    }
     return reply({ error: "We could not connect to Paystack. Please try again." }, 502);
   }
 
   const result = await paystackResponse.json().catch(() => null);
   if (!paystackResponse.ok || !result?.status || !result?.data?.reference || !result?.data?.authorization_url) {
+    if (isTutoring && claimedFrom) {
+      await admin.from("tutoring_bookings").update({ payment_status: claimedFrom })
+        .eq("id", booking.id).eq("parent_id", user.id).eq("status", "awaiting_payment").eq("payment_status", "pending");
+    }
     return reply({ error: "Paystack could not start this payment. Please try again." }, 502);
   }
 
@@ -105,10 +127,6 @@ Deno.serve(async (req) => {
     return reply({ error: "Checkout was created but could not be safely recorded. Please contact support before retrying." }, 500);
   }
 
-  if (isTutoring) {
-    const { error: bookingUpdateError } = await admin.from("tutoring_bookings").update({ payment_status: "pending" })
-      .eq("id", booking.id).eq("parent_id", user.id).eq("status", "awaiting_payment");
-    if (bookingUpdateError) return reply({ error: "Checkout was created but the booking could not be updated. Please contact support before retrying." }, 500);
-  }
+  // The booking was already atomically claimed before Paystack was contacted.
   return reply({ authorization_url: result.data.authorization_url, reference: result.data.reference });
 });
