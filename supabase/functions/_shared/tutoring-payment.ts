@@ -6,7 +6,8 @@ export async function createZoomMeeting(booking: any, admin: any) {
   const accountId=Deno.env.get("ZOOM_ACCOUNT_ID");
   const clientId=Deno.env.get("ZOOM_CLIENT_ID");
   const clientSecret=Deno.env.get("ZOOM_CLIENT_SECRET");
-  if(!accountId||!clientId||!clientSecret) throw new Error("Zoom API credentials are not configured.");
+  const hostUserId=Deno.env.get("ZOOM_HOST_USER_ID");
+  if(!accountId||!clientId||!clientSecret||!hostUserId) throw new Error("Zoom API credentials are not configured.");
   if(!booking.slot_id) throw new Error("This booking has no linked availability slot.");
   const {data:slot,error:slotError}=await admin.from("tutor_availability").select("starts_at,ends_at").eq("id",booking.slot_id).maybeSingle();
   if(slotError||!slot) throw new Error("The booked lesson time could not be found.");
@@ -17,7 +18,7 @@ export async function createZoomMeeting(booking: any, admin: any) {
   if(!tokenResponse.ok||!tokenData?.access_token) throw new Error("Zoom could not authenticate the meeting request.");
   const start=new Date(slot.starts_at),end=new Date(slot.ends_at);
   const duration=Math.max(15,Math.round((end.getTime()-start.getTime())/60000));
-  const meetingResponse=await fetch("https://api.zoom.us/v2/users/me/meetings",{
+  const meetingResponse=await fetch("https://api.zoom.us/v2/users/"+encodeURIComponent(hostUserId)+"/meetings",{
     method:"POST",
     headers:{Authorization:"Bearer "+tokenData.access_token,"Content-Type":"application/json"},
     body:JSON.stringify({
