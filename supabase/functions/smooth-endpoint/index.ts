@@ -80,7 +80,7 @@ Deno.serve(async(req)=>{
   if(error||!booking)return reply({error:"Could not find this booking."},404);
   if(booking.status!=="confirmed"||booking.payment_status!=="paid")return reply({error:"Only paid, confirmed lessons can have their notification resent."},409);
   if(booking.lesson_mode==="Online"&&!booking.zoom_url)return reply({error:"Create the Zoom meeting before resending the lesson email."},409);
-  const {data:claim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending"})
+  const {data:claim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending",payment_email_started_at:new Date().toISOString(),payment_email_recovery_claimed_at:null})
    .eq("id",booking.id).eq("payment_email_status","failed").select("id").maybeSingle();
   if(!claim)return reply({error:"The email is already being processed or does not need a retry. Refresh the dashboard."},409);
   const {data:parent}=await admin.auth.admin.getUserById(booking.parent_id);
