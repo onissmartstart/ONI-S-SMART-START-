@@ -26,6 +26,20 @@ Deno.serve(async req=>{
   if(error)return reply({error:"Could not start the child learning session. Please try a new code."},500);
   return reply({success:true,token,expires_at:expiresAt,child});
  }
+ if(body.action==="progress"){
+  const token=req.headers.get("x-child-session")||"";
+  if(!/^[a-f0-9]{64}$/.test(token))return reply({error:"Child session is missing. Ask the parent to connect this device again."},401);
+  const {data:session}=await admin.from("child_access_sessions").select("id,child_id").eq("token_hash",await hash(token)).is("revoked_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
+  if(!session)return reply({error:"This child session has expired. Ask the parent to connect this device again."},401);
+  const department=String(body.department||"");
+  const activityKey=String(body.activity_key||"");
+  const score=Number(body.score);
+  if(!["english","maths","reading"].includes(department)||!activityKey||activityKey.length>180||!Number.isFinite(score)||score<0||score>1)return reply({error:"Invalid activity progress."},400);
+  const {error}=await admin.from("activity_progress").upsert({child_id:session.child_id,department,activity_key:activityKey,score},{onConflict:"child_id,activity_key"});
+  if(error)return reply({error:"Progress could not be saved right now."},500);
+  await admin.from("child_access_sessions").update({last_seen_at:new Date().toISOString()}).eq("id",session.id);
+  return reply({success:true});
+ }
  const auth=req.headers.get("Authorization")||"";
  const userClient=createClient(url,anon,{global:{headers:{Authorization:auth}}});
  const {data:{user}}=await userClient.auth.getUser();
@@ -46,20 +60,6 @@ Deno.serve(async req=>{
   if(!child)return reply({error:"That child profile does not belong to your account."},403);
   const {error}=await admin.from("child_access_sessions").update({revoked_at:new Date().toISOString()}).eq("parent_id",user.id).eq("child_id",child.id).is("revoked_at",null);
   if(error)return reply({error:"Could not end the child sessions."},500);
-  return reply({success:true});
- }
- if(body.action==="progress"){
-  const token=req.headers.get("x-child-session")||"";
-  if(!/^[a-f0-9]{64}$/.test(token))return reply({error:"Child session is missing. Ask the parent to connect this device again."},401);
-  const {data:session}=await admin.from("child_access_sessions").select("id,child_id").eq("token_hash",await hash(token)).is("revoked_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
-  if(!session)return reply({error:"This child session has expired. Ask the parent to connect this device again."},401);
-  const department=String(body.department||"");
-  const activityKey=String(body.activity_key||"");
-  const score=Number(body.score);
-  if(!["english","maths","reading"].includes(department)||!activityKey||activityKey.length>180||!Number.isFinite(score)||score<0||score>1)return reply({error:"Invalid activity progress."},400);
-  const {error}=await admin.from("activity_progress").upsert({child_id:session.child_id,department,activity_key:activityKey,score},{onConflict:"child_id,activity_key"});
-  if(error)return reply({error:"Progress could not be saved right now."},500);
-  await admin.from("child_access_sessions").update({last_seen_at:new Date().toISOString()}).eq("id",session.id);
   return reply({success:true});
  }
  return reply({error:"Unknown action."},400);
