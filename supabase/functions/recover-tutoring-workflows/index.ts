@@ -37,12 +37,19 @@ Deno.serve(async req=>{
  if(zoomError)return reply({error:"Could not inspect pending Zoom tasks."},500);
  let zoomRecovered=0,zoomFailed=0;
  for(const booking of staleZoom||[]){
+  // Claim this stale task by moving its timestamp forward. A concurrent worker
+  // can no longer claim the same booking using the old timestamp.
+  const claimedAt=new Date().toISOString();
+  const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_started_at:claimedAt})
+   .eq("id",booking.id).eq("zoom_creation_status","creating")
+   .eq("zoom_creation_started_at",booking.zoom_creation_started_at).select("id").maybeSingle();
+  if(!claim)continue;
   try{
-   await createZoomMeeting(booking,admin);
+   await createZoomMeeting({...booking,zoom_creation_started_at:claimedAt},admin);
    zoomRecovered++;
   }catch(error){
    await admin.from("tutoring_bookings").update({zoom_creation_status:"failed"})
-    .eq("id",booking.id).eq("zoom_creation_status","creating");
+    .eq("id",booking.id).eq("zoom_creation_status","creating").eq("zoom_creation_started_at",claimedAt);
    zoomFailed++;
   }
  }
