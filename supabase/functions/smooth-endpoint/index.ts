@@ -74,6 +74,20 @@ Deno.serve(async(req)=>{
    return reply({error:e instanceof Error?e.message:"Zoom meeting could not be created."},502);
   }
  }
+ if(body.action==="retry_email"){
+  if(typeof body.booking_id!=="string")return reply({error:"Invalid booking."},400);
+  const {data:booking,error}=await admin.from("tutoring_bookings").select("*,child_profiles(nickname)").eq("id",body.booking_id).maybeSingle();
+  if(error||!booking)return reply({error:"Could not find this booking."},404);
+  if(booking.status!=="confirmed"||booking.payment_status!=="paid")return reply({error:"Only paid, confirmed lessons can have their notification resent."},409);
+  if(booking.lesson_mode==="Online"&&!booking.zoom_url)return reply({error:"Create the Zoom meeting before resending the lesson email."},409);
+  const {data:claim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending"})
+   .eq("id",booking.id).eq("payment_email_status","failed").select("id").maybeSingle();
+  if(!claim)return reply({error:"The email is already being processed or does not need a retry. Refresh the dashboard."},409);
+  const {data:parent}=await admin.auth.admin.getUserById(booking.parent_id);
+  const email=await sendPaidEmail(admin,booking,parent?.user?.email||"",booking.zoom_url||null);
+  await admin.from("tutoring_bookings").update({payment_email_status:email.sent?"sent":"failed"}).eq("id",booking.id);
+  return reply({success:true,email});
+ }
  if(body.action==="add_slot"){
   const start=new Date(body.starts_at),end=new Date(body.ends_at);
   if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start||start<=new Date())return reply({error:"Choose a future time and a valid end time."},400);
