@@ -6,7 +6,8 @@ alter table public.tutoring_bookings
   add column if not exists payment_status text not null default 'unpaid',
   add column if not exists paystack_reference text,
   add column if not exists zoom_meeting_id text,
-  add column if not exists zoom_creation_status text not null default 'not_started';
+  add column if not exists zoom_creation_status text not null default 'not_started',
+  add column if not exists payment_email_status text not null default 'not_sent';
 
 alter table public.tutoring_bookings
   drop constraint if exists tutoring_bookings_status_check;
@@ -25,6 +26,12 @@ alter table public.tutoring_bookings
 alter table public.tutoring_bookings
   add constraint tutoring_bookings_zoom_creation_status_check
   check (zoom_creation_status in ('not_started','creating','created','failed'));
+
+alter table public.tutoring_bookings
+  drop constraint if exists tutoring_bookings_payment_email_status_check;
+alter table public.tutoring_bookings
+  add constraint tutoring_bookings_payment_email_status_check
+  check (payment_email_status in ('not_sent','sending','sent','failed'));
 
 alter table public.tutoring_bookings
   drop constraint if exists tutoring_bookings_tutoring_fee_kobo_check;
