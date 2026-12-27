@@ -62,7 +62,7 @@ Deno.serve(async(req)=>{
   const {data:booking,error}=await admin.from("tutoring_bookings").select("*,child_profiles(nickname)").eq("id",body.booking_id).maybeSingle();
   if(error||!booking)return reply({error:"Could not find this booking."},404);
   if(booking.status!=="confirmed"||booking.payment_status!=="paid"||booking.lesson_mode!=="Online"||booking.zoom_url)return reply({error:"Only paid online lessons without a Zoom link can be retried."},409);
-  const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_status:"creating"}).eq("id",booking.id).in("zoom_creation_status",["failed","not_started"]).select("id").maybeSingle();
+  const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_status:"creating",zoom_creation_started_at:new Date().toISOString()}).eq("id",booking.id).in("zoom_creation_status",["failed","not_started"]).select("id").maybeSingle();
   if(!claim)return reply({error:"Zoom creation is already running or this lesson already has a link. Refresh the dashboard."},409);
   try{
    const zoomUrl=await createZoomMeeting(booking,admin);
