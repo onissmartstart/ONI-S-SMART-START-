@@ -8,4 +8,7 @@ const {data:{session}}=await supabase.auth.getSession();
 if(!session){message.textContent="Please log in with the parent account used for the payment, then open the payment confirmation link again.";throw new Error("Parent session required.");}
 const {data,error}=await supabase.functions.invoke("verify-payment",{body:{reference}});
 if(error||!data?.success){message.textContent=data?.error||error?.message||"We could not confirm this payment. Please contact support.";throw new Error("Payment verification failed.");}
-message.textContent="Your payment has been verified and premium access is active.";link.hidden=false;
+message.textContent=data.message||"Your payment has been verified.";
+if(data.zoom_error)message.textContent+=" Your lesson is paid and confirmed, but Zoom link creation needs attention. Please contact Ms. Oni.";
+else if(data.zoom_created)message.textContent+=" Your Zoom meeting has been created and the joining link is available in your Parent Dashboard.";
+link.hidden=false;
