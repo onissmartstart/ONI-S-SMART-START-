@@ -30,8 +30,7 @@ Deno.serve(async req=>{
   await admin.from("tutoring_bookings").update({payment_email_status:result.sent?"sent":"failed"}).eq("id",booking.id).eq("payment_email_status","sending");
   results.push({booking_id:booking.id,email_sent:result.sent});
  }
- // Zoom POST requests are not blindly replayed: Zoom may have created a meeting before a crashed
- // function saved its ID. Those records are flagged for owner reconciliation to avoid duplicates.
+ // Zoom recovery first lists scheduled meetings and reuses an exact match before creating anything new.
  const {data:staleZoom,error:zoomError}=await admin.from("tutoring_bookings")
   .select("*,child_profiles(nickname)").eq("status","confirmed").eq("payment_status","paid").eq("lesson_mode","Online")
   .eq("zoom_creation_status","creating").lt("zoom_creation_started_at",recentCutoff).limit(50);
