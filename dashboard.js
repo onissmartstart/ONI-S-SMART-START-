@@ -37,8 +37,9 @@ async function loadChildren(parentId){
   const save=document.createElement("button");save.type="button";save.className="topic-start";save.textContent="Save learning plan";
   const note=document.createElement("small");note.textContent="Choose a focus and a realistic weekly target. You can change these at any time.";
   const links=document.createElement("div");links.className="child-learning-links";
-  const departments=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];
-  departments.forEach(dep=>{const a=document.createElement("a");a.href=dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);a.textContent=dep==="english"?"Practise English →":dep==="maths"?"Practise Maths →":"Practise Reading →";links.append(a);});
+  const departments=[["english","Practise English →"],["maths","Practise Maths →"],["reading","Practise Reading →"]];
+  departments.forEach(([dep,label])=>{const a=document.createElement("a");a.href=dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);a.textContent=label;links.append(a);});
+  const activities=document.createElement("a");activities.href="activity.html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);activities.textContent="Explore activities →";links.append(activities);
   const connect=document.createElement("button");connect.type="button";connect.className="topic-start";connect.textContent="Connect another device";
   const connectNote=document.createElement("small");connectNote.className="child-progress";connectNote.textContent="Create a one-time code for your child’s device. It expires in five minutes.";
   connect.addEventListener("click",async()=>{connect.disabled=true;connect.textContent="Creating code…";const {data,error}=await supabase.functions.invoke("child-access",{body:{action:"create_pairing",child_id:child.id}});connect.disabled=false;connect.textContent="Create a new connection code";if(error||!data?.success){connectNote.textContent=data?.error||error?.message||"Could not create a code.";return;}connectNote.replaceChildren();const codeText=document.createElement("span");codeText.textContent="Connection code: "+data.code+" · Expires at "+new Date(data.expires_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+". ";const childModeLink=document.createElement("a");childModeLink.href="child-mode.html";childModeLink.textContent="Open Child Learning Space on the other device";childModeLink.target="_blank";childModeLink.rel="noopener noreferrer";connectNote.append(codeText,childModeLink);});
@@ -51,11 +52,13 @@ async function loadChildren(parentId){
 document.getElementById("childForm").addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();const nickname=document.getElementById("childNickname").value.trim(),age_band=document.getElementById("childAge").value;if(!nickname)return;const {error}=await supabase.from("child_profiles").insert({parent_id:user.id,nickname,age_band});if(error){status.hidden=false;status.textContent=error.message;return;}document.getElementById("childNickname").value="";await loadChildren(user.id);});
 document.getElementById("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="account.html";});
 loadDashboard();
+document.getElementById("refreshBookings")?.addEventListener("click",async()=>{const {data:{user}}=await supabase.auth.getUser();if(user)await loadBookings(user.id);});
 async function loadBookings(parentId){
  const list=document.getElementById("parentBookings");if(!list)return;list.replaceChildren();
+ const refresh=document.getElementById("refreshBookings");if(refresh){refresh.disabled=true;refresh.textContent="Refreshing…";}
  const {data,error}=await supabase.from("tutoring_bookings").select("id,subject,lesson_mode,preferred_date,preferred_time,frequency,status,tutor_response,zoom_url,created_at,tutoring_fee_kobo,payment_status,zoom_creation_status,child_profiles(nickname)").eq("parent_id",parentId).order("created_at",{ascending:false}).limit(20);
- if(error){list.textContent="Your booking status could not be loaded right now. Please refresh the dashboard.";return;}
- if(!data?.length){list.textContent="You have no tutoring requests yet.";return;}
+ if(error){list.textContent="Your booking status could not be loaded right now. Please try refreshing your requests.";if(refresh){refresh.disabled=false;refresh.textContent="Refresh booking status";}return;}
+ if(!data?.length){list.textContent="You have no tutoring requests yet.";if(refresh){refresh.disabled=false;refresh.textContent="Refresh booking status";}return;}
  data.forEach(b=>{
   const card=document.createElement("article");card.className="child-card";
   const heading=document.createElement("strong");heading.textContent=(b.child_profiles?.nickname||"Child")+" · "+b.subject;
@@ -75,4 +78,5 @@ async function loadBookings(parentId){
   else if(b.status==="confirmed"&&b.lesson_mode==="Online"&&!b.zoom_url){const zoomNote=document.createElement("p");zoomNote.className="privacy-note";zoomNote.textContent="Your payment is confirmed. The Zoom meeting link is being prepared. Please refresh this page shortly.";card.append(zoomNote);}
   list.append(card);
  });
+ if(refresh){refresh.disabled=false;refresh.textContent="Refresh booking status";}
 }
