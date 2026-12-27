@@ -26,6 +26,16 @@ Deno.serve(async req=>{
   if(error)return reply({error:"Could not start the child learning session. Please try a new code."},500);
   return reply({success:true,token,expires_at:expiresAt,child});
  }
+ if(body.action==="validate"){
+  const token=req.headers.get("x-child-session")||"";
+  if(!/^[a-f0-9]{64}$/.test(token))return reply({error:"Child session is missing."},401);
+  const {data:session}=await admin.from("child_access_sessions").select("id,child_id,parent_id").eq("token_hash",await hash(token)).is("revoked_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
+  if(!session)return reply({error:"This child session has expired or been ended."},401);
+  const {data:child}=await admin.from("child_profiles").select("id,nickname,age_band,focus_department").eq("id",session.child_id).eq("parent_id",session.parent_id).maybeSingle();
+  if(!child)return reply({error:"This child profile is no longer available."},404);
+  await admin.from("child_access_sessions").update({last_seen_at:new Date().toISOString()}).eq("id",session.id);
+  return reply({success:true,child});
+ }
  if(body.action==="progress"){
   const token=req.headers.get("x-child-session")||"";
   if(!/^[a-f0-9]{64}$/.test(token))return reply({error:"Child session is missing. Ask the parent to connect this device again."},401);
