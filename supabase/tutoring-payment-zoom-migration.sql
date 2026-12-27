@@ -44,7 +44,8 @@ create unique index if not exists tutoring_bookings_paystack_reference_uidx
   where paystack_reference is not null;
 
 alter table public.payment_events
-  add column if not exists booking_id uuid references public.tutoring_bookings(id) on delete set null;
+  add column if not exists booking_id uuid references public.tutoring_bookings(id) on delete set null,
+  add column if not exists authorization_url text;
 
 create index if not exists payment_events_booking_id_idx
   on public.payment_events(booking_id);
