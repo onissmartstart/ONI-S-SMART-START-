@@ -119,7 +119,7 @@
     else stopPreviousSounds();
   });
 
-  document.addEventListener("click", event => {
+  function playInterfacePress(event) {
     if (!enabled || !(event.target instanceof Element)) return;
     const element = event.target.closest("button, a, [role='button'], summary");
     if (!element || element === toggle || element.disabled ||
@@ -128,8 +128,14 @@
     const now = performance.now();
     if (now - lastClickAt < 90) return;
     lastClickAt = now;
+    // Start on pointer/key press, before navigation or form submission can unload the page.
     playSequence(soundPatterns.click);
-  });
+  }
+
+  document.addEventListener("pointerdown", playInterfacePress, { capture: true, passive: true });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") playInterfacePress(event);
+  }, { capture: true });
 
   function addToggle() {
     if (document.body && !document.querySelector(".sound-toggle")) {
