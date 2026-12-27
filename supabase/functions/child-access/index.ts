@@ -13,7 +13,7 @@ Deno.serve(async req=>{
  let body:any;try{body=await req.json();}catch{return reply({error:"Invalid request."},400);}
  if(body.action==="redeem"){
   const code=String(body.code||"").replace(/\s/g,"");
-  if(!/^\d{6}$/.test(code))return reply({error:"Enter the six-digit code from the parent device."},400);
+  if(!/^\d{8}$/.test(code))return reply({error:"Enter the eight-digit code from the parent device."},400);
   const codeHash=await hash(code);
   const {data:pair}=await admin.from("child_access_pairings").select("id,parent_id,child_id,expires_at").eq("code_hash",codeHash).is("consumed_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
   if(!pair)return reply({error:"That code has expired or has already been used. Ask the parent to create a new one."},404);
@@ -34,7 +34,7 @@ Deno.serve(async req=>{
   if(typeof body.child_id!=="string")return reply({error:"Choose a child profile."},400);
   const {data:child}=await admin.from("child_profiles").select("id").eq("id",body.child_id).eq("parent_id",user.id).maybeSingle();
   if(!child)return reply({error:"That child profile does not belong to your account."},403);
-  const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,"0");
+  const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,"0");
   const expiresAt=new Date(Date.now()+5*60*1000).toISOString();
   const {error}=await admin.from("child_access_pairings").insert({parent_id:user.id,child_id:child.id,code_hash:await hash(code),expires_at:expiresAt});
   if(error)return reply({error:"Could not create a pairing code. Please try again."},500);
