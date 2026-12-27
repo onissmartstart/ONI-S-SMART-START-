@@ -15,14 +15,14 @@ Deno.serve(async req=>{
   .select("*,child_profiles(nickname)")
   .eq("status","confirmed").eq("payment_status","paid").eq("payment_email_status","sending")
   .lt("payment_email_started_at",recentCutoff).gt("payment_email_started_at",safeWindowCutoff)
-  .is("payment_email_recovery_claimed_at",null).limit(50);
+  .or("payment_email_recovery_claimed_at.is.null,payment_email_recovery_claimed_at.lt."+recentCutoff).limit(50);
  if(error)return reply({error:"Could not inspect pending email tasks."},500);
  const results=[];
  for(const booking of staleEmails||[]){
   const {data:claim}=await admin.from("tutoring_bookings").update({payment_email_recovery_claimed_at:new Date().toISOString()})
    .eq("id",booking.id).eq("payment_email_status","sending")
    .eq("payment_email_started_at",booking.payment_email_started_at)
-   .is("payment_email_recovery_claimed_at",null).select("id").maybeSingle();
+   .or("payment_email_recovery_claimed_at.is.null,payment_email_recovery_claimed_at.lt."+recentCutoff).select("id").maybeSingle();
   if(!claim)continue;
   const {data:user}=await admin.auth.admin.getUserById(booking.parent_id);
   const email=user?.user?.email||"";
