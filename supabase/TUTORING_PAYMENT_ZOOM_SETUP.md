@@ -68,7 +68,7 @@ Use Paystack test credentials and a Zoom test meeting. Confirm all of these:
 - Home-visit bookings confirm without a Zoom link.
 - Existing membership and learning-pack payments still verify normally.
 
-If Zoom credentials are missing or Zoom is temporarily unavailable, Paystack payment is still recorded as paid, but the booking's Zoom creation status becomes failed and the parent is told to contact the tutor. Do not collect live payments until this recovery path has been tested and an owner-side Zoom retry process is available.
+If Zoom credentials are missing or Zoom is temporarily unavailable, Paystack payment is still recorded as paid, but the booking's Zoom creation status becomes failed. The owner dashboard displays a **Retry Zoom link creation** control for that paid online booking. Test this recovery path before accepting live payments.
 
 ## Current limitation
 
