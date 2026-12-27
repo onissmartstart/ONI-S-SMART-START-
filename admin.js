@@ -20,7 +20,8 @@ async function updateBooking(id,status){
  const note=status==="declined"?"Please contact Ms. Oni if you would like help choosing another time.":"Your preferred lesson time has been confirmed.";
  try{
   const result=await callAdmin({action:"update_booking",booking_id:id,status,tutor_response:note,zoom_url:zoomUrl});
-  if(result.email&&!result.email.sent)alert("The booking status was updated, but the parent email was not sent. "+(result.email.reason||"Please check email settings."));
+  if(result.email?.sent)alert("Booking updated. The parent notification email was sent.");
+  else if(result.email)alert("Booking status updated, but the parent email was not sent. "+(result.email.reason||"Please check email settings."));
   await refresh();
  }catch(e){alert(e.message);}
 }
