@@ -39,6 +39,10 @@ After deploying the webhook, set the Paystack webhook URL to:
 
 Use Paystack test keys and test transactions first. Switch to live keys only after the complete flow has passed.
 
+## Private tutoring payments
+
+For the approved-booking payment stage, Zoom meeting automation, required migration and additional Zoom secrets, follow `supabase/TUTORING_PAYMENT_ZOOM_SETUP.md`. This extends the existing Paystack functions; it does not create a separate payment provider or weaken existing RLS policies.
+
 ## Important current limitations
 
 - Monthly and yearly purchases currently grant a fixed access period after a successful one-time transaction. Automatic recurring billing, subscription-plan creation, renewals, failed-renewal handling and cancellation syncing still need to be implemented before describing these as auto-renewing subscriptions.
