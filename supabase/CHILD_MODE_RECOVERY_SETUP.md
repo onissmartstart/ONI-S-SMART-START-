@@ -1,11 +1,11 @@
 # Child Learning Mode and Automatic Recovery setup
 
-This implementation is committed but is not active until the database migration and Edge Functions are deployed.
+The database migrations have been applied and the initial Edge Function deployment has succeeded. Later code-review fixes have since been committed, so redeploy the updated functions before treating the features as ready.
 
 ## Child Learning Mode
 
-1. First run `supabase/tutoring-payment-zoom-migration.sql` to add the payment and Zoom workflow columns. Your preflight showed that these columns are not present yet. This migration extends the existing booking status constraint but does not change RLS policies.
-2. Then run `supabase/child-learning-recovery-migration.sql` after reviewing it.
+1. The `supabase/tutoring-payment-zoom-migration.sql` migration adds the payment and Zoom workflow columns. It extends the existing booking status constraint but does not change RLS policies. It has already been applied to the current project.
+2. The `supabase/child-learning-recovery-migration.sql` migration creates the child pairing/session tables and recovery timestamps. It has already been applied to the current project.
 3. Deploy the `child-access` Edge Function.
 4. The parent signs in on their own device, opens the Parent Dashboard, and selects **Connect another device** for the relevant child.
 5. On the child's device, open `child-mode.html` and enter the eight-digit code. The code expires after five minutes and can be used once.
@@ -52,8 +52,8 @@ select cron.schedule(
 
 ## Important limitations before activation
 
-- The migration has not been run, and the Edge Functions have not been deployed.
-- The recovery schedule and secrets have not been configured.
+- The migrations and initial function deployment are complete. The latest code-review updates still need to be redeployed.
+- The recovery schedule and the Zoom, Resend and recovery secrets still need to be configured.
 - The Zoom list-meetings permission must be added to the Zoom app before reconciliation can work.
 - No end-to-end testing has been performed. Testing remains the final stage, after all implementation and setup are complete.
 - Existing RLS policies and the existing booking-slot release trigger are intentionally left untouched by the migration.
