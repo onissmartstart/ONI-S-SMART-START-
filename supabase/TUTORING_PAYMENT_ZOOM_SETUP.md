@@ -36,8 +36,9 @@ Add Zoom Server-to-Server OAuth credentials:
 - `ZOOM_ACCOUNT_ID`
 - `ZOOM_CLIENT_ID`
 - `ZOOM_CLIENT_SECRET`
+- `ZOOM_HOST_USER_ID` (the Zoom user ID or email address that should host the lessons)
 
-Create and activate a Zoom Server-to-Server OAuth app in the Zoom App Marketplace, grant the meeting creation permissions required by Zoom for your account, and copy its account ID, client ID, and client secret into the Supabase secrets. Do not share the secret with the website. The function creates a scheduled meeting using the reserved slot start and end times in the Africa/Lagos time zone. It enables the waiting room and disables join-before-host.
+Create and activate a Zoom Server-to-Server OAuth app in the Zoom App Marketplace, grant the least-privilege meeting creation scope for the Create a meeting endpoint (granular `meeting:write:meeting:admin`, or the corresponding classic `meeting:write:admin` scope where applicable). Activate the app, then copy its account ID, client ID, and client secret into Supabase secrets. Set `ZOOM_HOST_USER_ID` to the Zoom user ID or email address of the host account. Server-to-Server OAuth meeting requests must identify the host user in the `/users/{userId}/meetings` endpoint; the `me` alias is not used for this app type. Do not share the secret with the website. The function creates a scheduled meeting using the reserved slot start and end times in the Africa/Lagos time zone. It enables the waiting room and disables join-before-host.
 
 ## Deploy updated Edge Functions
 
