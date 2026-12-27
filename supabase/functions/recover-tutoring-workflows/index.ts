@@ -19,6 +19,9 @@ Deno.serve(async req=>{
  if(error)return reply({error:"Could not inspect pending email tasks."},500);
  const results=[];
  for(const booking of staleEmails||[]){
+  // Never send an online lesson email without its Zoom URL while meeting creation is still running.
+  // Leave the email task pending so a later recovery pass can send the completed link.
+  if(booking.lesson_mode==="Online"&&!booking.zoom_url&&booking.zoom_creation_status==="creating")continue;
   const {data:claim}=await admin.from("tutoring_bookings").update({payment_email_recovery_claimed_at:new Date().toISOString()})
    .eq("id",booking.id).eq("payment_email_status","sending")
    .eq("payment_email_started_at",booking.payment_email_started_at)
