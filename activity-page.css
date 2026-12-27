@@ -25,3 +25,15 @@
 .order-row,.sort-row{justify-content:space-between}.order-row select,.sort-row select{min-width:145px;min-height:44px;border:2px solid #cfe2f2;border-radius:12px;padding:8px;background:#fff;color:#173b5b;font:inherit}
 .activity-card .activity-options>.multi-task,.activity-card .activity-options>.order-task,.activity-card .activity-options>.sort-task,.activity-card .activity-options>.task-choice-row{grid-column:1/-1}
 @media(max-width:480px){.order-row,.sort-row{align-items:stretch;flex-direction:column}.order-row select,.sort-row select{width:100%}}
+
+/* Consistent activity links and navigation buttons. */
+.activity-page a:not(.button){color:#2878b9;font-weight:800;text-decoration:none}
+.activity-page a:not(.button):hover{text-decoration:underline;color:#e48743}
+.activity-page .activity-back{display:inline-flex;align-items:center;min-height:42px;padding:9px 15px;border:1px solid #cfe2f2;border-radius:14px;background:#fff;color:#245d88}
+.activity-bottom .button,.activity-card .button.primary,.activity-card a.button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid #2878b9;border-radius:15px;background:#2878b9;color:#fff!important;font-weight:900;text-decoration:none!important;box-shadow:0 5px 13px #2878b926
+}
+.activity-bottom .button:hover,.activity-card .button.primary:hover{background:#1f659f;border-color:#1f659f;transform:translateY(-1px)}
+.activity-page footer a[href^="mailto:"]{display:inline-flex;align-items:center;gap:6px;color:#2878b9;font-weight:900;text-decoration:none}
+.activity-page footer a[href^="mailto:"]:hover{text-decoration:underline}
+@media(max-width:600px){.activity-bottom .button,.activity-card .button.primary{width:100%;min-height:50px}}
