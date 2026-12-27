@@ -14,5 +14,6 @@ The Zoom meeting credentials must be stored only in Supabase Edge Function secre
 - `ZOOM_ACCOUNT_ID`
 - `ZOOM_CLIENT_ID`
 - `ZOOM_CLIENT_SECRET`
+- `ZOOM_HOST_USER_ID`
 
 The parent receives the generated join link by email and sees it in their own Parent Dashboard after payment is verified.
