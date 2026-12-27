@@ -68,6 +68,11 @@ Deno.serve(async(req)=>{
    const zoomUrl=await createZoomMeeting(booking,admin);
    const {data:parent}=await admin.auth.admin.getUserById(booking.parent_id);
    const email=await sendPaidEmail(admin,booking,parent?.user?.email||"",zoomUrl);
+   await admin.from("tutoring_bookings").update({
+    payment_email_status:email.sent?"sent":"failed",
+    payment_email_started_at:new Date().toISOString(),
+    payment_email_recovery_claimed_at:null
+   }).eq("id",booking.id).eq("status","confirmed").eq("payment_status","paid");
    return reply({success:true,email});
   }catch(e){
    await admin.from("tutoring_bookings").update({zoom_creation_status:"failed"}).eq("id",booking.id);
