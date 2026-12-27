@@ -1,6 +1,7 @@
 // Paystack webhook: validates the signature, re-verifies the transaction, then grants access.
 // Configure the Paystack dashboard webhook URL to this function's deployed URL.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { finalizeTutoringPayment } from "../_shared/tutoring-payment.ts";
 
 const catalogue = {
   plus_monthly: { amountEnv: "PAYSTACK_PLUS_MONTHLY_AMOUNT_KOBO", kind: "membership" },
@@ -52,17 +53,38 @@ Deno.serve(async (req) => {
 
   const metadata = tx.metadata || {};
   const parentId = metadata.parent_id;
+  if (typeof parentId !== "string") return new Response("Unrecognised payment metadata", { status: 400 });
+  const admin = createClient(supabaseUrl, serviceKey);
+  if (metadata.purchase_kind === "tutoring") {
+    const bookingId = metadata.booking_id;
+    if (typeof bookingId !== "string") return new Response("Missing tutoring booking reference", { status: 400 });
+    const { data: booking } = await admin.from("tutoring_bookings")
+      .select("id,parent_id,tutoring_fee_kobo,status").eq("id", bookingId).eq("parent_id", parentId).maybeSingle();
+    const { data: event } = await admin.from("payment_events")
+      .select("parent_id,amount_kobo,booking_id").eq("paystack_reference", reference).maybeSingle();
+    if (!booking || !event || event.parent_id !== parentId || event.booking_id !== bookingId ||
+        booking.tutoring_fee_kobo !== tx.amount || event.amount_kobo !== tx.amount) {
+      return new Response("Tutoring payment does not match its approved booking", { status: 409 });
+    }
+    const { error: eventError } = await admin.from("payment_events").update({ status: "success" })
+      .eq("paystack_reference", reference).eq("parent_id", parentId);
+    if (eventError) return new Response("Could not record tutoring payment", { status: 500 });
+    const { data: parent } = await admin.auth.admin.getUserById(parentId);
+    try {
+      await finalizeTutoringPayment(admin, bookingId, parentId, reference, tx.amount, parent?.user?.email || "");
+    } catch (error) {
+      console.error("Tutoring payment finalisation failed", error);
+      return new Response("Payment verified but tutoring finalisation needs attention", { status: 500 });
+    }
+    return Response.json({ received: true });
+  }
   const planCode = metadata.plan_code as keyof typeof catalogue;
   const plan = catalogue[planCode];
-  if (typeof parentId !== "string" || !plan || metadata.purchase_kind !== plan.kind) {
-    return new Response("Unrecognised payment metadata", { status: 400 });
-  }
+  if (!plan || metadata.purchase_kind !== plan.kind) return new Response("Unrecognised payment metadata", { status: 400 });
   const expected = Number(Deno.env.get(plan.amountEnv) || 0);
   if (!Number.isSafeInteger(expected) || expected <= 0 || tx.amount !== expected) {
     return new Response("Payment amount mismatch", { status: 400 });
   }
-
-  const admin = createClient(supabaseUrl, serviceKey);
   const { data: existing } = await admin.from("payment_events").select("parent_id,amount_kobo")
     .eq("paystack_reference", reference).maybeSingle();
   if (existing && (existing.parent_id !== parentId || existing.amount_kobo !== tx.amount)) {
