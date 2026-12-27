@@ -95,6 +95,7 @@ export async function finalizeTutoringPayment(admin:any, bookingId:string, paren
   }
   let zoomUrl=booking.zoom_url||null;
   let zoomError:string|null=null;
+  let zoomPending=false;
   if(booking.lesson_mode==="Online"&&!zoomUrl) {
     const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_status:"creating",zoom_creation_started_at:new Date().toISOString()})
       .eq("id",bookingId).eq("zoom_creation_status","not_started").select("id").maybeSingle();
@@ -108,14 +109,17 @@ export async function finalizeTutoringPayment(admin:any, bookingId:string, paren
       const {data:latest}=await admin.from("tutoring_bookings").select("zoom_url,zoom_creation_status").eq("id",bookingId).maybeSingle();
       zoomUrl=latest?.zoom_url||null;
       if(!zoomUrl&&latest?.zoom_creation_status==="failed") zoomError="Zoom meeting creation needs owner attention.";
+      if(!zoomUrl&&latest?.zoom_creation_status==="creating") zoomPending=true;
     }
   }
-  const {data:emailClaim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending",payment_email_started_at:new Date().toISOString(),payment_email_recovery_claimed_at:null})
-    .eq("id",bookingId).in("payment_email_status",["not_sent","failed"]).select("id").maybeSingle();
-  let emailResult:any={sent:false,reason:"The payment notification is already being processed."};
-  if(emailClaim) {
-    emailResult=await sendPaidEmail(admin,booking,email,zoomUrl);
-    await admin.from("tutoring_bookings").update({payment_email_status:emailResult.sent?"sent":"failed"}).eq("id",bookingId);
+  let emailResult:any={sent:false,reason:zoomPending?"The Zoom meeting is still being prepared. The confirmation email will follow when its link is ready.":"The payment notification is already being processed."};
+  if(!zoomPending) {
+    const {data:emailClaim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending",payment_email_started_at:new Date().toISOString(),payment_email_recovery_claimed_at:null})
+      .eq("id",bookingId).in("payment_email_status",["not_sent","failed"]).select("id").maybeSingle();
+    if(emailClaim) {
+      emailResult=await sendPaidEmail(admin,booking,email,zoomUrl);
+      await admin.from("tutoring_bookings").update({payment_email_status:emailResult.sent?"sent":"failed"}).eq("id",bookingId);
+    }
   }
   return {zoom_created:!!zoomUrl,zoom_error:zoomError,email:emailResult};
 }
