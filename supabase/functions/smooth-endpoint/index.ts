@@ -48,8 +48,10 @@ Deno.serve(async(req)=>{
   const tutorResponse=String(body.tutor_response||"").slice(0,500);
   const update:any={status:body.status,tutor_response:tutorResponse};
   if(body.status==="awaiting_payment"){update.tutoring_fee_kobo=fee;update.payment_status="unpaid";}
-  const {error}=await admin.from("tutoring_bookings").update(update).eq("id",body.booking_id).eq("status","pending");
+  const {data:updated,error}=await admin.from("tutoring_bookings").update(update)
+   .eq("id",body.booking_id).eq("status","pending").select("id").maybeSingle();
   if(error)return reply({error:"Could not update the booking."},500);
+  if(!updated)return reply({error:"This request has already been processed. Refresh the dashboard."},409);
   if(body.status==="declined"&&booking.slot_id){const {error:slotError}=await admin.from("tutor_availability").update({status:"available"}).eq("id",booking.slot_id);if(slotError)return reply({error:"Booking was declined, but its time could not be reopened. Please check availability."},500);}
   const updatedBooking={...booking,...update};
   const email=await sendDecisionEmail(admin,updatedBooking,body.status,tutorResponse);
