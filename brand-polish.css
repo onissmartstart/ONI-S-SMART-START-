@@ -33,3 +33,27 @@ button:disabled{cursor:not-allowed}
 /* Keep plain email links readable and consistent with the site palette. */
 a[href^="mailto:"]{color:#2878b9;font-weight:800;text-decoration:none}
 a[href^="mailto:"]:hover{color:#e48743;text-decoration:underline}
+
+/* Consistent styling for ordinary content and email links across all pages. */
+main a:not(.button):not(.brand):not(.nav-cta) {
+  color: #2878b9;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #c8deef;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+main a:not(.button):not(.brand):not(.nav-cta):hover {
+  color: #d97836;
+  text-decoration-color: #e9b17f;
+}
+footer a:not(.brand) {
+  color: #2878b9;
+  font-weight: 800;
+  text-decoration: none;
+}
+footer a:not(.brand):hover {
+  color: #d97836;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
