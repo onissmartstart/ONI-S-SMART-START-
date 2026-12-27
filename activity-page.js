@@ -33,5 +33,4 @@ $("nextActivity").href="activity.html?department="+encodeURIComponent(department
 document.title=item[0]+" | "+labels[department]+" | ONI'S Smart Start";
 const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=item[1]+" Try this "+labels[department]+" activity for ages "+age+" at ONI'S Smart Start.";
 const canonical=document.createElement("link");canonical.rel="canonical";canonical.href=location.href;document.head.append(canonical);
-const curriculum=window.CURRICULUM_MAP?.[department]?.[age];if(curriculum){const note=document.createElement("p");note.className="curriculum-note";note.textContent="Learning link: "+curriculum.focus+" · "+curriculum.references;const card=document.querySelector(".activity-card");card.insertBefore(note,options);}
 })();
