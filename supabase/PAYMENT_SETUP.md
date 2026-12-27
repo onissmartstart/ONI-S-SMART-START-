@@ -14,7 +14,7 @@ Deploy these functions from the `supabase/functions` directory:
 
 Set these privately in Supabase Edge Function secrets. Never put secret values in GitHub, HTML, JavaScript or chat.
 
-- `PAYSTACK_SECRET_KEY`
+- `PREMIUM_ACCESS_ENABLED` = `true` only after premium-content access checks are implemented and enabled. Leave unset or set to `false` until then. Tutoring checkout is not affected.\n- `PAYSTACK_SECRET_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `PAYSTACK_CALLBACK_URL` = `https://onissmartstart.github.io/ONI-S-SMART-START-/payment-return.html`
 - `PAYSTACK_PLUS_MONTHLY_AMOUNT_KOBO`
@@ -46,6 +46,6 @@ For the approved-booking payment stage, Zoom meeting automation, required migrat
 ## Important current limitations
 
 - Monthly and yearly purchases currently grant a fixed access period after a successful one-time transaction. Automatic recurring billing, subscription-plan creation, renewals, failed-renewal handling and cancellation syncing still need to be implemented before describing these as auto-renewing subscriptions.
-- The application still needs premium-content entitlement checks on the learning pages.
+- Premium-content entitlement checks on the learning pages are not yet implemented. Non-tutoring checkout is therefore blocked unless `PREMIUM_ACCESS_ENABLED=true`; do not enable it until protected access is complete.
 - Refund handling, customer receipts and production monitoring need to be completed before launch.
 - Never accept a payment as successful based only on the browser redirect. The server-side Paystack verification and signed webhook are the sources of truth.
