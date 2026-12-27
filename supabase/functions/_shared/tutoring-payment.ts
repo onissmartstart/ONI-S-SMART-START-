@@ -18,11 +18,37 @@ export async function createZoomMeeting(booking: any, admin: any) {
   if(!tokenResponse.ok||!tokenData?.access_token) throw new Error("Zoom could not authenticate the meeting request.");
   const start=new Date(slot.starts_at),end=new Date(slot.ends_at);
   const duration=Math.max(15,Math.round((end.getTime()-start.getTime())/60000));
+  const topic="ONI'S Smart Start tutoring: "+(booking.child_profiles?.nickname||"Learner");
+  // Reconcile before creating: Zoom may have created a meeting before a previous function crashed.
+  let nextPageToken="";
+  let pages=0;
+  let existing:any=null;
+  do {
+    const listUrl=new URL("https://api.zoom.us/v2/users/"+encodeURIComponent(hostUserId)+"/meetings");
+    listUrl.searchParams.set("type","scheduled");
+    listUrl.searchParams.set("page_size","300");
+    if(nextPageToken)listUrl.searchParams.set("next_page_token",nextPageToken);
+    const listResponse=await fetch(listUrl.toString(),{headers:{Authorization:"Bearer "+tokenData.access_token}});
+    const listData=await listResponse.json().catch(()=>null);
+    if(!listResponse.ok||!listData)throw new Error("Zoom meetings could not be checked safely before retrying.");
+    existing=(listData.meetings||[]).find((m:any)=>m.topic===topic&&Math.abs(new Date(m.start_time).getTime()-start.getTime())<=60000&&Number(m.duration)===duration)||null;
+    nextPageToken=listData.next_page_token||"";
+    pages++;
+    if(existing||!nextPageToken)break;
+  } while(pages<5);
+  if(!existing&&nextPageToken)throw new Error("Zoom has too many scheduled meetings to safely check for an existing lesson. Please review Zoom before retrying.");
+  if(existing){
+    const {error:saveExistingError}=await admin.from("tutoring_bookings").update({
+      zoom_url:existing.join_url,zoom_meeting_id:String(existing.id),zoom_creation_status:"created"
+    }).eq("id",booking.id).eq("payment_status","paid");
+    if(saveExistingError)throw new Error("The existing Zoom meeting was found but its link could not be saved.");
+    return existing.join_url as string;
+  }
   const meetingResponse=await fetch("https://api.zoom.us/v2/users/"+encodeURIComponent(hostUserId)+"/meetings",{
     method:"POST",
     headers:{Authorization:"Bearer "+tokenData.access_token,"Content-Type":"application/json"},
     body:JSON.stringify({
-      topic:"ONI'S Smart Start tutoring: "+(booking.child_profiles?.nickname||"Learner"),
+      topic,
       type:2,
       start_time:start.toISOString(),
       duration,
