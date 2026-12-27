@@ -26,7 +26,7 @@ export async function createZoomMeeting(booking: any, admin: any) {
       start_time:start.toISOString(),
       duration,
       timezone:"Africa/Lagos",
-      settings:{waiting_room:true,join_before_host:false,host_video:false,participant_video:false,approval_type:2}
+      settings:{waiting_room:true,join_before_host:false,host_video:false,participant_video:false}
     })
   });
   const meeting=await meetingResponse.json().catch(()=>null);
