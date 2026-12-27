@@ -1,0 +1,66 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-child-session","Access-Control-Allow-Methods":"POST, OPTIONS"};
+const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
+const hex=(bytes:Uint8Array)=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+async function hash(value:string){const data=new TextEncoder().encode(value);return hex(new Uint8Array(await crypto.subtle.digest("SHA-256",data)));}
+function randomHex(size=32){const bytes=new Uint8Array(size);crypto.getRandomValues(bytes);return hex(bytes);}
+Deno.serve(async req=>{
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
+ if(req.method!=="POST")return reply({error:"Method not allowed"},405);
+ const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ if(!url||!anon||!service)return reply({error:"Server configuration is incomplete."},503);
+ const admin=createClient(url,service);
+ let body:any;try{body=await req.json();}catch{return reply({error:"Invalid request."},400);}
+ if(body.action==="redeem"){
+  const code=String(body.code||"").replace(/\s/g,"");
+  if(!/^\d{6}$/.test(code))return reply({error:"Enter the six-digit code from the parent device."},400);
+  const codeHash=await hash(code);
+  const {data:pair}=await admin.from("child_access_pairings").select("id,parent_id,child_id,expires_at").eq("code_hash",codeHash).is("consumed_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
+  if(!pair)return reply({error:"That code has expired or has already been used. Ask the parent to create a new one."},404);
+  const {data:claimed}=await admin.from("child_access_pairings").update({consumed_at:new Date().toISOString()}).eq("id",pair.id).is("consumed_at",null).select("id").maybeSingle();
+  if(!claimed)return reply({error:"That code has already been used. Ask the parent for a new one."},409);
+  const token=randomHex(32),tokenHash=await hash(token),expiresAt=new Date(Date.now()+30*24*60*60*1000).toISOString();
+  const {data:child}=await admin.from("child_profiles").select("id,nickname,age_band,focus_department").eq("id",pair.child_id).eq("parent_id",pair.parent_id).maybeSingle();
+  if(!child)return reply({error:"This child profile is no longer available."},404);
+  const {error}=await admin.from("child_access_sessions").insert({parent_id:pair.parent_id,child_id:pair.child_id,token_hash:tokenHash,expires_at:expiresAt});
+  if(error)return reply({error:"Could not start the child learning session. Please try a new code."},500);
+  return reply({success:true,token,expires_at:expiresAt,child});
+ }
+ const auth=req.headers.get("Authorization")||"";
+ const userClient=createClient(url,anon,{global:{headers:{Authorization:auth}}});
+ const {data:{user}}=await userClient.auth.getUser();
+ if(!user)return reply({error:"Please sign in to the parent account."},401);
+ if(body.action==="create_pairing"){
+  if(typeof body.child_id!=="string")return reply({error:"Choose a child profile."},400);
+  const {data:child}=await admin.from("child_profiles").select("id").eq("id",body.child_id).eq("parent_id",user.id).maybeSingle();
+  if(!child)return reply({error:"That child profile does not belong to your account."},403);
+  const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,"0");
+  const expiresAt=new Date(Date.now()+5*60*1000).toISOString();
+  const {error}=await admin.from("child_access_pairings").insert({parent_id:user.id,child_id:child.id,code_hash:await hash(code),expires_at:expiresAt});
+  if(error)return reply({error:"Could not create a pairing code. Please try again."},500);
+  return reply({success:true,code,expires_at:expiresAt});
+ }
+ if(body.action==="revoke_sessions"){
+  if(typeof body.child_id!=="string")return reply({error:"Choose a child profile."},400);
+  const {data:child}=await admin.from("child_profiles").select("id").eq("id",body.child_id).eq("parent_id",user.id).maybeSingle();
+  if(!child)return reply({error:"That child profile does not belong to your account."},403);
+  const {error}=await admin.from("child_access_sessions").update({revoked_at:new Date().toISOString()}).eq("parent_id",user.id).eq("child_id",child.id).is("revoked_at",null);
+  if(error)return reply({error:"Could not end the child sessions."},500);
+  return reply({success:true});
+ }
+ if(body.action==="progress"){
+  const token=req.headers.get("x-child-session")||"";
+  if(!/^[a-f0-9]{64}$/.test(token))return reply({error:"Child session is missing. Ask the parent to connect this device again."},401);
+  const {data:session}=await admin.from("child_access_sessions").select("id,child_id").eq("token_hash",await hash(token)).is("revoked_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
+  if(!session)return reply({error:"This child session has expired. Ask the parent to connect this device again."},401);
+  const department=String(body.department||"");
+  const activityKey=String(body.activity_key||"");
+  const score=Number(body.score);
+  if(!["english","maths","reading"].includes(department)||!activityKey||activityKey.length>180||!Number.isFinite(score)||score<0||score>1)return reply({error:"Invalid activity progress."},400);
+  const {error}=await admin.from("activity_progress").upsert({child_id:session.child_id,department,activity_key:activityKey,score},{onConflict:"child_id,activity_key"});
+  if(error)return reply({error:"Progress could not be saved right now."},500);
+  await admin.from("child_access_sessions").update({last_seen_at:new Date().toISOString()}).eq("id",session.id);
+  return reply({success:true});
+ }
+ return reply({error:"Unknown action."},400);
+});
