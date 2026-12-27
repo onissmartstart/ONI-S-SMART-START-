@@ -49,17 +49,26 @@ document.getElementById("signOut").addEventListener("click",async()=>{await supa
 loadDashboard();
 async function loadBookings(parentId){
  const list=document.getElementById("parentBookings");if(!list)return;list.replaceChildren();
- const {data,error}=await supabase.from("tutoring_bookings").select("id,subject,lesson_mode,preferred_date,preferred_time,frequency,status,tutor_response,zoom_url,created_at,child_profiles(nickname)").eq("parent_id",parentId).order("created_at",{ascending:false}).limit(20);
+ const {data,error}=await supabase.from("tutoring_bookings").select("id,subject,lesson_mode,preferred_date,preferred_time,frequency,status,tutor_response,zoom_url,created_at,tutoring_fee_kobo,payment_status,zoom_creation_status,child_profiles(nickname)").eq("parent_id",parentId).order("created_at",{ascending:false}).limit(20);
  if(error){list.textContent="Your booking status could not be loaded right now. Please refresh the dashboard.";return;}
  if(!data?.length){list.textContent="You have no tutoring requests yet.";return;}
  data.forEach(b=>{
   const card=document.createElement("article");card.className="child-card";
   const heading=document.createElement("strong");heading.textContent=(b.child_profiles?.nickname||"Child")+" · "+b.subject;
-  const status=document.createElement("p");status.className="privacy-note";status.textContent="Status: "+({pending:"Awaiting Ms. Oni's approval",confirmed:"Confirmed",declined:"Declined"}[b.status]||b.status);
+  const labels={pending:"Awaiting Ms. Oni's approval",awaiting_payment:"Approved · Payment required",confirmed:"Paid and confirmed",declined:"Declined",cancelled:"Cancelled"};
+  const status=document.createElement("p");status.className="privacy-note";status.textContent="Status: "+(labels[b.status]||b.status);
   const details=document.createElement("p");details.textContent=b.lesson_mode+" · "+new Date(b.preferred_date+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · "+b.preferred_time+" · "+b.frequency;
   card.append(heading,status,details);
+  if(b.status==="awaiting_payment"&&b.tutoring_fee_kobo){
+   const fee=document.createElement("p");fee.textContent="Approved lesson fee: ₦"+(Number(b.tutoring_fee_kobo)/100).toLocaleString("en-NG");card.append(fee);
+   const pay=document.createElement("button");pay.type="button";pay.className="button primary";pay.textContent="Pay securely with Paystack";
+   pay.addEventListener("click",async()=>{pay.disabled=true;pay.textContent="Connecting to Paystack…";const {data:checkout,error:checkoutError}=await supabase.functions.invoke("create-checkout",{body:{booking_id:b.id}});if(checkoutError||!checkout?.authorization_url){pay.disabled=false;pay.textContent="Try payment again";alert(checkout?.error||checkoutError?.message||"We could not start payment. Please try again.");return;}location.assign(checkout.authorization_url);});
+   card.append(pay);
+  }
+  if(b.status==="confirmed"&&b.payment_status==="paid"){const paid=document.createElement("p");paid.className="privacy-note";paid.textContent="Payment received and verified.";card.append(paid);}
   if(b.tutor_response){const response=document.createElement("p");response.textContent="Ms. Oni's response: "+b.tutor_response;card.append(response);}
   if(b.status==="confirmed"&&b.lesson_mode==="Online"&&b.zoom_url){const join=document.createElement("a");join.href=b.zoom_url;join.target="_blank";join.rel="noopener noreferrer";join.className="button primary";join.textContent="Join Zoom lesson";card.append(join);}
+  else if(b.status==="confirmed"&&b.lesson_mode==="Online"&&!b.zoom_url){const zoomNote=document.createElement("p");zoomNote.className="privacy-note";zoomNote.textContent="Your payment is confirmed. The Zoom meeting link is being prepared. Please refresh this page shortly.";card.append(zoomNote);}
   list.append(card);
  });
 }
