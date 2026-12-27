@@ -29,3 +29,7 @@ button:disabled{cursor:not-allowed}
 .topic-start{min-height:40px;gap:6px}
 .account-tab,.mode-button,.admin-filters button,.admin-actions button{min-height:40px;cursor:pointer}
 .button:active,button:not(:disabled):active{transform:translateY(0);box-shadow:none}
+
+/* Keep plain email links readable and consistent with the site palette. */
+a[href^="mailto:"]{color:#2878b9;font-weight:800;text-decoration:none}
+a[href^="mailto:"]:hover{color:#e48743;text-decoration:underline}
