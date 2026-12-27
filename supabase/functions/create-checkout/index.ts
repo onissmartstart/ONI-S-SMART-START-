@@ -45,6 +45,9 @@ Deno.serve(async (req) => {
   let plan: (typeof catalogue)[keyof typeof catalogue] | null = null;
   let booking: any = null;
   let amount = 0;
+  if (!isTutoring && Deno.env.get("PREMIUM_ACCESS_ENABLED") !== "true") {
+    return reply({ error: "Premium purchases are temporarily unavailable while protected access is being completed. No payment has been taken." }, 503);
+  }
   if (isTutoring) {
     const { data, error } = await admin.from("tutoring_bookings").select("id,parent_id,status,payment_status,tutoring_fee_kobo")
       .eq("id", body.booking_id).eq("parent_id", user.id).maybeSingle();
