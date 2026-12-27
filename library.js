@@ -34,7 +34,7 @@ function renderTopics(){
    const meta=document.createElement("div");meta.className="topic-meta";meta.textContent="Activity "+(index+1);
    const h=document.createElement("h3");h.textContent=item[0];
    const p=document.createElement("p");p.textContent=item[1];
-   const btn=document.createElement("a");btn.className="topic-start";btn.textContent="Start activity →";btn.href="activity.html?department="+encodeURIComponent(department)+"&age="+encodeURIComponent(age)+"&activity="+index;btn.setAttribute("aria-label","Open "+item[0]+" activity for ages "+age);
+   const btn=document.createElement("a");btn.className="topic-start";btn.textContent="Start activity →";btn.href="activity.html?department="+encodeURIComponent(department)+"&age="+encodeURIComponent(age)+"&activity="+index+(selectedChild?"&child="+encodeURIComponent(selectedChild):"");btn.setAttribute("aria-label","Open "+item[0]+" activity for ages "+age);
    card.append(meta,h,p,btn);cards.append(card);
   });
   topicGrid.append(section);
@@ -44,7 +44,7 @@ function start(index){selectedQuestions=topicsForAge();position=index;activityMo
 function markCorrect(item,mode,options){
  const key=age+"|"+department+"|"+position+"|"+mode;
  $("practiceFeedback").textContent="Correct! "+(item[4]||"Well done. Keep going!");$("practiceFeedback").style.color="#287b52";
- if(!answered.has(key)){answered.add(key);stars++;if(selectedChild&&supabase){supabase.from("activity_progress").upsert({child_id:selectedChild,department,activity_key:key,score:1},{onConflict:"child_id,activity_key"}).then(({error})=>{if(error)console.warn("Progress could not be saved:",error.message);});}}
+ if(!answered.has(key)){answered.add(key);stars++;if(selectedChild&&supabase){const childToken=sessionStorage.getItem("onis_child_session");if(childToken){fetch(SUPABASE_URL+"/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"x-child-session":childToken},body:JSON.stringify({action:"progress",department,activity_key:key,score:1})}).then(r=>{if(!r.ok)console.warn("Child progress could not be saved.");});}else{supabase.from("activity_progress").upsert({child_id:selectedChild,department,activity_key:key,score:1},{onConflict:"child_id,activity_key"}).then(({error})=>{if(error)console.warn("Progress could not be saved:",error.message);});}}}
  $("practiceScore").textContent="Stars earned: "+stars;$("nextQuestion").hidden=false;
  options.querySelectorAll("button").forEach(x=>x.disabled=true);
 }
