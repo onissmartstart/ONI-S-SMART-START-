@@ -1,5 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { sendPaidEmail } from "../_shared/tutoring-payment.ts";
+import { sendPaidEmail, createZoomMeeting } from "../_shared/tutoring-payment.ts";
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json"}});
 Deno.serve(async req=>{
  if(req.method!=="POST")return reply({error:"Method not allowed"},405);
@@ -33,14 +33,19 @@ Deno.serve(async req=>{
  // Zoom POST requests are not blindly replayed: Zoom may have created a meeting before a crashed
  // function saved its ID. Those records are flagged for owner reconciliation to avoid duplicates.
  const {data:staleZoom,error:zoomError}=await admin.from("tutoring_bookings")
-  .select("id").eq("status","confirmed").eq("payment_status","paid").eq("lesson_mode","Online")
+  .select("*,child_profiles(nickname)").eq("status","confirmed").eq("payment_status","paid").eq("lesson_mode","Online")
   .eq("zoom_creation_status","creating").lt("zoom_creation_started_at",recentCutoff).limit(50);
  if(zoomError)return reply({error:"Could not inspect pending Zoom tasks."},500);
- let flagged=0;
- for(const item of staleZoom||[]){
-  const {data:updated}=await admin.from("tutoring_bookings").update({zoom_creation_status:"failed"})
-   .eq("id",item.id).eq("zoom_creation_status","creating").select("id").maybeSingle();
-  if(updated)flagged++;
+ let zoomRecovered=0,zoomFailed=0;
+ for(const booking of staleZoom||[]){
+  try{
+   await createZoomMeeting(booking,admin);
+   zoomRecovered++;
+  }catch(error){
+   await admin.from("tutoring_bookings").update({zoom_creation_status:"failed"})
+    .eq("id",booking.id).eq("zoom_creation_status","creating");
+   zoomFailed++;
+  }
  }
- return reply({success:true,recovered_emails:results,zoom_tasks_flagged_for_owner_review:flagged});
+ return reply({success:true,recovered_emails:results,zoom_recovered:zoomRecovered,zoom_needs_owner_review:zoomFailed});
 });
