@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet Mrs Oni, certified EYFS practitioner and founder of ONI'S Smart Start.">
+  <meta name="theme-color" content="#eaf5ff">
+  <title>Meet Mrs Oni | ONI'S Smart Start</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand-polish.css?v=cb110367">
+  <link rel="stylesheet" href="layout-fixes.css">
+  <link rel="stylesheet" href="meet-mrs-oni.css">
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ONI'S Smart Start home"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="index.html#learn">Learning library</a><a href="english.html">English</a><a href="maths.html">Maths</a><a href="reading.html">Reading</a><a href="booking.html">Private tutoring</a><a href="pricing.html">Premium</a><a href="account.html">Parent account</a><a class="nav-cta" href="booking.html">Book a lesson</a>
+    </nav>
+  </header>
+
+  <main class="meet-page">
+    <section class="meet-hero">
+      <div class="meet-copy">
+        <span class="meet-kicker">A little hello from your learning partner</span>
+        <h1>Meet <span>Mrs Oni</span>!</h1>
+        <p class="meet-intro">Hello, lovely families! I’m Mrs Oni, a certified Early Years Foundation Stage (EYFS) practitioner and the founder of ONI’S Smart Start.</p>
+        <p>I’m passionate about helping little learners feel confident, curious and happy as they discover the world around them. I believe every child can learn and shine when they are given patience, encouragement and the right support.</p>
+        <a class="meet-button" href="booking.html">Let’s learn together <span>→</span></a>
+      </div>
+      <div class="meet-art" aria-label="Playful books and learning illustration">
+        <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
+        <div class="art-sun"></div>
+        <div class="art-book"><span>Little learners</span><b>★</b></div>
+        <div class="art-pencil"></div>
+        <div class="art-flower">✿</div>
+        <div class="art-caption">Learn • Play • Shine</div>
+      </div>
+    </section>
+
+    <section class="meet-belief">
+      <span class="belief-mark">“</span>
+      <div><span class="meet-kicker">What I believe</span><h2>No child is dull.</h2><p>Every child has the ability to grow. My job is to make learning welcoming, meaningful and fun, while meeting each child at their own pace.</p></div>
+    </section>
+
+    <section class="meet-details">
+      <div class="details-heading"><span class="meet-kicker">A little about my journey</span><h2>Experience, care and a love for learning.</h2><p>Here’s the professional journey behind ONI’S Smart Start.</p></div>
+      <div class="meet-columns">
+        <article class="meet-card">
+          <div class="meet-icon">♡</div><h3>My experience</h3>
+          <div class="timeline-item"><strong>Preschool Teacher / Head of Nursery</strong><span>Threeos School · August 2014–2025</span><p>Planned and delivered age-appropriate learning experiences, supported children’s development through play and assessment, and nurtured a positive classroom environment.</p></div>
+          <div class="timeline-item"><strong>Founder / Head Teacher</strong><span>ONI’S Smart Start · 2025–Present</span><p>Leading a warm early-learning service with personalised online and on-site support for young children and their families.</p></div>
+        </article>
+        <article class="meet-card credentials-card">
+          <div class="meet-icon">✦</div><h3>My qualifications</h3>
+          <ul class="credential-list">
+            <li><strong>B.Sc. (Ed.) Political Science and Education</strong><span>Ekiti State University</span></li>
+            <li><strong>TRCN Licensed and Certified</strong><span>Teachers Registration Council of Nigeria</span></li>
+            <li><strong>Certified EYFS Practitioner</strong><span>Early Years Foundation Stage</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="meet-approach">
+      <div><span class="meet-kicker">How we learn</span><h2>Little steps. Lots of encouragement.</h2><p>At ONI’S Smart Start, children are supported to build strong foundations through playful, purposeful learning.</p></div>
+      <div class="approach-points">
+        <div><span>01</span><p><strong>Learning at their pace</strong><small>Personalised support that respects each child’s stage and needs.</small></p></div>
+        <div><span>02</span><p><strong>Building strong foundations</strong><small>Early literacy, phonics, number work and thinking skills.</small></p></div>
+        <div><span>03</span><p><strong>Working with families</strong><small>Keeping parents involved and celebrating every bit of progress.</small></p></div>
+      </div>
+    </section>
+
+    <section class="meet-cta">
+      <div><span class="meet-kicker">Ready when you are</span><h2>Let’s give your child a smart start.</h2><p>I look forward to being part of your child’s learning journey.</p></div>
+      <a class="meet-button meet-button-light" href="booking.html">Explore tutoring <span>→</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html" aria-label="ONI'S Smart Start home"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a>
+    <p>No Child Is Dull.</p><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a>
+    <small>© <span id="year"></span> ONI'S Smart Start. All rights reserved.</small>
+  </footer>
+  <script>
+    const menuToggle=document.getElementById('menuToggle');
+    const mainNav=document.getElementById('mainNav');
+    menuToggle?.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
+    const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+  </script>
+  <script type="module" src="owner-nav.js"></script>
+  <script src="sound-effects.js" defer></script>
+</body>
+</html>
