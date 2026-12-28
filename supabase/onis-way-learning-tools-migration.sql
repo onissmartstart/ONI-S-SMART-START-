@@ -99,3 +99,16 @@ with check (record_type='understanding_check' and exists (select 1 from public.c
 drop policy if exists "Parents record completed activities for own children" on public.child_learning_records;
 create policy "Parents record completed activities for own children" on public.child_learning_records for insert to authenticated
 with check (record_type='activity' and exists (select 1 from public.child_profiles c where c.id=child_id and c.parent_id=(select auth.uid())) and (exists (select 1 from public.early_access_entitlements e where e.user_id=(select auth.uid())) or exists (select 1 from public.memberships m where m.parent_id=(select auth.uid()) and m.status='active' and m.ends_at>now())));
+
+drop policy if exists "Parents add understanding checks for own children" on public.child_learning_records;
+drop policy if exists "Parents record completed activities for own children" on public.child_learning_records;
+create policy "Parents insert learning records for own children" on public.child_learning_records
+for insert to authenticated
+with check (
+ record_type in ('activity','understanding_check')
+ and exists (select 1 from public.child_profiles c where c.id=child_id and c.parent_id=(select auth.uid()))
+ and (
+  exists (select 1 from public.early_access_entitlements e where e.user_id=(select auth.uid()))
+  or exists (select 1 from public.memberships m where m.parent_id=(select auth.uid()) and m.status='active' and m.ends_at>now())
+ )
+);
