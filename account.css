@@ -8,3 +8,20 @@
 .dashboard-action-link:hover{background:#1d639d!important;color:#fff!important;transform:translateY(-1px);text-decoration:none!important}
 .dashboard-card>section>h2{margin-bottom:8px}
 .dashboard-card>section>p{line-height:1.65}
+
+/* ONI'S WAY learning tools in the family dashboard */
+.onis-way-tools{margin-top:15px;padding:15px;border:1px solid #cfe3f3;border-radius:15px;background:linear-gradient(145deg,#f4faff,#fff);display:grid;gap:12px}
+.way-tools-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.way-tools-heading strong{font-size:16px;color:var(--navy)}
+.way-tools-heading span{font-size:9px;letter-spacing:.6px;font-weight:900;color:#2878b9;background:#e5f3ff;border-radius:20px;padding:6px 9px}
+.onis-way-tools>p,.way-tool-hint{margin:0;color:#718391;font-size:12px;line-height:1.6}
+.way-tool-details{padding:12px;border:1px solid #e0ebf3;border-radius:11px;background:#fff}
+.way-tool-details summary{cursor:pointer;color:var(--navy);font-weight:900;font-size:13px}
+.way-record-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.way-record-form input,.way-record-form select{min-width:0;width:100%;padding:10px;border:1px solid #cbdce8;border-radius:9px;background:#fff;font:13px 'Nunito',sans-serif}
+.way-record-form button{grid-column:1/-1;justify-self:start;border:0;cursor:pointer}
+.way-tool-status{display:block;margin-top:8px;color:#287b52;font-size:11px}
+.way-record-list{display:grid;gap:6px;margin-top:10px}
+.way-record-row{margin:0;padding:9px 10px;border-radius:8px;background:#f5f9fc;color:#506879;font-size:11px;line-height:1.55}
+.way-tool-details h4{margin:17px 0 5px;color:var(--navy);font-size:13px}
+@media(max-width:560px){.way-record-form{grid-template-columns:1fr}.way-record-form button{grid-column:auto}.way-tools-heading{align-items:flex-start;flex-direction:column}}
