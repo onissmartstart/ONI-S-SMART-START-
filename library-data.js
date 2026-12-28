@@ -7,6 +7,40 @@ english: {
 ["Beginning sounds","Which word starts with /b/?",["Ball","Sun","Fish"],0],
 ["Vocabulary","Which one is a fruit?",["Chair","Mango","Shoe"],1],
 ["Pre-writing","Which mark goes up and down?",["Straight standing line","Round circle","Zigzag"],0]],
+"3-4":[
+["Listening and following instructions","Listen: touch your head, then clap your hands. Which action should you do first?",["Touch your head","Clap your hands","Stamp your feet"],0],
+["Sound awareness","Which word starts with the same sound as ball?",["Baby","Sun","Cat"],0],
+["Rhyme and rhythm","Which word sounds like it rhymes with cat?",["Hat","Dog","Bus"],0],
+["Vocabulary","Which one is used for brushing your teeth?",["Toothbrush","Spoon","Sock"],0],
+["Naming letters","Find the first letter in the word sun.",["S","M","T"],0],
+["Speaking in sentences","Look at a picture of a dog running. Which sentence tells what it is doing?",["The dog is running.","The dog is blue.","The dog is sleeping."],0],
+["Listening comprehension","Mum says, 'Bring me the red cup.' Which cup should you bring?",["Red cup","Blue cup","Green cup"],0],
+["Pre-writing","Which path would help you practise drawing a straight line?",["A line from top to bottom","A zigzag","A spiral"],0]
+],
+"3-4":[
+["Counting real objects","Count the apples: 🍎 🍎 🍎. How many are there?",["2","3","5"],1],
+["Number recognition","Which number is 4?",["2","4","6"],1],
+["One more","You have 2 blocks. Add one more. How many now?",["2","3","4"],1],
+["Comparing groups","Which group has more? ● ● or ● ● ● ●",["Two dots","Four dots"],1],
+["Sorting by colour","Which group has only red things?",["Red, red, red","Red, blue, red","Blue, yellow, blue"],0],
+["Shape recognition","Which shape has three sides?",["Triangle","Circle","Square"],0],
+["Simple patterns","What comes next? clap, tap, clap, tap, ...",["Clap","Jump","Sit"],0],
+["Position words","The teddy is under the chair. Where is the teddy?",["Under the chair","On the chair","Beside the door"],0],
+["Everyday measurement","Which is heavier?",["A big book","A feather","A leaf"],0],
+["Number order","What number comes after 3?",["2","4","6"],1]
+],
+"3-4":[
+["Picture talk","Look at a picture of a child eating. What are they doing?",["Eating","Sleeping","Running"],0],
+["Listening to a short story","The duck swims in the pond. Which animal is in the pond?",["Duck","Dog","Goat"],0],
+["Remembering details","Tomi has a yellow ball. What colour is Tomi's ball?",["Yellow","Green","Red"],0],
+["Story order","A child puts on socks before shoes. What comes first?",["Socks","Shoes","Hat"],0],
+["Naming and describing","Which word describes an elephant?",["Big","Tiny","Soft-spoken"],0],
+["Prediction","The ice cream is in the hot sun. What might happen?",["It may melt","It may grow","It may turn into a shoe"],0],
+["Book awareness","What do we look at to know the name of a book?",["The cover","The back of a chair","A window"],0],
+["Sound and picture matching","Which word starts with the same sound as fish?",["Fan","Moon","Dog"],0],
+["Simple recall","A story says the baby is crying. How might the baby feel?",["Upset","Asleep","Hungry for a book"],0],
+["Everyday vocabulary","Which one is a place where you sleep?",["Bed","Plate","Shoe"],0]
+],
 "4-5":[
 ["Letter sounds","Which word begins with /sh/?",["Ship","Sun","Cat"],0],
 ["CVC blending","Blend c-a-t.",["Cot","Cat","Cut"],1],
