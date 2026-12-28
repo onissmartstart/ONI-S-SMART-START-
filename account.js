@@ -11,6 +11,7 @@ function setMode(next){
  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
  document.getElementById("nameLabel").hidden=mode!=="signup";
  document.getElementById("parentName").required=mode==="signup";
+ emailField.required=mode!=="reset";
  document.getElementById("passwordLabel").hidden=false;
  passwordField.required=true;
  passwordField.autocomplete=mode==="login"?"current-password":"new-password";
@@ -32,7 +33,7 @@ forgot.addEventListener("click",async()=>{
 client?.auth.onAuthStateChange((event)=>{
  if(event==="PASSWORD_RECOVERY"){
   setMode("reset");document.querySelectorAll("[data-mode]").forEach(b=>b.classList.remove("active"));
-  document.getElementById("nameLabel").hidden=true;passwordField.placeholder="Enter your new password";message.textContent="Enter a new password of at least 8 characters.";
+  document.getElementById("nameLabel").hidden=true;emailField.required=false;passwordField.placeholder="Enter your new password";message.textContent="Enter a new password of at least 8 characters.";
  }
 });
 form.addEventListener("submit",async event=>{
