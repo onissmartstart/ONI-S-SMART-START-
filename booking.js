@@ -29,6 +29,7 @@ form.addEventListener("submit",async e=>{
  const {data:bookingId,error}=await supabase.rpc("request_tutoring_slot",{p_child_id:document.getElementById("bookingChild").value,p_slot_id:slotSelect.value,p_subject:document.getElementById("bookingSubject").value,p_lesson_mode:modeSelect.value,p_frequency:document.getElementById("bookingFrequency").value,p_notes:document.getElementById("bookingNotes").value.trim(),p_lesson_duration_minutes:Number(durationSelect.value)});
  button.disabled=false;button.textContent="Send lesson request";
  if(error){showStatus(error.message.includes("slot")?"Sorry, that time has just been taken or is not available for this lesson type. Please choose another.":"We could not send the request: "+error.message);const {data:slots}=await supabase.from("tutor_availability").select("id,starts_at,ends_at,lesson_mode").eq("status","available").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true});allSlots=slots||[];renderSlots();return;}
+ const {data:notification}=await supabase.functions.invoke("notify-new-booking",{body:{booking_id:bookingId}});
  form.hidden=true;
  const success=document.createElement("section");success.className="account-card booking-success";success.setAttribute("role","status");
  const title=document.createElement("h2");title.textContent="Your request has been received!";
@@ -37,6 +38,6 @@ form.addEventListener("submit",async e=>{
  const steps=document.createElement("ol");["Ms. Oni will review the request.","You can check its status in your Parent Dashboard.","If approved, you will see a payment button in your Parent Dashboard. The lesson becomes confirmed only after Paystack verifies payment. If declined, the slot will be released."].forEach(t=>{const li=document.createElement("li");li.textContent=t;steps.append(li);});
  const dashboard=document.createElement("a");dashboard.href="dashboard.html";dashboard.className="button primary";dashboard.textContent="View my booking status";
  const another=document.createElement("button");another.type="button";another.className="topic-start";another.textContent="Request another lesson";another.addEventListener("click",()=>{success.remove();form.reset();form.hidden=false;renderSlots();});
- success.append(title,intro,ref,steps,dashboard,another);form.parentElement.append(success);status.hidden=true;window.dispatchEvent(new Event("smartstart:success"));form.reset();renderSlots();
+ const notice=document.createElement("p");notice.className="privacy-note";notice.textContent=notification?.sent?"Ms. Oni has also been notified by email.":"Your request is saved. The email notification to Ms. Oni could not be confirmed, so please allow time for dashboard review.";success.append(title,intro,notice,ref,steps,dashboard,another);form.parentElement.append(success);status.hidden=true;window.dispatchEvent(new Event("smartstart:success"));form.reset();renderSlots();
 });
 init();
