@@ -95,3 +95,79 @@ footer:before{content:"";display:block;width:100%;height:3px;position:absolute;t
  .library-hero:after{font-size:48px;right:6%;top:8%}
  .account-heading{padding-left:8px;padding-right:8px}
 }
+
+
+/* Gentle motion for children's learning spaces. Decorative only; no layout shifts. */
+@keyframes oss-float {
+  0%,100% { transform:translate3d(0,0,0) rotate(0deg); }
+  50% { transform:translate3d(0,-12px,0) rotate(7deg); }
+}
+@keyframes oss-drift {
+  0%,100% { transform:translate3d(0,0,0); }
+  50% { transform:translate3d(12px,-8px,0); }
+}
+@keyframes oss-twinkle {
+  0%,100% { opacity:.28; scale:.82; }
+  50% { opacity:.78; scale:1.08; }
+}
+@keyframes oss-rise-in {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes oss-gentle-pop {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.045); }
+}
+/* Two softly moving colour bubbles and tiny star details frame the library. */
+.library-page { overflow:hidden; }
+.library-page:before,.library-page:after {
+  content:""; position:absolute; z-index:0; pointer-events:none; border-radius:50%;
+}
+.library-page:before {
+  width:170px;height:170px;top:250px;left:-92px;
+  background:radial-gradient(circle,#e4f3ff 0 52%,transparent 54%);
+  animation:oss-drift 8s ease-in-out infinite;
+}
+.library-page:after {
+  width:120px;height:120px;right:-62px;top:650px;
+  background:radial-gradient(circle,#fff0df 0 50%,transparent 53%);
+  animation:oss-float 7s ease-in-out infinite;
+}
+.library-hero { isolation:isolate; }
+.library-hero:before {
+  content:"✦";position:absolute;left:7%;bottom:16%;z-index:0;
+  color:#e9a15f;font-size:28px;opacity:.48;pointer-events:none;
+  animation:oss-twinkle 3.2s ease-in-out infinite;
+}
+.library-hero:after { animation:oss-float 5.5s ease-in-out infinite; transform-origin:center; }
+.topic-card { animation:oss-rise-in .45s ease both; }
+.topic-card:nth-child(2){animation-delay:.05s}
+.topic-card:nth-child(3){animation-delay:.1s}
+.topic-card:nth-child(4){animation-delay:.15s}
+.topic-card:nth-child(5){animation-delay:.2s}
+.topic-card:nth-child(6){animation-delay:.25s}
+.topic-card:nth-child(7){animation-delay:.3s}
+.topic-card:nth-child(8){animation-delay:.35s}
+.activity-card { isolation:isolate; }
+.activity-sparkle { display:inline-block; transform-origin:center; animation:oss-float 3.8s ease-in-out infinite; }
+.activity-options button,.activity-options .option-button {
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+.activity-options button:hover,.activity-options .option-button:hover {
+  transform:translateY(-3px) scale(1.015);
+  box-shadow:0 8px 18px #173b5b16;
+}
+.practice-area { animation:oss-rise-in .35s ease both; }
+#practiceFeedback:not(:empty),#activityFeedback:not(:empty) { animation:oss-gentle-pop .35s ease; }
+#practiceScore,#activityStars { display:inline-flex;align-items:center;gap:5px; }
+#practiceScore:has(+button:not([hidden])),#activityStars:has(+a:not([hidden])) { color:#b56b20;font-weight:900; }
+.account-page #learningPanel .children-list a { transition:transform .18s ease,box-shadow .18s ease; }
+.account-page #learningPanel .children-list a:hover { transform:translateY(-3px);box-shadow:0 9px 20px #173b5b14; }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
+}
+@media(max-width:650px) {
+ .library-page:before { width:115px;height:115px;top:300px;left:-70px; }
+ .library-page:after { width:85px;height:85px;top:720px;right:-45px; }
+ .library-hero:before { font-size:20px;left:5%; }
+}
