@@ -1,11 +1,11 @@
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const status=document.getElementById("bookingStatus"),form=document.getElementById("bookingForm");
-const slotSelect=document.getElementById("bookingSlot"),modeSelect=document.getElementById("bookingMode");
+const slotSelect=document.getElementById("bookingSlot"),modeSelect=document.getElementById("bookingMode"),durationSelect=document.getElementById("bookingDuration");
 const supabase=createClient(URL,KEY);let allSlots=[];
 function showStatus(message){status.hidden=false;status.textContent=message;}
 function renderSlots(){
- const mode=modeSelect.value,matches=allSlots.filter(s=>s.lesson_mode==="Both"||s.lesson_mode===mode);
+ const mode=modeSelect.value,duration=Number(durationSelect.value),matches=allSlots.filter(s=>(s.lesson_mode==="Both"||s.lesson_mode===mode)&&((new Date(s.ends_at)-new Date(s.starts_at))/60000)>=duration);
  slotSelect.replaceChildren();const first=document.createElement("option");first.value="";first.textContent=matches.length?"Choose an available date and time":"No available slots for this lesson type";slotSelect.append(first);
  matches.forEach(s=>{const a=new Date(s.starts_at),b=new Date(s.ends_at),o=document.createElement("option");o.value=s.id;o.textContent=a.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"Africa/Lagos"})+" · "+a.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"})+"–"+b.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"});slotSelect.append(o);});
  slotSelect.disabled=!matches.length;
@@ -19,14 +19,14 @@ async function init(){
  const child=document.getElementById("bookingChild");children.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.nickname+" ("+c.age_band+" years)";child.append(o);});
  const {data:slots,error:slotError}=await supabase.from("tutor_availability").select("id,starts_at,ends_at,lesson_mode").eq("status","available").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true});
  if(slotError){showStatus("We couldn't load available lesson times. Please try again later.");return;}
- allSlots=slots||[];renderSlots();modeSelect.addEventListener("change",renderSlots);status.hidden=true;form.hidden=false;
+ allSlots=slots||[];renderSlots();modeSelect.addEventListener("change",renderSlots);durationSelect.addEventListener("change",renderSlots);status.hidden=true;form.hidden=false;
  if(!allSlots.length){const note=document.getElementById("noSlotsMessage");note.hidden=false;note.textContent="There are no published lesson times at the moment. Please check again soon or contact Ms. Oni at onissmartstart@gmail.com.";}
 }
 form.addEventListener("submit",async e=>{
  e.preventDefault();const button=form.querySelector('button[type="submit"]');
  if(!slotSelect.value){showStatus("Please choose one of the available lesson times.");return;}
  button.disabled=true;button.textContent="Sending request…";
- const {data:bookingId,error}=await supabase.rpc("request_tutoring_slot",{p_child_id:document.getElementById("bookingChild").value,p_slot_id:slotSelect.value,p_subject:document.getElementById("bookingSubject").value,p_lesson_mode:modeSelect.value,p_frequency:document.getElementById("bookingFrequency").value,p_notes:document.getElementById("bookingNotes").value.trim()});
+ const {data:bookingId,error}=await supabase.rpc("request_tutoring_slot",{p_child_id:document.getElementById("bookingChild").value,p_slot_id:slotSelect.value,p_subject:document.getElementById("bookingSubject").value,p_lesson_mode:modeSelect.value,p_frequency:document.getElementById("bookingFrequency").value,p_notes:document.getElementById("bookingNotes").value.trim(),p_lesson_duration_minutes:Number(durationSelect.value)});
  button.disabled=false;button.textContent="Send lesson request";
  if(error){showStatus(error.message.includes("slot")?"Sorry, that time has just been taken or is not available for this lesson type. Please choose another.":"We could not send the request: "+error.message);const {data:slots}=await supabase.from("tutor_availability").select("id,starts_at,ends_at,lesson_mode").eq("status","available").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true});allSlots=slots||[];renderSlots();return;}
  form.hidden=true;
