@@ -43,8 +43,15 @@ Deno.serve(async(req)=>{
   const {data:booking,error:readError}=await admin.from("tutoring_bookings").select("*,child_profiles(nickname),parent_profiles(parent_name)").eq("id",body.booking_id).maybeSingle();
   if(readError||!booking)return reply({error:"Could not find this booking."},404);
   if(booking.status!=="pending")return reply({error:"This request has already been processed. Refresh the dashboard."},409);
-  const fee=Number(body.tutoring_fee_kobo);
-  if(body.status==="awaiting_payment"&&(!Number.isSafeInteger(fee)||fee<=0||fee>100000000))return reply({error:"Enter a valid approved tutoring fee in naira."},400);
+  let fee=0;
+  if(body.status==="awaiting_payment"){
+   if(!booking.slot_id)return reply({error:"This booking has no linked lesson time, so its fee cannot be calculated."},400);
+   const {data:slot,error:slotReadError}=await admin.from("tutor_availability").select("starts_at,ends_at").eq("id",booking.slot_id).maybeSingle();
+   if(slotReadError||!slot)return reply({error:"The selected lesson time could not be found. Please check the availability slot."},400);
+   const minutes=(new Date(slot.ends_at).getTime()-new Date(slot.starts_at).getTime())/60000;
+   if(!Number.isFinite(minutes)||minutes<=0)return reply({error:"The selected lesson duration is invalid."},400);
+   fee=Math.max(1000000,Math.round(minutes/60*1000000));
+  }
   const tutorResponse=String(body.tutor_response||"").slice(0,500);
   const update:any={status:body.status,tutor_response:tutorResponse};
   if(body.status==="awaiting_payment"){update.tutoring_fee_kobo=fee;update.payment_status="unpaid";}
