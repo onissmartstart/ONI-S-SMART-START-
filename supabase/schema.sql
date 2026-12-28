@@ -226,3 +226,10 @@ with check (
   or exists (select 1 from public.memberships m where m.parent_id=(select auth.uid()) and m.status='active' and m.ends_at>now())
  )
 );
+
+revoke all on table public.child_learning_profiles from anon;
+revoke all on table public.child_learning_records from anon;
+revoke all on table public.early_access_entitlements from anon;
+grant select, insert, update, delete on table public.child_learning_profiles to authenticated;
+grant select, insert, update, delete on table public.child_learning_records to authenticated;
+grant select on table public.early_access_entitlements to authenticated;
