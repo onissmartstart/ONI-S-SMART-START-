@@ -85,4 +85,60 @@ add("reading","7-8",[
 ["Fact and opinion","Which statement is an opinion?",["Lagos is in Nigeria.","A year has twelve months.","Reading is the best hobby."],2],
 ["Cause and effect","The plants wilted because nobody watered them. What happened because they lacked water?",["They wilted","They grew taller","They changed colour to blue"],0]
 ]);
+
+/* Higher-challenge practice for ages 4–8. These extend the existing age bands. */
+add("maths","4-5",[
+["Counting in twos","Complete the pattern: 2, 4, 6, __, 10.",["7","8","9"],1],
+["Missing addend","There are 3 red counters. How many blue counters are needed to make 8 altogether?",["4","5","6"],1],
+["Compare quantities","Which number sentence is correct?",["7 is less than 5","9 is greater than 6","4 is greater than 8"],1],
+["Shape reasoning","A shape has 4 sides. Two sides are long and two are short. Which shape could it be?",["Rectangle","Circle","Triangle"],0]
+]);
+add("maths","5-6",[
+["Skip counting","Count backwards in twos: 18, 16, 14, __.",["13","12","10"],1],
+["Two-step problem","Tolu has 7 stickers. She gets 5 more, then gives away 3. How many does she have?",["8","9","10"],1],
+["Place value","Which number has 4 tens and 7 ones?",["74","47","407"],1],
+["Fractions","A pizza is cut into 4 equal parts. If 1 part is eaten, what fraction is left?",["1/4","2/4","3/4"],2]
+]);
+add("maths","7-8",[
+["Two-step multiplication","There are 6 bags with 8 oranges in each. If 9 oranges are eaten, how many remain?",["39","42","48"],0],
+["Equivalent fractions","Which fraction is equivalent to 3/4?",["6/8","3/8","4/6"],0],
+["Number reasoning","I am a two-digit number. My tens digit is 3 and my ones digit is double 4. What number am I?",["34","38","37"],1],
+["Elapsed time","A lesson starts at 9:35 and lasts 40 minutes. When does it finish?",["10:05","10:15","10:25"],1]
+]);
+add("english","4-5",[
+["Phoneme segmentation","Which set of sounds makes the word 'shop'?",["/sh/ /o/ /p/","/s/ /h/ /o/ /p/","/sh/ /a/ /p/"],0],
+["Digraph recognition","Which word contains the /th/ sound?",["thin","chin","ship"],0],
+["Sentence punctuation","Which sentence is written correctly?",["where is my bag?","Where is my bag?","Where is my bag."],1],
+["Word classes","Which word is the action word in this sentence: 'The rabbit hops over the log.'?",["rabbit","hops","log"],1]
+]);
+add("english","5-6",[
+["Vowel teams","Which word contains the /ee/ sound spelled 'ea'?",["bread","beach","head"],1],
+["Grammar","Choose the correct word: 'The children ___ playing outside.'",["is","are","am"],1],
+["Past tense","What is the past tense of 'carry'?",["carryed","carried","carrys"],1],
+["Sentence editing","Which sentence has the correct capital letters and punctuation?",["on monday, we visited aunt ada.","On Monday, we visited Aunt Ada.","On monday we visited aunt ada"],1]
+]);
+add("english","7-8",[
+["Subject and predicate","In 'The little birds built a nest', which words are the predicate?",["The little birds","built a nest","a nest"],1],
+["Contractions","Which contraction means 'they are'?",["their","they're","there"],1],
+["Verb tense","Choose the correct verb: 'Yesterday, we ___ to the library.'",["go","goed","went"],2],
+["Punctuation and meaning","Which sentence uses the comma correctly?",["After lunch, we played outside.","After, lunch we played outside.","After lunch we, played outside."],0]
+]);
+add("reading","4-5",[
+["Inference","Mira put on her boots and picked up a small bucket before going outside. What might she be planning to do?",["Play in puddles","Go to sleep","Bake a cake"],0,"Mira put on her boots and picked up a small bucket before going outside."],
+["Cause and effect","The puppy barked when the doorbell rang. What made the puppy bark?",["The doorbell rang","It saw its food","It was asleep"],0,"The puppy was asleep on the mat. The doorbell rang, and it jumped up and barked."],
+["Find a clue","Which word tells you that the tortoise did not move quickly?",["slowly","brightly","loudly"],0,"The tortoise moved slowly along the garden path."],
+["Predict and explain","Dark clouds gathered and the wind began to blow. What is most likely to happen next?",["It may rain","The ground will turn to ice","The sun will become a star"],0,"Dark clouds gathered and the wind began to blow."]
+]);
+add("reading","5-6",[
+["Inference from clues","Kola searched every pocket of his school bag and looked under his desk. What was he probably trying to find?",["A missing item","A new classroom","His lunch from yesterday"],0,"Kola searched every pocket of his school bag and looked under his desk."],
+["Cause and effect","Why did the class move their seedlings closer to the window?",["The plants needed more light","The plants wanted to read","The soil was too noisy"],0,"The seedlings looked pale in the dark corner, so the class moved them closer to the sunny window."],
+["Vocabulary in context","The path was narrow, so the children walked in single file. What does 'narrow' mean?",["Not wide","Very noisy","Extremely long"],0,"The path was narrow, so the children walked in single file."],
+["Main idea","Which is the best title for this passage?",["A Helpful Neighbour","The Lost Football","A Day at the Beach"],0,"When Mr Bello saw that his neighbour was ill, he offered to buy groceries and water the garden. His neighbour thanked him for being kind."]
+]);
+add("reading","7-8",[
+["Inference and evidence","Why did Sade take a torch before entering the storeroom?",["It was dark inside","She wanted to play football","She needed to water the plants"],0,"The power had gone out, and Sade could not see inside the storeroom. She picked up a torch before opening the door."],
+["Author's purpose","Why did the writer most likely include a list of steps for washing hands?",["To explain how to do something","To describe a character","To persuade readers to buy soap"],0,"First wet your hands. Next use soap and scrub carefully. Rinse well, then dry with a clean towel."],
+["Inference","What can you infer about the farmer when he covered the young plants before the cold night?",["He wanted to protect them","He wanted to hide them forever","He had finished harvesting"],0,"The weather report warned of a very cold night. The farmer covered the young plants before sunset."],
+["Summarising","Which sentence best summarises the passage?",["Teamwork helped the pupils finish their garden","The pupils disliked being outdoors","The garden grew without anyone's help"],0,"The pupils planned a school garden together. Some dug the soil, others planted seeds, and the rest watered the beds. By working as a team, they finished before the bell."]
+]);
 })();
