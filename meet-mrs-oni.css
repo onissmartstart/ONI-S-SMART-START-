@@ -17,3 +17,7 @@
 .meet-cta{padding:48px 10%;display:flex;justify-content:space-between;align-items:center;gap:25px;background:linear-gradient(110deg,#4ac0d4,#1767b9 65%,#0b4199);color:#fff}.meet-cta .meet-kicker{color:#d5f8ff}.meet-cta h2{color:#fff;margin:8px 0}.meet-cta p{margin:0;color:#e7f3ff}.meet-button-light{background:#fff;color:#0b438f;white-space:nowrap;box-shadow:none}
 @media(max-width:760px){.meet-hero{grid-template-columns:1fr;padding:52px 7% 45px;gap:30px}.meet-art{height:260px;max-width:360px}.meet-copy h1{font-size:52px}.meet-belief{padding:35px 8%;gap:15px}.belief-mark{font-size:72px}.meet-belief h2{font-size:29px}.meet-details{padding:55px 6%}.meet-columns,.meet-approach{grid-template-columns:1fr}.meet-card{padding:24px}.meet-approach{padding:55px 8%;gap:22px}.meet-cta{padding:42px 8%;display:block}.meet-button-light{margin-top:20px}}
 @media(max-width:400px){.meet-copy h1{font-size:45px}.art-book{padding:31px 24px;font-size:18px}.meet-art{height:235px}}
+
+.meet-photo{position:relative;width:100%;max-width:440px;margin:auto;overflow:hidden;border:8px solid #fff;border-radius:30px;background:#fff;box-shadow:0 22px 55px #0b438f24;}
+.meet-photo img{display:block;width:100%;height:auto;max-height:570px;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;}
+@media(max-width:760px){.meet-photo{max-width:350px;border-width:6px;border-radius:24px}.meet-photo img{max-height:460px}}
