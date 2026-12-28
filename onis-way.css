@@ -64,3 +64,41 @@
 .way-home-offer-heading p{margin:0;color:#667b8b}
 .way-home-offer .way-tools-showcase{padding:20px 0 8px;text-align:left}
 @media(max-width:760px){.way-home-offer{margin:25px 6% 45px;padding:27px 6%}.way-home-offer .way-tools-showcase{padding:18px 0 8px}}
+
+/* Premium, bubbly ONI'S Way refresh */
+.oni-way-page{overflow:hidden;background:#fff}
+.way-hero{position:relative;isolation:isolate;overflow:hidden;padding-top:88px;padding-bottom:88px;background:radial-gradient(circle at 88% 15%,#ffe9c9 0 8%,transparent 8.3%),radial-gradient(circle at 7% 88%,#dff3ff 0 11%,transparent 11.3%),linear-gradient(135deg,#e8f6ff,#f7f1ff 48%,#fff4e7)}
+.way-hero:before,.way-hero:after{content:"✦";position:absolute;z-index:-1;color:#f0ae62;pointer-events:none}
+.way-hero:before{right:8%;top:8%;font-size:62px;opacity:.65}.way-hero:after{left:4%;bottom:8%;font-size:38px;color:#79bce8;opacity:.7}
+.way-kicker{padding:8px 14px;border-radius:30px;background:#fff;box-shadow:0 5px 18px #244c6810;letter-spacing:1.3px}
+.way-hero h1{font-size:clamp(40px,5.3vw,66px);line-height:1.04}
+.way-note{border:2px solid #fff;border-radius:30px;background:linear-gradient(155deg,#fff 10%,#fff8ef);box-shadow:0 22px 55px #4b6d8a20;transform:rotate(1.2deg)}
+.way-note:after{content:"✧  ✦  ✧";display:block;margin-top:18px;color:#e9a15f;letter-spacing:9px;font-size:18px}
+.way-button{border-radius:30px;padding:15px 24px;background:linear-gradient(110deg,#2878b9,#5b9fd1);box-shadow:0 9px 20px #2878b933}
+.way-button:hover{transform:translateY(-3px);box-shadow:0 13px 24px #2878b944}
+.way-intro{padding-top:82px;padding-bottom:40px}.way-intro h2 span{display:inline-block;padding:4px 13px;border-radius:18px;background:#fff0dc;color:#c77834}
+.way-steps{gap:18px;padding-bottom:82px}
+.way-step{position:relative;overflow:hidden;border:2px solid #e8f1f8;border-radius:26px;background:linear-gradient(110deg,#fff,#fbfdff 75%,#fff8ef);box-shadow:0 9px 25px #244c680b;transition:transform .2s ease,box-shadow .2s ease}
+.way-step:hover{transform:translateY(-4px);box-shadow:0 16px 30px #244c6815}
+.way-step:nth-child(2){background:linear-gradient(110deg,#fff,#f7fbff 75%,#f3f0ff)}.way-step:nth-child(3){background:linear-gradient(110deg,#fff,#f8fffb 75%,#e9f8f0)}.way-step:nth-child(4){background:linear-gradient(110deg,#fff,#fff 75%,#fff1df)}
+.step-number{display:grid;place-items:center;width:64px;height:64px;border-radius:22px;background:#e8f5ff;color:#2878b9}
+.way-step:nth-child(2) .step-number{background:#f0eaff;color:#8662bd}.way-step:nth-child(3) .step-number{background:#e5f7ed;color:#368765}.way-step:nth-child(4) .step-number{background:#fff0dc;color:#c77834}
+.step-proof{padding:7px 12px;border-radius:20px;background:#eaf7ef;color:#347b5c}
+.way-example{background:linear-gradient(120deg,#f1f9ff,#fbf5ff 55%,#fff7eb)}
+.example-card{border:2px solid #fff;border-radius:28px;box-shadow:0 18px 42px #294e6d13}.example-mark{width:32px;height:32px;background:#e7f5ff}
+.way-tools-showcase{padding-top:10px;padding-bottom:78px;gap:18px}
+.way-tools-showcase article{position:relative;overflow:hidden;min-height:220px;padding:28px;border:2px solid #fff;border-radius:27px;box-shadow:0 12px 28px #244c6810}
+.way-tools-showcase article:nth-child(1){background:linear-gradient(145deg,#edf8ff,#fff)}.way-tools-showcase article:nth-child(2){background:linear-gradient(145deg,#f4efff,#fff)}.way-tools-showcase article:nth-child(3){background:linear-gradient(145deg,#fff2e2,#fff)}
+.way-tools-showcase article:after{content:"✦";position:absolute;right:18px;top:12px;color:#e6a35d;font-size:30px;opacity:.65}
+.way-tools-showcase article>span{width:42px;height:42px;background:#fff;box-shadow:0 5px 14px #244c6810}.way-tools-showcase h3{font-size:21px}
+.way-promise{position:relative;isolation:isolate;overflow:hidden;padding:82px 24px;background:radial-gradient(circle at 10% 10%,#5a91c4 0 5%,transparent 5.3%),radial-gradient(circle at 90% 85%,#d38d54 0 7%,transparent 7.3%),linear-gradient(130deg,#173b5b,#24577b 58%,#493d75);color:#fff}
+.way-promise:before{content:"✦  ✧  ✦  ✧  ✦";display:block;margin-bottom:20px;color:#ffd59d;font-size:23px;letter-spacing:15px}
+.way-promise .way-kicker{background:#ffffff1a;color:#ffdda9}.way-promise h2{font-size:clamp(34px,4.4vw,50px)}
+.way-button-light{background:linear-gradient(110deg,#ffe0ad,#fff2d9);color:#173b5b;box-shadow:0 10px 22px #081e321c}
+.way-close{padding-top:76px;padding-bottom:82px;background:radial-gradient(circle at 15% 20%,#eaf6ff 0 7%,transparent 7.3%),radial-gradient(circle at 88% 78%,#fff0dc 0 8%,transparent 8.3%)}
+.way-close .way-overline{color:#d98a43}.way-close h2{font-size:clamp(32px,4.2vw,47px)}
+/* Keep the footer logo small and contained. */
+footer .footer-brand{display:inline-flex!important;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto 10px;overflow:hidden}
+footer .footer-brand .brand-logo{display:block!important;width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;min-width:0!important;object-fit:contain!important;flex:0 0 54px!important}
+@media(max-width:760px){.way-hero{padding-top:62px;padding-bottom:62px}.way-note{transform:none}.way-step{border-radius:22px}.step-number{width:48px;height:48px;border-radius:16px;font-size:21px}.way-tools-showcase article{min-height:0;border-radius:23px}.way-promise{padding:65px 7%}footer .footer-brand{width:58px;height:58px}footer .footer-brand .brand-logo{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;flex-basis:48px!important}}
+@media(prefers-reduced-motion:reduce){.way-step,.way-button{transition:none}}
