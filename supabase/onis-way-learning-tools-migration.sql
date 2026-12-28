@@ -50,3 +50,11 @@ with check (
   record_type = 'understanding_check'
   and exists (select 1 from public.child_profiles c where c.id = child_id and c.parent_id = (select auth.uid()))
 );
+
+drop policy if exists "Parents record completed activities for own children" on public.child_learning_records;
+create policy "Parents record completed activities for own children" on public.child_learning_records
+for insert to authenticated
+with check (
+  record_type = 'activity'
+  and exists (select 1 from public.child_profiles c where c.id = child_id and c.parent_id = (select auth.uid()))
+);
