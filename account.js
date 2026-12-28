@@ -73,4 +73,4 @@ form.addEventListener("submit",async event=>{
  }catch(e){message.textContent="We couldn't reach the account service just now. Please try again in a moment.";}
  finally{busy=false;submit.disabled=false;submit.textContent=mode==="login"?"Log in":mode==="reset"?"Save new password":"Create parent account";}
 });
-if(new URLSearchParams(location.search).get("reset")==="1")message.textContent="If you opened a password reset link, enter your new password here once the recovery session loads.";
+if(new URLSearchParams(location.search).get("reset")==="1"){setMode("reset");document.querySelectorAll("[data-mode]").forEach(b=>b.classList.remove("active"));document.getElementById("nameLabel").hidden=true;emailField.required=false;passwordField.placeholder="Enter your new password";message.textContent="Enter your new password below. If the link has expired, request a fresh password reset."; }
