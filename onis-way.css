@@ -58,3 +58,9 @@
 .way-tools-showcase h3{margin:15px 0 8px;color:#173b5b;font-size:19px;line-height:1.25}
 .way-tools-showcase p{margin:0;color:#667b8b;font-size:14px;line-height:1.7}
 @media(max-width:760px){.way-tools-showcase{grid-template-columns:1fr;padding:0 7% 50px}}
+
+.way-home-offer{max-width:1160px;margin:30px auto 65px;padding:30px 6%;border-radius:24px;background:#f4f9fd;text-align:center}
+.way-home-offer-heading h2{margin:9px 0;color:#173b5b;font-size:clamp(26px,3.5vw,36px)}
+.way-home-offer-heading p{margin:0;color:#667b8b}
+.way-home-offer .way-tools-showcase{padding:20px 0 8px;text-align:left}
+@media(max-width:760px){.way-home-offer{margin:25px 6% 45px;padding:27px 6%}.way-home-offer .way-tools-showcase{padding:18px 0 8px}}
