@@ -74,7 +74,7 @@ maths: {
 ["Patterns","Complete: red, blue, red, blue, __.",["Red","Green","Yellow"],0]],
 "4-5":[
 ["Number sequence","What comes after 9?",["8","10","11"],1],
-["Counting on","Count on: 5, 6, 7, __.",["8","9","10"],0],
+["Counting in twos","Count in twos: 2, 4, 6, __.",["7","8","10"],1],
 ["Addition","2 oranges and 3 more make…",["4","5","6"],1],
 ["Subtraction","You have 5 blocks. Give away 2. How many remain?",["2","3","4"],1],
 ["Shapes","How many sides has a triangle?",["3","4","5"],0],
