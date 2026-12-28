@@ -16,7 +16,7 @@ jobs:
       - name: Set up Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.34.3
 
       - name: Deploy Zoom booking and email function only
         env:
