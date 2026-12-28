@@ -17,7 +17,7 @@ export async function createZoomMeeting(booking: any, admin: any) {
   const tokenData=await tokenResponse.json().catch(()=>null);
   if(!tokenResponse.ok||!tokenData?.access_token) throw new Error("Zoom could not authenticate the meeting request.");
   const start=new Date(slot.starts_at),end=new Date(slot.ends_at);
-  const duration=Math.max(15,Math.round((end.getTime()-start.getTime())/60000));
+  const duration=Math.max(15,Math.round(Number(booking.lesson_duration_minutes||((end.getTime()-start.getTime())/60000))));
   const topic="ONI'S Smart Start tutoring: "+(booking.child_profiles?.nickname||"Learner");
   // Reconcile before creating: Zoom may have created a meeting before a previous function crashed.
   let nextPageToken="";
@@ -72,7 +72,7 @@ export async function sendPaidEmail(admin:any, booking:any, email:string, zoomUr
   const child=booking.child_profiles?.nickname||"your child";
   const date=booking.preferred_date;
   const zoom=zoomUrl?'<p><a href="'+esc(zoomUrl)+'">Join your Zoom lesson</a></p>':'';
-  const html='<div style="font-family:Arial,sans-serif;line-height:1.6;color:#243746"><h2>ONI\'S Smart Start</h2><p>Hello '+esc(profile?.parent_name||"there")+',</p><p>Your tutoring payment has been verified and the lesson for <strong>'+esc(child)+'</strong> is confirmed.</p><p><strong>Subject:</strong> '+esc(booking.subject)+'<br><strong>Date:</strong> '+esc(date)+'<br><strong>Time:</strong> '+esc(booking.preferred_time)+' (Lagos time)<br><strong>Lesson type:</strong> '+esc(booking.lesson_mode)+'</p>'+zoom+'<p>Warm regards,<br>Ms. Oni</p></div>';
+  const html='<div style="font-family:Arial,sans-serif;line-height:1.6;color:#243746"><h2>ONI\'S Smart Start</h2><p>Hello '+esc(profile?.parent_name||"there")+',</p><p>Your tutoring payment has been verified and the lesson for <strong>'+esc(child)+'</strong> is confirmed.</p><p><strong>Subject:</strong> '+esc(booking.subject)+'<br><strong>Date:</strong> '+esc(date)+'<br><strong>Time:</strong> '+esc(booking.preferred_time)+' (Lagos time)<br><strong>Duration:</strong> '+esc(String(booking.lesson_duration_minutes||60))+' minutes<br><strong>Lesson type:</strong> '+esc(booking.lesson_mode)+'</p>'+zoom+'<p>Warm regards,<br>Ms. Oni</p></div>';
   try {
     const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","Idempotency-Key":"onis-tutoring-confirmation-"+booking.id+(zoomUrl?"-with-zoom":"-without-zoom")},body:JSON.stringify({from,to:[email],subject:"Tutoring payment confirmed | ONI'S Smart Start",html})});
     return response.ok?{sent:true}:{sent:false,reason:"Payment is confirmed, but the notification email could not be sent."};
