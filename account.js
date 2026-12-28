@@ -46,8 +46,14 @@ form.addEventListener("submit",async event=>{
    return;
   }
   if(mode==="signup"){
+   // Supabase may return a successful-looking response with no identities when
+   // the email already belongs to an account and email confirmation is enabled.
+   if(result.data?.user && Array.isArray(result.data.user.identities) && result.data.user.identities.length===0){
+    message.textContent="An account already exists with this email address. Please choose Log in. If you cannot remember the password, use the password reset option.";
+    return;
+   }
    if(result.data?.session){message.textContent="Your account is ready. Opening your parent dashboard…";setTimeout(()=>location.assign("dashboard.html"),500);}
-   else message.textContent="Your account has been created. Check your email for a confirmation link, then return here and log in.";
+   else message.textContent="Your sign-up request was accepted. Check your inbox and spam folder for a confirmation email. If no email arrives, choose Log in or contact Ms. Oni before trying to register again.";
   }else{
    if(!result.data?.session){message.textContent="Your login details were accepted, but we couldn't start a session. Please try again.";return;}
    message.textContent="Login successful. Opening your parent dashboard…";
