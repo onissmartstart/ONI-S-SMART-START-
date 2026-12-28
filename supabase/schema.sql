@@ -172,3 +172,44 @@ with check (
   record_type = 'understanding_check'
   and exists (select 1 from public.child_profiles c where c.id = child_id and c.parent_id = (select auth.uid()))
 );
+
+-- Grandfather early-access families and permit future premium access.
+create table if not exists public.early_access_entitlements (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ granted_at timestamptz not null default now(),
+ grant_reason text not null default 'ONI''S WAY early-access launch'
+);
+alter table public.early_access_entitlements enable row level security;
+grant select on public.early_access_entitlements to authenticated;
+drop policy if exists "Parents can view their own early access" on public.early_access_entitlements;
+create policy "Parents can view their own early access" on public.early_access_entitlements
+for select to authenticated using (user_id = (select auth.uid()));
+insert into public.early_access_entitlements(user_id)
+select id from public.parent_profiles on conflict (user_id) do nothing;
+create or replace function public.handle_new_parent()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+ insert into public.parent_profiles (id, parent_name)
+ values (new.id, coalesce(new.raw_user_meta_data->>'parent_name',''));
+ insert into public.early_access_entitlements(user_id)
+ values (new.id) on conflict (user_id) do nothing;
+ return new;
+end;
+$$;
+
+-- Learning tools remain available to launch-cohort families or active premium members.
+drop policy if exists "Parents manage learning profiles for own children" on public.child_learning_profiles;
+create policy "Parents manage learning profiles for own children" on public.child_learning_profiles
+for all to authenticated
+using (exists (select 1 from public.child_profiles c where c.id=child_id and c.parent_id=(select auth.uid())) and (exists (select 1 from public.early_access_entitlements e where e.user_id=(select auth.uid())) or exists (select 1 from public.memberships m where m.parent_id=(select auth.uid()) and m.status='active' and m.ends_at>now())))
+with check (exists (select 1 from public.child_profiles c where c.id=child_id and c.parent_id=(select auth.uid())) and (exists (select 1 from public.early_access_entitlements e where e.user_id=(select auth.uid())) or exists (select 1 from public.memberships m where m.parent_id=(select auth.uid()) and m.status='active' and m.ends_at>now())));
+drop policy if exists "Parents read learning records for own children" on public.child_learning_records;
+create policy "Parents read learning records for own children" on public.child_learning_records for select to authenticated
+using (exists (select 1 from public.child_profiles c where c.id=child_id and c.parent_id=(select auth.uid())) and (exists (select 1 from public.early_access_entitlements e where e.user_id=(select auth.uid())) or exists (select 1 from public.memberships m where m.parent_id=(select auth.uid()) and m.status='active' and m.ends_at>now())));
+drop policy if exists "Parents add understanding checks for own children" on public.child_learning_records;
+create policy "Parents add understanding checks for own children" on public.child_learning_records for insert to authenticated
+with check (record_type='understanding_check' and exists (select 1 from public.child_profiles c where c.id=child_id and c.parent_id=(select auth.uid())) and (exists (select 1 from public.early_access_entitlements e where e.user_id=(select auth.uid())) or exists (select 1 from public.memberships m where m.parent_id=(select auth.uid()) and m.status='active' and m.ends_at>now())));
+drop policy if exists "Parents record completed activities for own children" on public.child_learning_records;
+create policy "Parents record completed activities for own children" on public.child_learning_records for insert to authenticated
+with check (record_type='activity' and exists (select 1 from public.child_profiles c where c.id=child_id and c.parent_id=(select auth.uid())) and (exists (select 1 from public.early_access_entitlements e where e.user_id=(select auth.uid())) or exists (select 1 from public.memberships m where m.parent_id=(select auth.uid()) and m.status='active' and m.ends_at>now())));
