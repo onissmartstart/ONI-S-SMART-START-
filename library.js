@@ -8,7 +8,7 @@ const SUPABASE_URL="https://osowkxxfntwpauajaarc.supabase.co",SUPABASE_ANON_KEY=
 const supabaseReady=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 let supabase=null;
 if(supabaseReady){try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}catch(error){console.warn("Optional progress sync is unavailable; activities will still work.",error);}}
-let age = ["2-3","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "2-3", selectedQuestions = [], position = 0, stars = 0, answered = new Set(), activityMode="quiz";
+let age = ["2-3","3-4","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "3-4", selectedQuestions = [], position = 0, stars = 0, answered = new Set(), activityMode="quiz";
 const $ = id => document.getElementById(id);
 const topicGrid = $("topicGrid"), panel = $("practiceArea");
 function topicsForAge(){return window.LIBRARY_DATA[department][age];}
