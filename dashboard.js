@@ -28,6 +28,11 @@ async function loadDashboard(){
 }
 async function loadChildren(parentId){
  const list=document.getElementById("childrenList");list.replaceChildren();
+ const [{data:wayEntitlement},{data:wayMembership}]=await Promise.all([
+  supabase.from("early_access_entitlements").select("user_id").eq("user_id",parentId).maybeSingle(),
+  supabase.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).limit(1).maybeSingle()
+ ]);
+ const hasWayAccess=!!wayEntitlement||!!wayMembership;
  const {data,error}=await supabase.from("child_profiles").select("id,nickname,age_band,focus_department,weekly_target").eq("parent_id",parentId).order("created_at");
  if(error){list.textContent="Could not load child profiles. "+error.message;return;}
  if(!data.length){list.textContent="No child profiles yet. Add your first learner above.";return;}
@@ -106,7 +111,9 @@ async function loadChildren(parentId){
    if(!checks.length)checkRecords.textContent="No fresh-example checks recorded yet.";
    checks.slice(0,10).forEach(r=>{const row=document.createElement("p");row.className="way-record-row";row.textContent=r.skill+" — "+({independent:"Independent",with_support:"With support",not_yet:"Not yet"}[r.outcome]||r.outcome)+" · "+r.evidence+" · "+new Date(r.created_at).toLocaleDateString();checkRecords.append(row);});
   }
-  wayPanel.append(profileDetails,recordsDetails);loadWayTools();
+  wayPanel.append(profileDetails,recordsDetails);
+  if(hasWayAccess){loadWayTools();}
+  else{wayPanel.hidden=true;const accessNote=document.createElement("small");accessNote.className="child-progress";accessNote.textContent="THE ONI'S WAY learning tools are available to early-access families and premium members.";const accessLink=document.createElement("a");accessLink.href="pricing.html";accessLink.className="dashboard-action-link";accessLink.textContent="Explore premium access";card.append(accessNote,accessLink);}
   card.append(heading,focusLabel,goalLabel,save,note,links,connect,connectNote,revoke,progress,wayPanel);list.append(card);
  }
 }
