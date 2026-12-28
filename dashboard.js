@@ -6,8 +6,15 @@ if(!configured){status.textContent="The dashboard is ready, but parent accounts 
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const focusOptions=[["english","English & phonics"],["maths","Maths"],["reading","Reading"],["balanced","A little of everything"]];
 async function loadDashboard(){
+ status.textContent="Checking your parent account…";
  const {data:{user},error}=await supabase.auth.getUser();
- if(error||!user){status.textContent="Please log in to your parent account first.";const a=document.createElement("a");a.href="account.html";a.className="button primary";a.textContent="Go to parent login";status.append(" ",a);return;}
+ if(error){
+  status.replaceChildren();
+  status.textContent="We couldn't verify your login session just now. Your account has not been signed out. Please try again.";
+  const retry=document.createElement("button");retry.type="button";retry.className="topic-start";retry.textContent="Try again";retry.addEventListener("click",loadDashboard);
+  status.append(" ",retry);return;
+ }
+ if(!user){status.replaceChildren();status.textContent="You are not currently logged in. Please log in to view your family dashboard.";const a=document.createElement("a");a.href="account.html";a.className="topic-start";a.textContent="Go to parent login";status.append(" ",a);return;}
  status.hidden=true;content.hidden=false;
  const {data:profile}=await supabase.from("parent_profiles").select("parent_name").eq("id",user.id).maybeSingle();
  document.getElementById("parentGreeting").textContent="Welcome, "+(profile?.parent_name||user.email);
