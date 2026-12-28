@@ -51,3 +51,10 @@
 .way-home-steps{display:grid;gap:9px}
 .way-home-steps span{padding:12px 15px;border-radius:10px;background:#fff;border:1px solid #e2edf5;color:#173b5b;font-size:12px;font-weight:900;letter-spacing:1px}
 @media(max-width:760px){.way-home-section{margin:28px 6% 10px;padding:28px 22px;grid-template-columns:1fr;gap:22px}}
+
+.way-tools-showcase{max-width:1080px;margin:0 auto;padding:8px 24px 65px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.way-tools-showcase article{padding:24px;border:1px solid #dfebf4;border-radius:17px;background:#fff}
+.way-tools-showcase article>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eaf5ff;color:#2878b9;font-weight:900}
+.way-tools-showcase h3{margin:15px 0 8px;color:#173b5b;font-size:19px;line-height:1.25}
+.way-tools-showcase p{margin:0;color:#667b8b;font-size:14px;line-height:1.7}
+@media(max-width:760px){.way-tools-showcase{grid-template-columns:1fr;padding:0 7% 50px}}
