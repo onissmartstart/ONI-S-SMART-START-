@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { sendPaidEmail, createZoomMeeting } from "../_shared/tutoring-payment.ts";
+
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json"}});
 Deno.serve(async req=>{
  if(req.method!=="POST")return reply({error:"Method not allowed"},405);
@@ -11,6 +12,8 @@ Deno.serve(async req=>{
  const now=Date.now();
  const recentCutoff=new Date(now-20*60*1000).toISOString();
  const safeWindowCutoff=new Date(now-23*60*60*1000).toISOString();
+
+ // Recover interrupted email sends, but never send an online lesson email without its Zoom URL.
  const {data:staleEmails,error}=await admin.from("tutoring_bookings")
   .select("*,child_profiles(nickname)")
   .eq("status","confirmed").eq("payment_status","paid").eq("payment_email_status","sending")
@@ -19,9 +22,7 @@ Deno.serve(async req=>{
  if(error)return reply({error:"Could not inspect pending email tasks."},500);
  const results=[];
  for(const booking of staleEmails||[]){
-  // Never send an online lesson email without its Zoom URL while meeting creation is still running.
-  // Leave the email task pending so a later recovery pass can send the completed link.
-  if(booking.lesson_mode==="Online"&&!booking.zoom_url&&booking.zoom_creation_status==="creating")continue;
+  if(booking.lesson_mode==="Online"&&!booking.zoom_url)continue;
   const {data:claim}=await admin.from("tutoring_bookings").update({payment_email_recovery_claimed_at:new Date().toISOString()})
    .eq("id",booking.id).eq("payment_email_status","sending")
    .eq("payment_email_started_at",booking.payment_email_started_at)
@@ -33,15 +34,14 @@ Deno.serve(async req=>{
   await admin.from("tutoring_bookings").update({payment_email_status:result.sent?"sent":"failed"}).eq("id",booking.id).eq("payment_email_status","sending");
   results.push({booking_id:booking.id,email_sent:result.sent});
  }
- // Zoom recovery first lists scheduled meetings and reuses an exact match before creating anything new.
+
+ // Recover paid online lessons whose Zoom creation was interrupted.
  const {data:staleZoom,error:zoomError}=await admin.from("tutoring_bookings")
   .select("*,child_profiles(nickname)").eq("status","confirmed").eq("payment_status","paid").eq("lesson_mode","Online")
   .eq("zoom_creation_status","creating").lt("zoom_creation_started_at",recentCutoff).limit(50);
  if(zoomError)return reply({error:"Could not inspect pending Zoom tasks."},500);
- let zoomRecovered=0,zoomFailed=0;
+ let zoomRecovered=0,zoomFailed=0,zoomEmailsSent=0,zoomEmailsFailed=0;
  for(const booking of staleZoom||[]){
-  // Claim this stale task by moving its timestamp forward. A concurrent worker
-  // can no longer claim the same booking using the old timestamp.
   const claimedAt=new Date().toISOString();
   const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_started_at:claimedAt})
    .eq("id",booking.id).eq("zoom_creation_status","creating")
@@ -50,11 +50,25 @@ Deno.serve(async req=>{
   try{
    await createZoomMeeting({...booking,zoom_creation_started_at:claimedAt},admin);
    zoomRecovered++;
+   const {data:latest}=await admin.from("tutoring_bookings")
+    .select("*,child_profiles(nickname)").eq("id",booking.id).eq("status","confirmed").eq("payment_status","paid").maybeSingle();
+   if(latest?.zoom_url&&["not_sent","failed"].includes(latest.payment_email_status||"not_sent")){
+    const {data:emailClaim}=await admin.from("tutoring_bookings").update({
+      payment_email_status:"sending",payment_email_started_at:new Date().toISOString(),payment_email_recovery_claimed_at:null
+    }).eq("id",booking.id).in("payment_email_status",["not_sent","failed"]).select("id").maybeSingle();
+    if(emailClaim){
+     const {data:user}=await admin.auth.admin.getUserById(booking.parent_id);
+     const email=user?.user?.email||"";
+     const emailResult=email?await sendPaidEmail(admin,latest,email,latest.zoom_url):{sent:false,reason:"Parent email could not be found."};
+     await admin.from("tutoring_bookings").update({payment_email_status:emailResult.sent?"sent":"failed"}).eq("id",booking.id).eq("payment_email_status","sending");
+     if(emailResult.sent)zoomEmailsSent++;else zoomEmailsFailed++;
+    }
+   }
   }catch(error){
    await admin.from("tutoring_bookings").update({zoom_creation_status:"failed"})
     .eq("id",booking.id).eq("zoom_creation_status","creating").eq("zoom_creation_started_at",claimedAt);
    zoomFailed++;
   }
  }
- return reply({success:true,recovered_emails:results,zoom_recovered:zoomRecovered,zoom_needs_owner_review:zoomFailed});
+ return reply({success:true,recovered_emails:results,zoom_recovered:zoomRecovered,zoom_needs_owner_review:zoomFailed,zoom_emails_sent:zoomEmailsSent,zoom_emails_failed:zoomEmailsFailed});
 });
