@@ -57,13 +57,13 @@ async function loadChildren(parentId){
   const revoke=document.createElement("button");revoke.type="button";revoke.className="topic-start";revoke.textContent="End connected devices";revoke.addEventListener("click",async()=>{revoke.disabled=true;const {data,error}=await supabase.functions.invoke("child-access",{body:{action:"revoke_sessions",child_id:child.id}});revoke.disabled=false;connectNote.textContent=error?(data?.error||error.message):"All connected sessions for this child have been ended.";});
   const progress=document.createElement("small");progress.className="child-progress";const {count}=await supabase.from("activity_progress").select("id",{count:"exact",head:true}).eq("child_id",child.id);progress.textContent=(count||0)+" activities completed and saved for this learner.";
   save.addEventListener("click",async()=>{save.disabled=true;save.textContent="Saving…";const {error}=await supabase.from("child_profiles").update({focus_department:focus.value,weekly_target:Number(goal.value)}).eq("id",child.id);save.disabled=false;save.textContent=error?"Try again":"Learning plan saved";if(error)note.textContent=error.message;});
-  const wayPanel=document.createElement("section");wayPanel.className="onis-way-tools";
+  const wayPanel=document.createElement("section");wayPanel.className="onis-way-tools";wayPanel.id="onis-way-tools-"+child.id;
   const wayHeading=document.createElement("div");wayHeading.className="way-tools-heading";
   const wayTitle=document.createElement("strong");wayTitle.textContent="THE ONI'S WAY™";
   const wayBadge=document.createElement("span");wayBadge.textContent="FREE EARLY ACCESS · PREMIUM FEATURES COMING SOON";
   const wayIntro=document.createElement("p");wayIntro.textContent="Build a useful picture of what your child can do, what is changing and whether they can apply a skill to a fresh example.";
   wayHeading.append(wayTitle,wayBadge);wayPanel.append(wayHeading,wayIntro);
-  const profileDetails=document.createElement("details");profileDetails.className="way-tool-details";profileDetails.open=true;
+  const profileDetails=document.createElement("details");profileDetails.className="way-tool-details";profileDetails.dataset.wayTool="learning-profile";profileDetails.open=true;
   const profileSummary=document.createElement("summary");profileSummary.textContent="1. The ONI'S Learning Profile";
   const profileHint=document.createElement("p");profileHint.className="way-tool-hint";profileHint.textContent="Record an initial observation for a specific skill. Choose 'Not yet observed' if you haven't checked it.";
   const profileForm=document.createElement("form");profileForm.className="way-record-form";
@@ -79,7 +79,7 @@ async function loadChildren(parentId){
   const profileList=document.createElement("div");profileList.className="way-record-list";
   profileForm.addEventListener("submit",async ev=>{ev.preventDefault();profileSave.disabled=true;profileSave.textContent="Saving…";const {error}=await supabase.from("child_learning_profiles").upsert({child_id:child.id,department:profileDept.value,skill:profileSkill.value.trim(),starting_level:profileLevel.value,evidence:profileEvidence.value.trim(),assessed_at:new Date().toISOString()},{onConflict:"child_id,department,skill"});profileSave.disabled=false;profileSave.textContent="Save learning profile";profileStatus.textContent=error?"Couldn't save this profile. Please try again.": "Initial learning profile saved.";if(!error){profileSkill.value="";profileEvidence.value="";await loadWayTools();}});
   profileDetails.append(profileSummary,profileHint,profileForm,profileStatus,profileList);
-  const recordsDetails=document.createElement("details");recordsDetails.className="way-tool-details";
+  const recordsDetails=document.createElement("details");recordsDetails.className="way-tool-details";recordsDetails.dataset.wayTool="progress-record";
   const recordsSummary=document.createElement("summary");recordsSummary.textContent="2. The ONI'S Progress Record";
   const recordsHint=document.createElement("p");recordsHint.className="way-tool-hint";recordsHint.textContent="Completed activities are recorded automatically here, including whether the child got it right first time or needed another attempt.";
   const activityRecords=document.createElement("div");activityRecords.className="way-record-list";
@@ -117,6 +117,8 @@ async function loadChildren(parentId){
   card.append(heading,focusLabel,goalLabel,save,note,links,connect,connectNote,revoke,progress,wayPanel);list.append(card);
  }
 }
+ const requestedTool=new URLSearchParams(location.search).get("tool");
+ if(requestedTool){const target=document.querySelector(`[data-way-tool="${requestedTool}"]`);if(target){if(target.tagName==="DETAILS")target.open=true;else target.closest("details")?.setAttribute("open","");target.scrollIntoView({behavior:"smooth",block:"center"});}}
 document.getElementById("childForm").addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();if(!user)return;const nickname=document.getElementById("childNickname").value.trim(),age_band=document.getElementById("childAge").value;if(!nickname)return;const [{count},{data:membership}] = await Promise.all([supabase.from("child_profiles").select("id",{count:"exact",head:true}).eq("parent_id",user.id),supabase.from("memberships").select("plan_code").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_yearly"]).order("created_at",{ascending:false}).limit(1).maybeSingle()]);if((count||0)>=1&&!membership){status.hidden=false;status.textContent="Smart Start Explorer includes one child profile. Upgrade to Smart Start Plus to add more children.";return;}const {error}=await supabase.from("child_profiles").insert({parent_id:user.id,nickname,age_band});if(error){status.hidden=false;status.textContent=error.message.includes("one child profile")?"Smart Start Explorer includes one child profile. Upgrade to Smart Start Plus to add more children.":error.message;return;}document.getElementById("childNickname").value="";status.hidden=true;await loadChildren(user.id);});
 document.getElementById("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="account.html";});
 loadDashboard();
