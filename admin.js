@@ -38,7 +38,8 @@ async function updateBooking(id,status){
  }catch(e){alert(e.message);}
 }
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render();}));
-document.getElementById("refreshAdmin").addEventListener("click",refresh);\ndocument.getElementById("refreshParents")?.addEventListener("click",refreshParents);\ndocument.getElementById("parentSearch")?.addEventListener("input",renderParentsList);
+document.getElementById("refreshAdmin").addEventListener("click",refresh);
+document.getElementById("refreshParents")?.addEventListener("click",refreshParents);\ndocument.getElementById("parentSearch")?.addEventListener("input",renderParentsList);
 document.getElementById("slotForm").addEventListener("submit",async e=>{e.preventDefault();const date=document.getElementById("slotDate").value,start=document.getElementById("slotStart").value,end=document.getElementById("slotEnd").value;if(end<=start){alert("End time must be later than start time.");return;}try{await callAdmin({action:"add_slot",starts_at:new Date(date+"T"+start).toISOString(),ends_at:new Date(date+"T"+end).toISOString(),lesson_mode:document.getElementById("slotMode").value});e.target.reset();await refresh();}catch(err){alert(err.message);}});
 logout.addEventListener("click",async()=>{await supabase.auth.signOut();location.href="account.html";});
 const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);document.getElementById("slotDate").min=tomorrow.toISOString().slice(0,10);init();
