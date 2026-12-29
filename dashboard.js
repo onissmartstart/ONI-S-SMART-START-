@@ -82,12 +82,7 @@ async function loadDashboard(){
 }
 async function loadChildren(parentId){
  const list=document.getElementById("childrenList");list.replaceChildren();
- const [{data:wayEntitlement},{data:wayMembership},{data:plusMembership}]=await Promise.all([
-  supabase.from("early_access_entitlements").select("user_id").eq("user_id",parentId).maybeSingle(),
-  supabase.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).limit(1).maybeSingle(),
-  supabase.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle()
- ]);
- const hasWayAccess=!!wayEntitlement||!!wayMembership;
+ const {data:plusMembership}=await supabase.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
  const {data,error}=await supabase.from("child_profiles").select("id,nickname,age_band,focus_department,weekly_target").eq("parent_id",parentId).order("created_at");
  if(error){list.textContent="Could not load child profiles. "+error.message;return;}
  const createDetails=document.getElementById("childCreateDetails"),planHint=document.getElementById("childPlanHint"),upgradeLink=document.getElementById("childUpgradeLink");
@@ -135,7 +130,6 @@ async function loadChildren(parentId){
   const toolLinks=document.createElement("div");toolLinks.className="oni-tool-links";
   [["learning-profile.html?child=","The ONI'S Learning Profile","Initial assessment and starting strengths."],["progress-record.html?child=","The ONI'S Progress Record","See learning activity and progress over time."],["understanding-check.html?child=","The ONI'S Understanding Check","Try fresh examples and record real understanding."]].forEach(([url,label,description])=>{const a=document.createElement("a");a.className="oni-tool-link";a.href=url+encodeURIComponent(child.id);const strong=document.createElement("strong");strong.textContent=label;const p=document.createElement("span");p.textContent=description;a.append(strong,p);toolLinks.append(a);});
   wayPanel.append(toolLinks);
-  if(!hasWayAccess){wayPanel.hidden=true;const accessNote=document.createElement("small");accessNote.className="child-progress";accessNote.textContent="THE ONI'S WAY learning tools are available to early-access families and premium members.";const accessLink=document.createElement("a");accessLink.href="pricing.html";accessLink.className="dashboard-action-link";accessLink.textContent="Explore premium access";card.append(accessNote,accessLink);}
   card.append(heading,editPanel,links,connect,connectNote,childSpaceLink,devicesButton,devicesPanel,progress,wayPanel);list.append(card);
  }
 }
