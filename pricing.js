@@ -1,12 +1,35 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const client=createClient(URL,KEY),message=document.getElementById("pricingMessage");
-document.querySelectorAll("[data-plan]").forEach(button=>button.addEventListener("click",async()=>{
- button.disabled=true;const original=button.textContent;button.textContent="Checking account…";message.textContent="";
- const {data:{session}}=await client.auth.getSession();
- if(!session){message.textContent="Please log in to your parent account before choosing a paid plan.";button.disabled=false;button.textContent=original;location.href="account.html";return;}
- button.textContent="Preparing secure checkout…";
- const {data,error}=await client.functions.invoke("create-checkout",{body:{plan_code:button.dataset.plan}});
- if(error||!data?.authorization_url){message.textContent=data?.error||error?.message||"Checkout is not ready yet. Please try again later.";button.disabled=false;button.textContent=original;return;}
- location.href=data.authorization_url;
+const panel=document.getElementById("premiumPaymentPanel");
+const money=kobo=>"₦"+(Number(kobo||0)/100).toLocaleString("en-NG",{maximumFractionDigits:0});
+function showBank(data){
+ const bank=data.bank,request=data.request;
+ document.getElementById("premiumPaymentTitle").textContent=request.purchase_type==="membership"?"Smart Start Plus payment details":"Learning pack payment details";
+ document.getElementById("premiumPaymentMessage").textContent="Please transfer "+money(request.amount_kobo)+" to the account below. Use the exact reference when emailing your proof.";
+ document.getElementById("premiumBankDetails").innerHTML="";
+ const lines=[["Bank",bank.bank_name],["Account name",bank.account_name],["Account number",bank.account_number]];
+ for(const [label,value] of lines){const p=document.createElement("p");const strong=document.createElement("strong");strong.textContent=label+": ";p.append(strong,document.createTextNode(value));document.getElementById("premiumBankDetails").append(p);}
+ document.getElementById("premiumReference").textContent=request.reference;
+ panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function loadHistory(){
+ const {data:{session}}=await client.auth.getSession();if(!session)return;
+ const {data,error}=await client.functions.invoke("premium-access",{body:{action:"my_requests"}});
+ if(error||!data?.requests?.length)return;
+ const wrap=document.getElementById("premiumHistory");wrap.replaceChildren();
+ for(const r of data.requests){const p=document.createElement("p");const label=r.purchase_type==="membership"?"Smart Start Plus · "+r.item_code.replaceAll("_"," "):"Learning pack · "+r.item_code;p.textContent=label+" · "+money(r.amount_kobo)+" · "+r.status.toUpperCase()+" · "+r.reference;wrap.append(p);}
+ document.getElementById("premiumHistoryPanel").hidden=false;
+}
+document.querySelectorAll("[data-type][data-code]").forEach(button=>button.addEventListener("click",async()=>{
+ const original=button.textContent;button.disabled=true;button.textContent="Preparing bank details…";message.textContent="";
+ try{
+  const {data:{session}}=await client.auth.getSession();
+  if(!session){message.textContent="Please log in to your parent account before choosing a paid option.";location.href="account.html";return;}
+  const {data,error}=await client.functions.invoke("premium-access",{body:{action:"create_request",purchase_type:button.dataset.type,item_code:button.dataset.code}});
+  if(error||!data?.request){message.textContent=data?.error||error?.message||"We could not prepare your payment request. Please try again.";return;}
+  showBank(data);message.textContent="Your payment request has been created. Access is pending payment confirmation.";await loadHistory();
+ }catch(e){message.textContent="We could not reach the payment service. Please try again.";}
+ finally{button.disabled=false;button.textContent=original;}
 }));
+loadHistory();
