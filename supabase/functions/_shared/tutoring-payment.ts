@@ -3,10 +3,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
 
 export async function createZoomMeeting(booking: any, admin: any) {
-  const accountId=Deno.env.get("ZOOM_ACCOUNT_ID");
-  const clientId=Deno.env.get("ZOOM_CLIENT_ID");
-  const clientSecret=Deno.env.get("ZOOM_CLIENT_SECRET");
-  const hostUserId=Deno.env.get("ZOOM_HOST_USER_ID");
+  const accountId=Deno.env.get("ZOOM_ACCOUNT_ID")?.trim();
+  const clientId=Deno.env.get("ZOOM_CLIENT_ID")?.trim();
+  const clientSecret=Deno.env.get("ZOOM_CLIENT_SECRET")?.trim();
+  const hostUserId=Deno.env.get("ZOOM_HOST_USER_ID")?.trim();
   if(!accountId||!clientId||!clientSecret||!hostUserId) throw new Error("Zoom API credentials are not configured.");
   if(!booking.slot_id) throw new Error("This booking has no linked availability slot.");
   const {data:slot,error:slotError}=await admin.from("tutor_availability").select("starts_at,ends_at").eq("id",booking.slot_id).maybeSingle();
@@ -15,7 +15,12 @@ export async function createZoomMeeting(booking: any, admin: any) {
     method:"POST",headers:{Authorization:"Basic "+btoa(clientId+":"+clientSecret)}
   });
   const tokenData=await tokenResponse.json().catch(()=>null);
-  if(!tokenResponse.ok||!tokenData?.access_token) throw new Error("Zoom could not authenticate the meeting request.");
+  if(!tokenResponse.ok||!tokenData?.access_token) {
+    const zoomCode=typeof tokenData?.error==="string"?tokenData.error:"unknown_error";
+    const zoomReason=typeof tokenData?.reason==="string"?tokenData.reason.slice(0,240):"";
+    console.error("Zoom OAuth token request rejected",{status:tokenResponse.status,code:zoomCode,reason:zoomReason});
+    throw new Error("Zoom OAuth authentication failed (HTTP "+tokenResponse.status+", "+zoomCode+")"+(zoomReason?": "+zoomReason:"")+". Check that the Account ID, Client ID and Client Secret are from the same activated app.");
+  }
   const start=new Date(slot.starts_at),end=new Date(slot.ends_at);
   const duration=Math.max(15,Math.round(Number(booking.lesson_duration_minutes||((end.getTime()-start.getTime())/60000))));
   const topic="ONI'S Smart Start tutoring: "+(booking.child_profiles?.nickname||"Learner");
