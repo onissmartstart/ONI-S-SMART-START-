@@ -178,7 +178,7 @@ async function loadChildren(parentId){
     supabase.from("child_learning_profiles").select("department,skill,starting_level,evidence,assessed_at").eq("child_id",child.id).order("assessed_at",{ascending:false}),
     supabase.from("child_learning_records").select("record_type,department,skill,activity_title,outcome,attempt_count,first_try_correct,evidence,created_at").eq("child_id",child.id).order("created_at",{ascending:false}).limit(30)
    ]);
-   profileList.replaceChildren();if(!profiles.data?.length){baselineForm.hidden=false;baselineStart.textContent="Hide assessment";}if(profiles.error){profileList.textContent="Learning profile unavailable right now."; }else if(!profiles.data?.length){profileList.textContent="No starting observations recorded yet.";}else{profiles.data.forEach(p=>{const row=document.createElement("p");row.className="way-record-row";const level={confident:"Independent",developing:"With support",needs_support:"Needs teaching",not_yet_observed:"Not yet observed"}[p.starting_level]||p.starting_level;row.textContent=p.department+" · "+p.skill+" — "+level+(p.evidence?" · "+p.evidence:"");profileList.append(row);});}
+   profileList.replaceChildren();if(profiles.error){profileList.textContent="Learning profile unavailable right now."; }else if(!profiles.data?.length){profileList.textContent="No starting observations recorded yet.";}else{profiles.data.forEach(p=>{const row=document.createElement("p");row.className="way-record-row";const level={confident:"Independent",developing:"With support",needs_support:"Needs teaching",not_yet_observed:"Not yet observed"}[p.starting_level]||p.starting_level;row.textContent=p.department+" · "+p.skill+" — "+level+(p.evidence?" · "+p.evidence:"");profileList.append(row);});}
    activityRecords.replaceChildren();checkRecords.replaceChildren();if(records.error){activityRecords.textContent="Progress records are unavailable right now.";return;}
    const activities=(records.data||[]).filter(r=>r.record_type==="activity");const checks=(records.data||[]).filter(r=>r.record_type==="understanding_check");
    progressComparisons.replaceChildren();
@@ -197,7 +197,7 @@ async function loadChildren(parentId){
   wayPanel.append(profileAssessmentLink,profileDetails,recordsDetails,checkDetails);
   if(hasWayAccess){loadWayTools();}
   else{wayPanel.hidden=true;const accessNote=document.createElement("small");accessNote.className="child-progress";accessNote.textContent="THE ONI'S WAY learning tools are available to early-access families and premium members.";const accessLink=document.createElement("a");accessLink.href="pricing.html";accessLink.className="dashboard-action-link";accessLink.textContent="Explore premium access";card.append(accessNote,accessLink);}
-  card.append(heading,focusLabel,goalLabel,save,note,links,connect,connectNote,revoke,progress,wayPanel);list.append(card);
+  card.append(heading,editPanel,links,connect,connectNote,revoke,progress,wayPanel);list.append(card);
  }
  const requestedTool=new URLSearchParams(location.search).get("tool");
  if(["learning-profile","progress-record","understanding-check"].includes(requestedTool)){const target=Array.from(document.querySelectorAll("[data-way-tool]")).find(node=>node.dataset.wayTool===requestedTool);if(target){if(target.tagName==="DETAILS")target.open=true;else{const parent=target.closest("details");if(parent)parent.open=true;}target.scrollIntoView({behavior:"smooth",block:"center"});}}
