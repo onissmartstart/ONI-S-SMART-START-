@@ -37,7 +37,7 @@ const baselineAssessments={
   {department:"maths",skill:"Multiplication",prompt:"Ask your child to solve 4 groups of 6 using a drawing, objects or a number sentence."},
   {department:"reading",skill:"Inference",prompt:"Read a short unfamiliar passage. Ask what a character might be thinking or feeling and which clues support the answer."},
   {department:"reading",skill:"Cause and effect",prompt:"Say “The plants wilted because nobody watered them.” Ask what happened and what caused it."}
-
+ ]};
 const freshExamples={
  "2-3":{
   english:[{skill:"Beginning sounds",prompt:"Say the sound /m/. Ask your child which word begins with /m/: moon, sun or cup."},{skill:"Letter recognition",prompt:"Show the letters B, S and T in mixed order. Ask your child to find S."}],
@@ -59,7 +59,6 @@ const freshExamples={
   maths:[{skill:"Place value",prompt:"What is the value of 7 in 572? Ask your child to explain its position."},{skill:"Multiplication",prompt:"There are 5 bags with 4 oranges in each. How many oranges are there altogether?"}],
   reading:[{skill:"Cause and effect",prompt:"The lights went out, so Kemi lit a candle. Why did she light the candle?"},{skill:"Inference",prompt:"Musa checked the clock, picked up his bag and hurried outside. What can you infer about what he needed to do?"}]
  }};
- ]};
 async function loadDashboard(){
  status.textContent="Checking your parent account…";
  const {data:{user},error}=await supabase.auth.getUser();
