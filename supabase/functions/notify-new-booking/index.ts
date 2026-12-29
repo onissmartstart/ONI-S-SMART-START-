@@ -21,18 +21,25 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return reply({ error: "Method not allowed." }, 405);
 
   const url = Deno.env.get("SUPABASE_URL");
-  const anon = Deno.env.get("SUPABASE_ANON_KEY");
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const resendKey = Deno.env.get("RESEND_API_KEY");
   const from = Deno.env.get("EMAIL_FROM");
-  if (!url || !anon || !service || !resendKey || !from) {
-    console.error("New booking notification configuration is incomplete.");
-    return reply({ sent: false, reason: "The tutoring request email service is not fully configured." }, 503);
+  const missing = [
+    !url && "SUPABASE_URL",
+    !service && "SUPABASE_SERVICE_ROLE_KEY",
+    !resendKey && "RESEND_API_KEY",
+    !from && "EMAIL_FROM",
+  ].filter(Boolean);
+  if (missing.length) {
+    console.error("New booking notification missing configuration:", missing.join(", "));
+    return reply({ sent: false, reason: "The tutoring request email service is missing configuration: " + missing.join(", ") }, 503);
   }
 
+  const admin = createClient(url!, service!, { auth: { persistSession: false, autoRefreshToken: false } });
   const authorization = req.headers.get("Authorization") || "";
-  const userClient = createClient(url, anon, { global: { headers: { Authorization: authorization } } });
-  const { data: { user }, error: authError } = await userClient.auth.getUser();
+  const accessToken = authorization.replace(/^Bearer\\s+/i, "");
+  if (!accessToken) return reply({ error: "Please sign in again." }, 401);
+  const { data: { user }, error: authError } = await admin.auth.getUser(accessToken);
   if (authError || !user) return reply({ error: "Please sign in again." }, 401);
 
   let body: { booking_id?: string };
@@ -41,7 +48,6 @@ Deno.serve(async (req) => {
     return reply({ error: "A booking reference is required." }, 400);
   }
 
-  const admin = createClient(url, service);
   const { data: booking, error } = await admin.from("tutoring_bookings")
     .select("id,parent_id,subject,lesson_mode,preferred_date,preferred_time,frequency,notes,lesson_duration_minutes,child_profiles(nickname,age_band),parent_profiles(parent_name)")
     .eq("id", body.booking_id).eq("parent_id", user.id).maybeSingle();
