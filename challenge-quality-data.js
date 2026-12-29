@@ -35,9 +35,9 @@
  "7-8":{english:{type:"matching",prompt:"Match each clause or word to its role.",choices:["Main clause","Conjunction showing contrast"],pairs:[{left:"the match was delayed",right:"Main clause"},{left:"although",right:"Conjunction showing contrast"}]},maths:{type:"fill",label:"How many teams remain?",inputMode:"numeric",answers:["5"]},reading:{type:"multi",prompt:"Select the two details that best support the inference that Bisi is careful.",choices:["She read the instructions twice","She checked each measurement","She gathered a ruler","She cut the material"],answers:["She read the instructions twice","She checked each measurement"]}}
  };
  Object.keys(banks).forEach(age=>Object.keys(banks[age]).forEach(dept=>{
-  const index=window.LIBRARY_DATA[dept][age].length;
+  const index=0;
   const [title,prompt,choices,answer,feedback]=banks[age][dept];
-  window.LIBRARY_DATA[dept][age].push([title,prompt,choices,answer,feedback]);
+  window.LIBRARY_DATA[dept][age].unshift([title,prompt,choices,answer,feedback]);
   window.ACTIVITY_INTERACTIONS=window.ACTIVITY_INTERACTIONS||{};
   window.ACTIVITY_INTERACTIONS[dept+"|"+age+"|"+index]=formats[age][dept];
  }));
