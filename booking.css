@@ -1,1 +1,27 @@
 .booking-card{max-width:650px}.booking-card label{display:block;margin:14px 0;font-size:13px;font-weight:900;color:var(--navy)}.booking-card input,.booking-card select,.booking-card textarea{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #cbdce8;border-radius:11px;background:#fff;font:15px 'Nunito',sans-serif}.booking-card textarea{resize:vertical}.booking-card button{cursor:pointer}.dashboard-card{max-width:850px}.personalised-child{gap:10px}.child-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.personalised-child label{display:block;font-size:12px;font-weight:800;color:var(--navy)}.personalised-child .child-setting{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #cbdce8;border-radius:9px;background:white;font:13px 'Nunito',sans-serif}.child-learning-links{display:flex;flex-wrap:wrap;gap:8px}.child-learning-links a{font-size:12px;font-weight:900;color:var(--blue);text-decoration:none}.personalised-child .topic-start{align-self:flex-start;border:0;cursor:pointer}.child-progress{padding:8px;background:#f4f9fd;border-radius:8px}
+
+/* Keep the booking confirmation action on-brand, not browser-purple. */
+.booking-success a.button.primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:12px 0 8px;
+  padding:13px 20px;
+  border:1px solid #c8e4f3;
+  border-radius:14px;
+  background:#eaf6fc;
+  color:#173b5b;
+  font:800 15px 'Nunito',sans-serif;
+  text-decoration:none;
+  box-shadow:0 3px 0 rgba(23,59,91,.06);
+  transition:background .18s ease,transform .18s ease;
+}
+.booking-success a.button.primary:hover,
+.booking-success a.button.primary:focus-visible{
+  background:#dceffa;
+  color:#12334f;
+  text-decoration:none;
+  transform:translateY(-1px);
+  outline:3px solid rgba(113,178,211,.25);
+  outline-offset:2px;
+}
