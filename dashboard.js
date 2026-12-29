@@ -169,7 +169,8 @@ async function loadChildren(parentId){
   const recordsHint=document.createElement("p");recordsHint.className="way-tool-hint";recordsHint.textContent="Completed activities are recorded automatically here, including whether the child got it right first time or needed another attempt.";
   const activityRecords=document.createElement("div");activityRecords.className="way-record-list";
   const progressComparisons=document.createElement("div");progressComparisons.className="way-record-list way-progress-comparisons";
-  const checkSummary=document.createElement("h4");checkSummary.dataset.wayTool="understanding-check";checkSummary.textContent="3. The ONI'S Understanding Check";
+  const checkDetails=document.createElement("details");checkDetails.className="way-tool-details";checkDetails.dataset.wayTool="understanding-check";
+  const checkSummary=document.createElement("summary");checkSummary.textContent="3. The ONI'S Understanding Check";
   const checkHint=document.createElement("p");checkHint.className="way-tool-hint";checkHint.textContent="After an activity, try a different example of the same skill. Record what you actually observe.";
   const checkForm=document.createElement("form");checkForm.className="way-record-form";
   const checkDept=document.createElement("select");checkDept.setAttribute("aria-label","Learning area");
