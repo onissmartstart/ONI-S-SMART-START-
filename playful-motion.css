@@ -45,3 +45,11 @@ button:active,.button:active,.topic-start:active{transform:translateY(1px) scale
 .child-create-details{margin:15px 0;padding:13px;border:1px solid #dbeaf4;border-radius:17px;background:linear-gradient(135deg,#f1f8ff,#fff9ef)}.child-create-details summary{cursor:pointer;color:#2878b9;font-weight:1000;list-style:none}.child-create-details summary::-webkit-details-marker{display:none}.child-create-details summary:before{content:"＋";display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:10px;background:#fff;box-shadow:0 3px 10px #244c6810}
 @keyframes corner-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.learning-corner-hero{grid-template-columns:1fr;padding:38px 5% 24px}.learning-corner-art{min-height:220px}.learning-corner-main{padding:24px 5% 50px}.learning-corner-main .learning-grid{grid-template-columns:1fr}.learning-corner-main .learning-card{min-height:0}.learning-corner-footer{align-items:flex-start;flex-direction:column}.assessment-task{padding:16px}}
+
+/* Homepage Learning Corner invitation */
+.learning-corner-teaser{display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:34px;max-width:1080px;margin:55px auto;padding:30px 6%;border-radius:32px;background:linear-gradient(115deg,#eaf6ff,#f5efff 58%,#fff2dc);box-shadow:0 18px 45px #264b6814}
+.learning-corner-teaser h2{margin:8px 0;color:var(--navy);font-size:clamp(27px,4vw,42px)}
+.learning-corner-teaser p{color:var(--muted);line-height:1.7}
+.learning-teaser-art{position:relative;display:grid;place-items:center;min-height:170px;border:7px solid #fff;border-radius:27px;background:radial-gradient(circle at 50% 50%,#ffe2a7 0 25%,transparent 26%),linear-gradient(140deg,#dff2ff,#f1e7ff);box-shadow:0 10px 25px #31577715}
+.learning-teaser-art span{position:absolute;left:15%;top:12%;color:#a17ac5;font-size:36px}.learning-teaser-art b{color:#80592e;font-size:34px}.learning-teaser-art i{position:absolute;right:13%;bottom:10%;font-style:normal;font-size:34px}
+@media(max-width:680px){.learning-corner-teaser{grid-template-columns:1fr;margin:30px 5%;padding:22px}.learning-teaser-art{min-height:130px}}
