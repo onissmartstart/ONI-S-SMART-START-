@@ -83,7 +83,7 @@ async function loadChildren(parentId){
   const recordsSummary=document.createElement("summary");recordsSummary.textContent="2. The ONI'S Progress Record";
   const recordsHint=document.createElement("p");recordsHint.className="way-tool-hint";recordsHint.textContent="Completed activities are recorded automatically here, including whether the child got it right first time or needed another attempt.";
   const activityRecords=document.createElement("div");activityRecords.className="way-record-list";
-  const checkSummary=document.createElement("h4");checkSummary.textContent="3. The ONI'S Understanding Check";
+  const checkSummary=document.createElement("h4");checkSummary.dataset.wayTool="understanding-check";checkSummary.textContent="3. The ONI'S Understanding Check";
   const checkHint=document.createElement("p");checkHint.className="way-tool-hint";checkHint.textContent="After an activity, try a different example of the same skill. Record what you actually observe.";
   const checkForm=document.createElement("form");checkForm.className="way-record-form";
   const checkDept=document.createElement("select");checkDept.setAttribute("aria-label","Learning area");
