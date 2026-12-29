@@ -2,8 +2,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const cors = {
   "Access-Control-Allow-Origin": "https://onissmartstart.github.io",
-  "Access-Control-Allow-Headers": "authorization, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin",
 };
 const reply = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -25,13 +26,14 @@ Deno.serve(async (req) => {
   const resendKey = Deno.env.get("RESEND_API_KEY");
   const from = Deno.env.get("EMAIL_FROM");
   if (!url || !anon || !service || !resendKey || !from) {
+    console.error("New booking notification configuration is incomplete.");
     return reply({ sent: false, reason: "The tutoring request email service is not fully configured." }, 503);
   }
 
   const authorization = req.headers.get("Authorization") || "";
   const userClient = createClient(url, anon, { global: { headers: { Authorization: authorization } } });
-  const { data: { user } } = await userClient.auth.getUser();
-  if (!user) return reply({ error: "Please sign in again." }, 401);
+  const { data: { user }, error: authError } = await userClient.auth.getUser();
+  if (authError || !user) return reply({ error: "Please sign in again." }, 401);
 
   let body: { booking_id?: string };
   try { body = await req.json(); } catch { return reply({ error: "Invalid request." }, 400); }
@@ -84,7 +86,8 @@ Deno.serve(async (req) => {
     }),
   });
   if (!response.ok) {
-    console.error("Admin request notification failed", response.status, await response.text());
+    const detail = await response.text();
+    console.error("Admin request notification failed", response.status, detail);
     return reply({ sent: false, reason: "The request was saved, but the owner notification email could not be sent." }, 502);
   }
   return reply({ sent: true });
