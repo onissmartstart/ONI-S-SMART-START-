@@ -25,3 +25,19 @@
 .way-record-row{margin:0;padding:9px 10px;border-radius:8px;background:#f5f9fc;color:#506879;font-size:11px;line-height:1.55}
 .way-tool-details h4{margin:17px 0 5px;color:var(--navy);font-size:13px}
 @media(max-width:560px){.way-record-form{grid-template-columns:1fr}.way-record-form button{grid-column:auto}.way-tools-heading{align-items:flex-start;flex-direction:column}}
+
+/* Age-based ONI'S Way baseline assessment */
+.way-baseline{padding:16px;border:1px solid #cfe5f6;border-radius:16px;background:linear-gradient(135deg,#edf8ff 0%,#fff 55%,#fff4e8 100%);box-shadow:0 8px 22px #244c680b}
+.way-baseline h3{margin:0 0 5px;color:var(--navy);font-size:16px}
+.way-baseline>p{margin:0 0 12px;color:#62798a;font-size:12px;line-height:1.65}
+.way-baseline>.topic-start{border:0;cursor:pointer;background:linear-gradient(110deg,#2878b9,#6a9ed0);color:#fff;padding:10px 15px;border-radius:11px;font-weight:900}
+.way-record-form[hidden]{display:none}
+.way-baseline .way-record-form{grid-template-columns:1fr;margin-top:13px}
+.way-baseline-item{padding:12px;border:1px solid #e2edf5;border-radius:12px;background:#ffffffd9}
+.way-baseline-item>small{display:block;color:#2878b9;font-size:9px;font-weight:900;letter-spacing:1px}
+.way-baseline-item>strong{display:block;margin:3px 0;color:#173b5b;font-size:13px}
+.way-baseline-item>p{margin:4px 0 9px;color:#61788a;font-size:12px;line-height:1.55}
+.way-baseline-item input,.way-baseline-item select{margin-top:6px}
+.way-baseline .way-tool-status{display:block;margin-top:10px}
+.way-progress-comparisons:before{content:"BEFORE & AFTER";display:block;margin:5px 0 2px;color:#2878b9;font-size:10px;font-weight:900;letter-spacing:1px}
+@media(max-width:560px){.way-baseline{padding:12px}.way-baseline-item{padding:10px}}
