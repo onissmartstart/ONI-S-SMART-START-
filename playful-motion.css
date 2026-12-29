@@ -53,3 +53,14 @@ button:active,.button:active,.topic-start:active{transform:translateY(1px) scale
 .learning-teaser-art{position:relative;display:grid;place-items:center;min-height:170px;border:7px solid #fff;border-radius:27px;background:radial-gradient(circle at 50% 50%,#ffe2a7 0 25%,transparent 26%),linear-gradient(140deg,#dff2ff,#f1e7ff);box-shadow:0 10px 25px #31577715}
 .learning-teaser-art span{position:absolute;left:15%;top:12%;color:#a17ac5;font-size:36px}.learning-teaser-art b{color:#80592e;font-size:34px}.learning-teaser-art i{position:absolute;right:13%;bottom:10%;font-style:normal;font-size:34px}
 @media(max-width:680px){.learning-corner-teaser{grid-template-columns:1fr;margin:30px 5%;padding:22px}.learning-teaser-art{min-height:130px}}
+
+.learning-corner-main .card-icon{display:inline-block;animation:oni-icon-bob 3.8s ease-in-out infinite}
+.learning-corner-main .learning-card:nth-child(2) .card-icon{animation-delay:-1.2s}
+.learning-corner-main .learning-card:nth-child(3) .card-icon{animation-delay:-2.3s}
+@keyframes oni-icon-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.learning-corner-main .age-button:hover{transform:translateY(-3px) scale(1.035);box-shadow:0 10px 20px #3b81ad20}
+.learning-corner-main .learning-card:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 22px 42px #294f6d20}
+.learning-teaser-art{transition:transform .3s var(--oni-motion-ease),box-shadow .3s var(--oni-motion-ease)}
+.learning-teaser-art:hover{transform:translateY(-5px) rotate(1deg);box-shadow:0 18px 35px #31577720}
+.child-profile-edit summary:hover:before{transform:rotate(-12deg) scale(1.08)}
+.child-profile-edit summary:before{transition:transform .2s var(--oni-motion-ease)}
