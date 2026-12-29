@@ -5,29 +5,42 @@ const status=$("profileStatus"),chooser=$("profileChooser"),area=$("assessmentAr
 const assessment={
  "2-3":[
   {department:"english",subject:"English & Phonics",levels:[
-   {skill:"Beginning sounds",level:"CHALLENGE",prompt:"Say the words moon, sun and cup. Ask your child which word begins with /m/."},
+   {skill:"Beginning sounds",level:"CHALLENGE",prompt:"Say moon, sun and cup. Ask which begins with /m/, then ask your child to think of another /m/ word. Do not give a model first."},
    {skill:"Letter recognition",level:"ONE STEP EASIER",prompt:"Show A, M and S in mixed order. Ask your child to find or name M."},
    {skill:"Listening and speaking",level:"STARTING POINT",prompt:"Give a simple instruction: “Touch your head, then clap.” Ask your child to follow it."}]},
   {department:"maths",subject:"Maths",levels:[
-   {skill:"Patterns",level:"CHALLENGE",prompt:"Make a simple red-blue-red-blue pattern with objects. Ask your child what comes next and why."},
+   {skill:"Patterns",level:"CHALLENGE",prompt:"Build a red-blue-blue pattern with objects. Ask your child to predict the next two objects, then explain the repeating part."},
    {skill:"Counting objects",level:"ONE STEP EASIER",prompt:"Place five familiar objects in front of your child. Ask them to count each one."},
    {skill:"Shapes",level:"STARTING POINT",prompt:"Show a circle, triangle and square. Ask your child to find the circle."}]},
   {department:"reading",subject:"Reading",levels:[
-   {skill:"Listening to a story",level:"CHALLENGE",prompt:"Read two short sentences about a familiar event. Ask your child what happened and who was involved."},
+   {skill:"Listening to a story",level:"CHALLENGE",prompt:"Read a short three-sentence story. Ask what happened first, what changed, and how the character might feel. Ask which words gave that clue."},
    {skill:"Naming pictures",level:"ONE STEP EASIER",prompt:"Show pictures of a bus, banana and spoon. Ask your child to find the vehicle and name it."},
    {skill:"Book handling",level:"STARTING POINT",prompt:"Give your child a familiar book. Ask them to show its front cover and turn one page."}]}
  ],
+ "3-4":[
+  {department:"english",subject:"English & Phonics",levels:[
+   {skill:"Sound discrimination",level:"CHALLENGE",prompt:"Say moon, map, sun and sock. Ask the child to group the words by first sound, then think of another word for each group."},
+   {skill:"Rhyme and sound awareness",level:"ONE STEP EASIER",prompt:"Say cat, hat and sun. Ask which two rhyme and what part of the words sounds the same."},
+   {skill:"Listening and recall",level:"STARTING POINT",prompt:"Give two linked instructions: touch your head, then bring the blue block. Observe whether the child remembers both in order."}]},
+  {department:"maths",subject:"Maths",levels:[
+   {skill:"Pattern reasoning",level:"CHALLENGE",prompt:"Make a red-blue-blue pattern. Ask the child to continue it for three turns and explain which part repeats."},
+   {skill:"Missing quantity",level:"ONE STEP EASIER",prompt:"Place 5 counters, hide some under a cup and leave 2 visible. Ask how many are hidden and how they know."},
+   {skill:"Comparing quantities",level:"STARTING POINT",prompt:"Show groups of 3 and 5 objects. Ask which has more, then ask how many more."}]},
+  {department:"reading",subject:"Reading",levels:[
+   {skill:"Inference and evidence",level:"CHALLENGE",prompt:"Tell a short story: The ground was wet. Tola's umbrella was dripping. Ask what may have happened and which two clues support the answer."},
+   {skill:"Story sequencing",level:"ONE STEP EASIER",prompt:"Describe three familiar actions in mixed order. Ask the child to put them in the order they would happen and explain the first step."},
+   {skill:"Listening comprehension",level:"STARTING POINT",prompt:"Read a three-sentence story. Ask who it was about, what happened and one detail the child remembers."}]},
  "4-5":[
   {department:"english",subject:"English & Phonics",levels:[
-   {skill:"Digraphs",level:"CHALLENGE",prompt:"Say ship, chair and thumb. Ask your child to identify the first sound in each word."},
+   {skill:"Digraphs",level:"CHALLENGE",prompt:"Say ship, chair and thumb. Ask your child to identify each first sound, group the words with the same sound, and explain the grouping."},
    {skill:"CVC blending",level:"ONE STEP EASIER",prompt:"Ask your child to blend /c/ /a/ /t/ and read the word."},
    {skill:"Letter sounds",level:"STARTING POINT",prompt:"Show five familiar letters in mixed order. Ask your child to say their sounds."}]},
   {department:"maths",subject:"Maths",levels:[
-   {skill:"Counting in twos",level:"CHALLENGE",prompt:"Continue the sequence: 2, 4, 6, __, __. Ask your child to explain the pattern."},
+   {skill:"Counting in twos",level:"CHALLENGE",prompt:"Complete 2, 4, 6, __, __, then start at 18 and count backwards in twos. Ask what changes and what stays the same."},
    {skill:"Comparing numbers",level:"ONE STEP EASIER",prompt:"Show 6 and 9. Ask which number is greater and how they know."},
    {skill:"Number sequence",level:"STARTING POINT",prompt:"Ask what number comes after 9."}]},
   {department:"reading",subject:"Reading",levels:[
-   {skill:"Prediction",level:"CHALLENGE",prompt:"“The sky grew dark and the wind became strong.” Ask what might happen next and which clues helped."},
+   {skill:"Prediction",level:"CHALLENGE",prompt:"Read a short passage with two clues. Ask what is most likely to happen next, identify both clues, and suggest one other possibility that is less likely."},
    {skill:"Finding details",level:"ONE STEP EASIER",prompt:"Say: “Tola has a blue cup.” Ask what colour the cup is."},
    {skill:"Simple sentences",level:"STARTING POINT",prompt:"Read: “The dog is under the table.” Ask where the dog is."}]}
  ],
@@ -37,11 +50,11 @@ const assessment={
    {skill:"Blending",level:"ONE STEP EASIER",prompt:"Ask your child to blend /sh/ /i/ /p/ and read the word."},
    {skill:"Nouns and verbs",level:"STARTING POINT",prompt:"In “The girl jumps”, ask your child to identify the naming word and the action word."}]},
   {department:"maths",subject:"Maths",levels:[
-   {skill:"Tens and units",level:"CHALLENGE",prompt:"Show 34. Ask how many tens and ones it contains, and what each digit is worth."},
+   {skill:"Tens and units",level:"CHALLENGE",prompt:"Show 34 and 43. Ask the child to partition both numbers, compare them, and explain why the same digits have different values."},
    {skill:"Number bonds",level:"ONE STEP EASIER",prompt:"Complete 7 + __ = 10. Ask your child to explain how they found the missing number."},
    {skill:"Addition",level:"STARTING POINT",prompt:"Ask your child to solve 8 + 5 using objects, a drawing or mental maths."}]},
   {department:"reading",subject:"Reading",levels:[
-   {skill:"Inference",level:"CHALLENGE",prompt:"“Ada came inside with wet shoes and an umbrella.” Ask what may have happened outside and which clues helped."},
+   {skill:"Inference",level:"CHALLENGE",prompt:"Read a short passage. Ask the child to infer what happened before the story began, quote two clues, and distinguish evidence from a guess."},
    {skill:"Retrieval",level:"ONE STEP EASIER",prompt:"Read a short three-sentence passage. Ask your child to find one detail stated in it."},
    {skill:"Sequencing",level:"STARTING POINT",prompt:"“First, Sade washed the apples. Then she cut them.” Ask what she did first."}]}
  ],
@@ -61,7 +74,7 @@ const assessment={
  ]};
 let child=null,areaIndex=0,levelIndex=0,results=[];
 function showStatus(message,link){status.hidden=false;status.textContent=message;if(link){const a=document.createElement("a");a.href=link.href;a.className="dashboard-action-link";a.textContent=link.label;status.append(" ",a);}}
-function renderTask(){const group=assessment[child.age_band];if(areaIndex>=group.length){$("assessmentProgressFill").style.width="100%";$("assessmentProgressText").textContent="Assessment complete";$("assessmentArea").querySelector(".assessment-task").hidden=true;$("assessmentFinish").hidden=false;const names=results.map(r=>r.department).filter((v,i,a)=>a.indexOf(v)===i);$("assessmentSummary").textContent="You've checked "+names.map(n=>({english:"English & Phonics",maths:"Maths",reading:"Reading"}[n])).join(", ")+". Save the observations to create the starting profile.";return;}
+function renderTask(){const group=assessment[child.age_band];if(!group){showStatus("This age band is not yet configured for assessment. Please contact ONI’S Smart Start.");return;}if(areaIndex>=group.length){$("assessmentProgressFill").style.width="100%";$("assessmentProgressText").textContent="Assessment complete";$("assessmentArea").querySelector(".assessment-task").hidden=true;$("assessmentFinish").hidden=false;const names=results.map(r=>r.department).filter((v,i,a)=>a.indexOf(v)===i);$("assessmentSummary").textContent="You've checked "+names.map(n=>({english:"English & Phonics",maths:"Maths",reading:"Reading"}[n])).join(", ")+". Save the observations to create the starting profile.";return;}
  const domain=group[areaIndex],task=domain.levels[levelIndex];$("assessmentChildName").textContent=child.nickname;$("assessmentAge").textContent="Age group "+child.age_band+" years";$("assessmentSubject").textContent=domain.subject;$("assessmentLevel").textContent=task.level;$("assessmentSkill").textContent=task.skill;$("assessmentPrompt").textContent=task.prompt;$("assessmentOutcome").value="";$("assessmentEvidence").value="";$("assessmentProgressFill").style.width=((areaIndex+levelIndex/3)/group.length*100)+"%";$("assessmentProgressText").textContent=domain.subject+" · Challenge "+(levelIndex+1)+" of 3";$("assessmentContinue").textContent=levelIndex===2||$("assessmentOutcome").value==="confident"?"Save and move on":"Save and continue";}
 function next(){const outcome=$("assessmentOutcome").value;if(!outcome){showStatus("Choose what you observed before continuing.");return;}status.hidden=true;const domain=assessment[child.age_band][areaIndex],task=domain.levels[levelIndex];results.push({child_id:child.id,department:domain.department,skill:task.skill,starting_level:outcome,evidence:(task.prompt+" "+$("assessmentEvidence").value.trim()).trim().slice(0,600),assessed_at:new Date().toISOString()});if(outcome==="confident"||levelIndex===2){areaIndex++;levelIndex=0;}else levelIndex++;renderTask();}
 function skip(){status.hidden=true;const domain=assessment[child.age_band][areaIndex];const task=domain.levels[levelIndex];results.push({child_id:child.id,department:domain.department,skill:task.skill,starting_level:"not_yet_observed",evidence:"Skipped during initial assessment.",assessed_at:new Date().toISOString()});if(levelIndex===2){areaIndex++;levelIndex=0;}else levelIndex++;renderTask();}
