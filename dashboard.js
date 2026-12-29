@@ -178,6 +178,7 @@ async function loadChildren(parentId){
   const checkPrompt=document.createElement("p");checkPrompt.className="way-fresh-prompt";checkPrompt.textContent="Choose a learning area, then generate a fresh example to try with your child.";
   const freshExampleIndexes={english:0,maths:0,reading:0};
   checkNewExample.addEventListener("click",()=>{const choices=freshExamples[child.age_band]?.[checkDept.value]||[];if(!choices.length){checkPrompt.textContent="No example is available for this age group yet.";return;}const example=choices[freshExampleIndexes[checkDept.value]%choices.length];freshExampleIndexes[checkDept.value]++;checkSkill.value=example.skill;checkPrompt.dataset.prompt=example.prompt;checkPrompt.textContent=example.prompt;checkEvidence.value="";});
+  checkDept.addEventListener("change",()=>{delete checkPrompt.dataset.prompt;checkSkill.value="";checkEvidence.value="";checkPrompt.textContent="Generate a fresh example for this learning area.";});
 
   [["english","English & phonics"],["maths","Maths"],["reading","Reading"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;checkDept.append(o);});
   const checkSkill=document.createElement("input");checkSkill.required=true;checkSkill.maxLength=120;checkSkill.placeholder="Skill being checked (e.g. blending sounds)";
