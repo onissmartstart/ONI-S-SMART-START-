@@ -98,28 +98,12 @@ export async function finalizeTutoringPayment(admin:any, bookingId:string, paren
     }).eq("id",bookingId).eq("parent_id",parentId).eq("status","awaiting_payment");
     if(updateError) throw new Error("Payment was verified but the booking could not be confirmed.");
   }
-  let zoomUrl=booking.zoom_url||null;
-  let zoomError:string|null=null;
-  let zoomPending=false;
-  if(booking.lesson_mode==="Online"&&!zoomUrl) {
-    const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_status:"creating",zoom_creation_started_at:new Date().toISOString()})
-      .eq("id",bookingId).eq("zoom_creation_status","not_started").select("id").maybeSingle();
-    if(claim) {
-      try { zoomUrl=await createZoomMeeting(booking,admin); }
-      catch(e) {
-        zoomError=e instanceof Error?e.message:"Zoom meeting creation failed.";
-        await admin.from("tutoring_bookings").update({zoom_creation_status:"failed"}).eq("id",bookingId);
-      }
-    } else {
-      const {data:latest}=await admin.from("tutoring_bookings").select("zoom_url,zoom_creation_status").eq("id",bookingId).maybeSingle();
-      zoomUrl=latest?.zoom_url||null;
-      if(!zoomUrl&&latest?.zoom_creation_status==="failed") zoomError="Zoom meeting creation needs owner attention.";
-      if(!zoomUrl&&latest?.zoom_creation_status==="creating") zoomPending=true;
-    }
-  }
-  let emailResult:any={sent:false,reason:zoomPending?"The Zoom meeting is still being prepared. The confirmation email will follow when its link is ready.":"The payment notification is already being processed."};
+  const zoomUrl=booking.zoom_url||null;
+  // Zoom creation is manual. Online lesson emails wait for the tutor to add the meeting link.
+
+  let emailResult:any={sent:false,reason:"The Zoom link will be added manually by the tutor before the parent is emailed."};
   // Online parents must never receive a paid confirmation without the Zoom join link.
-  const emailCanSend=!zoomPending&&(booking.lesson_mode!=="Online"||!!zoomUrl);
+  const emailCanSend=booking.lesson_mode!=="Online"||!!zoomUrl;
   if(emailCanSend) {
     const {data:emailClaim}=await admin.from("tutoring_bookings").update({payment_email_status:"sending",payment_email_started_at:new Date().toISOString(),payment_email_recovery_claimed_at:null})
       .eq("id",bookingId).in("payment_email_status",["not_sent","failed"]).select("id").maybeSingle();
@@ -127,8 +111,8 @@ export async function finalizeTutoringPayment(admin:any, bookingId:string, paren
       emailResult=await sendPaidEmail(admin,booking,email,zoomUrl);
       await admin.from("tutoring_bookings").update({payment_email_status:emailResult.sent?"sent":"failed"}).eq("id",bookingId);
     }
-  } else if(booking.lesson_mode==="Online"&&!zoomUrl&&!zoomPending) {
+  } else if(booking.lesson_mode==="Online"&&!zoomUrl) {
     emailResult={sent:false,reason:"Payment is confirmed, but the Zoom link is not ready. The owner must retry meeting creation before the parent is emailed."};
   }
-  return {zoom_created:!!zoomUrl,zoom_error:zoomError,email:emailResult};
+  return {zoom_created:false,zoom_error:null,email:emailResult,manual_zoom_required:booking.lesson_mode==="Online"&&!zoomUrl};
 }

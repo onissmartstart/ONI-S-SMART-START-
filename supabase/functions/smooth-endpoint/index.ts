@@ -1,5 +1,5 @@
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-import {createZoomMeeting,sendPaidEmail,finalizeTutoringPayment} from "../_shared/tutoring-payment.ts";
+import {sendPaidEmail,finalizeTutoringPayment} from "../_shared/tutoring-payment.ts";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
@@ -78,28 +78,6 @@ Deno.serve(async(req)=>{
    const result=await finalizeTutoringPayment(admin,b.id,b.parent_id,"BANK-"+b.id,b.tutoring_fee_kobo,parent?.user?.email||"");
    return reply({success:true,...result});
   }catch(e){return reply({error:e instanceof Error?e.message:"Payment could not be confirmed."},500);}
- }
- if(body.action==="retry_zoom"){
-  if(typeof body.booking_id!=="string")return reply({error:"Invalid booking."},400);
-  const {data:booking,error}=await admin.from("tutoring_bookings").select("*,child_profiles(nickname)").eq("id",body.booking_id).maybeSingle();
-  if(error||!booking)return reply({error:"Could not find this booking."},404);
-  if(booking.status!=="confirmed"||booking.payment_status!=="paid"||booking.lesson_mode!=="Online"||booking.zoom_url)return reply({error:"Only paid online lessons without a Zoom link can be retried."},409);
-  const {data:claim}=await admin.from("tutoring_bookings").update({zoom_creation_status:"creating",zoom_creation_started_at:new Date().toISOString()}).eq("id",booking.id).in("zoom_creation_status",["failed","not_started"]).select("id").maybeSingle();
-  if(!claim)return reply({error:"Zoom creation is already running or this lesson already has a link. Refresh the dashboard."},409);
-  try{
-   const zoomUrl=await createZoomMeeting(booking,admin);
-   const {data:parent}=await admin.auth.admin.getUserById(booking.parent_id);
-   const email=await sendPaidEmail(admin,booking,parent?.user?.email||"",zoomUrl);
-   await admin.from("tutoring_bookings").update({
-    payment_email_status:email.sent?"sent":"failed",
-    payment_email_started_at:new Date().toISOString(),
-    payment_email_recovery_claimed_at:null
-   }).eq("id",booking.id).eq("status","confirmed").eq("payment_status","paid");
-   return reply({success:true,email});
-  }catch(e){
-   await admin.from("tutoring_bookings").update({zoom_creation_status:"failed"}).eq("id",booking.id);
-   return reply({error:e instanceof Error?e.message:"Zoom meeting could not be created."},502);
-  }
  }
  if(body.action==="retry_email"){
   if(typeof body.booking_id!=="string")return reply({error:"Invalid booking."},400);
