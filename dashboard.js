@@ -37,6 +37,28 @@ const baselineAssessments={
   {department:"maths",skill:"Multiplication",prompt:"Ask your child to solve 4 groups of 6 using a drawing, objects or a number sentence."},
   {department:"reading",skill:"Inference",prompt:"Read a short unfamiliar passage. Ask what a character might be thinking or feeling and which clues support the answer."},
   {department:"reading",skill:"Cause and effect",prompt:"Say “The plants wilted because nobody watered them.” Ask what happened and what caused it."}
+
+const freshExamples={
+ "2-3":{
+  english:[{skill:"Beginning sounds",prompt:"Say the sound /m/. Ask your child which word begins with /m/: moon, sun or cup."},{skill:"Letter recognition",prompt:"Show the letters B, S and T in mixed order. Ask your child to find S."}],
+  maths:[{skill:"Counting objects",prompt:"Put 4 blocks down, add 1 more and ask your child how many there are altogether."},{skill:"Shapes",prompt:"Show a triangle and a circle. Ask which one has three sides."}],
+  reading:[{skill:"Naming pictures",prompt:"Show a picture of a bus, a spoon and a banana. Ask your child to find the vehicle and say what it is used for."},{skill:"Book handling",prompt:"Give your child a familiar book and ask them to show the front cover and turn to the next page."}]
+ },
+ "4-5":{
+  english:[{skill:"CVC blending",prompt:"Ask your child to blend /d/ /o/ /g/ and say the word."},{skill:"Letter sounds",prompt:"Show the letters f, m and t in mixed order. Ask your child to say each sound."}],
+  maths:[{skill:"Counting in twos",prompt:"Continue the pattern: 12, 14, 16, __, 20."},{skill:"Comparing numbers",prompt:"Which is greater, 13 or 9? Ask your child to explain how they know."}],
+  reading:[{skill:"Prediction",prompt:"The sky became dark and the wind grew stronger. What might happen next? Which clues helped you decide?"},{skill:"Simple sentences",prompt:"Read: 'The little bird sat inside its nest.' Ask where the bird sat."}]
+ },
+ "5-6":{
+  english:[{skill:"Digraphs",prompt:"Which word begins with /ch/: chair, fish or sun? Ask your child to explain the sound."},{skill:"Blending",prompt:"Ask your child to blend /sh/ /o/ /p/ to make a word."}],
+  maths:[{skill:"Number bonds",prompt:"Complete 9 + __ = 15. Ask your child to show how they found the missing number."},{skill:"Addition",prompt:"A child has 8 beads and gets 6 more. How many beads do they have now?"}],
+  reading:[{skill:"Inference",prompt:"Tunde put on his boots and picked up an umbrella before leaving. What might the weather be like? Which clues helped?"},{skill:"Retrieval",prompt:"Read a short two-sentence story and ask your child to find one detail stated in it."}]
+ },
+ "7-8":{
+  english:[{skill:"Pronouns",prompt:"Replace 'the players' in this sentence with a pronoun: 'The players are ready.' "},{skill:"Commas in a list",prompt:"Ask your child to write a list sentence naming three fruits, using commas correctly."}],
+  maths:[{skill:"Place value",prompt:"What is the value of 7 in 572? Ask your child to explain its position."},{skill:"Multiplication",prompt:"There are 5 bags with 4 oranges in each. How many oranges are there altogether?"}],
+  reading:[{skill:"Cause and effect",prompt:"The lights went out, so Kemi lit a candle. Why did she light the candle?"},{skill:"Inference",prompt:"Musa checked the clock, picked up his bag and hurried outside. What can you infer about what he needed to do?"}]
+ }};
  ]};
 async function loadDashboard(){
  status.textContent="Checking your parent account…";
@@ -152,16 +174,21 @@ async function loadChildren(parentId){
   const checkHint=document.createElement("p");checkHint.className="way-tool-hint";checkHint.textContent="After an activity, try a different example of the same skill. Record what you actually observe.";
   const checkForm=document.createElement("form");checkForm.className="way-record-form";
   const checkDept=document.createElement("select");checkDept.setAttribute("aria-label","Learning area");
+  const checkNewExample=document.createElement("button");checkNewExample.type="button";checkNewExample.className="topic-start";checkNewExample.textContent="Give me a fresh example";
+  const checkPrompt=document.createElement("p");checkPrompt.className="way-fresh-prompt";checkPrompt.textContent="Choose a learning area, then generate a fresh example to try with your child.";
+  const freshExampleIndexes={english:0,maths:0,reading:0};
+  checkNewExample.addEventListener("click",()=>{const choices=freshExamples[child.age_band]?.[checkDept.value]||[];if(!choices.length){checkPrompt.textContent="No example is available for this age group yet.";return;}const example=choices[freshExampleIndexes[checkDept.value]%choices.length];freshExampleIndexes[checkDept.value]++;checkSkill.value=example.skill;checkPrompt.dataset.prompt=example.prompt;checkPrompt.textContent=example.prompt;checkEvidence.value="";});
+
   [["english","English & phonics"],["maths","Maths"],["reading","Reading"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;checkDept.append(o);});
   const checkSkill=document.createElement("input");checkSkill.required=true;checkSkill.maxLength=120;checkSkill.placeholder="Skill being checked (e.g. blending sounds)";
-  const checkEvidence=document.createElement("input");checkEvidence.required=true;checkEvidence.maxLength=600;checkEvidence.placeholder="What new example did your child try?";
+  const checkEvidence=document.createElement("input");checkEvidence.required=true;checkEvidence.maxLength=600;checkEvidence.placeholder="What did your child say or do?";
   const checkOutcome=document.createElement("select");checkOutcome.setAttribute("aria-label","What happened?");
   [["independent","Applied it independently"],["with_support","Applied it with support"],["not_yet","Not yet able to apply it"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;checkOutcome.append(o);});
   const checkSave=document.createElement("button");checkSave.type="submit";checkSave.className="topic-start";checkSave.textContent="Save understanding check";
   const checkStatus=document.createElement("small");checkStatus.className="way-tool-status";
   const checkRecords=document.createElement("div");checkRecords.className="way-record-list";
-  checkForm.append(checkDept,checkSkill,checkEvidence,checkOutcome,checkSave);
-  checkForm.addEventListener("submit",async ev=>{ev.preventDefault();checkSave.disabled=true;checkSave.textContent="Saving…";const {error}=await supabase.from("child_learning_records").insert({child_id:child.id,record_type:"understanding_check",department:checkDept.value,skill:checkSkill.value.trim(),activity_title:"Fresh example",outcome:checkOutcome.value,evidence:checkEvidence.value.trim()});checkSave.disabled=false;checkSave.textContent="Save understanding check";checkStatus.textContent=error?"Couldn't save this check. Please try again.":"Understanding check saved.";if(!error){checkSkill.value="";checkEvidence.value="";await loadWayTools();}});
+  checkForm.append(checkDept,checkNewExample,checkPrompt,checkSkill,checkEvidence,checkOutcome,checkSave);
+  checkForm.addEventListener("submit",async ev=>{ev.preventDefault();if(!checkPrompt.dataset.prompt){checkStatus.textContent="Generate a fresh example before saving this check.";return;}if(!checkEvidence.value.trim()){checkStatus.textContent="Add a short note about your child's response before saving.";return;}checkSave.disabled=true;checkSave.textContent="Saving…";const {error}=await supabase.from("child_learning_records").insert({child_id:child.id,record_type:"understanding_check",department:checkDept.value,skill:checkSkill.value.trim(),activity_title:"Fresh example",outcome:checkOutcome.value,evidence:(checkPrompt.dataset.prompt+" Child's response: "+checkEvidence.value.trim()).slice(0,600)});checkSave.disabled=false;checkSave.textContent="Save understanding check";checkStatus.textContent=error?"Couldn't save this check. Please try again.":"Understanding check saved.";if(!error){checkSkill.value="";checkEvidence.value="";await loadWayTools();}});
   recordsDetails.append(recordsSummary,recordsHint,activityRecords,progressComparisons,checkSummary,checkHint,checkForm,checkStatus,checkRecords);
   async function loadWayTools(){
    const [profiles,records]=await Promise.all([
