@@ -5,6 +5,39 @@ const status=document.getElementById("dashboardStatus"),content=document.getElem
 if(!configured){status.textContent="The dashboard is ready, but parent accounts are not live until the Supabase project URL and public anon key are connected.";throw new Error("Supabase is not configured.");}
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const focusOptions=[["english","English & phonics"],["maths","Maths"],["reading","Reading"],["balanced","A little of everything"]];
+const baselineAssessments={
+ "2-3":[
+  {department:"english",skill:"Listening and naming",prompt:"Ask your child to name 3 familiar objects or point to each one when you name it."},
+  {department:"english",skill:"Sound awareness",prompt:"Say a familiar animal sound and ask your child to identify the animal."},
+  {department:"maths",skill:"Counting objects",prompt:"Place 5 objects down and ask your child to count them one by one."},
+  {department:"maths",skill:"Shape recognition",prompt:"Show a circle, square and triangle. Ask your child to identify each shape."},
+  {department:"reading",skill:"Story listening",prompt:"Read a short picture-book page and ask who or what the page is about."},
+  {department:"reading",skill:"Simple recall",prompt:"After a short story, ask your child to name one thing that happened."}
+ ],
+ "4-5":[
+  {department:"english",skill:"Letter-sound knowledge",prompt:"Show 5 familiar letters in mixed order. Ask your child to say each sound."},
+  {department:"english",skill:"CVC blending",prompt:"Ask your child to blend and read simple words such as sun, map and sit."},
+  {department:"maths",skill:"Counting in twos",prompt:"Ask your child to count aloud in twos from 2 to 20."},
+  {department:"maths",skill:"Number understanding",prompt:"Show 8 counters. Ask your child to make two groups and explain how many are in each."},
+  {department:"reading",skill:"Sentence understanding",prompt:"Show a short sentence such as 'The dog is under the table.' Ask what is under the table."},
+  {department:"reading",skill:"Simple inference",prompt:"Say 'Tola put on her raincoat and carried an umbrella.' Ask what the weather might be like and why."}
+ ],
+ "5-6":[
+  {department:"english",skill:"Digraph recognition",prompt:"Show sh, ch and th in simple words. Ask your child to identify the sounds."},
+  {department:"english",skill:"Reading unfamiliar words",prompt:"Ask your child to sound out unfamiliar CVC or familiar digraph words without giving the answer."},
+  {department:"maths",skill:"Counting in twos",prompt:"Ask your child to count in twos from 2 to 50, continuing from a number you choose."},
+  {department:"maths",skill:"Number bonds",prompt:"Ask your child to find the missing number in 7 + __ = 10 and explain how they know."},
+  {department:"reading",skill:"Retrieval",prompt:"Read a short 3-sentence passage and ask your child to find a stated detail."},
+  {department:"reading",skill:"Inference",prompt:"Say 'Ada came inside with wet shoes and an umbrella.' Ask what may have happened outside and which clues helped."}
+ ],
+ "7-8":[
+  {department:"english",skill:"Decoding unfamiliar words",prompt:"Give your child 3 unfamiliar age-appropriate words with known sound patterns and ask them to work them out."},
+  {department:"english",skill:"Sentence construction",prompt:"Ask your child to write or say a complete sentence using a given word, then explain the sentence."},
+  {department:"maths",skill:"Place value",prompt:"Ask your child to explain the value of the 6 in 364 and represent the number in hundreds, tens and ones."},
+  {department:"maths",skill:"Multiplication reasoning",prompt:"Ask your child to solve 4 groups of 6 using a drawing, objects or a number sentence."},
+  {department:"reading",skill:"Comprehension retrieval",prompt:"Read a short unfamiliar passage and ask your child to find two details from it."},
+  {department:"reading",skill:"Inference and evidence",prompt:"Ask what a character might be feeling in a short passage and which words or actions support the answer."}
+ ]};
 async function loadDashboard(){
  status.textContent="Checking your parent account…";
  const {data:{user},error}=await supabase.auth.getUser();
@@ -63,6 +96,37 @@ async function loadChildren(parentId){
   const wayBadge=document.createElement("span");wayBadge.textContent="FREE EARLY ACCESS · PREMIUM FEATURES COMING SOON";
   const wayIntro=document.createElement("p");wayIntro.textContent="Build a useful picture of what your child can do, what is changing and whether they can apply a skill to a fresh example.";
   wayHeading.append(wayTitle,wayBadge);wayPanel.append(wayHeading,wayIntro);
+
+  const baselineSection=document.createElement("section");baselineSection.className="way-baseline";
+  const baselineTitle=document.createElement("h3");baselineTitle.textContent="Start with a learning snapshot";
+  const baselineIntro=document.createElement("p");baselineIntro.textContent="A quick, age-group assessment across English, Maths and Reading. Ask your child to try each task, then record what you actually observe. This becomes the starting point for future progress comparisons.";
+  const baselineStart=document.createElement("button");baselineStart.type="button";baselineStart.className="topic-start";baselineStart.textContent="Start "+child.age_band+" assessment";
+  const baselineForm=document.createElement("form");baselineForm.className="way-record-form";baselineForm.hidden=true;
+  const baselineItems=[];
+  (baselineAssessments[child.age_band]||baselineAssessments["4-5"]).forEach(task=>{
+   const item=document.createElement("div");item.className="way-baseline-item";
+   const area=document.createElement("small");area.textContent=task.department==="english"?"ENGLISH & PHONICS":task.department==="maths"?"MATHS":"READING";
+   const skill=document.createElement("strong");skill.textContent=task.skill;
+   const prompt=document.createElement("p");prompt.textContent=task.prompt;
+   const result=document.createElement("select");result.setAttribute("aria-label","Observed result for "+task.skill);
+   [["confident","Demonstrated independently"],["developing","Demonstrated with support"],["needs_support","Not yet demonstrated"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;result.append(o);});
+   const evidence=document.createElement("input");evidence.maxLength=500;evidence.placeholder="Optional note about the child's response";
+   item.append(area,skill,prompt,result,evidence);baselineForm.append(item);baselineItems.push({task,result,evidence});
+  });
+  const baselineSave=document.createElement("button");baselineSave.type="submit";baselineSave.className="topic-start";baselineSave.textContent="Save initial assessment";
+  const baselineStatus=document.createElement("small");baselineStatus.className="way-tool-status";
+  baselineForm.append(baselineSave);
+  baselineStart.addEventListener("click",()=>{baselineForm.hidden=!baselineForm.hidden;baselineStart.textContent=baselineForm.hidden?"Start "+child.age_band+" assessment":"Hide assessment";});
+  baselineForm.addEventListener("submit",async ev=>{
+   ev.preventDefault();baselineSave.disabled=true;baselineSave.textContent="Saving assessment…";
+   const assessedAt=new Date().toISOString();
+   const rows=baselineItems.map(({task,result,evidence})=>({child_id:child.id,department:task.department,skill:task.skill,starting_level:result.value,evidence:(task.prompt+" "+evidence.value.trim()).trim().slice(0,600),assessed_at:assessedAt}));
+   const {error}=await supabase.from("child_learning_profiles").upsert(rows,{onConflict:"child_id,department,skill"});
+   baselineSave.disabled=false;baselineSave.textContent="Save initial assessment";
+   baselineStatus.textContent=error?"We couldn't save the assessment. Please try again.":"Initial assessment saved. These results are now the child's learning starting point.";
+   if(!error){baselineForm.hidden=true;baselineStart.textContent="Review or update assessment";await loadWayTools();}
+  });
+  baselineSection.append(baselineTitle,baselineIntro,baselineStart,baselineForm,baselineStatus);
   const profileDetails=document.createElement("details");profileDetails.className="way-tool-details";profileDetails.dataset.wayTool="learning-profile";profileDetails.open=true;
   const profileSummary=document.createElement("summary");profileSummary.textContent="1. The ONI'S Learning Profile";
   const profileHint=document.createElement("p");profileHint.className="way-tool-hint";profileHint.textContent="Record an initial observation for a specific skill. Choose 'Not yet observed' if you haven't checked it.";
