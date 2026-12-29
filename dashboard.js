@@ -7,36 +7,36 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const focusOptions=[["english","English & phonics"],["maths","Maths"],["reading","Reading"],["balanced","A little of everything"]];
 const baselineAssessments={
  "2-3":[
-  {department:"english",skill:"Listening and naming",prompt:"Ask your child to name 3 familiar objects or point to each one when you name it."},
-  {department:"english",skill:"Sound awareness",prompt:"Say a familiar animal sound and ask your child to identify the animal."},
+  {department:"english",skill:"Letter recognition",prompt:"Ask your child to name 3 familiar objects or point to each one when you name it."},
+  {department:"english",skill:"Beginning sounds",prompt:"Say a familiar animal sound and ask your child to identify the animal."},
   {department:"maths",skill:"Counting objects",prompt:"Place 5 objects down and ask your child to count them one by one."},
-  {department:"maths",skill:"Shape recognition",prompt:"Show a circle, square and triangle. Ask your child to identify each shape."},
-  {department:"reading",skill:"Story listening",prompt:"Read a short picture-book page and ask who or what the page is about."},
-  {department:"reading",skill:"Simple recall",prompt:"After a short story, ask your child to name one thing that happened."}
+  {department:"maths",skill:"Shapes",prompt:"Show a circle, square and triangle. Ask your child to identify each shape."},
+  {department:"reading",skill:"Listening to a story",prompt:"Read a short picture-book page and ask who or what the page is about."},
+  {department:"reading",skill:"Book handling",prompt:"After a short story, ask your child to name one thing that happened."}
  ],
  "4-5":[
-  {department:"english",skill:"Letter-sound knowledge",prompt:"Show 5 familiar letters in mixed order. Ask your child to say each sound."},
+  {department:"english",skill:"Letter sounds",prompt:"Show 5 familiar letters in mixed order. Ask your child to say each sound."},
   {department:"english",skill:"CVC blending",prompt:"Ask your child to blend and read simple words such as sun, map and sit."},
   {department:"maths",skill:"Counting in twos",prompt:"Ask your child to count aloud in twos from 2 to 20."},
-  {department:"maths",skill:"Number understanding",prompt:"Show 8 counters. Ask your child to make two groups and explain how many are in each."},
-  {department:"reading",skill:"Sentence understanding",prompt:"Show a short sentence such as 'The dog is under the table.' Ask what is under the table."},
-  {department:"reading",skill:"Simple inference",prompt:"Say 'Tola put on her raincoat and carried an umbrella.' Ask what the weather might be like and why."}
+  {department:"maths",skill:"Comparing numbers",prompt:"Show 8 counters. Ask your child to make two groups and explain how many are in each."},
+  {department:"reading",skill:"Simple sentences",prompt:"Show a short sentence such as 'The dog is under the table.' Ask what is under the table."},
+  {department:"reading",skill:"Prediction",prompt:"Say 'Tola put on her raincoat and carried an umbrella.' Ask what the weather might be like and why."}
  ],
  "5-6":[
-  {department:"english",skill:"Digraph recognition",prompt:"Show sh, ch and th in simple words. Ask your child to identify the sounds."},
-  {department:"english",skill:"Reading unfamiliar words",prompt:"Ask your child to sound out unfamiliar CVC or familiar digraph words without giving the answer."},
+  {department:"english",skill:"Digraphs",prompt:"Show sh, ch and th in simple words. Ask your child to identify the sounds."},
+  {department:"english",skill:"Blending",prompt:"Ask your child to sound out unfamiliar CVC or familiar digraph words without giving the answer."},
   {department:"maths",skill:"Counting in twos",prompt:"Ask your child to count in twos from 2 to 50, continuing from a number you choose."},
   {department:"maths",skill:"Number bonds",prompt:"Ask your child to find the missing number in 7 + __ = 10 and explain how they know."},
   {department:"reading",skill:"Retrieval",prompt:"Read a short 3-sentence passage and ask your child to find a stated detail."},
   {department:"reading",skill:"Inference",prompt:"Say 'Ada came inside with wet shoes and an umbrella.' Ask what may have happened outside and which clues helped."}
  ],
  "7-8":[
-  {department:"english",skill:"Decoding unfamiliar words",prompt:"Give your child 3 unfamiliar age-appropriate words with known sound patterns and ask them to work them out."},
-  {department:"english",skill:"Sentence construction",prompt:"Ask your child to write or say a complete sentence using a given word, then explain the sentence."},
+  {department:"english",skill:"Pronouns",prompt:"Give your child 3 unfamiliar age-appropriate words with known sound patterns and ask them to work them out."},
+  {department:"english",skill:"Commas in a list",prompt:"Ask your child to write or say a complete sentence using a given word, then explain the sentence."},
   {department:"maths",skill:"Place value",prompt:"Ask your child to explain the value of the 6 in 364 and represent the number in hundreds, tens and ones."},
-  {department:"maths",skill:"Multiplication reasoning",prompt:"Ask your child to solve 4 groups of 6 using a drawing, objects or a number sentence."},
-  {department:"reading",skill:"Comprehension retrieval",prompt:"Read a short unfamiliar passage and ask your child to find two details from it."},
-  {department:"reading",skill:"Inference and evidence",prompt:"Ask what a character might be feeling in a short passage and which words or actions support the answer."}
+  {department:"maths",skill:"Multiplication",prompt:"Ask your child to solve 4 groups of 6 using a drawing, objects or a number sentence."},
+  {department:"reading",skill:"Inference",prompt:"Read a short unfamiliar passage and ask your child to find two details from it."},
+  {department:"reading",skill:"Cause and effect",prompt:"Ask what a character might be feeling in a short passage and which words or actions support the answer."}
  ]};
 async function loadDashboard(){
  status.textContent="Checking your parent account…";
