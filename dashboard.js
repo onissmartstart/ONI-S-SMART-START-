@@ -82,13 +82,19 @@ async function loadDashboard(){
 }
 async function loadChildren(parentId){
  const list=document.getElementById("childrenList");list.replaceChildren();
- const [{data:wayEntitlement},{data:wayMembership}]=await Promise.all([
+ const [{data:wayEntitlement},{data:wayMembership},{data:plusMembership}]=await Promise.all([
   supabase.from("early_access_entitlements").select("user_id").eq("user_id",parentId).maybeSingle(),
-  supabase.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).limit(1).maybeSingle()
+  supabase.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).limit(1).maybeSingle(),
+  supabase.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_yearly"]).limit(1).maybeSingle()
  ]);
  const hasWayAccess=!!wayEntitlement||!!wayMembership;
  const {data,error}=await supabase.from("child_profiles").select("id,nickname,age_band,focus_department,weekly_target").eq("parent_id",parentId).order("created_at");
  if(error){list.textContent="Could not load child profiles. "+error.message;return;}
+ const createDetails=document.getElementById("childCreateDetails"),planHint=document.getElementById("childPlanHint"),upgradeLink=document.getElementById("childUpgradeLink");
+ const canAddMultiple=!!plusMembership;
+ if(createDetails){createDetails.hidden=data.length>0&&!canAddMultiple;createDetails.open=data.length===0;}
+ if(planHint){planHint.hidden=!(data.length>0&&!canAddMultiple);planHint.textContent="Smart Start Explorer includes one child profile. Your child's profile is ready. Upgrade to Smart Start Plus to add another child.";}
+ if(upgradeLink)upgradeLink.hidden=!(data.length>0&&!canAddMultiple);
  if(!data.length){list.textContent="No child profiles yet. Add your first learner above.";return;}
  for(const child of data){
   const card=document.createElement("article");card.className="child-card personalised-child";
@@ -100,8 +106,12 @@ async function loadChildren(parentId){
   focusOptions.forEach(([value,label])=>{const opt=document.createElement("option");opt.value=value;opt.textContent=label;focus.append(opt);});focus.value=child.focus_department||"balanced";focusLabel.append(focus);
   const goalLabel=document.createElement("label");goalLabel.textContent="Weekly activity goal";
   const goal=document.createElement("select");goal.className="child-setting";[3,5,7,10].forEach(n=>{const opt=document.createElement("option");opt.value=n;opt.textContent=n+" activities";goal.append(opt);});goal.value=String(child.weekly_target||5);goalLabel.append(goal);
-  const save=document.createElement("button");save.type="button";save.className="topic-start";save.textContent="Save learning plan";
-  const note=document.createElement("small");note.textContent="Choose a focus and a realistic weekly target. You can change these at any time.";
+  const editPanel=document.createElement("details");editPanel.className="child-profile-edit";
+  const editSummary=document.createElement("summary");editSummary.textContent="Edit child profile";
+  const editFields=document.createElement("div");editFields.className="child-edit-fields";
+  const save=document.createElement("button");save.type="button";save.className="topic-start";save.textContent="Save child profile";
+  const note=document.createElement("small");note.textContent="Choose a learning focus and a realistic weekly activity goal.";
+  editFields.append(focusLabel,goalLabel,save,note);editPanel.append(editSummary,editFields);
   const links=document.createElement("div");links.className="child-learning-links";
   const departments=[["english","Practise English →"],["maths","Practise Maths →"],["reading","Practise Reading →"]];
   departments.forEach(([dep,label])=>{const a=document.createElement("a");a.href=dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);a.textContent=label;links.append(a);});
@@ -110,7 +120,8 @@ async function loadChildren(parentId){
   connect.addEventListener("click",async()=>{connect.disabled=true;connect.textContent="Creating code…";const {data,error}=await supabase.functions.invoke("child-access",{body:{action:"create_pairing",child_id:child.id}});connect.disabled=false;connect.textContent="Create a new connection code";if(error||!data?.success){connectNote.textContent=data?.error||error?.message||"Could not create a code.";return;}connectNote.replaceChildren();const codeText=document.createElement("span");codeText.textContent="Connection code: "+data.code+" · Expires at "+new Date(data.expires_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+". ";const childModeLink=document.createElement("a");childModeLink.href="child-mode.html";childModeLink.textContent="Open Child Learning Space on the other device";childModeLink.target="_blank";childModeLink.rel="noopener noreferrer";connectNote.append(codeText,childModeLink);});
   const revoke=document.createElement("button");revoke.type="button";revoke.className="topic-start";revoke.textContent="End connected devices";revoke.addEventListener("click",async()=>{revoke.disabled=true;const {data,error}=await supabase.functions.invoke("child-access",{body:{action:"revoke_sessions",child_id:child.id}});revoke.disabled=false;connectNote.textContent=error?(data?.error||error.message):"All connected sessions for this child have been ended.";});
   const progress=document.createElement("small");progress.className="child-progress";const {count}=await supabase.from("activity_progress").select("id",{count:"exact",head:true}).eq("child_id",child.id);progress.textContent=(count||0)+" activities completed and saved for this learner.";
-  save.addEventListener("click",async()=>{save.disabled=true;save.textContent="Saving…";const {error}=await supabase.from("child_profiles").update({focus_department:focus.value,weekly_target:Number(goal.value)}).eq("id",child.id);save.disabled=false;save.textContent=error?"Try again":"Learning plan saved";if(error)note.textContent=error.message;});
+  save.addEventListener("click",async()=>{save.disabled=true;save.textContent="Saving…";const {error}=await supabase.from("child_profiles").update({focus_department:focus.value,weekly_target:Number(goal.value)}).eq("id",child.id);save.disabled=false;save.textContent="Save child profile";if(error){note.textContent=error.message;return;}note.textContent="Profile saved.";editPanel.open=false;});
+  const profileAssessmentLink=document.createElement("a");profileAssessmentLink.href="learning-profile.html?child="+encodeURIComponent(child.id);profileAssessmentLink.className="topic-start dashboard-action-link";profileAssessmentLink.textContent="Open initial Learning Profile assessment";
   const wayPanel=document.createElement("section");wayPanel.className="onis-way-tools";wayPanel.id="onis-way-tools-"+child.id;
   const wayHeading=document.createElement("div");wayHeading.className="way-tools-heading";
   const wayTitle=document.createElement("strong");wayTitle.textContent="THE ONI'S WAY™";
@@ -118,39 +129,9 @@ async function loadChildren(parentId){
   const wayIntro=document.createElement("p");wayIntro.textContent="Build a useful picture of what your child can do, what is changing and whether they can apply a skill to a fresh example.";
   wayHeading.append(wayTitle,wayBadge);wayPanel.append(wayHeading,wayIntro);
 
-  const baselineSection=document.createElement("section");baselineSection.className="way-baseline";baselineSection.dataset.wayTool="learning-profile";
-  const baselineTitle=document.createElement("h3");baselineTitle.textContent="Start with a learning snapshot";
-  const baselineIntro=document.createElement("p");baselineIntro.textContent="A quick, age-group assessment across English, Maths and Reading. Ask your child to try each task, then record what you actually observe. This becomes the starting point for future progress comparisons.";
-  const baselineStart=document.createElement("button");baselineStart.type="button";baselineStart.className="topic-start";baselineStart.textContent="Start "+child.age_band+" assessment";
-  const baselineForm=document.createElement("form");baselineForm.className="way-record-form";baselineForm.hidden=true;
-  const baselineItems=[];
-  (baselineAssessments[child.age_band]||baselineAssessments["4-5"]).forEach(task=>{
-   const item=document.createElement("div");item.className="way-baseline-item";
-   const area=document.createElement("small");area.textContent=task.department==="english"?"ENGLISH & PHONICS":task.department==="maths"?"MATHS":"READING";
-   const skill=document.createElement("strong");skill.textContent=task.skill;
-   const prompt=document.createElement("p");prompt.textContent=task.prompt;
-   const result=document.createElement("select");result.setAttribute("aria-label","Observed result for "+task.skill);
-   [["confident","Demonstrated independently"],["developing","Demonstrated with support"],["needs_support","Not yet demonstrated"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;result.append(o);});
-   const evidence=document.createElement("input");evidence.maxLength=500;evidence.placeholder="Optional note about the child's response";
-   item.append(area,skill,prompt,result,evidence);baselineForm.append(item);baselineItems.push({task,result,evidence});
-  });
-  const baselineSave=document.createElement("button");baselineSave.type="submit";baselineSave.className="topic-start";baselineSave.textContent="Save initial assessment";
-  const baselineStatus=document.createElement("small");baselineStatus.className="way-tool-status";
-  baselineForm.append(baselineSave);
-  baselineStart.addEventListener("click",()=>{baselineForm.hidden=!baselineForm.hidden;baselineStart.textContent=baselineForm.hidden?"Start "+child.age_band+" assessment":"Hide assessment";});
-  baselineForm.addEventListener("submit",async ev=>{
-   ev.preventDefault();baselineSave.disabled=true;baselineSave.textContent="Saving assessment…";
-   const assessedAt=new Date().toISOString();
-   const rows=baselineItems.map(({task,result,evidence})=>({child_id:child.id,department:task.department,skill:task.skill,starting_level:result.value,evidence:(task.prompt+" "+evidence.value.trim()).trim().slice(0,600),assessed_at:assessedAt}));
-   const {error}=await supabase.from("child_learning_profiles").upsert(rows,{onConflict:"child_id,department,skill"});
-   baselineSave.disabled=false;baselineSave.textContent="Save initial assessment";
-   baselineStatus.textContent=error?"We couldn't save the assessment. Please try again.":"Initial assessment saved. These results are now the child's learning starting point.";
-   if(!error){baselineForm.hidden=true;baselineStart.textContent="Review or update assessment";await loadWayTools();}
-  });
-  baselineSection.append(baselineTitle,baselineIntro,baselineStart,baselineForm,baselineStatus);
-  const profileDetails=document.createElement("details");profileDetails.className="way-tool-details";profileDetails.open=true;
-  const profileSummary=document.createElement("summary");profileSummary.textContent="1. The ONI'S Learning Profile";
-  const profileHint=document.createElement("p");profileHint.className="way-tool-hint";profileHint.textContent="Record an initial observation for a specific skill. Choose 'Not yet observed' if you haven't checked it.";
+  const profileDetails=document.createElement("details");profileDetails.className="way-tool-details";
+  const profileSummary=document.createElement("summary");profileSummary.textContent="Additional learning observations";
+  const profileHint=document.createElement("p");profileHint.className="way-tool-hint";profileHint.textContent="Add an observation outside the initial assessment when you notice a new skill or change.";
   const profileForm=document.createElement("form");profileForm.className="way-record-form";
   const profileDept=document.createElement("select");profileDept.setAttribute("aria-label","Learning area");
   const profileSkill=document.createElement("input");profileSkill.required=true;profileSkill.maxLength=120;profileSkill.placeholder="Skill (e.g. blending CVC words)";
@@ -213,7 +194,7 @@ async function loadChildren(parentId){
    if(!checks.length)checkRecords.textContent="No fresh-example checks recorded yet.";
    checks.slice(0,10).forEach(r=>{const row=document.createElement("p");row.className="way-record-row";row.textContent=r.skill+" — "+({independent:"Independent",with_support:"With support",not_yet:"Not yet"}[r.outcome]||r.outcome)+" · "+r.evidence+" · "+new Date(r.created_at).toLocaleDateString();checkRecords.append(row);});
   }
-  wayPanel.append(baselineSection,profileDetails,recordsDetails,checkDetails);
+  wayPanel.append(profileAssessmentLink,profileDetails,recordsDetails,checkDetails);
   if(hasWayAccess){loadWayTools();}
   else{wayPanel.hidden=true;const accessNote=document.createElement("small");accessNote.className="child-progress";accessNote.textContent="THE ONI'S WAY learning tools are available to early-access families and premium members.";const accessLink=document.createElement("a");accessLink.href="pricing.html";accessLink.className="dashboard-action-link";accessLink.textContent="Explore premium access";card.append(accessNote,accessLink);}
   card.append(heading,focusLabel,goalLabel,save,note,links,connect,connectNote,revoke,progress,wayPanel);list.append(card);
@@ -221,7 +202,7 @@ async function loadChildren(parentId){
  const requestedTool=new URLSearchParams(location.search).get("tool");
  if(["learning-profile","progress-record","understanding-check"].includes(requestedTool)){const target=Array.from(document.querySelectorAll("[data-way-tool]")).find(node=>node.dataset.wayTool===requestedTool);if(target){if(target.tagName==="DETAILS")target.open=true;else{const parent=target.closest("details");if(parent)parent.open=true;}target.scrollIntoView({behavior:"smooth",block:"center"});}}
 }
-document.getElementById("childForm").addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();if(!user)return;const nickname=document.getElementById("childNickname").value.trim(),age_band=document.getElementById("childAge").value;if(!nickname)return;const [{count},{data:membership}] = await Promise.all([supabase.from("child_profiles").select("id",{count:"exact",head:true}).eq("parent_id",user.id),supabase.from("memberships").select("plan_code").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_yearly"]).order("created_at",{ascending:false}).limit(1).maybeSingle()]);if((count||0)>=1&&!membership){status.hidden=false;status.textContent="Smart Start Explorer includes one child profile. Upgrade to Smart Start Plus to add more children.";return;}const {error}=await supabase.from("child_profiles").insert({parent_id:user.id,nickname,age_band});if(error){status.hidden=false;status.textContent=error.message.includes("one child profile")?"Smart Start Explorer includes one child profile. Upgrade to Smart Start Plus to add more children.":error.message;return;}document.getElementById("childNickname").value="";status.hidden=true;await loadChildren(user.id);});
+document.getElementById("childForm").addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();if(!user)return;const nickname=document.getElementById("childNickname").value.trim(),age_band=document.getElementById("childAge").value;if(!nickname)return;const [{count},{data:membership}] = await Promise.all([supabase.from("child_profiles").select("id",{count:"exact",head:true}).eq("parent_id",user.id),supabase.from("memberships").select("plan_code").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_yearly"]).order("created_at",{ascending:false}).limit(1).maybeSingle()]);if((count||0)>=1&&!membership){status.hidden=false;status.textContent="Smart Start Explorer includes one child profile. Upgrade to Smart Start Plus to add more children.";return;}const {error}=await supabase.from("child_profiles").insert({parent_id:user.id,nickname,age_band});if(error){status.hidden=false;status.textContent=error.message.includes("one child profile")?"Smart Start Explorer includes one child profile. Upgrade to Smart Start Plus to add more children.":error.message;return;}document.getElementById("childNickname").value="";const createDetails=document.getElementById("childCreateDetails");if(createDetails)createDetails.open=false;status.hidden=true;await loadChildren(user.id);});
 document.getElementById("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="account.html";});
 loadDashboard();
 document.getElementById("refreshBookings")?.addEventListener("click",async()=>{const {data:{user}}=await supabase.auth.getUser();if(user)await loadBookings(user.id);});
