@@ -148,7 +148,7 @@ async function loadChildren(parentId){
    if(!error){baselineForm.hidden=true;baselineStart.textContent="Review or update assessment";await loadWayTools();}
   });
   baselineSection.append(baselineTitle,baselineIntro,baselineStart,baselineForm,baselineStatus);
-  const profileDetails=document.createElement("details");profileDetails.className="way-tool-details";profileDetails.dataset.wayTool="learning-profile";profileDetails.open=true;
+  const profileDetails=document.createElement("details");profileDetails.className="way-tool-details";profileDetails.open=true;
   const profileSummary=document.createElement("summary");profileSummary.textContent="1. The ONI'S Learning Profile";
   const profileHint=document.createElement("p");profileHint.className="way-tool-hint";profileHint.textContent="Record an initial observation for a specific skill. Choose 'Not yet observed' if you haven't checked it.";
   const profileForm=document.createElement("form");profileForm.className="way-record-form";
@@ -189,7 +189,8 @@ async function loadChildren(parentId){
   const checkRecords=document.createElement("div");checkRecords.className="way-record-list";
   checkForm.append(checkDept,checkNewExample,checkPrompt,checkSkill,checkEvidence,checkOutcome,checkSave);
   checkForm.addEventListener("submit",async ev=>{ev.preventDefault();if(!checkPrompt.dataset.prompt){checkStatus.textContent="Generate a fresh example before saving this check.";return;}if(!checkEvidence.value.trim()){checkStatus.textContent="Add a short note about your child's response before saving.";return;}checkSave.disabled=true;checkSave.textContent="Saving…";const {error}=await supabase.from("child_learning_records").insert({child_id:child.id,record_type:"understanding_check",department:checkDept.value,skill:checkSkill.value.trim(),activity_title:"Fresh example",outcome:checkOutcome.value,evidence:(checkPrompt.dataset.prompt+" Child's response: "+checkEvidence.value.trim()).slice(0,600)});checkSave.disabled=false;checkSave.textContent="Save understanding check";checkStatus.textContent=error?"Couldn't save this check. Please try again.":"Understanding check saved.";if(!error){checkSkill.value="";checkEvidence.value="";await loadWayTools();}});
-  recordsDetails.append(recordsSummary,recordsHint,activityRecords,progressComparisons,checkSummary,checkHint,checkForm,checkStatus,checkRecords);
+  recordsDetails.append(recordsSummary,recordsHint,activityRecords,progressComparisons);
+  checkDetails.append(checkSummary,checkHint,checkForm,checkStatus,checkRecords);
   async function loadWayTools(){
    const [profiles,records]=await Promise.all([
     supabase.from("child_learning_profiles").select("department,skill,starting_level,evidence,assessed_at").eq("child_id",child.id).order("assessed_at",{ascending:false}),
@@ -211,7 +212,7 @@ async function loadChildren(parentId){
    if(!checks.length)checkRecords.textContent="No fresh-example checks recorded yet.";
    checks.slice(0,10).forEach(r=>{const row=document.createElement("p");row.className="way-record-row";row.textContent=r.skill+" — "+({independent:"Independent",with_support:"With support",not_yet:"Not yet"}[r.outcome]||r.outcome)+" · "+r.evidence+" · "+new Date(r.created_at).toLocaleDateString();checkRecords.append(row);});
   }
-  wayPanel.append(baselineSection,profileDetails,recordsDetails);
+  wayPanel.append(baselineSection,profileDetails,recordsDetails,checkDetails);
   if(hasWayAccess){loadWayTools();}
   else{wayPanel.hidden=true;const accessNote=document.createElement("small");accessNote.className="child-progress";accessNote.textContent="THE ONI'S WAY learning tools are available to early-access families and premium members.";const accessLink=document.createElement("a");accessLink.href="pricing.html";accessLink.className="dashboard-action-link";accessLink.textContent="Explore premium access";card.append(accessNote,accessLink);}
   card.append(heading,focusLabel,goalLabel,save,note,links,connect,connectNote,revoke,progress,wayPanel);list.append(card);
