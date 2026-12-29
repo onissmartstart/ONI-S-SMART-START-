@@ -122,85 +122,18 @@ async function loadChildren(parentId){
   const progress=document.createElement("small");progress.className="child-progress";const {count}=await supabase.from("activity_progress").select("id",{count:"exact",head:true}).eq("child_id",child.id);progress.textContent=(count||0)+" activities completed and saved for this learner.";
   save.addEventListener("click",async()=>{save.disabled=true;save.textContent="Saving…";const {error}=await supabase.from("child_profiles").update({focus_department:focus.value,weekly_target:Number(goal.value)}).eq("id",child.id);save.disabled=false;save.textContent="Save child profile";if(error){note.textContent=error.message;return;}note.textContent="Profile saved.";editPanel.open=false;});
   const profileAssessmentLink=document.createElement("a");profileAssessmentLink.href="learning-profile.html?child="+encodeURIComponent(child.id);profileAssessmentLink.className="topic-start dashboard-action-link";profileAssessmentLink.textContent="Open initial Learning Profile assessment";
-  const wayPanel=document.createElement("section");wayPanel.className="onis-way-tools";wayPanel.id="onis-way-tools-"+child.id;
+  const wayPanel=document.createElement("section");wayPanel.className="onis-way-tools";
   const wayHeading=document.createElement("div");wayHeading.className="way-tools-heading";
   const wayTitle=document.createElement("strong");wayTitle.textContent="THE ONI'S WAY™";
-  const wayBadge=document.createElement("span");wayBadge.textContent="FREE EARLY ACCESS · PREMIUM FEATURES COMING SOON";
-  const wayIntro=document.createElement("p");wayIntro.textContent="Build a useful picture of what your child can do, what is changing and whether they can apply a skill to a fresh example.";
+  const wayBadge=document.createElement("span");wayBadge.textContent="YOUR CHILD'S LEARNING TOOLS";
+  const wayIntro=document.createElement("p");wayIntro.textContent="Each tool has its own dedicated space. Open only the record you want to view.";
   wayHeading.append(wayTitle,wayBadge);wayPanel.append(wayHeading,wayIntro);
-
-  const profileDetails=document.createElement("details");profileDetails.className="way-tool-details";
-  const profileSummary=document.createElement("summary");profileSummary.textContent="Additional learning observations";
-  const profileHint=document.createElement("p");profileHint.className="way-tool-hint";profileHint.textContent="Add an observation outside the initial assessment when you notice a new skill or change.";
-  const profileForm=document.createElement("form");profileForm.className="way-record-form";
-  const profileDept=document.createElement("select");profileDept.setAttribute("aria-label","Learning area");
-  const profileSkill=document.createElement("input");profileSkill.required=true;profileSkill.maxLength=120;profileSkill.placeholder="Skill (e.g. blending CVC words)";
-  const profileLevel=document.createElement("select");profileLevel.setAttribute("aria-label","Starting point");
-  [["confident","Can do independently"],["developing","Can do with some support"],["needs_support","Needs more teaching"],["not_yet_observed","Not yet observed"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;profileLevel.append(o);});
-  const profileEvidence=document.createElement("input");profileEvidence.maxLength=600;profileEvidence.placeholder="Brief evidence (optional)";
-  [["english","English & phonics"],["maths","Maths"],["reading","Reading"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;profileDept.append(o);});
-  const profileSave=document.createElement("button");profileSave.type="submit";profileSave.className="topic-start";profileSave.textContent="Save learning profile";
-  const profileStatus=document.createElement("small");profileStatus.className="way-tool-status";
-  profileForm.append(profileDept,profileSkill,profileLevel,profileEvidence,profileSave);
-  const profileList=document.createElement("div");profileList.className="way-record-list";
-  profileForm.addEventListener("submit",async ev=>{ev.preventDefault();profileSave.disabled=true;profileSave.textContent="Saving…";const {error}=await supabase.from("child_learning_profiles").upsert({child_id:child.id,department:profileDept.value,skill:profileSkill.value.trim(),starting_level:profileLevel.value,evidence:profileEvidence.value.trim(),assessed_at:new Date().toISOString()},{onConflict:"child_id,department,skill"});profileSave.disabled=false;profileSave.textContent="Save learning profile";profileStatus.textContent=error?"Couldn't save this profile. Please try again.": "Initial learning profile saved.";if(!error){profileSkill.value="";profileEvidence.value="";await loadWayTools();}});
-  profileDetails.append(profileSummary,profileHint,profileForm,profileStatus,profileList);
-  const recordsDetails=document.createElement("details");recordsDetails.className="way-tool-details";recordsDetails.dataset.wayTool="progress-record";
-  const recordsSummary=document.createElement("summary");recordsSummary.textContent="2. The ONI'S Progress Record";
-  const recordsHint=document.createElement("p");recordsHint.className="way-tool-hint";recordsHint.textContent="Completed activities are recorded automatically here, including whether the child got it right first time or needed another attempt.";
-  const activityRecords=document.createElement("div");activityRecords.className="way-record-list";
-  const progressComparisons=document.createElement("div");progressComparisons.className="way-record-list way-progress-comparisons";
-  const checkDetails=document.createElement("details");checkDetails.className="way-tool-details";checkDetails.dataset.wayTool="understanding-check";
-  const checkSummary=document.createElement("summary");checkSummary.textContent="3. The ONI'S Understanding Check";
-  const checkHint=document.createElement("p");checkHint.className="way-tool-hint";checkHint.textContent="After an activity, try a different example of the same skill. Record what you actually observe.";
-  const checkForm=document.createElement("form");checkForm.className="way-record-form";
-  const checkDept=document.createElement("select");checkDept.setAttribute("aria-label","Learning area");
-  const checkNewExample=document.createElement("button");checkNewExample.type="button";checkNewExample.className="topic-start";checkNewExample.textContent="Give me a fresh example";
-  const checkPrompt=document.createElement("p");checkPrompt.className="way-fresh-prompt";checkPrompt.textContent="Choose a learning area, then generate a fresh example to try with your child.";
-  const freshExampleIndexes={english:0,maths:0,reading:0};
-  checkNewExample.addEventListener("click",()=>{const choices=freshExamples[child.age_band]?.[checkDept.value]||[];if(!choices.length){checkPrompt.textContent="No example is available for this age group yet.";return;}const example=choices[freshExampleIndexes[checkDept.value]%choices.length];freshExampleIndexes[checkDept.value]++;checkSkill.value=example.skill;checkPrompt.dataset.prompt=example.prompt;checkPrompt.textContent=example.prompt;checkEvidence.value="";});
-  checkDept.addEventListener("change",()=>{delete checkPrompt.dataset.prompt;checkSkill.value="";checkEvidence.value="";checkPrompt.textContent="Generate a fresh example for this learning area.";});
-
-  [["english","English & phonics"],["maths","Maths"],["reading","Reading"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;checkDept.append(o);});
-  const checkSkill=document.createElement("input");checkSkill.required=true;checkSkill.maxLength=120;checkSkill.placeholder="Skill being checked (e.g. blending sounds)";
-  const checkEvidence=document.createElement("input");checkEvidence.required=true;checkEvidence.maxLength=600;checkEvidence.placeholder="What did your child say or do?";
-  const checkOutcome=document.createElement("select");checkOutcome.setAttribute("aria-label","What happened?");
-  [["independent","Applied it independently"],["with_support","Applied it with support"],["not_yet","Not yet able to apply it"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;checkOutcome.append(o);});
-  const checkSave=document.createElement("button");checkSave.type="submit";checkSave.className="topic-start";checkSave.textContent="Save understanding check";
-  const checkStatus=document.createElement("small");checkStatus.className="way-tool-status";
-  const checkRecords=document.createElement("div");checkRecords.className="way-record-list";
-  checkForm.append(checkDept,checkNewExample,checkPrompt,checkSkill,checkEvidence,checkOutcome,checkSave);
-  checkForm.addEventListener("submit",async ev=>{ev.preventDefault();if(!checkPrompt.dataset.prompt){checkStatus.textContent="Generate a fresh example before saving this check.";return;}if(!checkEvidence.value.trim()){checkStatus.textContent="Add a short note about your child's response before saving.";return;}checkSave.disabled=true;checkSave.textContent="Saving…";const {error}=await supabase.from("child_learning_records").insert({child_id:child.id,record_type:"understanding_check",department:checkDept.value,skill:checkSkill.value.trim(),activity_title:"Fresh example",outcome:checkOutcome.value,evidence:(checkPrompt.dataset.prompt+" Child's response: "+checkEvidence.value.trim()).slice(0,600)});checkSave.disabled=false;checkSave.textContent="Save understanding check";checkStatus.textContent=error?"Couldn't save this check. Please try again.":"Understanding check saved.";if(!error){checkSkill.value="";checkEvidence.value="";await loadWayTools();}});
-  recordsDetails.append(recordsSummary,recordsHint,activityRecords,progressComparisons);
-  checkDetails.append(checkSummary,checkHint,checkForm,checkStatus,checkRecords);
-  async function loadWayTools(){
-   const [profiles,records]=await Promise.all([
-    supabase.from("child_learning_profiles").select("department,skill,starting_level,evidence,assessed_at").eq("child_id",child.id).order("assessed_at",{ascending:false}),
-    supabase.from("child_learning_records").select("record_type,department,skill,activity_title,outcome,attempt_count,first_try_correct,evidence,created_at").eq("child_id",child.id).order("created_at",{ascending:false}).limit(30)
-   ]);
-   profileList.replaceChildren();if(profiles.error){profileList.textContent="Learning profile unavailable right now."; }else if(!profiles.data?.length){profileList.textContent="No starting observations recorded yet.";}else{profiles.data.forEach(p=>{const row=document.createElement("p");row.className="way-record-row";const level={confident:"Independent",developing:"With support",needs_support:"Needs teaching",not_yet_observed:"Not yet observed"}[p.starting_level]||p.starting_level;row.textContent=p.department+" · "+p.skill+" — "+level+(p.evidence?" · "+p.evidence:"");profileList.append(row);});}
-   activityRecords.replaceChildren();checkRecords.replaceChildren();if(records.error){activityRecords.textContent="Progress records are unavailable right now.";return;}
-   const activities=(records.data||[]).filter(r=>r.record_type==="activity");const checks=(records.data||[]).filter(r=>r.record_type==="understanding_check");
-   progressComparisons.replaceChildren();
-   const profileRows=profiles.data||[];
-   const levelLabels={confident:"Independent at baseline",developing:"Needed some support at baseline",needs_support:"Needed further teaching at baseline",not_yet_observed:"Not yet observed at baseline"};
-   const matched=profileRows.map(p=>({profile:p,activity:activities.filter(a=>(a.skill||"").trim().toLowerCase()===(p.skill||"").trim().toLowerCase()).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0]}));
-   const withEvidence=matched.filter(x=>x.activity);
-   if(withEvidence.length){withEvidence.forEach(({profile,activity})=>{const row=document.createElement("p");row.className="way-record-row";row.textContent=profile.skill+" · Before: "+(levelLabels[profile.starting_level]||profile.starting_level)+" · After: "+(activity.first_try_correct?"Correct on the first try":"Completed after "+activity.attempt_count+" attempts")+" · "+new Date(activity.created_at).toLocaleDateString();progressComparisons.append(row);});}
-   else{const note=document.createElement("p");note.className="way-record-row";note.textContent="Before-and-after comparisons will appear when a completed activity records the same skill as the child's initial assessment. The starting observations are saved above.";progressComparisons.append(note);}
-
-   if(!activities.length)activityRecords.textContent="No completed learning activities recorded yet. Finish a linked activity and it will appear here.";
-   activities.slice(0,12).forEach(r=>{const row=document.createElement("p");row.className="way-record-row";row.textContent=r.activity_title+" · "+r.skill+" — "+(r.first_try_correct?"Correct first try":"Completed after "+r.attempt_count+" attempts")+" · "+new Date(r.created_at).toLocaleDateString();activityRecords.append(row);});
-   if(!checks.length)checkRecords.textContent="No fresh-example checks recorded yet.";
-   checks.slice(0,10).forEach(r=>{const row=document.createElement("p");row.className="way-record-row";row.textContent=r.skill+" — "+({independent:"Independent",with_support:"With support",not_yet:"Not yet"}[r.outcome]||r.outcome)+" · "+r.evidence+" · "+new Date(r.created_at).toLocaleDateString();checkRecords.append(row);});
-  }
-  wayPanel.append(profileAssessmentLink,profileDetails,recordsDetails,checkDetails);
-  if(hasWayAccess){loadWayTools();}
-  else{wayPanel.hidden=true;const accessNote=document.createElement("small");accessNote.className="child-progress";accessNote.textContent="THE ONI'S WAY learning tools are available to early-access families and premium members.";const accessLink=document.createElement("a");accessLink.href="pricing.html";accessLink.className="dashboard-action-link";accessLink.textContent="Explore premium access";card.append(accessNote,accessLink);}
+  const toolLinks=document.createElement("div");toolLinks.className="oni-tool-links";
+  [["learning-profile.html?child=","The ONI'S Learning Profile","Initial assessment and starting strengths."],["progress-record.html?child=","The ONI'S Progress Record","See learning activity and progress over time."],["understanding-check.html?child=","The ONI'S Understanding Check","Try fresh examples and record real understanding."]].forEach(([url,label,description])=>{const a=document.createElement("a");a.className="oni-tool-link";a.href=url+encodeURIComponent(child.id);const strong=document.createElement("strong");strong.textContent=label;const p=document.createElement("span");p.textContent=description;a.append(strong,p);toolLinks.append(a);});
+  wayPanel.append(toolLinks);
+  if(!hasWayAccess){wayPanel.hidden=true;const accessNote=document.createElement("small");accessNote.className="child-progress";accessNote.textContent="THE ONI'S WAY learning tools are available to early-access families and premium members.";const accessLink=document.createElement("a");accessLink.href="pricing.html";accessLink.className="dashboard-action-link";accessLink.textContent="Explore premium access";card.append(accessNote,accessLink);}
   card.append(heading,editPanel,links,connect,connectNote,revoke,progress,wayPanel);list.append(card);
  }
- const requestedTool=new URLSearchParams(location.search).get("tool");
- if(["learning-profile","progress-record","understanding-check"].includes(requestedTool)){const target=Array.from(document.querySelectorAll("[data-way-tool]")).find(node=>node.dataset.wayTool===requestedTool);if(target){if(target.tagName==="DETAILS")target.open=true;else{const parent=target.closest("details");if(parent)parent.open=true;}target.scrollIntoView({behavior:"smooth",block:"center"});}}
 }
 document.getElementById("childForm").addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();if(!user)return;const nickname=document.getElementById("childNickname").value.trim(),age_band=document.getElementById("childAge").value;if(!nickname)return;const [{count},{data:membership}] = await Promise.all([supabase.from("child_profiles").select("id",{count:"exact",head:true}).eq("parent_id",user.id),supabase.from("memberships").select("plan_code").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_yearly"]).order("created_at",{ascending:false}).limit(1).maybeSingle()]);if((count||0)>=1&&!membership){status.hidden=false;status.textContent="Smart Start Explorer includes one child profile. Upgrade to Smart Start Plus to add more children.";return;}const {error}=await supabase.from("child_profiles").insert({parent_id:user.id,nickname,age_band});if(error){status.hidden=false;status.textContent=error.message.includes("one child profile")?"Smart Start Explorer includes one child profile. Upgrade to Smart Start Plus to add more children.":error.message;return;}document.getElementById("childNickname").value="";const createDetails=document.getElementById("childCreateDetails");if(createDetails)createDetails.open=false;status.hidden=true;await loadChildren(user.id);});
 document.getElementById("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="account.html";});
