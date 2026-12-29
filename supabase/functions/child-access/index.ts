@@ -17,7 +17,7 @@ Deno.serve(async req=>{
   const codeHash=await hash(code);
   const {data:pair}=await admin.from("child_access_pairings").select("id,parent_id,child_id,expires_at").eq("code_hash",codeHash).is("consumed_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
   if(!pair)return reply({error:"That code has expired or has already been used. Ask the parent to create a new one."},404);
-  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",pair.parent_id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_yearly"]).limit(1).maybeSingle();
+  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",pair.parent_id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
   if(!premium){const {count}=await admin.from("child_access_sessions").select("id",{count:"exact",head:true}).eq("parent_id",pair.parent_id).is("revoked_at",null).gt("expires_at",new Date().toISOString());if((count||0)>=1)return reply({error:"Smart Start Explorer includes one connected device. End the existing connection or upgrade to Smart Start Plus for multiple devices."},403);}
   const {data:claimed}=await admin.from("child_access_pairings").update({consumed_at:new Date().toISOString()}).eq("id",pair.id).is("consumed_at",null).select("id").maybeSingle();
   if(!claimed)return reply({error:"That code has already been used. Ask the parent for a new one."},409);
@@ -60,7 +60,7 @@ Deno.serve(async req=>{
   if(typeof body.child_id!=="string")return reply({error:"Choose a child profile."},400);
   const {data:child}=await admin.from("child_profiles").select("id").eq("id",body.child_id).eq("parent_id",user.id).maybeSingle();
   if(!child)return reply({error:"That child profile does not belong to your account."},403);
-  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_yearly"]).limit(1).maybeSingle();
+  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
   if(!premium){const {count}=await admin.from("child_access_sessions").select("id",{count:"exact",head:true}).eq("parent_id",user.id).is("revoked_at",null).gt("expires_at",new Date().toISOString());if((count||0)>=1)return reply({error:"Smart Start Explorer includes one connected device. End the existing connection or upgrade to Smart Start Plus for multiple devices."},403);}
   const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,"0");
   const expiresAt=new Date(Date.now()+5*60*1000).toISOString();
