@@ -6,7 +6,7 @@ const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YO
 const form=document.getElementById("accountForm"),message=document.getElementById("accountMessage"),submit=document.getElementById("accountSubmit"),forgot=document.getElementById("forgotPassword");
 const emailField=document.getElementById("email"),passwordField=document.getElementById("password"),client=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let mode="signup",busy=false;
-function dashboardDestination(){const tool=new URLSearchParams(location.search).get("tool");return ["learning-profile","progress-record","understanding-check"].includes(tool)?"dashboard.html?tool="+encodeURIComponent(tool)+"#childrenList":"dashboard.html";}
+function dashboardDestination(){const params=new URLSearchParams(location.search),tool=params.get("tool"),next=params.get("next"),child=params.get("child");if(next==="learning-profile")return "learning-profile.html"+(child?"?child="+encodeURIComponent(child):"");return ["learning-profile","progress-record","understanding-check"].includes(tool)?"dashboard.html?tool="+encodeURIComponent(tool)+"#childrenList":"dashboard.html";}
 function setMode(next){
  mode=next;
  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
