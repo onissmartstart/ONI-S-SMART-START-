@@ -152,17 +152,21 @@ async function loadBookings(parentId){
  data.forEach(b=>{
   const card=document.createElement("article");card.className="child-card";
   const heading=document.createElement("strong");heading.textContent=(b.child_profiles?.nickname||"Child")+" · "+b.subject;
-  const labels={pending:"Awaiting Ms. Oni's approval",awaiting_payment:"Approved · Payment required",confirmed:"Paid and confirmed",declined:"Declined",cancelled:"Cancelled"};
+  const labels={pending:"Awaiting Ms. Oni's approval",awaiting_payment:"Approved · Payment required",confirmed:"Payment Confirmed",declined:"Declined",cancelled:"Cancelled"};
   const status=document.createElement("p");status.className="privacy-note";status.textContent="Status: "+(labels[b.status]||b.status);
   const details=document.createElement("p");details.textContent=b.lesson_mode+" · "+new Date(b.preferred_date+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · "+b.preferred_time+" · "+b.frequency;
   card.append(heading,status,details);
   if(b.status==="awaiting_payment"&&b.tutoring_fee_kobo){
    const fee=document.createElement("p");fee.textContent="Approved lesson fee: ₦"+(Number(b.tutoring_fee_kobo)/100).toLocaleString("en-NG");card.append(fee);
-   const pay=document.createElement("button");pay.type="button";pay.className="button primary";pay.textContent="Pay securely with Paystack";
-   pay.addEventListener("click",async()=>{pay.disabled=true;pay.textContent="Connecting to Paystack…";const {data:checkout,error:checkoutError}=await supabase.functions.invoke("create-checkout",{body:{booking_id:b.id}});if(checkoutError||!checkout?.authorization_url){pay.disabled=false;pay.textContent="Try payment again";alert(checkout?.error||checkoutError?.message||"We could not start payment. Please try again.");return;}location.assign(checkout.authorization_url);});
-   card.append(pay);
+   const info=document.createElement("div");info.style.whiteSpace="pre-line";info.textContent="Loading payment instructions…";card.append(info);
+   supabase.from("tutor_bank_details").select("*").maybeSingle().then(({data:bank})=>{
+    if(!bank){info.textContent="Payment details could not be loaded. Please email onissmartstart@gmail.com.";return;}
+    const ref="ONI-"+b.id.slice(0,8).toUpperCase();
+    info.textContent="Bank: "+bank.bank_name+"\nAccount name: "+bank.account_name+"\nAccount number: "+bank.account_number+"\nBooking reference: "+ref+"\n\nPlease transfer the money and email your proof of payment.\n\nAfter sending your payment confirmation, please wait for another email from Mrs Oni. She will confirm your payment and let you know when your Zoom meeting link is available on the website.";
+    const mail=document.createElement("a");mail.className="button primary";mail.textContent="Email proof of payment";mail.href="mailto:onissmartstart@gmail.com?subject="+encodeURIComponent("Payment proof "+ref);info.after(mail);
+   });
   }
-  if(b.status==="confirmed"&&b.payment_status==="paid"){const paid=document.createElement("p");paid.className="privacy-note";paid.textContent="Payment received and verified.";card.append(paid);}
+  if(b.status==="confirmed"&&b.payment_status==="paid"){const paid=document.createElement("p");paid.className="privacy-note";paid.textContent=b.zoom_url?"Your payment has been confirmed. Your Zoom meeting link is now available in your parent dashboard.":"Your payment has been confirmed.";card.append(paid);}
   if(b.tutor_response){const response=document.createElement("p");response.textContent="Ms. Oni's response: "+b.tutor_response;card.append(response);}
   if(b.status==="confirmed"&&b.lesson_mode==="Online"&&b.zoom_url){const join=document.createElement("a");join.href=b.zoom_url;join.target="_blank";join.rel="noopener noreferrer";join.className="button primary";join.textContent="Join Zoom lesson";card.append(join);}
   else if(b.status==="confirmed"&&b.lesson_mode==="Online"&&!b.zoom_url){const zoomNote=document.createElement("p");zoomNote.className="privacy-note";zoomNote.textContent="Your payment is confirmed. The Zoom meeting link is being prepared. Please refresh this page shortly.";card.append(zoomNote);}
