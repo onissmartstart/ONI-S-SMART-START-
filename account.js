@@ -6,6 +6,7 @@ const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YO
 const form=document.getElementById("accountForm"),message=document.getElementById("accountMessage"),submit=document.getElementById("accountSubmit"),forgot=document.getElementById("forgotPassword");
 const emailField=document.getElementById("email"),passwordField=document.getElementById("password"),client=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let mode="signup",busy=false;
+function dashboardDestination(){const tool=new URLSearchParams(location.search).get("tool");return ["learning-profile","progress-record","understanding-check"].includes(tool)?"dashboard.html?tool="+encodeURIComponent(tool)+"#onis-way-tools":"dashboard.html";}
 function setMode(next){
  mode=next;
  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
@@ -61,11 +62,11 @@ form.addEventListener("submit",async event=>{
   }
   if(mode==="signup"){
    if(result.data?.user&&Array.isArray(result.data.user.identities)&&result.data.user.identities.length===0){message.textContent="An account already exists with this email address. Please choose Log in or use Forgot password.";return;}
-   if(result.data?.session){message.textContent="Your account is ready. Opening your parent dashboard…";setTimeout(()=>location.assign("dashboard.html"),500);}
+   if(result.data?.session){message.textContent="Your account is ready. Opening your parent dashboard…";setTimeout(()=>location.assign(dashboardDestination()),500);}
    else message.textContent="Your sign-up request was accepted. Check your inbox and spam folder for a confirmation email. If no email arrives, choose Log in or contact Ms. Oni before trying to register again.";
   }else if(mode==="login"){
    if(!result.data?.session){message.textContent="Your login details were accepted, but we couldn't start a session. Please try again.";return;}
-   message.textContent="Login successful. Opening your parent dashboard…";setTimeout(()=>location.assign("dashboard.html"),500);
+   message.textContent="Login successful. Opening your parent dashboard…";setTimeout(()=>location.assign(dashboardDestination()),500);
   }else{
    message.textContent="Your password has been updated. You can now log in with your new password.";
    passwordField.value="";setMode("login");history.replaceState(null,"",location.pathname);
