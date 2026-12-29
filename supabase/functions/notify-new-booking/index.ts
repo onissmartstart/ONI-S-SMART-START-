@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
 
   const admin = createClient(url!, service!, { auth: { persistSession: false, autoRefreshToken: false } });
   const authorization = req.headers.get("Authorization") || "";
-  const accessToken = authorization.replace(/^Bearer\\s+/i, "");
+  const accessToken = authorization.replace(/^Bearer\s+/i, "");
   if (!accessToken) return reply({ error: "Please sign in again." }, 401);
   const { data: { user }, error: authError } = await admin.auth.getUser(accessToken);
   if (authError || !user) return reply({ error: "Please sign in again." }, 401);
