@@ -6,8 +6,14 @@ const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 async function sendDecisionEmail(admin:any,booking:any,status:string,tutorResponse:string){
  const key=Deno.env.get("RESEND_API_KEY"),from=Deno.env.get("EMAIL_FROM");
  if(!key||!from)return {sent:false,reason:"Email is not configured yet."};
- const {data:userData,error:userError}=await admin.auth.admin.getUserById(booking.parent_id);
- const email=userData?.user?.email;if(userError||!email)return {sent:false,reason:"Parent email address could not be found."};
+ let userData:any=null;let userError:any=null;
+ for(let attempt=0;attempt<2;attempt++){
+  const lookup=await admin.auth.admin.getUserById(booking.parent_id);
+  userData=lookup.data;userError=lookup.error;
+  if(userData?.user?.email)break;
+  if(attempt===0)await new Promise(resolve=>setTimeout(resolve,250));
+ }
+ const email=userData?.user?.email;if(userError||!email){console.error("Parent email lookup failed",booking.parent_id,userError?.message||"No email on auth user");return {sent:false,reason:"The parent account email could not be retrieved. Please retry the notification."};}
  const child=booking.child_profiles?.nickname||"your child";
  const date=new Date(booking.preferred_date+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  const approved=status==="awaiting_payment";
@@ -16,7 +22,7 @@ async function sendDecisionEmail(admin:any,booking:any,status:string,tutorRespon
   ? "Hello "+esc(booking.parent_profiles?.parent_name||"there")+",<br><br>Ms. Oni has approved the tutoring request for <strong>"+esc(child)+"</strong>.<br><br><strong>Subject:</strong> "+esc(booking.subject)+"<br><strong>Date:</strong> "+esc(date)+"<br><strong>Time:</strong> "+esc(booking.preferred_time)+" (Lagos time)<br><strong>Duration:</strong> "+esc(String(booking.lesson_duration_minutes||60))+" minutes<br><strong>Lesson type:</strong> "+esc(booking.lesson_mode)+"<br><strong>Approved fee:</strong> ₦"+(Number(booking.tutoring_fee_kobo||0)/100).toLocaleString("en-NG")+"<br><br>Please log in to your Parent Dashboard to complete payment. Your lesson is not confirmed until payment is verified."
   : "Hello "+esc(booking.parent_profiles?.parent_name||"there")+",<br><br>Thank you for requesting tutoring for <strong>"+esc(child)+"</strong>. Unfortunately, the requested slot could not be confirmed.<br><br><strong>Requested date:</strong> "+esc(date)+"<br><strong>Requested time:</strong> "+esc(booking.preferred_time)+"<br><strong>Subject:</strong> "+esc(booking.subject)+"<br><br>"+esc(tutorResponse||"Please choose another available time or contact Ms. Oni.")+"<br><br>You may return to your Parent Dashboard to request another slot.";
  const html="<div style=\"font-family:Arial,sans-serif;line-height:1.6;color:#243746;max-width:620px;margin:auto\"><h2 style=\"color:#173b5b\">ONI'S Smart Start</h2><p>"+body+"</p><p style=\"margin-top:28px\">Warm regards,<br>Ms. Oni<br>ONI'S Smart Start</p></div>";
- const res=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({from,to:[email],subject,html})});
+ const res=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","Idempotency-Key":"onis-booking-decision-"+booking.id+"-"+status},body:JSON.stringify({from,to:[email],subject,html})});
  if(!res.ok){console.error("Resend error",res.status,await res.text());return {sent:false,reason:"The booking was updated, but the email provider could not send the notification."};}
  return {sent:true};
 }
