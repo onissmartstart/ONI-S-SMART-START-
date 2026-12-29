@@ -97,7 +97,7 @@ async function loadChildren(parentId){
   const wayIntro=document.createElement("p");wayIntro.textContent="Build a useful picture of what your child can do, what is changing and whether they can apply a skill to a fresh example.";
   wayHeading.append(wayTitle,wayBadge);wayPanel.append(wayHeading,wayIntro);
 
-  const baselineSection=document.createElement("section");baselineSection.className="way-baseline";
+  const baselineSection=document.createElement("section");baselineSection.className="way-baseline";baselineSection.dataset.wayTool="learning-profile";
   const baselineTitle=document.createElement("h3");baselineTitle.textContent="Start with a learning snapshot";
   const baselineIntro=document.createElement("p");baselineIntro.textContent="A quick, age-group assessment across English, Maths and Reading. Ask your child to try each task, then record what you actually observe. This becomes the starting point for future progress comparisons.";
   const baselineStart=document.createElement("button");baselineStart.type="button";baselineStart.className="topic-start";baselineStart.textContent="Start "+child.age_band+" assessment";
