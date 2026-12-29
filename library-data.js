@@ -2,7 +2,7 @@
 window.LIBRARY_DATA = {
 english: {
 "2-3":[
-["Listening and speaking","Listen to a grown-up say 'clap'. What should you do?",["Clap your hands","Go to sleep","Drink water"],0],
+["Listening and working memory","Listen carefully: touch your nose, then put the red block inside the cup. Which action comes first?",["Put the block in the cup","Touch your nose","Clap your hands"],1],
 ["Letter recognition","Find the letter A.",["M","A","S"],1],
 ["Beginning sounds","Which word starts with /b/?",["Ball","Sun","Fish"],0],
 ["Vocabulary","Which one is a fruit?",["Chair","Mango","Shoe"],1],
