@@ -1,5 +1,5 @@
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-import {createZoomMeeting,sendPaidEmail} from "../_shared/tutoring-payment.ts";
+import {createZoomMeeting,sendPaidEmail,finalizeTutoringPayment} from "../_shared/tutoring-payment.ts";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
@@ -17,9 +17,11 @@ async function sendDecisionEmail(admin:any,booking:any,status:string,tutorRespon
  const child=booking.child_profiles?.nickname||"your child";
  const date=new Date(booking.preferred_date+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  const approved=status==="awaiting_payment";
+ const {data:bank}=approved?await admin.from("tutor_bank_details").select("*").maybeSingle():{data:null};
+ const pay=bank?"<br><br><strong>Bank:</strong> "+esc(bank.bank_name)+"<br><strong>Account name:</strong> "+esc(bank.account_name)+"<br><strong>Account number:</strong> "+esc(bank.account_number)+"<br><strong>Booking reference:</strong> ONI-"+booking.id.slice(0,8).toUpperCase():"<br><br>Bank details are in your Parent Dashboard.";
  const subject=approved?"Tutoring request approved. Payment required | ONI'S Smart Start":"Tutoring request update | ONI'S Smart Start";
  const body=approved
-  ? "Hello "+esc(booking.parent_profiles?.parent_name||"there")+",<br><br>Ms. Oni has approved the tutoring request for <strong>"+esc(child)+"</strong>.<br><br><strong>Subject:</strong> "+esc(booking.subject)+"<br><strong>Date:</strong> "+esc(date)+"<br><strong>Time:</strong> "+esc(booking.preferred_time)+" (Lagos time)<br><strong>Duration:</strong> "+esc(String(booking.lesson_duration_minutes||60))+" minutes<br><strong>Lesson type:</strong> "+esc(booking.lesson_mode)+"<br><strong>Approved fee:</strong> ₦"+(Number(booking.tutoring_fee_kobo||0)/100).toLocaleString("en-NG")+"<br><br>Please log in to your Parent Dashboard to complete payment. Your lesson is not confirmed until payment is verified."
+  ? "Hello "+esc(booking.parent_profiles?.parent_name||"there")+",<br><br>Ms. Oni has approved the tutoring request for <strong>"+esc(child)+"</strong>.<br><br><strong>Subject:</strong> "+esc(booking.subject)+"<br><strong>Date:</strong> "+esc(date)+"<br><strong>Time:</strong> "+esc(booking.preferred_time)+" (Lagos time)<br><strong>Duration:</strong> "+esc(String(booking.lesson_duration_minutes||60))+" minutes<br><strong>Lesson type:</strong> "+esc(booking.lesson_mode)+"<br><strong>Approved fee:</strong> ₦"+(Number(booking.tutoring_fee_kobo||0)/100).toLocaleString("en-NG")+""+pay+"<br><br>Please transfer the fee using the booking reference, then email your proof of payment to onissmartstart@gmail.com. After sending it, please wait for another email from Mrs Oni. She will confirm your payment and let you know when your Zoom meeting link is available on the website."
   : "Hello "+esc(booking.parent_profiles?.parent_name||"there")+",<br><br>Thank you for requesting tutoring for <strong>"+esc(child)+"</strong>. Unfortunately, the requested slot could not be confirmed.<br><br><strong>Requested date:</strong> "+esc(date)+"<br><strong>Requested time:</strong> "+esc(booking.preferred_time)+"<br><strong>Subject:</strong> "+esc(booking.subject)+"<br><br>"+esc(tutorResponse||"Please choose another available time or contact Ms. Oni.")+"<br><br>You may return to your Parent Dashboard to request another slot.";
  const html="<div style=\"font-family:Arial,sans-serif;line-height:1.6;color:#243746;max-width:620px;margin:auto\"><h2 style=\"color:#173b5b\">ONI'S Smart Start</h2><p>"+body+"</p><p style=\"margin-top:28px\">Warm regards,<br>Ms. Oni<br>ONI'S Smart Start</p></div>";
  const res=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","Idempotency-Key":"onis-booking-decision-"+booking.id+"-"+status},body:JSON.stringify({from,to:[email],subject,html})});
@@ -66,6 +68,16 @@ Deno.serve(async(req)=>{
   const updatedBooking={...booking,...update};
   const email=await sendDecisionEmail(admin,updatedBooking,body.status,tutorResponse);
   return reply({success:true,email});
+ }
+ if(body.action==="confirm_payment"){
+  if(typeof body.booking_id!=="string")return reply({error:"Invalid booking."},400);
+  const {data:b}=await admin.from("tutoring_bookings").select("id,parent_id,status,tutoring_fee_kobo").eq("id",body.booking_id).maybeSingle();
+  if(!b||b.status!=="awaiting_payment")return reply({error:"This booking is not awaiting payment. Refresh the dashboard."},409);
+  const {data:parent}=await admin.auth.admin.getUserById(b.parent_id);
+  try{
+   const result=await finalizeTutoringPayment(admin,b.id,b.parent_id,"BANK-"+b.id,b.tutoring_fee_kobo,parent?.user?.email||"");
+   return reply({success:true,...result});
+  }catch(e){return reply({error:e instanceof Error?e.message:"Payment could not be confirmed."},500);}
  }
  if(body.action==="retry_zoom"){
   if(typeof body.booking_id!=="string")return reply({error:"Invalid booking."},400);
