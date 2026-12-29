@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#eaf5ff">
   <title>ONI'S Smart Start | The ONI'S Way</title>
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="brand-polish.css?v=mobilefix-20261228">
-  <link rel="stylesheet" href="layout-fixes.css"><link rel="stylesheet" href="onis-way.css">
+  <link rel="stylesheet" href="layout-fixes.css"><link rel="stylesheet" href="onis-way.css"><link rel="stylesheet" href="playful-motion.css">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
   
@@ -36,7 +36,7 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="ONI'S Smart Start home"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav id="mainNav" aria-label="Main navigation"><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="onis-way.html">The ONI'S Way</a><a href="#learn">Learning library</a><a href="english.html">English</a><a href="maths.html">Maths</a><a href="reading.html">Reading</a><a href="booking.html">Private tutoring</a><a href="pricing.html">Premium</a><a href="account.html">Parent account</a><a class="nav-cta" href="dashboard.html">Family dashboard</a><a href="admin.html" data-owner-nav hidden>Owner dashboard</a></nav>
+    <nav id="mainNav" aria-label="Main navigation"><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="onis-way.html">The ONI'S Way</a><a href="learning-corner.html">Learning Corner</a><a href="english.html">English</a><a href="maths.html">Maths</a><a href="reading.html">Reading</a><a href="booking.html">Private tutoring</a><a href="pricing.html">Premium</a><a href="account.html">Parent account</a><a class="nav-cta" href="dashboard.html">Family dashboard</a><a href="admin.html" data-owner-nav hidden>Owner dashboard</a></nav>
   </header>
 
   <main>
@@ -73,52 +73,14 @@
     <section class="way-home-offer">
       <div class="way-home-offer-heading"><span class="way-kicker">FREE FOR EARLY-ACCESS FAMILIES</span><h2>More than activities. A clearer picture of learning.</h2><p>Try the three ONI'S WAY™ tools at no extra cost while early access is open.</p></div>
       <div class="way-tools-showcase">
-        <a class="way-tool-link" href="dashboard.html?tool=learning-profile#childrenList" aria-label="Open Learning Profile"><article><div class="way-tool-art" aria-hidden="true">✦</div><span>01</span><h3>Learning Profile</h3><p>Record the skills your child can already demonstrate and what needs attention.</p><strong class="way-tool-cta">Open Learning Profile →</strong></article></a>
+        <a class="way-tool-link" href="learning-profile.html" aria-label="Open Learning Profile"><article><div class="way-tool-art" aria-hidden="true">✦</div><span>01</span><h3>Learning Profile</h3><p>Record the skills your child can already demonstrate and what needs attention.</p><strong class="way-tool-cta">Open Learning Profile →</strong></article></a>
         <a class="way-tool-link" href="dashboard.html?tool=progress-record#childrenList" aria-label="Open Progress Record"><article><div class="way-tool-art" aria-hidden="true">↗</div><span>02</span><h3>Progress Record</h3><p>See completed activities and whether answers came first time or after another try.</p><strong class="way-tool-cta">Open Progress Record →</strong></article></a>
         <a class="way-tool-link" href="dashboard.html?tool=understanding-check#childrenList" aria-label="Open Understanding Check"><article><div class="way-tool-art" aria-hidden="true">✓</div><span>03</span><h3>Understanding Check</h3><p>Record whether your child can apply a skill to a fresh example.</p><strong class="way-tool-cta">Open Understanding Check →</strong></article></a>
       </div>
       <a class="way-home-link" href="onis-way.html">See how THE ONI'S WAY works →</a>
     </section>
 
-    <section class="section" id="learn">
-      <div class="section-heading">
-        <span class="eyebrow">Your learning corner</span>
-        <h2>What shall we learn today?</h2>
-        <p>Choose an age group to see a suitable activity.</p>
-      </div>
-      <div class="age-picker" role="group" aria-label="Choose an age group">
-        <button class="age-button active" data-age="2-3">2–3 years</button>
-        <button class="age-button" data-age="4-5">4–5 years</button>
-        <button class="age-button" data-age="5-6">5–6 years</button>
-        <button class="age-button" data-age="7-8">7–8 years</button>
-      </div>
-      <div class="learning-grid">
-        <article class="learning-card phonics">
-          <div class="card-icon">🔤</div><span class="card-tag">Sounds & words</span>
-          <h3>English & Phonics</h3><p>Explore letter sounds, words and early writing.</p>
-          <a class="card-link" href="english.html">Explore English <span>→</span></a>
-        </article>
-        <article class="learning-card maths">
-          <div class="card-icon">🔢</div><span class="card-tag">Numbers & patterns</span>
-          <h3>Maths</h3><p>Build number confidence with counting, place value, number bonds, addition, subtraction, shapes, patterns and multiplication.</p>
-          <a class="card-link" href="maths.html">Explore Maths <span>→</span></a>
-        </article>
-        <article class="learning-card reading">
-          <div class="card-icon">📚</div><span class="card-tag">Stories & meaning</span>
-          <h3>Reading</h3><p>Enjoy simple stories and think about what happens.</p>
-          <a class="card-link" href="reading.html">Explore Reading <span>→</span></a>
-        </article>
-      </div>
-
-      <div class="activity-panel" id="activityPanel" aria-live="polite">
-        <div class="activity-top"><span class="eyebrow">Let's practise</span><button id="closeActivity" aria-label="Close activity">×</button></div>
-        <h3 id="activityTitle">A little learning challenge</h3>
-        <p id="activityQuestion">Choose an activity above to begin.</p>
-        <div id="activityOptions" class="activity-options"></div>
-        <div class="activity-footer"><span id="practiceProgress">Practice stars: 0</span><button id="nextChallenge" class="next-button" type="button" hidden>Next challenge →</button></div>
-        <p id="activityFeedback" class="feedback" aria-live="polite"></p>
-      </div>
-    </section>
+    <section class="learning-corner-teaser"><div class="learning-teaser-art" aria-hidden="true"><span>✦</span><b>123</b><i>📚</i></div><div><span class="eyebrow">A world of little discoveries</span><h2>Step into the Learning Corner.</h2><p>Playful English, Maths and Reading activities, thoughtfully matched to your child's age and stage.</p><a class="button primary" href="learning-corner.html">Explore the Learning Corner →</a></div></section>
 
     <section class="about-section" id="about">
       <div class="about-logo"><img src="logo.png" alt="ONI’S Smart Start logo, Building little minds"></div>
