@@ -68,7 +68,7 @@ async function loadDashboard(){
   const retry=document.createElement("button");retry.type="button";retry.className="topic-start";retry.textContent="Try again";retry.addEventListener("click",loadDashboard);
   status.append(" ",retry);return;
  }
- if(!user){status.replaceChildren();status.textContent="You are not currently logged in. Please log in to view your family dashboard.";const a=document.createElement("a");a.href="account.html";a.className="topic-start";a.textContent="Go to parent login";status.append(" ",a);return;}
+ if(!user){status.replaceChildren();status.textContent="You are not currently logged in. Please log in to view your family dashboard.";const a=document.createElement("a");const requestedTool=new URLSearchParams(location.search).get("tool");a.href="account.html"+(["learning-profile","progress-record","understanding-check"].includes(requestedTool)?"?tool="+encodeURIComponent(requestedTool):"");a.className="topic-start";a.textContent="Go to parent login";status.append(" ",a);return;}
  status.hidden=true;content.hidden=false;
  const {data:profile}=await supabase.from("parent_profiles").select("parent_name").eq("id",user.id).maybeSingle();
  document.getElementById("parentGreeting").textContent="Welcome, "+(profile?.parent_name||user.email);
