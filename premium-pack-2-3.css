@@ -96,7 +96,6 @@
  .flashcard-print-set .flashcard-back{break-after:auto!important;page-break-after:auto!important;align-items:center!important;justify-content:space-around!important;padding:8mm!important;border:3px double #477b9b!important;border-radius:8mm!important;background:#f7fbff!important;text-align:center!important;color:#234e6a!important}
  .card-back-series{font-size:9pt;font-weight:1000;letter-spacing:2px;color:#3c779b}
  .card-back-owl{font-size:38pt}.flashcard-back h2{font-size:18pt;color:#204d6c;margin:0}.card-back-word{font-size:16pt;font-weight:1000;margin:0}.card-back-picture{min-height:20mm;font-size:30pt}.flashcard-back .card-back-teach{font-size:10pt;line-height:1.35;margin:0}.card-back-clue{padding:5mm;border:1px dashed #d5ae55;border-radius:5mm;background:#fff8e8;font-size:10pt;font-weight:800}.flashcard-back small{font-size:7pt;color:#4f748c}
- body *{visibility:hidden!important}
  .worksheet-print,.worksheet-print *{visibility:visible!important}
  .worksheet-print{position:absolute!important;inset:0!important;display:block!important;box-sizing:border-box!important;width:100%!important;min-height:270mm!important;padding:12mm!important;background:#fff!important;color:#202b33!important;border:2px solid #7ba9c5!important;box-shadow:none!important;page-break-after:always!important}
  .worksheet-task{background:#fff!important;color:#202b33!important}
