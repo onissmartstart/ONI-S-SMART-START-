@@ -50,7 +50,7 @@
  ["ma-take-real","Take one away","Make a group of three. Move one object away and count what remains.","3 counters. Take 1 away.","How many are left?","2",["1","2","3"]],
  ["ma-number-line","Number order","Numbers have an order. Say the counting sequence slowly and notice which number comes next.","1, 2, 3, __","What number comes after 3?","4",["2","4","5"]]
  ];
- moreMaths.forEach(x=>maths.push(make(x[0],x[1],"Mathematical thinking",x[2],x[3],x[4],x[5],x[6],"hands-on")));
+ moreMaths.slice(0,4).forEach(x=>maths.push(make(x[0],x[1],"Mathematical thinking",x[2],x[3],x[4],x[5],x[6],"hands-on")));
  const reading=[];
  const books=[
  ["Mina's Red Ball","Mina has a red ball. She rolls it to Dad. The ball stops by a chair. Mina picks it up.","What colour is Mina's ball?","red","Mina has a red ball.","What does Mina do with the ball?","rolls it"],
@@ -91,7 +91,7 @@
  senses.forEach((x,i)=>bonus.push(make("bo-sense-"+(i+1),"My five senses: "+x[0],"The five senses","Our senses help us learn about the world. An adult should supervise all tasting and smelling activities. Never taste unknown objects or sniff chemicals.",x[1]+" help us "+x[2]+".",x[3],x[4],senses.map(y=>y[0]),"sense")));
  const activities=[...english,...maths,...reading,...bonus.slice(0,20)];
  if(english.length!==60||maths.length!==60||reading.length!==60||bonus.slice(0,20).length!==20)console.warn("Pack count check",english.length,maths.length,reading.length,bonus.length);
- window.SMART_START_PLUS_23={age:"2-3",english,maths,reading,bonus,worksheets:{
+ window.SMART_START_PLUS_23={age:"2-3",english,maths,reading,bonus:bonus.slice(0,20),worksheets:{
  english:[{title:"My Sound Scout Sheet",instructions:"Say each sound with an adult. Circle the picture or word that begins with the sound. Try m, s, a, t, p and b.",tasks:["/m/ : moon · sun · top","/s/ : sock · pig · apple","/t/ : top · map · egg"],printNote:"Adult reads the options aloud. Child may point or circle."},{title:"Build and Blend",instructions:"Touch each sound, slide them together, then match the word to its picture.",tasks:["c · a · t → cat","m · a · p → map","s · u · n → sun"],printNote:"No timed testing. Invite the child to say the word."}],
  maths:[{title:"Number Explorer 1–5",instructions:"Trace each number with a finger. Count the matching objects one by one.",tasks:["1  ●","2  ● ●","3  ● ● ●","4  ● ● ● ●","5  ● ● ● ● ●"],printNote:"Use counters or household objects if printing is not convenient."},{title:"Shape and Pattern Play",instructions:"Name each shape. Continue the repeating pattern by drawing or placing the next object.",tasks:["○  □  ○  □  __","△  ○  △  ○  __","Sort: red objects / blue objects"],printNote:"The child may point, draw or use real objects."}],
  reading:[{title:"Listen, Look and Tell",instructions:"An adult reads each line. Child listens, pictures it in their mind and answers in their own words.",tasks:["The cat is on the mat. Where is the cat?","Mum has a red cup. What colour is the cup?","The boy runs to Dad. Who does he run to?"],printNote:"Accept spoken answers and pointing. Ask how the child knows."},{title:"First, Next, Last",instructions:"Talk about the order of familiar events. Draw or number the steps.",tasks:["Wash hands → dry hands → eat","Put on socks → put on shoes → go outside"],printNote:"Adult can draw simple pictures beside each step."}]
