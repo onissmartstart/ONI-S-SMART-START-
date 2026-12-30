@@ -9,8 +9,7 @@ async function load(){
    const response=await fetch("https://osowkxxfntwpauajaarc.supabase.co/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9","x-child-session":childToken},body:JSON.stringify({action:"validate"})});
    const result=await response.json();
    if(response.ok&&result.child){
-    if(result.child.age_band==="2-3"){location.replace("premium-pack-2-3.html");return;}
-    status.textContent="The dedicated Plus collection for "+(ageLabels[result.child.age_band]||result.child.age_band)+" has not been released yet. Please ask your parent to check the family dashboard for updates.";return;
+    location.replace("premium-pack-2-3.html?age="+encodeURIComponent(result.child.age_band));return;
    }
   }catch(e){}
  }
@@ -30,8 +29,7 @@ async function load(){
   const age=document.createElement("p");age.textContent=ageLabels[child.age_band]||child.age_band+" years";
   const note=document.createElement("p");note.className="child-progress";
   const action=document.createElement("a");action.className="topic-start dashboard-action-link";
-  if(child.age_band==="2-3"){action.href="premium-pack-2-3.html?child="+encodeURIComponent(child.id);action.textContent="Open ages 2–3 collection →";note.textContent=membership?"Your Plus membership unlocks the age-appropriate collection.":"The collection will check any approved individual pack purchases for this child.";}
-  else{action.href="learning-corner.html";action.textContent="Explore free activities →";note.textContent="The dedicated Plus collection for this age group is not released yet. Free activities remain available in the Learning Corner.";}
+  action.href="premium-pack-2-3.html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);action.textContent="Open ages "+(ageLabels[child.age_band]||child.age_band)+" collection →";note.textContent=membership?"Your Plus membership unlocks this age-appropriate collection.":"The collection checks this child’s approved individual pack purchases. Free activities remain available too.";
   card.append(title,age,note,action);list.append(card);
  }
 }
