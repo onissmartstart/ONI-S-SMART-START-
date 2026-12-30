@@ -18,7 +18,7 @@ async function load(){
  if(!session){status.textContent="Please sign in to your parent account to view your children's Plus learning.";const a=document.createElement("a");a.href="account.html";a.className="topic-start";a.textContent="Sign in to parent account";status.append(" ",a);return;}
  const [{data:children,error:childError},{data:membership,error:membershipError}]=await Promise.all([
   client.from("child_profiles").select("id,nickname,age_band").eq("parent_id",session.user.id).order("created_at"),
-  client.from("memberships").select("id,ends_at").eq("parent_id",session.user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle()
+  client.from("memberships").select("id,ends_at").eq("parent_id",session.user.id).eq("status","active").lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle()
  ]);
  if(childError||membershipError){status.textContent="We couldn't load your family learning details. Please refresh and try again.";return;}
  if(!children?.length){status.textContent="Add a child profile first so we can show the right age-group collection.";const a=document.createElement("a");a.href="dashboard.html";a.className="topic-start";a.textContent="Open family dashboard";status.append(" ",a);return;}
