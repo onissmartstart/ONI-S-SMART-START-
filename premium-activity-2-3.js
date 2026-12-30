@@ -1,10 +1,10 @@
 (async function(){
  const $=id=>document.getElementById(id),status=$("activityStatus"),root=$("premiumActivity"),params=new URLSearchParams(location.search),pack=params.get("pack")||"english",itemId=params.get("id"),gameId=params.get("game");let data={},gameData={};
- const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access",token=sessionStorage.getItem("onis_child_session")||"",childId=params.get("child")||new URLSearchParams(location.search).get("child");
- const backLink=$("backLink");if(backLink)backLink.href="premium-pack-2-3.html"+(childId?"?child="+encodeURIComponent(childId):"");
+ const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access",token=sessionStorage.getItem("onis_child_session")||"",childId=params.get("child")||new URLSearchParams(location.search).get("child"),age=(["2-3","3-4","4-5","5-6","6-7","7-8"].includes(params.get("age"))?params.get("age"):"2-3");
+ const backLink=$("backLink");if(backLink)backLink.href="premium-pack-2-3.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):"");
  let parentToken="",ownerPreview=false;
  try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(supabaseUrl,anon);const {data:{user}}=await c.auth.getUser();ownerPreview=user?.email?.trim().toLowerCase()==="onissmartstart@gmail.com";const {data:{session}}=await c.auth.getSession();parentToken=session?.access_token||"";}catch(e){}
- const code=pack+"_2_3";
+ const code=pack+"_"+age.replace("-","_");
  try{
   const headers={"Content-Type":"application/json","apikey":anon};if(token)headers["x-child-session"]=token;else if(parentToken)headers.Authorization="Bearer "+parentToken;
   const res=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:code,child_id:childId})});
@@ -18,7 +18,7 @@
  if(!item&&!gameId){status.textContent="This activity could not be found. Please return to your collection.";return;}
  status.hidden=true;root.hidden=false;
  const card=document.createElement("article");card.className="plus-activity-card";root.append(card);
- const ribbon=document.createElement("span");ribbon.className="plus-ribbon";ribbon.textContent="✦ SMART START PLUS · AGE 2–3 · "+names[pack].toUpperCase();card.append(ribbon);
+ const ribbon=document.createElement("span");ribbon.className="plus-ribbon";ribbon.textContent="✦ SMART START PLUS · AGE "+age+" · "+names[pack].toUpperCase();card.append(ribbon);
  const title=document.createElement("h1");title.textContent=gameId?gameTitle(gameId):item.title;card.append(title);
  const sub=document.createElement("p");sub.className="plus-subtitle";sub.textContent="A little learning adventure made for curious minds. First we understand, then we explore, play and show what we know.";card.append(sub);
  const mascot=document.createElement("div");mascot.className="plus-mascot-banner";mascot.innerHTML='<div class="plus-mascot" aria-hidden="true">🦉</div><p><strong>Hello, little explorer!</strong><br>Take your time. You can listen again, ask an adult to help, and try more than once.</p>';card.append(mascot);
@@ -26,7 +26,7 @@
  function say(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.78;u.pitch=1.05;speechSynthesis.speak(u);}
  function panel(label,text,cls){const p=document.createElement("section");p.className=cls;const l=document.createElement("span");l.className="panel-label";l.textContent=label;const body=document.createElement("p");body.textContent=text;p.append(l,body);return p;}
  function btn(text,fn,cls=""){const b=document.createElement("button");b.type="button";b.className="plus-button "+cls;b.textContent=text;b.addEventListener("click",fn);return b;}
- function save(attempts=1){if(pack==="bonus"||(!token&&!parentToken)||(!token&&!childId))return;const headers={"Content-Type":"application/json","apikey":anon};if(token)headers["x-child-session"]=token;else headers.Authorization="Bearer "+parentToken;const body={action:"progress",department:pack,activity_key:"plus-2-3:"+item.id,skill:item.area||"Smart Start Plus",activity_title:item.title,attempt_count:attempts,first_try_correct:attempts===1};if(!token)body.child_id=childId;fetch(endpoint,{method:"POST",headers,body:JSON.stringify(body)}).catch(()=>{});}
+ function save(attempts=1){if(pack==="bonus"||(!token&&!parentToken)||(!token&&!childId))return;const headers={"Content-Type":"application/json","apikey":anon};if(token)headers["x-child-session"]=token;else headers.Authorization="Bearer "+parentToken;const body={action:"progress",department:pack,activity_key:"plus-"+age+":"+item.id,skill:item.area||"Smart Start Plus",activity_title:item.title,attempt_count:attempts,first_try_correct:attempts===1};if(!token)body.child_id=childId;fetch(endpoint,{method:"POST",headers,body:JSON.stringify(body)}).catch(()=>{});}
  if(gameId){renderGame(gameId);return;}
  card.append(panel("01 · Understand this first",item.teach||"Let's look carefully and learn together.", "teaching-panel"));
  card.append(panel("02 · Watch and listen",item.example||item.story||item.task,"example-panel"));
@@ -112,7 +112,7 @@ function renderHandsOn(x){
   const reset=btn("Put it back",()=>{if(locked)return;selected=-1;tiles.forEach(t=>t.classList.remove("selected"));mat.querySelector(".activity-picked")?.remove();feedback.textContent="The mat is clear. Choose another object.";},"gold");
   controls.append(check,reset);area.append(label,q,helper,tray,mat,feedback,controls);card.append(area);area.scrollIntoView({behavior:"smooth",block:"center"});
  }
- function finish(){const box=document.createElement("section");box.className="premium-finish";const h=document.createElement("h2");h.textContent="🌟 Smart Start Star!";const p=document.createElement("p");p.textContent="You listened, thought and tried. That is how learning grows.";const back=btn("Back to my collection",()=>location.href="premium-pack-2-3.html?child="+encodeURIComponent(childId||""),"primary");box.append(h,p,back);return box;}
+ function finish(){const box=document.createElement("section");box.className="premium-finish";const h=document.createElement("h2");h.textContent="🌟 Smart Start Star!";const p=document.createElement("p");p.textContent="You listened, thought and tried. That is how learning grows.";const back=btn("Back to my collection",()=>location.href="premium-pack-2-3.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):""),"primary");box.append(h,p,back);return box;}
  function renderGame(id){
  const G=gameData;
  const g=G[id];if(!g){card.append(panel("Game unavailable","Please return to the collection and choose another adventure.","teaching-panel"));return;}
@@ -122,7 +122,7 @@ function renderHandsOn(x){
  let n=0;
  function round(){
   board.querySelector(".game-round")?.remove();
-  if(n>=g[2].length){label.textContent="Mission complete";fill.style.width="100%";const done=document.createElement("section");done.className="premium-finish";const h=document.createElement("h2");h.textContent="🏆 Adventure complete!";const p=document.createElement("p");p.textContent="You noticed clues, made choices and solved the mission.";const again=btn("Play again",()=>{n=0;round();},"gold");const back=btn("Back to my collection",()=>location.href="premium-pack-2-3.html?child="+encodeURIComponent(childId||""),"primary");done.append(h,p,again,back);board.append(done);return;}
+  if(n>=g[2].length){label.textContent="Mission complete";fill.style.width="100%";const done=document.createElement("section");done.className="premium-finish";const h=document.createElement("h2");h.textContent="🏆 Adventure complete!";const p=document.createElement("p");p.textContent="You noticed clues, made choices and solved the mission.";const again=btn("Play again",()=>{n=0;round();},"gold");const back=btn("Back to my collection",()=>location.href="premium-pack-2-3.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):""),"primary");done.append(h,p,again,back);board.append(done);return;}
   const r=g[2][n],wrap=document.createElement("section");wrap.className="game-round";
   label.textContent="Challenge "+(n+1)+" of "+g[2].length;fill.style.width=(n/g[2].length*100)+"%";
   const q=document.createElement("h3");q.textContent=r[0];
