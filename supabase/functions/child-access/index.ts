@@ -140,6 +140,50 @@ Deno.serve(async req=>{
   if(purchaseError)return reply({error:"Could not verify this pack purchase."},500);
   return reply({success:true,allowed:!!purchase,access:purchase?"individual_purchase":"locked",child_age:child.age_band});
  }
+ if(body.action==="get_pack_content"){
+  const packCode=String(body.pack_code||"");
+  const match=packCode.match(/^(english|maths|reading|bonus)_(2_3|3_4|4_5|5_6|6_7|7_8)$/);
+  if(!match)return reply({error:"Unknown learning pack."},400);
+  const expectedAge=match[2].replace("_","-");
+  let parentId="",childId="",owner=false;
+  const token=req.headers.get("x-child-session")||"";
+  if(/^[a-f0-9]{64}$/.test(token)){
+   const {data:session}=await admin.from("child_access_sessions").select("parent_id,child_id").eq("token_hash",await hash(token)).is("revoked_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
+   if(!session)return reply({error:"This child session has expired. Reconnect this device."},401);
+   parentId=session.parent_id;childId=session.child_id;
+  }else{
+   const auth=req.headers.get("Authorization")||"";
+   const userClient=createClient(url,anon,{global:{headers:{Authorization:auth}}});
+   const {data:{user}}=await userClient.auth.getUser();
+   if(!user)return reply({error:"Please sign in to the parent account or connect a child device."},401);
+   parentId=user.id;
+   const {data:adminRecord,error:adminError}=await admin.from("tutor_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+   if(adminError)return reply({error:"Could not verify owner access."},500);
+   owner=!!adminRecord;
+   if(!owner)childId=String(body.child_id||"");
+  }
+  if(!owner){
+   if(!childId)return reply({error:"Choose a child profile before opening this learning pack."},400);
+   const {data:child,error:childError}=await admin.from("child_profiles").select("id,age_band").eq("id",childId).eq("parent_id",parentId).maybeSingle();
+   if(childError)return reply({error:"Could not verify this child profile."},500);
+   if(!child)return reply({error:"That child profile does not belong to this family."},403);
+   if(child.age_band!==expectedAge)return reply({success:true,allowed:false,access:"age_mismatch",child_age:child.age_band,pack_age:expectedAge});
+   const {data:pack,error:packError}=await admin.from("learning_packs").select("pack_code,age_band,is_published").eq("pack_code",packCode).maybeSingle();
+   if(packError)return reply({error:"Could not verify this learning pack."},500);
+   if(!pack||!pack.is_published||pack.age_band!==expectedAge)return reply({success:true,allowed:false,access:"unavailable"});
+   const {data:membership,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+   if(membershipError)return reply({error:"Could not verify membership access."},500);
+   if(!membership){
+    const {data:purchase,error:purchaseError}=await admin.from("learning_pack_purchases").select("id").eq("parent_id",parentId).eq("pack_code",packCode).limit(1).maybeSingle();
+    if(purchaseError)return reply({error:"Could not verify this pack purchase."},500);
+    if(!purchase)return reply({success:true,allowed:false,access:"locked"});
+   }
+  }
+  const {data:record,error:contentError}=await admin.from("learning_pack_content").select("content").eq("pack_code",packCode).maybeSingle();
+  if(contentError)return reply({error:"Could not load this learning pack."},500);
+  if(!record?.content)return reply({success:true,allowed:false,access:"content_missing"},404);
+  return reply({success:true,allowed:true,access:owner?"owner_preview":"entitled",content:record.content});
+ }
  const auth=req.headers.get("Authorization")||"";
  const userClient=createClient(url,anon,{global:{headers:{Authorization:auth}}});
  const {data:{user}}=await userClient.auth.getUser();
