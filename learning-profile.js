@@ -29,7 +29,8 @@ const assessment={
   {department:"reading",subject:"Reading",levels:[
    {skill:"Inference and evidence",level:"CHALLENGE",prompt:"Tell a short story: The ground was wet. Tola's umbrella was dripping. Ask what may have happened and which two clues support the answer."},
    {skill:"Story sequencing",level:"ONE STEP EASIER",prompt:"Describe three familiar actions in mixed order. Ask the child to put them in the order they would happen and explain the first step."},
-   {skill:"Listening comprehension",level:"STARTING POINT",prompt:"Read a three-sentence story. Ask who it was about, what happened and one detail the child remembers."}]},
+   {skill:"Listening comprehension",level:"STARTING POINT",prompt:"Read a three-sentence story. Ask who it was about, what happened and one detail the child remembers."}]}
+ ],
  "4-5":[
   {department:"english",subject:"English & Phonics",levels:[
    {skill:"Digraphs",level:"CHALLENGE",prompt:"Say ship, chair and thumb. Ask your child to identify each first sound, group the words with the same sound, and explain the grouping."},
