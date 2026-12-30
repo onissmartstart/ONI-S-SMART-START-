@@ -12,7 +12,7 @@
   if(!res.ok||!result.allowed||!result.content)throw new Error(result.error||"This collection is not unlocked for this child yet. Check the child's age band and confirmed Plus access.");
   data[pack]=result.content.items||[];gameData=result.content.games||{};
  }catch(e){status.textContent=e.message||"Please return to your collection and check access.";return;}
- const names={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
+ const names={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};document.title=names[pack]+" · Ages "+age+" | ONI'S Smart Start";
  if(!data||!data[pack]){status.textContent="This learning adventure could not be found.";return;}
  const item=(data[pack]||[]).find(x=>x.id===itemId);
  if(!item&&!gameId){status.textContent="This activity could not be found. Please return to your collection.";return;}
