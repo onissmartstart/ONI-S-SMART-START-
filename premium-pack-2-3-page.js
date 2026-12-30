@@ -65,13 +65,18 @@
   const cue=document.createElement("p");cue.className="flashcard-cue";cue.textContent=item.numeral?"Count "+item.numeral+" objects.":(item.symbol==="ck"?"ck works together to spell /k/":(item.mouthCue||"Listen, look and say the sound."));
   card.append(head,art,word,cue);return card;
  }
+ function printFlashcard(item){
+  const existing=document.querySelector(".flashcard-print");if(existing)existing.remove();
+  const printable=makeFlashcard(item);printable.classList.add("flashcard-print");document.body.append(printable);
+  window.print();printable.remove();
+ }
  function openLesson(item,index){
   lesson.hidden=false;lesson.replaceChildren();lesson.scrollIntoView({behavior:"smooth",block:"start"});
   const top=document.createElement("div");top.className="lesson-top";const meta=document.createElement("span");meta.className="pack-kicker";meta.textContent=labels[current]+" · Activity "+(index+1);const close=document.createElement("button");close.type="button";close.textContent="Close ×";close.addEventListener("click",()=>lesson.hidden=true);top.append(meta,close);
   const title=document.createElement("h2");title.className="lesson-lesson-title";title.textContent=item.title;
   const step=document.createElement("section");step.className="lesson-step";const sh=document.createElement("h3");sh.textContent="1. Let's understand it";const sp=document.createElement("p");sp.textContent=item.teach||collections[current].learn;step.append(sh,sp);
   const model=document.createElement("section");model.className="lesson-step";const mh=document.createElement("h3");mh.textContent="2. Watch and listen to an example";const mp=document.createElement("p");mp.className="lesson-example";mp.textContent=item.example||"Let's look closely together.";model.append(mh,mp);
-  const actions=document.createElement("div");actions.className="lesson-actions";const hear=document.createElement("button");hear.type="button";hear.textContent="🔊 Hear it";hear.addEventListener("click",()=>speak((item.teach||"")+ " "+(item.example||"")+" "+(item.task||"")));actions.append(hear);
+  const actions=document.createElement("div");actions.className="lesson-actions";const hear=document.createElement("button");hear.type="button";hear.textContent="🔊 Hear it";hear.addEventListener("click",()=>speak((item.teach||"")+ " "+(item.example||"")+" "+(item.task||"")));actions.append(hear);if(item.symbol||item.numeral){const print=document.createElement("button");print.type="button";print.textContent="Print collectible card";print.addEventListener("click",()=>printFlashcard(item));actions.append(print);}
   if(item.symbol){lesson.append(top,title,step,model,makeFlashcard(item),actions,makeTracePad(item.symbol,"letter "+item.symbol));}else if(item.numeral){lesson.append(top,title,step,model,makeFlashcard(item),actions,makeTracePad(item.numeral,"number "+item.numeral));}else{lesson.append(top,title,step,model,actions);}
   const begin=document.createElement("button");begin.type="button";begin.className="pack-action primary";begin.textContent="I understand. Let's try!";begin.addEventListener("click",()=>showQuestion(item));const ready=document.createElement("section");ready.className="lesson-step";ready.append(begin);lesson.append(ready);
  }
