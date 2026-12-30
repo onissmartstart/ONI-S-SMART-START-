@@ -12,6 +12,49 @@
 
  let access={},current="english",parentToken="";
  const collections={english:{label:"English & Phonics",intro:"Explore listening, single sounds, early blending, CVC words, the special ck spelling, simple sentences and sound cards.",learn:"A sound is what we hear and say. Letters are the marks we see. We listen carefully, say the sound clearly, then notice it in a word."},maths:{label:"Maths",intro:"Explore number cards 1–20, counting, number recognition, shapes, patterns, comparing, tracing and early operations with real objects.",learn:"Maths begins with real things. Touch, move, compare and count objects before choosing a number or answer."},reading:{label:"Reading",intro:"Enjoy original read-aloud stories, picture talk, listening, story order, prediction, feelings and simple comprehension.",learn:"Reading is making meaning. Listen to the whole idea, build a picture in your mind, find clues and tell what you understand."},bonus:{label:"Bonus: My World",intro:"Discover body parts, colours and the five senses through safe, guided activities.",learn:"We learn about ourselves and the world by noticing, naming and exploring safely."}};
+
+ const ageGuides={
+  "2-3":{
+   english:{intro:"Sound play, single sounds, early blending, simple CVC words, the ck spelling and first spoken sentences.",learn:"Listen first. Say a short sound, find it in a familiar word and blend only when your child is ready."},
+   maths:{intro:"Count real objects, recognise numbers 1–20, match groups to numerals, explore shapes and patterns, and try one more or one less.",learn:"Touch and move real objects as you count. Ask your child to show how they know, not just say a number."},
+   reading:{intro:"Original read-aloud stories, picture talk, simple story details, listening, recall and first steps in sequencing.",learn:"Read aloud slowly. Pause, point to a clue and let your child answer by speaking, pointing or acting it out."},
+   bonus:{intro:"Discover body parts, colours and the five senses through familiar objects and safe everyday experiences.",learn:"Explore together. Name what you notice, point to it and connect it to something your child knows."}
+  },
+  "3-4":{
+   english:{intro:"Build secure single-sound knowledge, hear first sounds, blend short words and notice familiar spelling patterns.",learn:"Say each sound clearly, then blend it into a whole word. Use objects and pictures to make the word meaningful."},
+   maths:{intro:"Recognise numbers to 20, count groups accurately, compare quantities, continue patterns and solve simple one-more problems.",learn:"Move counters one at a time. Ask what changed and how your child can prove the amount."},
+   reading:{intro:"Enjoy short original stories, retell events, identify important details and begin to use simple clues.",learn:"Listen to the whole story. Ask what happened, what came first and which detail helped."},
+   bonus:{intro:"Explore body functions, colour mixing, the five senses, plants, animals and safe ways to care for the environment.",learn:"Use familiar examples. Invite your child to compare, sort, describe and explain what they notice."}
+  },
+  "4-5":{
+   english:{intro:"Work with ck and other common digraphs, blend and read words, hear spelling patterns and read short meaningful sentences.",learn:"Notice the letters working together. Say the word, find the spelling pattern and use the sentence to check meaning."},
+   maths:{intro:"Secure number recognition to 20, match quantities, make ten with counters, explore shapes and explain repeating patterns.",learn:"Use a ten-frame and real counters. Ask how many more are needed and how the child worked it out."},
+   reading:{intro:"Read and discuss original stories, sequence events, compare characters, infer simple feelings and use context clues.",learn:"Ask for evidence. A good answer should connect to a word, action or event in the text."},
+   bonus:{intro:"Investigate body care, senses, materials, plant needs, simple weather changes and everyday safety.",learn:"Let children handle safe materials, predict what might happen and describe what they observed."}
+  },
+  "5-6":{
+   english:{intro:"Strengthen vowel teams, consonant digraphs, split digraphs, word reading and sentence-level understanding.",learn:"Look closely at the grapheme, blend the whole word and explain how the spelling changes the sound."},
+   maths:{intro:"Work with numbers to 20, match quantities, add within 20, compare groups and explain strategies using objects and drawings.",learn:"Build both amounts before calculating. Ask the child to show the parts and explain the total."},
+   reading:{intro:"Read longer stories, retrieve details, infer motives, understand vocabulary in context and explain cause and effect.",learn:"Move beyond recall. Ask why something happened and which sentence supports the explanation."},
+   bonus:{intro:"Explore the heart, lungs, muscles, materials, plant life cycles, habitats and simple forces in everyday life.",learn:"Connect science ideas to the child's body and surroundings. Ask for a prediction, observation and explanation."}
+  },
+  "6-7":{
+   english:{intro:"Read more complex graphemes, split digraphs, suffixes and prefixes, and explain how spelling patterns help decode words.",learn:"Break unfamiliar words into meaningful parts. Read the sentence again to confirm that it makes sense."},
+   maths:{intro:"Recognise numbers to 100, reason with tens and ones, solve addition problems and explain place-value strategies.",learn:"Build numbers with tens and units. Ask the child to explain what each digit represents."},
+   reading:{intro:"Develop evidence-based inference, main idea, text structure, character understanding, vocabulary and thoughtful prediction.",learn:"Require evidence. Ask which detail supports the answer and whether another interpretation is possible."},
+   bonus:{intro:"Investigate body systems, habitats, food chains, materials, condensation, energy and simple electrical circuits.",learn:"Observe carefully and connect cause with effect. Encourage the child to use the correct scientific words."}
+  },
+  "7-8":{
+   english:{intro:"Explore prefixes, suffixes, complex spelling patterns, word meaning and fluent reading with careful attention to context.",learn:"Study word parts and spelling patterns. Use context to check meaning, then explain how you reached the answer."},
+   maths:{intro:"Work with numbers to 999, place value, equal groups, multiplication reasoning, patterns and multi-step thinking.",learn:"Represent a problem with groups, arrays or place-value models before choosing an operation."},
+   reading:{intro:"Read original stories and tackle main idea, inference, evidence, vocabulary, comparison and character motivation.",learn:"Separate what the text states from what you infer. Support each inference with evidence."},
+   bonus:{intro:"Explore body systems, nutrition, materials, sensory processing, ecosystems, energy and fair scientific testing.",learn:"Use evidence and precise vocabulary. Predict, test one factor at a time and explain the result."}
+  }
+ };
+ for(const [key,guide] of Object.entries(ageGuides[age]||{})){
+  collections[key].intro=guide.intro;
+  collections[key].learn=guide.learn;
+ }
  async function check(code){
   const headers={"Content-Type":"application/json","apikey":anon};
   if(token)headers["x-child-session"]=token;
