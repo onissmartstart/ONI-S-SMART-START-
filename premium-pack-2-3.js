@@ -39,8 +39,8 @@
  const moreMaths=[
  ["ma-compare","Compare groups","Match objects one-to-one. If one group has leftovers, it has more.","Two blocks are here. Four blocks are there.","Which group has more?","four blocks",["two blocks","four blocks","same"]],
  ["ma-same","Same amount","Two groups can look different but still have the same number. Count both groups to check.","● ● ●  and  ▲ ▲ ▲","Do these groups have the same amount?","yes",["yes","no","not sure"]],
- ["ma-size","Big and small","Size describes how large or little something is. Compare two safe objects side by side.","A big ball beside a small ball.","Which ball is bigger?","big ball",["big ball","small ball","same size"]],
- ["ma-long","Long and short","Line objects up at the same starting point. Then compare how far they reach.","A long ribbon beside a short ribbon.","Which ribbon is longer?","long ribbon",["long ribbon","short ribbon","same length"]],
+ ["ma-match-quantity-1","Match the number to the group","A numeral tells how many. Count each object once, then choose the numeral that matches the group.","3 counters: ● ● ●","Which number matches the three counters?","3",["2","3","4"]],
+ ["ma-match-quantity-2","Match another number to its group","Touch each object as you count. The last number you say tells how many are in the group.","5 stars: ★ ★ ★ ★ ★","Which number matches the five stars?","5",["4","5","6"]],
  ["ma-heavy","Heavy and light","Hold two safe objects, one at a time, with an adult. Notice which feels heavier.","A book and a feather.","Which is usually heavier?","book",["book","feather","same"]],
  ["ma-position","Beside","Position words tell where something is. Move a toy to show each word.","Put the cup beside the plate.","Where should the cup go?","beside the plate",["beside the plate","under the table","inside the bag"]],
  ["ma-shape-sort","Sort shapes","Sort shapes by a feature such as corners or curved edges. Say why they belong together.","Circle, square, triangle.","Which shape has no corners?","circle",["circle","square","triangle"]],
