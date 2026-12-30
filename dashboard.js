@@ -14,6 +14,14 @@ const baselineAssessments={
   {department:"reading",skill:"Listening to a story",prompt:"Read a short picture-book page and ask who or what the page is about."},
   {department:"reading",skill:"Book handling",prompt:"Show your child a book. Ask them to find the front cover and show where you begin reading."}
  ],
+ "3-4":[
+  {department:"english",skill:"Sound discrimination",prompt:"Say moon, map, sun and sock. Ask your child to group the words by their first sound, then think of another word for each group."},
+  {department:"english",skill:"Rhyme and sound awareness",prompt:"Say cat, hat and sun. Ask which two rhyme and what part of the words sounds the same."},
+  {department:"maths",skill:"Pattern reasoning",prompt:"Make a red-blue-blue pattern. Ask your child to continue it for three turns and explain which part repeats."},
+  {department:"maths",skill:"Missing quantity",prompt:"Place 5 counters, hide some under a cup and leave 2 visible. Ask how many are hidden and how they know."},
+  {department:"reading",skill:"Inference and evidence",prompt:"Tell a short story: the ground was wet and Tola's umbrella was dripping. Ask what may have happened and which clues support the answer."},
+  {department:"reading",skill:"Story sequencing",prompt:"Describe three familiar actions in mixed order. Ask your child to put them in the order they would happen and explain the first step."}
+ ],
  "4-5":[
   {department:"english",skill:"Letter sounds",prompt:"Show 5 familiar letters in mixed order. Ask your child to say each sound."},
   {department:"english",skill:"CVC blending",prompt:"Ask your child to blend and read simple words such as sun, map and sit."},
