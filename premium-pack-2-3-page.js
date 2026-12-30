@@ -149,7 +149,7 @@ function renderGames(){
   const foot=document.createElement("div");foot.className="worksheet-footer";foot.textContent="I looked. I thought. I tried. I am a Smart Start learner!";
   page.append(top,h,subtitle,name,intro,list,guide,foot);document.body.append(page);
   const cleanup=()=>{page.remove();window.removeEventListener("afterprint",cleanup);};window.addEventListener("afterprint",cleanup);
-  window.print();setTimeout(()=>{if(page.isConnected)cleanup();},60000);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()));setTimeout(()=>{if(page.isConnected)cleanup();},60000);
  }
  function worksheetAction(task,index){
   const t=String(task).toLowerCase();
