@@ -1,12 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cards and Worksheets | ONI'S Smart Start</title><link rel="icon" href="logo.png"><style>
-body{font-family:Nunito,Arial,sans-serif;color:#173b5b;margin:0;background:#eef6fc}.bar{padding:14px;text-align:center}select,button{font:900 16px inherit;padding:10px;margin:4px;border-radius:12px;border:2px solid #9cc6e4;background:#fff}
-.page{box-sizing:border-box;width:186mm;max-width:100%;margin:10px auto;padding:8mm;background:#fff;border:3px double #75a9c9;border-radius:6mm}.cards{display:grid;grid-template-columns:repeat(2,88mm);gap:5mm;justify-content:center;margin:10px auto}
-.card{box-sizing:border-box;height:128mm;padding:4mm;border:3mm solid #f2c94c;border-radius:5mm;background:linear-gradient(160deg,#e3f3ff,#fff 60%,#fff2d6);display:flex;flex-direction:column;text-align:center;overflow:hidden;break-inside:avoid}.top{display:flex;justify-content:space-between;font-size:8pt;font-weight:900}.art{margin:2mm 0;border:1.5mm solid #8ebfe0;border-radius:3mm;background:#fff;height:48mm;display:flex;align-items:center;justify-content:center;font-size:40pt;font-weight:900}.card h3{margin:1mm 0;font-size:13pt}.card p{margin:1mm 0;font-size:9.5pt;line-height:1.35}.tip{margin-top:auto!important;border-top:1px dashed #d0a94c;padding-top:1mm}
-li{margin:5mm 0;font-size:15pt;line-height:1.6}.brand{display:flex;justify-content:space-between;font-weight:900;font-size:10pt}
-@media screen and (max-width:700px){.cards{grid-template-columns:88mm}}
-@media print{@page{size:A4;margin:10mm}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.cards{grid-template-columns:repeat(2,88mm);margin:0 auto}.page{margin:0 auto;break-after:page}.guide+.cards{break-before:page}li{break-inside:avoid}}
-.card p{font-size:9pt}.trace{position:fixed;inset:0;background:#fffffff5;z-index:9;overflow:auto}.trace canvas{width:96%;max-width:600px;border:3px dashed #9cc6e4;border-radius:16px;touch-action:none}.trace canvas.on{border-color:#f2c94c;box-shadow:0 0 24px #f2c94c}
-.card.long{grid-column:1/-1;height:auto;min-height:128mm}.card.long p{font-size:12pt}
-</style></head><body><div class="bar"><a href="premium-pack-2-3.html" id="backToCollection">← Back to collection</a><br>
-<label for="age">Age group</label> <select id="age"><option value="2-3">2–3 years</option><option value="3-4">3–4 years</option><option value="4-5">4–5 years</option><option value="5-6">5–6 years</option><option value="6-7">6–7 years</option><option value="7-8">7–8 years</option></select><select id="sub"><option value="english">English</option><option value="maths">Maths</option><option value="reading">Reading</option><option value="bonus">My World</option></select><select id="kind"><option value="sheets">Worksheets</option><option value="cards">Flashcards and stories</option></select><br><button id="show">Show</button><button id="print" disabled>Print</button><p id="msg"></p></div><main id="out"></main>
-<script src="printables.js?v=9"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf6ff">
+<title>Cards and Worksheets | ONI'S Smart Start</title>
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef6fc;color:#173b5b;font-family:Nunito,Arial,sans-serif}
+.bar{width:min(980px,calc(100% - 28px));margin:18px auto 14px;padding:22px;background:#fff;border:1px solid #d6e7f1;border-radius:22px;box-shadow:0 10px 28px #173b5b12}
+.bar>a{display:inline-block;margin-bottom:12px;color:#286b9b;font-weight:900;text-decoration:none}
+.bar h1{margin:4px 0 8px;font-size:clamp(24px,4vw,34px);color:#173b5b}
+.bar .intro{max-width:720px;margin:0 0 18px;color:#557287;line-height:1.6}
+.print-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.print-controls label{display:grid;gap:7px;font-size:13px;font-weight:900;color:#365b74}
+select,button{width:100%;min-height:46px;padding:11px 13px;border:2px solid #c6dfef;border-radius:13px;background:#fff;color:#173b5b;font:900 15px/1.2 Nunito,Arial,sans-serif}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e9bd4c;outline-offset:2px}
+.button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.button-row button{width:auto;min-width:150px;cursor:pointer}
+#show{border-color:#246d9f;background:#246d9f;color:#fff}
+#print{border-color:#e5c36b;background:#fff8e8;color:#72531c}
+button:disabled{opacity:.48;cursor:not-allowed}
+#msg{min-height:24px;margin:13px 0 0;color:#47677e;font-weight:800;line-height:1.5}
+#out{width:min(900px,100%);margin:0 auto;padding:0 12px 32px}
+.print-guide,.worksheet-page{background:#fff}
+@media(max-width:720px){.print-controls{grid-template-columns:1fr}.bar{padding:18px}.button-row{display:grid;grid-template-columns:1fr}.button-row button{width:100%}}
+@media print{.bar{display:none!important}#out{width:auto;margin:0;padding:0;background:#fff}}
+</style>
+</head>
+<body>
+<header class="bar">
+<a href="premium-pack-2-3.html" id="backToCollection">← Back to my collection</a>
+<h1>ONI'S Smart Start Print Studio</h1>
+<p class="intro">Choose your child's age group and learning area. Worksheets open with a short grown-up guide, meaningful tasks and picture references. Flashcards are laid out as collectible fronts and backs for printing.</p>
+<div class="print-controls">
+<label for="age">Child's age group
+<select id="age">
+<option value="2-3">2–3 years</option>
+<option value="3-4">3–4 years</option>
+<option value="4-5">4–5 years</option>
+<option value="5-6">5–6 years</option>
+<option value="6-7">6–7 years</option>
+<option value="7-8">7–8 years</option>
+</select>
+</label>
+<label for="sub">Learning area
+<select id="sub">
+<option value="english">English & Phonics</option>
+<option value="maths">Maths</option>
+<option value="reading">Reading</option>
+<option value="bonus">My World</option>
+</select>
+</label>
+<label for="kind">What would you like to print?
+<select id="kind">
+<option value="sheets">Worksheets</option>
+<option value="cards">Flashcards and stories</option>
+</select>
+</label>
+</div>
+<div class="button-row">
+<button id="show" type="button">Show my collection</button>
+<button id="print" type="button" disabled>Print this collection</button>
+</div>
+<p id="msg" aria-live="polite">Your child's age and family access are checked before content opens.</p>
+</header>
+<main id="out" aria-live="polite"></main>
+<script src="printables.js?v=10"></script>
+</body>
+</html>
