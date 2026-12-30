@@ -130,7 +130,7 @@ function renderGames(){
  function printSheet(sheet){
   document.querySelector(".worksheet-print")?.remove();
   const page=document.createElement("section");page.className="worksheet-print";
-  const top=document.createElement("div");top.className="worksheet-brandline";top.innerHTML="<span>ONI'S SMART START</span><span>SMART START PLUS · AGE 2–3</span>";
+  const top=document.createElement("div");top.className="worksheet-brandline";const brand=document.createElement("strong");brand.textContent="ONI'S SMART START";const pack=document.createElement("span");pack.textContent="SMART START PLUS · AGE 2–3";top.append(brand,pack);
   const h=document.createElement("h1");h.textContent=sheet.title;
   const subtitle=document.createElement("p");subtitle.className="worksheet-subtitle";subtitle.textContent="I can explore, think and show what I know.";
   const name=document.createElement("p");name.className="worksheet-name";name.textContent="My name: ______________________________   Date: ______________";
@@ -139,52 +139,58 @@ function renderGames(){
    const li=document.createElement("li");li.className="worksheet-task";
    const prompt=document.createElement("p");prompt.className="worksheet-task-prompt";prompt.textContent=task;
    const refs=document.createElement("div");refs.className="worksheet-reference-objects";
-   const objects=worksheetObjects(task,index);objects.forEach((obj,i)=>{const item=document.createElement("span");item.className="worksheet-object";item.textContent=obj;refs.append(item);});
+   worksheetObjects(task,index).forEach(obj=>{const item=document.createElement("span");item.className="worksheet-object";const picture=document.createElement("span");picture.className="worksheet-picture";picture.textContent=obj.icon;const caption=document.createElement("small");caption.textContent=obj.label;item.append(picture,caption);refs.append(item);});
    const action=document.createElement("p");action.className="worksheet-do-this";action.textContent=worksheetAction(task,index);
+   const answer=document.createElement("div");answer.className="worksheet-answer-row";["A","B","C"].forEach(letter=>{const bubble=document.createElement("span");bubble.textContent=letter;answer.append(bubble);});
    const space=document.createElement("div");space.className="worksheet-response";space.textContent=worksheetResponse(task,index);
-   li.append(prompt,refs,action,space);list.append(li);
+   li.append(prompt,refs,action,answer,space);list.append(li);
   });
   const guide=document.createElement("p");guide.className="worksheet-grownup";guide.textContent="Grown-up guide: "+sheet.printNote;
   const foot=document.createElement("div");foot.className="worksheet-footer";foot.textContent="I looked. I thought. I tried. I am a Smart Start learner!";
   page.append(top,h,subtitle,name,intro,list,guide,foot);document.body.append(page);
   const cleanup=()=>{page.remove();window.removeEventListener("afterprint",cleanup);};window.addEventListener("afterprint",cleanup);
-  window.print();setTimeout(()=>{if(page.isConnected)cleanup();},1500);
+  window.print();setTimeout(()=>{if(page.isConnected)cleanup();},5000);
  }
  function worksheetAction(task,index){
   const t=String(task).toLowerCase();
-  if(/→|blend|sound|letter|sock|moon|sun|top|cat|map/.test(t))return "Say the sounds slowly. Then point to or circle the matching picture.";
-  if(/pattern|○|□|△/.test(t))return "Look carefully. Draw or choose what should come next.";
-  if(/sort|colour|color|red|blue/.test(t))return "Find the matching group. Circle the objects that belong together.";
-  if(/where|who|what colour|what color/.test(t))return "Listen to the sentence. Point to the answer and tell us how you know.";
-  return "Touch and count each object once. Then circle the number that tells how many.";
+  if(/\/m\//.test(t)||/\/s\//.test(t)||/\/t\//.test(t))return "Say the first sound. Circle the picture that begins with that sound.";
+  if(/c\s*·\s*a\s*·\s*t|m\s*·\s*a\s*·\s*p|s\s*·\s*u\s*·\s*n/.test(t))return "Touch each letter sound. Blend them together. Circle the matching picture.";
+  if(/pattern|○|□|△/.test(t))return "Say the pattern aloud. Draw the next shape in the empty space.";
+  if(/sort:/.test(t))return "Look at each object. Circle the two that belong in the same colour group.";
+  if(/where|who|what colour|what color/.test(t))return "Listen to the sentence. Point to the answer, then circle it.";
+  if(/wash hands|socks|shoes/.test(t))return "Think about what happens first, next and last. Number the steps.";
+  return "Touch and count each picture once. Circle the number that tells how many.";
  }
  function worksheetResponse(task,index){
   const t=String(task).toLowerCase();
-  if(/→|blend|sound|letter|sock|moon|sun|top|cat|map/.test(t))return "My answer:  ○  ○  ○     Say it aloud: __________________";
-  if(/pattern|○|□|△/.test(t))return "Draw the next shape here:  __________________";
-  if(/where|who|what colour|what color/.test(t))return "I think the answer is: __________________________";
-  return "I counted:  1   2   3   4   5       My total: ______";
+  if(/pattern|○|□|△/.test(t))return "Draw what comes next here: __________________________________";
+  if(/where|who|what colour|what color/.test(t))return "My answer: ______________________________________________";
+  if(/wash hands|socks|shoes/.test(t))return "First: ________     Next: ________     Last: ________";
+  if(/c\s*·\s*a\s*·\s*t|m\s*·\s*a\s*·\s*p|s\s*·\s*u\s*·\s*n/.test(t))return "I blended: ____________________";
+  return "I counted: ________";
  }
  function worksheetObjects(task,index){
   const t=String(task).toLowerCase();
-  if(/\/m\//.test(t))return ["🌙","☀️","🎩"];
-  if(/\/s\//.test(t))return ["🧦","🐷","🍎"];
-  if(/\/t\//.test(t))return ["🎩","🗺️","🥚"];
-  if(/c\s*·\s*a\s*·\s*t/.test(t))return ["🐱","🐶","🐟"];
-  if(/m\s*·\s*a\s*·\s*p/.test(t))return ["🗺️","🍎","🌙"];
-  if(/s\s*·\s*u\s*·\s*n/.test(t))return ["☀️","🐱","🚗"];
-  if(/1\s*●/.test(t))return ["🍎"];
-  if(/2\s*●/.test(t))return ["🍎","🍎"];
-  if(/3\s*●/.test(t))return ["🍎","🍎","🍎"];
-  if(/4\s*●/.test(t))return ["🍎","🍎","🍎","🍎"];
-  if(/5\s*●/.test(t))return ["🍎","🍎","🍎","🍎","🍎"];
-  if(/○/.test(t))return ["⚪","🟦","⚪","🟦","❔"];
-  if(/△/.test(t))return ["🔺","⚪","🔺","⚪","❔"];
-  if(/sort:/.test(t))return ["🔴","🔵","🔴","🔵"];
-  if(/cat/.test(t))return ["🐱","🐶","🐟"];
-  if(/cup/.test(t))return ["🥤","🍎","⚽"];
-  if(/boy/.test(t))return ["👦","👨","👩"];
-  return ["🍎","🍌","🍊","🍐"];
+  if(/\/m\//.test(t))return [{icon:"🌙",label:"moon"},{icon:"☀️",label:"sun"},{icon:"🎩",label:"hat"}];
+  if(/\/s\//.test(t))return [{icon:"🧦",label:"sock"},{icon:"🐷",label:"pig"},{icon:"🍎",label:"apple"}];
+  if(/\/t\//.test(t))return [{icon:"🎩",label:"top"},{icon:"🗺️",label:"map"},{icon:"🥚",label:"egg"}];
+  if(/c\s*·\s*a\s*·\s*t/.test(t))return [{icon:"🐱",label:"cat"},{icon:"🐶",label:"dog"},{icon:"🐟",label:"fish"}];
+  if(/m\s*·\s*a\s*·\s*p/.test(t))return [{icon:"🗺️",label:"map"},{icon:"🍎",label:"apple"},{icon:"🌙",label:"moon"}];
+  if(/s\s*·\s*u\s*·\s*n/.test(t))return [{icon:"☀️",label:"sun"},{icon:"🐱",label:"cat"},{icon:"🚗",label:"car"}];
+  if(/1\s*●/.test(t))return [{icon:"⭐",label:"one star"}];
+  if(/2\s*●/.test(t))return [{icon:"🍐",label:"pear"},{icon:"🍐",label:"pear"}];
+  if(/3\s*●/.test(t))return [{icon:"🐞",label:"ladybird"},{icon:"🐞",label:"ladybird"},{icon:"🐞",label:"ladybird"}];
+  if(/4\s*●/.test(t))return [{icon:"🚗",label:"car"},{icon:"🚗",label:"car"},{icon:"🚗",label:"car"},{icon:"🚗",label:"car"}];
+  if(/5\s*●/.test(t))return [{icon:"🌼",label:"flower"},{icon:"🌼",label:"flower"},{icon:"🌼",label:"flower"},{icon:"🌼",label:"flower"},{icon:"🌼",label:"flower"}];
+  if(/○/.test(t))return [{icon:"⚪",label:"circle"},{icon:"🟦",label:"square"},{icon:"⚪",label:"circle"},{icon:"🟦",label:"square"},{icon:"❔",label:"next"}];
+  if(/△/.test(t))return [{icon:"🔺",label:"triangle"},{icon:"⚪",label:"circle"},{icon:"🔺",label:"triangle"},{icon:"⚪",label:"circle"},{icon:"❔",label:"next"}];
+  if(/sort:/.test(t))return [{icon:"🔴",label:"red"},{icon:"🔵",label:"blue"},{icon:"🔴",label:"red"},{icon:"🔵",label:"blue"}];
+  if(/cat/.test(t))return [{icon:"🐱",label:"cat"},{icon:"🛏️",label:"mat"},{icon:"🐶",label:"dog"}];
+  if(/cup/.test(t))return [{icon:"🥤",label:"cup"},{icon:"🍎",label:"apple"},{icon:"⚽",label:"ball"}];
+  if(/boy/.test(t))return [{icon:"👦",label:"boy"},{icon:"👨",label:"Dad"},{icon:"👩",label:"Mum"}];
+  if(/wash hands/.test(t))return [{icon:"🧼",label:"wash"},{icon:"🧻",label:"dry"},{icon:"🍽️",label:"eat"}];
+  if(/socks/.test(t))return [{icon:"🧦",label:"socks"},{icon:"👟",label:"shoes"},{icon:"🚪",label:"go out"}];
+  return [{icon:"🐱",label:"cat"},{icon:"☀️",label:"sun"},{icon:"🐟",label:"fish"}];
  }
  renderTabs();current=available[0];renderTabs();renderCollection();
 })();
