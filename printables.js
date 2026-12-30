@@ -9,7 +9,7 @@ const ICON={moon:"🌙",sun:"☀️",apple:"🍎",top:"🔝",pig:"🐷",igloo:"�
 const GUIDE={english:"Say the sound, not the letter name. Keep it short and clear. Then find the sound in a familiar word.",maths:"Start with real objects. Touch, move and count them before looking at numerals. Ask: how do you know?",reading:"Read aloud and point to the words. Pause to ask what is happening, why it happened and which clue helped.",bonus:"Explore together with real, safe things. Name it, point to it, and talk about what it does."};
 let parentToken="";
 try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(url,anon);const {data:{session}}=await client.auth.getSession();parentToken=session?.access_token||"";}catch(e){}
-const back=document.querySelector(".bar a");if(back&&childId)back.href="premium-pack-2-3.html?child="+encodeURIComponent(childId);
+const back=document.querySelector(".bar a");if(back)back.href="premium-pack-2-3.html?age="+encodeURIComponent(params.get("age")||"2-3")+(childId?"&child="+encodeURIComponent(childId):"");
 const style=document.createElement("style");
 style.textContent=`
 #out{max-width:210mm;margin:0 auto;padding:8px 10px 30px;color:#173b5b}
@@ -47,14 +47,32 @@ async function fetchContent(age,subject){
 function brand(){const b=el("div",null,"print-brand");b.append(el("span","ONI'S SMART START 🦉"),el("span","BUILDING LITTLE MINDS"));return b;}
 function addGuide(title,text,subject){const p=el("section",null,"print-guide");p.append(brand(),el("h1",title),el("h2","Understand it first"),el("p",text||GUIDE[subject]),el("h2","How to explore"),el("p","Talk about the idea. Show it with real objects. Let your child try. Then ask: “How do you know?” Praise careful thinking, not speed."));out.append(p);}
 function renderSheets(age,subject,content){
- let sheets=content.printableSheets||[];
- if(!sheets.length)sheets=(content.worksheets||[]).map(x=>[x.title,x.instructions,(x.tasks||[]).join(";")].join("|"));
+ const structured=Array.isArray(content.worksheets)?content.worksheets:[];
+ const sheets=structured.length?structured.map(x=>({
+  title:x.title||"Learning sheet",
+  instructions:x.instructions||GUIDE[subject],
+  tasks:Array.isArray(x.tasks)?x.tasks:[],
+  note:x.printNote||""
+ })):(content.printableSheets||[]).map(line=>{
+  const parts=String(line).split("|");
+  return {title:parts[0]||"Learning sheet",instructions:parts[1]||GUIDE[subject],tasks:(parts[2]||"").split(";").filter(Boolean),note:"Use real objects, pictures or spoken answers where appropriate."};
+ });
  if(!sheets.length)throw new Error("Worksheets for this pack are not ready yet.");
- sheets.forEach((line,index)=>{
-  const parts=String(line).split("|"),title=parts[0]||"Learning sheet",understand=parts[1]||GUIDE[subject],tasks=(parts[2]||"").split(";").filter(Boolean);
-  addGuide(title,understand+" "+GUIDE[subject],subject);
-  const page=el("section",null,"worksheet-page");page.append(brand(),el("h1",title),el("p","Name: ______________________________    Date: ______________"));
-  const list=el("ol");tasks.forEach(task=>list.append(el("li",task)));page.append(list,el("p","⭐ I tried. I can explain my thinking."),el("p","Adult note: invite the child to point, speak, draw or use real objects where appropriate.","worksheet-note"));out.append(page);
+ sheets.forEach(sheet=>{
+  addGuide(sheet.title,sheet.instructions+" "+GUIDE[subject],subject);
+  const page=el("section",null,"worksheet-page");
+  page.append(brand(),el("h1",sheet.title),el("p","Name: ______________________________    Date: ______________"));
+  const list=el("ol");
+  sheet.tasks.forEach(task=>{
+   const li=el("li",task);
+   li.append(el("p","Show your thinking. Draw, point, write or use objects."));
+   li.append(el("p","My answer: ______________________________________________"));
+   list.append(li);
+  });
+  page.append(list,el("p","⭐ I tried. I can explain my thinking."));
+  if(sheet.note)page.append(el("p","Grown-up guide: "+sheet.note,"worksheet-note"));
+  page.append(el("p","ONI'S SMART START · I looked. I thought. I tried.","collectible-footer"));
+  out.append(page);
  });
 }
 function cardFace(item,index,total,subject,back){
@@ -105,41 +123,12 @@ $("show").addEventListener("click",async()=>{
 });
 const requestedAge=params.get("age");if(requestedAge&&[...$("age").options].some(x=>x.value===requestedAge))$("age").value=requestedAge;
 $("print").addEventListener("click",()=>{
- const popup=window.open("","_blank");
- if(!popup){msg.textContent="Your browser blocked the print preview. Allow pop-ups for this site, then tap Print again.";return;}
- const css=style.textContent;
- const html=out.innerHTML;
- popup.document.open();
- popup.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONI'S Smart Start · Print</title><style>
- *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- html,body{margin:0;padding:0;background:#fff;color:#173b5b;font-family:Arial,sans-serif}
- @page{size:A4;margin:10mm}
- .bar{display:none!important}
- #out{width:100%;max-width:none;margin:0;padding:0}
- .print-guide,.worksheet-page{width:auto;max-width:none;min-height:265mm;margin:0;padding:12mm;background:#fff;border:2px solid #c8dfed;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}
- .print-guide h1,.worksheet-page h1{font-size:25pt;color:#173b5b;margin:12mm 0 5mm}
- .print-guide h2{color:#b27b20;font-size:15pt;margin:10mm 0 3mm}
- .print-guide p,.worksheet-page p{font-size:13pt;line-height:1.55}
- .worksheet-page ol{padding-left:9mm}.worksheet-page li{font-size:15pt;line-height:1.6;margin:7mm 0;break-inside:avoid}
- .worksheet-note{margin-top:16mm;padding:5mm;border-radius:3mm;background:#f1f8fc;font-size:11pt}
- .print-brand{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-bottom:5mm;border-bottom:2px solid #e2eff6;font-size:9pt;font-weight:900;letter-spacing:.5px;color:#2878b9}
- .card-sheet{width:auto;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,128mm);gap:4mm;break-after:page;page-break-after:always}
- .collectible-card{min-height:128mm;padding:5mm;border:2.5px solid #8ebfe0;border-radius:5mm;background:#fff;display:flex;flex-direction:column;gap:3mm;overflow:hidden;break-inside:avoid}
- .collectible-card.back{border-color:#e5c36b;background:#fffefa}
- .collectible-top{display:flex;justify-content:space-between;gap:4px;font-size:8pt;font-weight:900;color:#47718c}
- .collectible-art{display:grid;place-items:center;min-height:45mm;margin:2mm 0;border:1.5px solid #d4e7f2;border-radius:4mm;background:#f5fbff;font-size:43pt;font-weight:900}
- .collectible-card h2{font-size:14pt;line-height:1.2;margin:1mm 0;color:#173b5b}
- .collectible-card p{font-size:9.5pt;line-height:1.35;margin:1mm 0}
- .collectible-card .back-label{font-size:8pt;font-weight:1000;letter-spacing:1px;color:#a7791b}
- .collectible-card .answer{margin-top:auto;padding:3mm;border-radius:3mm;background:#f2f8fc;font-weight:900}
- .collectible-footer{margin-top:auto;padding-top:2mm;border-top:1px dashed #c8dce8;font-size:8pt;font-weight:900;color:#64849a}
- .back-sheet{direction:rtl}.back-sheet .collectible-card{direction:ltr}
- .story-print-page{break-after:page;page-break-after:always}
- </style></head><body><main id="out">${html}</main></body></html>`);
- popup.document.close();
- const doPrint=()=>{popup.focus();popup.print();};
- popup.onload=()=>setTimeout(doPrint,350);
- setTimeout(()=>{if(popup.document.readyState==="complete")doPrint();},700);
- msg.textContent="Print preview opened in a separate page. Check the pages before printing.";
+ if(!out.children.length){msg.textContent="Choose a worksheet or card set before printing.";return;}
+ const oldTitle=document.title;
+ document.title="ONI'S Smart Start · Ages "+$("age").value+" · "+$("sub").value;
+ msg.textContent="Opening your device's print preview…";
+ try{window.print();}catch(e){msg.textContent="Print preview could not open. Use your browser's Print option.";document.title=oldTitle;}
 });
+window.addEventListener("afterprint",()=>{msg.textContent="Print preview closed. You can print this set again or choose another activity.";});
+
 })();
