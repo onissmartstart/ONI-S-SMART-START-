@@ -1,7 +1,7 @@
 (function(){
 const params=new URLSearchParams(location.search);
 const department=params.get("department"),age=params.get("age"),index=Number(params.get("activity"));
-const validDepartments=["english","maths","reading"],validAges=["2-3","3-4","4-5","5-6","7-8"];
+const validDepartments=["english","maths","reading"],validAges=["2-3","3-4","4-5","5-6","6-7","7-8"];
 const labels={english:"English & Phonics",maths:"Maths",reading:"Reading"};
 const $=id=>document.getElementById(id),back=$("backToDepartment");
 function showError(message){$("activityMeta").textContent="Activity unavailable";$("activityTitle").textContent="Let's find another activity";$("activityQuestion").textContent=message;$("activityOptions").replaceChildren();back.href=validDepartments.includes(department)?department+".html?age="+encodeURIComponent(validAges.includes(age)?age:"2-3"):"index.html";}
