@@ -52,6 +52,7 @@ function start(id){const make=G[id](age.value),total=NAMES[id][2];let n=0;
   play.append(el("br"),go,fb);})();}
 let headers={"Content-Type":"application/json",apikey:anon};
 const child=new URLSearchParams(location.search).get("child");
+const back=document.getElementById("playStudioBack");if(back&&child)back.href="premium-pack-2-3.html?child="+encodeURIComponent(child);
 const ready=(async()=>{try{const{createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(url,anon);const{data:{session}}=await c.auth.getSession();const t=sessionStorage.getItem("onis_child_session");if(t)headers["x-child-session"]=t;else if(session)headers.Authorization="Bearer "+session.access_token;}catch(e){}})();
 async function open(id){await ready;play.textContent="Checking access…";let ok=false;
  try{const r=await fetch(url+"/functions/v1/child-access",{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:NAMES[id][1]+"_"+age.value.replace("-","_"),child_id:child})});const data=await r.json().catch(()=>({}));ok=r.ok&&data.allowed===true;}catch(e){}
