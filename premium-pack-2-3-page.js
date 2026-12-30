@@ -57,10 +57,15 @@
  }
  async function check(code){
   const headers={"Content-Type":"application/json","apikey":anon};
-  if(token)headers["x-child-session"]=token;
-  else{
-   try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(supabaseUrl,anon);const {data:{session}}=await client.auth.getSession();if(session?.access_token){parentToken=session.access_token;headers.Authorization="Bearer "+session.access_token;}}catch(e){}
-  }
+  try{
+   const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+   const client=createClient(supabaseUrl,anon);
+   const {data:{session}}=await client.auth.getSession();
+   parentToken=session?.access_token||"";
+  }catch(e){}
+  if((childId||ownerPreview)&&parentToken)headers.Authorization="Bearer "+parentToken;
+  else if(token)headers["x-child-session"]=token;
+  else if(parentToken)headers.Authorization="Bearer "+parentToken;
   const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:code,child_id:childId})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.allowed||!result.content)return false;
