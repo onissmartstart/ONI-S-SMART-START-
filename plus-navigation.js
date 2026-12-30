@@ -25,8 +25,11 @@ ageOptions.forEach(o=>{const option=document.createElement("option");option.valu
 select.value=age;
 select.addEventListener("change",()=>{age=select.value;if(ageSelect)ageSelect.value=age;const destination=active==="play"?"play-studio.html":active==="print"?"printables.html":"premium-pack-2-3.html";location.href=url(destination);});
 ageWrap.append(select);inner.append(label,links,ageWrap);shell.append(inner);
-const anchor=document.querySelector(".site-header")||document.querySelector("header")||document.querySelector("main");
-if(anchor&&anchor.tagName.toLowerCase()!=="main")anchor.insertAdjacentElement("afterend",shell);else document.body.insertBefore(shell,document.body.firstChild);
+const siteHeader=document.querySelector(".site-header");
+const main=document.querySelector("main");
+if(siteHeader)siteHeader.insertAdjacentElement("afterend",shell);
+else if(main)main.insertAdjacentElement("beforebegin",shell);
+else document.body.insertBefore(shell,document.body.firstChild);
 if(ageSelect){ageSelect.value=age;ageSelect.addEventListener("change",()=>{age=ageSelect.value;const next=new URL(location.href);next.searchParams.set("age",age);if(child)next.searchParams.set("child",child);history.replaceState(null,"",next);select.value=age;});}
 const back=document.getElementById("backToCollection")||document.getElementById("playStudioBack")||document.getElementById("backLink");
 if(back)back.href=url("premium-pack-2-3.html");
