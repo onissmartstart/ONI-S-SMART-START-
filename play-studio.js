@@ -7,22 +7,9 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const btn=(t,f)=>{const b=el("button",t);b.type="button";b.onclick=f;return b;};
 const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;speechSynthesis.speak(u);};
 const list=s=>s.split(" ");
-const WORDS={"2-3":"at am on in up it an ox if us","3-4":"cat sun pig hat dog bed cup fox map net","4-5":"fish ship duck frog drum nest milk tent sock lamp","5-6":"train green chair sheep cloud snail broom spoon light night","6-7":"rabbit garden basket pencil window monkey dragon yellow market rocket","7-8":"elephant kitchen blanket journey because friend thought beautiful library science"};
-const SORT={
-"2-3":["Which colour tray?",{Red:"🍓 🍎 🚒 ❤️ 🌹",Yellow:"🍌 🌟 🐥 🍋 🌻"}],
-"3-4":["Which shape tray?",{Round:"⚽ 🍊 🌕 🪙 🏀",Square:"🟥 🟦 🟩 🟨 🟪"}],
-"4-5":["Which first sound?",{"s":"sun sock sand soap seed","m":"moon map milk mat mango"}],
-"5-6":["Living or not living?",{Living:"🐶 🌳 🐟 🌻 🐝",Nonliving:"🪨 🚗 🥄 ⚽ 🪑"}],
-"6-7":["Naming word or doing word?",{Noun:"table teacher river book goat",Verb:"jump eat sing write sleep"}],
-"7-8":["Solid, liquid or gas?",{Solid:"stone ice wood brick",Liquid:"milk rain juice oil",Gas:"steam air oxygen helium"}]};
-const SEQ={"2-3":["Wash hands|Dry hands|Eat","Put on socks|Put on shoes|Go outside"],
-"3-4":["Seed|Shoot|Plant|Flower","Wake up|Bathe|Dress|Eat breakfast"],
-"4-5":["Egg|Chick|Young hen|Hen","Wet the brush|Add toothpaste|Brush|Rinse"],
-"5-6":["Monday|Tuesday|Wednesday|Thursday|Friday","Egg|Caterpillar|Chrysalis|Butterfly"],
-"6-7":["January|February|March|April|May","Egg|Tadpole|Froglet|Frog"],
-"7-8":["Second|Minute|Hour|Day|Week","Evaporation|Condensation|Rain|Collection"]};
+let PLAY_DATA={};
 const G={
-words(a){const ws=mix(list(WORDS[a]));return i=>{const w=ws[i];play.append(el("p","Listen, then build the word with the movable letters."),btn("🔊 Hear the word",()=>say(w)));
+words(a){const ws=mix(list(PLAY_DATA.words||""));return i=>{const w=ws[i];play.append(el("p","Listen, then build the word with the movable letters."),btn("🔊 Hear the word",()=>say(w)));
  if(a==="2-3")play.append(el("div",w,"big"));
  const mat=el("div","","mat"),tray=el("div");let made="";const tiles=mix([...w]).map(c=>{const b=btn(c,()=>{made+=c;mat.textContent=made;b.disabled=true;});tray.append(b);return b;});
  play.append(mat,tray,btn("↺ Start again",()=>{made="";mat.textContent="";tiles.forEach(t=>t.disabled=false);}));say(w);return()=>made===w;};},
@@ -55,7 +42,7 @@ const child=new URLSearchParams(location.search).get("child");
 const back=document.getElementById("playStudioBack");if(back&&child)back.href="premium-pack-2-3.html?child="+encodeURIComponent(child);
 const ready=(async()=>{try{const{createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(url,anon);const{data:{session}}=await c.auth.getSession();const t=sessionStorage.getItem("onis_child_session");if(t)headers["x-child-session"]=t;else if(session)headers.Authorization="Bearer "+session.access_token;}catch(e){}})();
 async function open(id){await ready;play.textContent="Checking access…";let ok=false;
- try{const r=await fetch(url+"/functions/v1/child-access",{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:NAMES[id][1]+"_"+age.value.replace("-","_"),child_id:child})});const data=await r.json().catch(()=>({}));ok=r.ok&&data.allowed===true;}catch(e){}
+ try{const r=await fetch(url+"/functions/v1/child-access",{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:NAMES[id][1]+"_"+age.value.replace("-","_"),child_id:child})});const data=await r.json().catch(()=>({}));ok=r.ok&&data.allowed===true;if(ok)PLAY_DATA=data.content?.playStudio||{};}catch(e){}
  if(ok)start(id);else play.textContent="This game is not unlocked for this child yet, or the Plus collection for this age has not been released. Please sign in and choose the correct child profile.";
 }
 Object.keys(NAMES).forEach(id=>menu.append(btn(NAMES[id][0],()=>open(id))));
