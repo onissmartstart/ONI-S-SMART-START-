@@ -31,7 +31,7 @@
  if(!available.length){status.innerHTML='These learning packs are for Smart Start Plus members and families who have purchased the individual pack. <a href="pricing.html">View Smart Start Plus</a> or sign in to the parent account, then return here. If you have already paid, access appears after the owner confirms your payment.';return;}
  if(ownerPreview){const note=document.createElement("p");note.className="owner-preview-note";note.textContent="Owner preview · All ages 2–3 packs are open for review. Parent purchase and membership restrictions remain unchanged.";status.before(note);}
  status.hidden=true;app.hidden=false;
- const tabs=$("packTabs"),list=$("packList"),intro=$("packIntro"),lesson=$("packLesson"),worksheetArea=$("worksheets");
+ const tabs=$("packTabs"),list=$("packList"),intro=$("packIntro"),lesson=$("packLesson"),worksheetArea=$("worksheets"),gamesArea=$("packGames");
  const labels={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
  function speak(text){if(!("speechSynthesis" in window)){say("Audio reading is not available in this browser.");return;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.rate=.78;utterance.pitch=1.04;speechSynthesis.speak(utterance);}
  function say(text){const feedback=$("lessonFeedback");if(feedback)feedback.textContent=text;}
@@ -39,11 +39,20 @@
   tabs.replaceChildren();available.forEach(key=>{const b=document.createElement("button");b.className="pack-tab"+(key===current?" active":"");b.type="button";b.textContent=labels[key];b.setAttribute("role","tab");b.setAttribute("aria-selected",String(key===current));b.addEventListener("click",()=>{current=key;renderTabs();renderCollection();lesson.hidden=true;});tabs.append(b);});
  }
  function renderCollection(){
-  const pack=data[current],items=pack||[];intro.textContent=collections[current].intro;$("packCount").textContent=items.length+" learning activities";list.replaceChildren();
-  items.forEach((item,index)=>{const card=document.createElement("article");card.className="pack-item";const meta=document.createElement("small");meta.textContent="Activity "+(index+1)+" · "+item.area;const h=document.createElement("h3");h.textContent=item.title;const p=document.createElement("p");p.textContent=item.task;const btn=document.createElement("button");btn.type="button";btn.textContent="Understand this first →";btn.addEventListener("click",()=>openLesson(item,index));card.append(meta,h,p,btn);list.append(card);});
+  const pack=data[current],items=pack||[];intro.textContent=collections[current].intro;$("packCount").textContent=items.length+" learning activities";list.replaceChildren();renderGames();
+  items.forEach((item,index)=>{const card=document.createElement("article");card.className="pack-item";const meta=document.createElement("small");meta.textContent="Activity "+(index+1)+" · "+item.area;const h=document.createElement("h3");h.textContent=item.title;const p=document.createElement("p");p.textContent=item.task;const btn=document.createElement("button");btn.type="button";btn.textContent="Open this activity →";btn.addEventListener("click",()=>{location.href="premium-activity-2-3.html?pack="+encodeURIComponent(current)+"&id="+encodeURIComponent(item.id);});card.append(meta,h,p,btn);list.append(card);});
   renderWorksheets();
  }
- function makeTracePad(value,label){
+function renderGames(){
+  gamesArea.replaceChildren();
+  const heading=document.createElement("h2");heading.textContent="Playful learning games";
+  const sub=document.createElement("p");sub.textContent="Short, hands-on games that help children notice, think, choose and explain. Each game opens on its own page.";
+  const grid=document.createElement("div");grid.className="game-grid";
+  const sets={english:[["sound-hunt","Sound Scout Hunt","Listen for a sound, then find the word that begins with it.","🔎"],["blend-builder","Blend Builder","Slide sounds together to build a word.","🧩"],["word-match","Word Detective","Match a word to the sound pattern you can hear.","⭐"]],maths:[["count-and-tap","Count & Tap","Touch each object once, then tell how many.","🔢"],["pattern-play","Pattern Parade","Spot the repeating part and finish the pattern.","🎨"],["shape-sort","Shape Sorting Party","Sort shapes by their sides, corners and curves.","🔷"]],reading:[["story-sequencer","Story Sequencer","Put story events in order and explain your clue.","📖"],["picture-clues","Picture Clue Detective","Listen to a scene and infer what may be happening.","🕵️"],["what-happens-next","What Happens Next?","Make a sensible prediction using a story clue.","💭"]],bonus:[["body-bingo","Body Parts Bingo","Listen to a clue and find the body part.","🙋"],["colour-search","Colour Search","Find and sort objects by colour.","🌈"],["five-senses","Five Senses Explorer","Choose which sense helps in each situation.","👀"]]};
+  (sets[current]||[]).forEach(([id,title,desc,icon])=>{const card=document.createElement("article");card.className="game-card";const emoji=document.createElement("span");emoji.className="game-icon";emoji.textContent=icon;const name=document.createElement("h3");name.textContent=title;const copy=document.createElement("p");copy.textContent=desc;const button=document.createElement("button");button.type="button";button.textContent="Play game →";button.addEventListener("click",()=>{location.href="premium-activity-2-3.html?pack="+encodeURIComponent(current)+"&game="+encodeURIComponent(id);});card.append(emoji,name,copy,button);grid.append(card);});
+  gamesArea.append(heading,sub,grid);
+ }
+  function makeTracePad(value,label){
   const wrap=document.createElement("section");wrap.className="lesson-step";
   const heading=document.createElement("h3");heading.textContent="3. Trace with your finger";
   const copy=document.createElement("p");copy.textContent="Follow the large outline slowly. Say the sound or number as you trace. An adult can guide the child's finger.";
