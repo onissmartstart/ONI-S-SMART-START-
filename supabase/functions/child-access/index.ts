@@ -1,5 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type, x-child-session","Access-Control-Allow-Methods":"POST, OPTIONS"};
+const cors={"Access-Control-Allow-Origin":"https://onissmartstart.github.io","Vary":"Origin","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type, x-child-session","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 const hex=(bytes:Uint8Array)=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
 async function hash(value:string){const data=new TextEncoder().encode(value);return hex(new Uint8Array(await crypto.subtle.digest("SHA-256",data)));}
@@ -17,7 +17,7 @@ Deno.serve(async req=>{
   const codeHash=await hash(code);
   const {data:pair}=await admin.from("child_access_pairings").select("id,parent_id,child_id,expires_at").eq("code_hash",codeHash).is("consumed_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
   if(!pair)return reply({error:"That code has expired or has already been used. Ask the parent to create a new one."},404);
-  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",pair.parent_id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",pair.parent_id).eq("status","active").lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
   if(!premium){const {count}=await admin.from("child_access_sessions").select("id",{count:"exact",head:true}).eq("parent_id",pair.parent_id).is("revoked_at",null).gt("expires_at",new Date().toISOString());if((count||0)>=1)return reply({error:"Smart Start Explorer includes one connected device. End the existing connection or upgrade to Smart Start Plus for multiple devices."},403);}
   const {data:claimed}=await admin.from("child_access_pairings").update({consumed_at:new Date().toISOString()}).eq("id",pair.id).is("consumed_at",null).select("id").maybeSingle();
   if(!claimed)return reply({error:"That code has already been used. Ask the parent for a new one."},409);
@@ -33,7 +33,7 @@ Deno.serve(async req=>{
   if(!/^[a-f0-9]{64}$/.test(token))return reply({error:"Child session is missing."},401);
   const {data:session}=await admin.from("child_access_sessions").select("id,child_id,parent_id").eq("token_hash",await hash(token)).is("revoked_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
   if(!session)return reply({error:"This child session has expired or been ended."},401);
-  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",session.parent_id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",session.parent_id).eq("status","active").lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
   if(!premium){
    const {data:primary}=await admin.from("child_profiles").select("id").eq("parent_id",session.parent_id).order("created_at",{ascending:true}).limit(1).maybeSingle();
    if(primary&&primary.id!==session.child_id){await admin.from("child_access_sessions").update({revoked_at:new Date().toISOString()}).eq("id",session.id);return reply({error:"Smart Start Explorer includes one child profile. Renew Smart Start Plus to reconnect this child's learning space."},403);}
@@ -70,7 +70,7 @@ Deno.serve(async req=>{
   if(!["english","maths","reading"].includes(department)||!activityKey||activityKey.length>180)return reply({error:"Invalid activity progress."},400);
   const {error:progressError}=await admin.from("activity_progress").upsert({child_id:childId,department,activity_key:activityKey,score:1},{onConflict:"child_id,activity_key"});
   if(progressError)return reply({error:"Progress could not be saved right now."},500);
-  const {data:premium,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+  const {data:premium,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
   if(membershipError)return reply({error:"Could not verify Smart Start Plus access."},500);
   let newBadges:any[]=[];
   if(premium){
@@ -133,7 +133,7 @@ Deno.serve(async req=>{
   const {data:pack,error:packError}=await admin.from("learning_packs").select("pack_code,age_band,is_published").eq("pack_code",packCode).maybeSingle();
   if(packError)return reply({error:"Could not verify this learning pack."},500);
   if(!pack||!pack.is_published||pack.age_band!==expectedAge)return reply({success:true,allowed:false,access:"unavailable",child_age:child.age_band,pack_age:expectedAge});
-  const {data:membership,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+  const {data:membership,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
   if(membershipError)return reply({error:"Could not verify membership access."},500);
   if(membership)return reply({success:true,allowed:true,access:"membership",child_age:child.age_band});
   const {data:purchase,error:purchaseError}=await admin.from("learning_pack_purchases").select("id").eq("parent_id",parentId).eq("pack_code",packCode).limit(1).maybeSingle();
@@ -171,7 +171,7 @@ Deno.serve(async req=>{
    const {data:pack,error:packError}=await admin.from("learning_packs").select("pack_code,age_band,is_published").eq("pack_code",packCode).maybeSingle();
    if(packError)return reply({error:"Could not verify this learning pack."},500);
    if(!pack||!pack.is_published||pack.age_band!==expectedAge)return reply({success:true,allowed:false,access:"unavailable"});
-   const {data:membership,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+   const {data:membership,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",parentId).eq("status","active").lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
    if(membershipError)return reply({error:"Could not verify membership access."},500);
    if(!membership){
     const {data:purchase,error:purchaseError}=await admin.from("learning_pack_purchases").select("id").eq("parent_id",parentId).eq("pack_code",packCode).limit(1).maybeSingle();
@@ -195,7 +195,7 @@ Deno.serve(async req=>{
   if(!["2-3","3-4","4-5","5-6","6-7","7-8"].includes(ageBand))return reply({error:"Choose a valid age group."},400);
   const {count,error:countError}=await admin.from("child_profiles").select("id",{count:"exact",head:true}).eq("parent_id",user.id);
   if(countError)return reply({error:"Could not check your family profiles. Please try again."},500);
-  const {data:premium,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+  const {data:premium,error:membershipError}=await admin.from("memberships").select("id").eq("parent_id",user.id).eq("status","active").lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
   if(membershipError)return reply({error:"Could not verify Smart Start Plus access. Please try again."},500);
   if((count||0)>=1&&!premium)return reply({error:"Smart Start Explorer includes one child profile. An active Smart Start Plus membership is required to add more children."},403);
   const {data:child,error}=await admin.from("child_profiles").insert({parent_id:user.id,nickname,age_band:ageBand}).select("id,nickname,age_band,focus_department,weekly_target").single();
@@ -206,7 +206,7 @@ Deno.serve(async req=>{
   if(typeof body.child_id!=="string")return reply({error:"Choose a child profile."},400);
   const {data:child}=await admin.from("child_profiles").select("id").eq("id",body.child_id).eq("parent_id",user.id).maybeSingle();
   if(!child)return reply({error:"That child profile does not belong to your account."},403);
-  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+  const {data:premium}=await admin.from("memberships").select("id").eq("parent_id",user.id).eq("status","active").lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
   if(!premium){const {count}=await admin.from("child_access_sessions").select("id",{count:"exact",head:true}).eq("parent_id",user.id).is("revoked_at",null).gt("expires_at",new Date().toISOString());if((count||0)>=1)return reply({error:"Smart Start Explorer includes one connected device. End the existing connection or upgrade to Smart Start Plus for multiple devices."},403);}
   const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,"0");
   const expiresAt=new Date(Date.now()+5*60*1000).toISOString();
