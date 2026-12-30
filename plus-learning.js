@@ -3,6 +3,17 @@ const client=createClient("https://osowkxxfntwpauajaarc.supabase.co","sb_publish
 const status=document.getElementById("plusLearningStatus"),list=document.getElementById("plusChildList");
 const ageLabels={"2-3":"2–3 years","3-4":"3–4 years","4-5":"4–5 years","5-6":"5–6 years","7-8":"7–8 years"};
 async function load(){
+ const childToken=sessionStorage.getItem("onis_child_session");
+ if(childToken){
+  try{
+   const response=await fetch("https://osowkxxfntwpauajaarc.supabase.co/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9","x-child-session":childToken},body:JSON.stringify({action:"validate"})});
+   const result=await response.json();
+   if(response.ok&&result.child){
+    if(result.child.age_band==="2-3"){location.replace("premium-pack-2-3.html");return;}
+    status.textContent="The dedicated Plus collection for "+(ageLabels[result.child.age_band]||result.child.age_band)+" has not been released yet. Please ask your parent to check the family dashboard for updates.";return;
+   }
+  }catch(e){}
+ }
  const {data:{session}}=await client.auth.getSession();
  if(!session){status.textContent="Please sign in to your parent account to view your children's Plus learning.";const a=document.createElement("a");a.href="account.html";a.className="topic-start";a.textContent="Sign in to parent account";status.append(" ",a);return;}
  const [{data:children,error:childError},{data:membership,error:membershipError}]=await Promise.all([
