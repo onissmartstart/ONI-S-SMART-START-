@@ -2,6 +2,9 @@
  const $=id=>document.getElementById(id),status=$("packStatus"),app=$("packApp"),data=window.SMART_START_PLUS_23;
  const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access";
  const token=sessionStorage.getItem("onis_child_session")||"",params=new URLSearchParams(location.search),childId=params.get("child");
+ let ownerPreview=false;
+ try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const ownerClient=createClient(supabaseUrl,anon);const {data:{user}}=await ownerClient.auth.getUser();ownerPreview=user?.email?.trim().toLowerCase()==="onissmartstart@gmail.com";}catch(e){ownerPreview=false;}
+
  let access={},current="english",parentToken="";
  const collections={english:{label:"English & Phonics",intro:"Explore listening, single sounds, early blending, CVC words, the special ck spelling, simple sentences and sound cards.",learn:"A sound is what we hear and say. Letters are the marks we see. We listen carefully, say the sound clearly, then notice it in a word."},maths:{label:"Maths",intro:"Explore number cards 1–20, counting, number recognition, shapes, patterns, comparing, tracing and early operations with real objects.",learn:"Maths begins with real things. Touch, move, compare and count objects before choosing a number or answer."},reading:{label:"Reading",intro:"Enjoy original read-aloud stories, picture talk, listening, story order, prediction, feelings and simple comprehension.",learn:"Reading is making meaning. Listen to the whole idea, build a picture in your mind, find clues and tell what you understand."},bonus:{label:"Bonus: My World",intro:"Discover body parts, colours and the five senses through safe, guided activities.",learn:"We learn about ourselves and the world by noticing, naming and exploring safely."}};
  async function check(code){
@@ -24,8 +27,9 @@
  }
  const codes={english:"english_2_3",maths:"maths_2_3",reading:"reading_2_3",bonus:"bonus_2_3"};
  for(const key of Object.keys(codes)){try{access[key]=await check(codes[key]);}catch(e){access[key]=false;}}
- const available=Object.keys(codes).filter(k=>access[k]);
+ const available=ownerPreview?Object.keys(codes):Object.keys(codes).filter(k=>access[k]);
  if(!available.length){status.innerHTML='These learning packs are for Smart Start Plus members and families who have purchased the individual pack. <a href="pricing.html">View Smart Start Plus</a> or sign in to the parent account, then return here. If you have already paid, access appears after the owner confirms your payment.';return;}
+ if(ownerPreview){const note=document.createElement("p");note.className="owner-preview-note";note.textContent="Owner preview · All ages 2–3 packs are open for review. Parent purchase and membership restrictions remain unchanged.";status.before(note);}
  status.hidden=true;app.hidden=false;
  const tabs=$("packTabs"),list=$("packList"),intro=$("packIntro"),lesson=$("packLesson"),worksheetArea=$("worksheets");
  const labels={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
