@@ -21,7 +21,7 @@ if(selectedChild&&supabase&&!sessionStorage.getItem("onis_child_session")){
   }
  }
 }
-let age = ["2-3","3-4","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "3-4", selectedQuestions = [], position = 0, stars = 0, answered = new Set(), activityMode="quiz",attempts=0;
+let age = ["2-3","3-4","4-5","5-6","6-7","7-8"].includes(requestedAge) ? requestedAge : "3-4", selectedQuestions = [], position = 0, stars = 0, answered = new Set(), activityMode="quiz",attempts=0;
 const $ = id => document.getElementById(id);
 const topicGrid = $("topicGrid"), panel = $("practiceArea");
 function topicsForAge(){return window.LIBRARY_DATA[department][age];}
