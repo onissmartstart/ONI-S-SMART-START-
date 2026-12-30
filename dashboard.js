@@ -91,11 +91,11 @@ async function loadChildren(parentId){
  if(planHint){planHint.hidden=!(data.length>0&&!canAddMultiple);planHint.textContent="Smart Start Explorer includes one child profile. Your child's profile is ready. Upgrade to Smart Start Plus to add another child.";}
  if(upgradeLink)upgradeLink.hidden=!(data.length>0&&!canAddMultiple);
  if(!data.length){list.textContent="No child profiles yet. Add your first learner above.";return;}
- for(const child of data){
+ for(const [childIndex,child] of data.entries()){
   const card=document.createElement("article");card.className="child-card personalised-child";
   const heading=document.createElement("div");heading.className="child-card-heading";
   const title=document.createElement("strong");title.textContent=child.nickname;
-  const age=document.createElement("span");age.textContent=child.age_band+" years";heading.append(title,age);
+  const age=document.createElement("span");age.textContent=child.age_band+" years";heading.append(title,age);if(childIndex>0&&!canAddMultiple){const locked=document.createElement("p");locked.className="child-progress";locked.textContent="This profile is safely saved, but access to additional child profiles requires an active Smart Start Plus membership.";const upgrade=document.createElement("a");upgrade.href="pricing.html";upgrade.className="dashboard-action-link";upgrade.textContent="Renew Smart Start Plus";card.append(heading,locked,upgrade);list.append(card);continue;}
   const focusLabel=document.createElement("label");focusLabel.textContent="Learning focus";
   const focus=document.createElement("select");focus.className="child-setting";
   focusOptions.forEach(([value,label])=>{const opt=document.createElement("option");opt.value=value;opt.textContent=label;focus.append(opt);});focus.value=child.focus_department||"balanced";focusLabel.append(focus);
