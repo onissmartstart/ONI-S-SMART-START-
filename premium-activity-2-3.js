@@ -1,6 +1,7 @@
 (async function(){
  const $=id=>document.getElementById(id),status=$("activityStatus"),root=$("premiumActivity"),params=new URLSearchParams(location.search),pack=params.get("pack")||"english",itemId=params.get("id"),gameId=params.get("game");let data={};
  const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access",token=sessionStorage.getItem("onis_child_session")||"",childId=params.get("child")||new URLSearchParams(location.search).get("child");
+ const backLink=$("backLink");if(backLink)backLink.href="premium-pack-2-3.html"+(childId?"?child="+encodeURIComponent(childId):"");
  let parentToken="",ownerPreview=false;
  try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(supabaseUrl,anon);const {data:{user}}=await c.auth.getUser();ownerPreview=user?.email?.trim().toLowerCase()==="onissmartstart@gmail.com";const {data:{session}}=await c.auth.getSession();parentToken=session?.access_token||"";}catch(e){}
  const code=pack+"_2_3";
