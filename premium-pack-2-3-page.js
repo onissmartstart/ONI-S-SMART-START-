@@ -1,9 +1,9 @@
 (async function(){
  const $=id=>document.getElementById(id),status=$("packStatus"),app=$("packApp");let data={worksheets:{}};
  const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access";
- const token=sessionStorage.getItem("onis_child_session")||"",params=new URLSearchParams(location.search),childId=params.get("child");
- const printablesLink=document.getElementById("plusPrintablesLink");if(printablesLink)printablesLink.href="printables.html?age=2-3"+(childId?"&child="+encodeURIComponent(childId):"");
- const playStudioLink=document.getElementById("plusPlayStudioLink");if(playStudioLink)playStudioLink.href="play-studio.html?age=2-3"+(childId?"&child="+encodeURIComponent(childId):"");
+ const token=sessionStorage.getItem("onis_child_session")||"",params=new URLSearchParams(location.search),childId=params.get("child"),age=(["2-3","3-4","4-5","5-6","6-7","7-8"].includes(params.get("age"))?params.get("age"):"2-3"),ageCode=age.replace("-","_");
+ const printablesLink=document.getElementById("plusPrintablesLink");if(printablesLink)printablesLink.href="printables.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):"");
+ const playStudioLink=document.getElementById("plusPlayStudioLink");if(playStudioLink)playStudioLink.href="play-studio.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):"");
  let ownerPreview=false;
  try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const ownerClient=createClient(supabaseUrl,anon);const {data:{user}}=await ownerClient.auth.getUser();ownerPreview=user?.email?.trim().toLowerCase()==="onissmartstart@gmail.com";}catch(e){ownerPreview=false;}
 
@@ -27,16 +27,16 @@
   if(current==="bonus"||(!token&&!childId)||(!token&&!parentToken))return false;
   const headers={"Content-Type":"application/json","apikey":anon};
   if(token)headers["x-child-session"]=token;else headers.Authorization="Bearer "+parentToken;
-  const body={action:"progress",department:current,activity_key:"plus-2-3:"+item.id,skill:item.area||"Smart Start Plus",activity_title:item.title,attempt_count:attempts,first_try_correct:attempts===1};
+  const body={action:"progress",department:current,activity_key:"plus-"+age+":"+item.id,skill:item.area||"Smart Start Plus",activity_title:item.title,attempt_count:attempts,first_try_correct:attempts===1};
   if(!token)body.child_id=childId;
   try{const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify(body)});return response.ok;}catch(e){return false;}
  }
- const codes={english:"english_2_3",maths:"maths_2_3",reading:"reading_2_3",bonus:"bonus_2_3"};
+ const codes={english:"english_"+ageCode,maths:"maths_"+ageCode,reading:"reading_"+ageCode,bonus:"bonus_"+ageCode};
  for(const key of Object.keys(codes)){try{access[key]=await check(codes[key]);}catch(e){access[key]=false;}}
  const available=ownerPreview?Object.keys(codes):Object.keys(codes).filter(k=>access[k]);
  if(!available.length){status.innerHTML='These learning packs are for Smart Start Plus members and families who have purchased the individual pack. <a href="pricing.html">View Smart Start Plus</a> or sign in to the parent account, then return here. If you have already paid, access appears after the owner confirms your payment.';return;}
- if(ownerPreview){const note=document.createElement("p");note.className="owner-preview-note";note.textContent="Owner preview · All ages 2–3 packs are open for review. Parent purchase and membership restrictions remain unchanged.";status.before(note);}
- status.hidden=true;app.hidden=false;addFreeExplore();
+ if(ownerPreview){const note=document.createElement("p");note.className="owner-preview-note";note.textContent="Owner preview · Ages "+age+" collections are open for review. Parent purchase and membership restrictions remain unchanged.";status.before(note);}
+ status.hidden=true;app.hidden=false;addFreeExplore();addOwnerAgeSwitch();
  const tabs=$("packTabs"),list=$("packList"),intro=$("packIntro"),lesson=$("packLesson"),worksheetArea=$("worksheets"),gamesArea=$("packGames");
  const labels={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
  function speak(text){if(!("speechSynthesis" in window)){say("Audio reading is not available in this browser.");return;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.rate=.78;utterance.pitch=1.04;speechSynthesis.speak(utterance);}
@@ -44,14 +44,23 @@
 function addFreeExplore(){
  const panel=document.createElement("section");panel.className="free-explore-panel";
  const copy=document.createElement("div");const h=document.createElement("strong");h.textContent="Want to explore beyond Plus?";const p=document.createElement("p");p.textContent="Your child's free learning library stays available too. Try more free English, Maths and Reading activities at any time.";copy.append(h,p);
- const links=document.createElement("div");links.className="free-explore-links";[["English","english.html?age=2-3"],["Maths","maths.html?age=2-3"],["Reading","reading.html?age=2-3"]].forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.textContent="Free "+label;links.append(a);});panel.append(copy,links);app.insertBefore(panel,app.querySelector("#packTabs"));
+ const links=document.createElement("div");links.className="free-explore-links";[["English","english.html?age="+age],["Maths","maths.html?age="+age],["Reading","reading.html?age="+age]].forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.textContent="Free "+label;links.append(a);});panel.append(copy,links);app.insertBefore(panel,app.querySelector("#packTabs"));
+ }
+ function addOwnerAgeSwitch(){
+  if(!ownerPreview||childId||token)return;
+  const wrap=document.createElement("section");wrap.className="owner-age-switch";
+  const label=document.createElement("label");label.textContent="Owner preview · Choose an age group ";
+  const select=document.createElement("select");select.setAttribute("aria-label","Preview age group");
+  ["2-3","3-4","4-5","5-6","6-7","7-8"].forEach(value=>{const option=document.createElement("option");option.value=value;option.textContent="Ages "+value;select.append(option);});
+  select.value=age;select.addEventListener("change",()=>{location.href="premium-pack-2-3.html?age="+encodeURIComponent(select.value);});
+  label.append(select);wrap.append(label);app.prepend(wrap);
  }
  function renderTabs(){
   tabs.replaceChildren();available.forEach(key=>{const b=document.createElement("button");b.className="pack-tab"+(key===current?" active":"");b.type="button";b.textContent=labels[key];b.setAttribute("role","tab");b.setAttribute("aria-selected",String(key===current));b.addEventListener("click",()=>{current=key;renderTabs();renderCollection();lesson.hidden=true;});tabs.append(b);});
  }
  function renderCollection(){
   const pack=data[current],items=pack||[];intro.textContent=collections[current].intro;$("packCount").textContent=items.length+" learning activities";list.replaceChildren();renderGames();
-  items.forEach((item,index)=>{const card=document.createElement("article");card.className="pack-item";const meta=document.createElement("small");meta.textContent="Activity "+(index+1)+" · "+item.area;const h=document.createElement("h3");h.textContent=item.title;const p=document.createElement("p");p.textContent=item.task;const btn=document.createElement("button");btn.type="button";btn.textContent="Open this activity →";btn.addEventListener("click",()=>{location.href="premium-activity-2-3.html?pack="+encodeURIComponent(current)+"&id="+encodeURIComponent(item.id)+(childId?"&child="+encodeURIComponent(childId):"");});card.append(meta,h,p,btn);list.append(card);});
+  items.forEach((item,index)=>{const card=document.createElement("article");card.className="pack-item";const meta=document.createElement("small");meta.textContent="Activity "+(index+1)+" · "+item.area;const h=document.createElement("h3");h.textContent=item.title;const p=document.createElement("p");p.textContent=item.task;const btn=document.createElement("button");btn.type="button";btn.textContent="Open this activity →";btn.addEventListener("click",()=>{location.href="premium-activity-2-3.html?pack="+encodeURIComponent(current)+"&age="+encodeURIComponent(age)+"&id="+encodeURIComponent(item.id)+(childId?"&child="+encodeURIComponent(childId):"");});card.append(meta,h,p,btn);list.append(card);});
   renderWorksheets();
  }
 function renderGames(){
@@ -60,7 +69,7 @@ function renderGames(){
   const sub=document.createElement("p");sub.textContent="Short, hands-on games that help children notice, think, choose and explain. Each game opens on its own page.";
   const grid=document.createElement("div");grid.className="game-grid";
   const sets={english:[["sound-hunt","Sound Scout Hunt","Listen for a sound, then find the word that begins with it.","🔎"],["blend-builder","Blend Builder","Slide sounds together to build a word.","🧩"],["word-match","Word Detective","Match a word to the sound pattern you can hear.","⭐"]],maths:[["count-and-tap","Count & Tap","Touch each object once, then tell how many.","🔢"],["pattern-play","Pattern Parade","Spot the repeating part and finish the pattern.","🎨"],["shape-sort","Shape Sorting Party","Sort shapes by their sides, corners and curves.","🔷"]],reading:[["story-sequencer","Story Sequencer","Put story events in order and explain your clue.","📖"],["picture-clues","Picture Clue Detective","Listen to a scene and infer what may be happening.","🕵️"],["what-happens-next","What Happens Next?","Make a sensible prediction using a story clue.","💭"]],bonus:[["body-bingo","Body Parts Bingo","Listen to a clue and find the body part.","🙋"],["colour-search","Colour Search","Find and sort objects by colour.","🌈"],["five-senses","Five Senses Explorer","Choose which sense helps in each situation.","👀"]]};
-  (sets[current]||[]).forEach(([id,title,desc,icon])=>{const card=document.createElement("article");card.className="game-card";const emoji=document.createElement("span");emoji.className="game-icon";emoji.textContent=icon;const name=document.createElement("h3");name.textContent=title;const copy=document.createElement("p");copy.textContent=desc;const button=document.createElement("button");button.type="button";button.textContent="Play game →";button.addEventListener("click",()=>{location.href="premium-activity-2-3.html?pack="+encodeURIComponent(current)+"&game="+encodeURIComponent(id)+(childId?"&child="+encodeURIComponent(childId):"");});card.append(emoji,name,copy,button);grid.append(card);});
+  (sets[current]||[]).forEach(([id,title,desc,icon])=>{const card=document.createElement("article");card.className="game-card";const emoji=document.createElement("span");emoji.className="game-icon";emoji.textContent=icon;const name=document.createElement("h3");name.textContent=title;const copy=document.createElement("p");copy.textContent=desc;const button=document.createElement("button");button.type="button";button.textContent="Play game →";button.addEventListener("click",()=>{location.href="premium-activity-2-3.html?pack="+encodeURIComponent(current)+"&age="+encodeURIComponent(age)+"&game="+encodeURIComponent(id)+(childId?"&child="+encodeURIComponent(childId):"");});card.append(emoji,name,copy,button);grid.append(card);});
   gamesArea.append(heading,sub,grid);
  }
   function makeTracePad(value,label){
@@ -136,7 +145,7 @@ function renderGames(){
  function printSheet(sheet){
   document.querySelectorAll(".worksheet-print,.flashcard-print-set,.plus-card-print-set").forEach(n=>n.remove());
   const page=document.createElement("section");page.className="worksheet-print";
-  const top=document.createElement("div");top.className="worksheet-brandline";const brand=document.createElement("strong");brand.textContent="ONI'S SMART START";const pack=document.createElement("span");pack.textContent="SMART START PLUS · AGE 2–3";top.append(brand,pack);
+  const top=document.createElement("div");top.className="worksheet-brandline";const brand=document.createElement("strong");brand.textContent="ONI'S SMART START";const pack=document.createElement("span");pack.textContent="SMART START PLUS · AGE "+age;top.append(brand,pack);
   const h=document.createElement("h1");h.textContent=sheet.title;
   const subtitle=document.createElement("p");subtitle.className="worksheet-subtitle";subtitle.textContent="I can explore, think and show what I know.";
   const name=document.createElement("p");name.className="worksheet-name";name.textContent="My name: ______________________________   Date: ______________";
