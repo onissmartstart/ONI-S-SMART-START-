@@ -97,7 +97,7 @@ function renderGames(){
   const clue=document.createElement("div");clue.className="card-back-clue";clue.textContent=item.numeral?"Try it: Can you find "+item.numeral+" safe objects? Count them one by one.":"Try it: Find something nearby that begins with this sound. Tell a grown-up what you found.";
   const footer=document.createElement("small");footer.textContent="ONI'S SMART START · LOOK · LISTEN · SAY · EXPLORE";
   back.append(series,owl,heading,word,picture,sound,clue,footer);set.append(front,back);document.body.append(set);
-  window.print();set.remove();
+  const cleanup=()=>{set.remove();window.removeEventListener('afterprint',cleanup);};window.addEventListener('afterprint',cleanup);window.print();setTimeout(()=>{if(set.isConnected)cleanup();},60000);
  }
  function openLesson(item,index){
   lesson.hidden=false;lesson.replaceChildren();lesson.scrollIntoView({behavior:"smooth",block:"start"});
@@ -149,7 +149,7 @@ function renderGames(){
   const foot=document.createElement("div");foot.className="worksheet-footer";foot.textContent="I looked. I thought. I tried. I am a Smart Start learner!";
   page.append(top,h,subtitle,name,intro,list,guide,foot);document.body.append(page);
   const cleanup=()=>{page.remove();window.removeEventListener("afterprint",cleanup);};window.addEventListener("afterprint",cleanup);
-  window.print();setTimeout(()=>{if(page.isConnected)cleanup();},5000);
+  window.print();setTimeout(()=>{if(page.isConnected)cleanup();},60000);
  }
  function worksheetAction(task,index){
   const t=String(task).toLowerCase();
