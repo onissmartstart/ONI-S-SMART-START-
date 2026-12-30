@@ -3,6 +3,7 @@
  const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access";
  const token=sessionStorage.getItem("onis_child_session")||"",params=new URLSearchParams(location.search),childId=params.get("child");
  const printablesLink=document.getElementById("plusPrintablesLink");if(printablesLink)printablesLink.href="printables.html?age=2-3"+(childId?"&child="+encodeURIComponent(childId):"");
+ const playStudioLink=document.getElementById("plusPlayStudioLink");if(playStudioLink)playStudioLink.href="play-studio.html?age=2-3"+(childId?"&child="+encodeURIComponent(childId):"");
  let ownerPreview=false;
  try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const ownerClient=createClient(supabaseUrl,anon);const {data:{user}}=await ownerClient.auth.getUser();ownerPreview=user?.email?.trim().toLowerCase()==="onissmartstart@gmail.com";}catch(e){ownerPreview=false;}
 
