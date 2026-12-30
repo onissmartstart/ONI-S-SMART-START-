@@ -95,3 +95,5 @@
  .worksheet-reference-objects{min-height:0!important}
  .worksheet-response{min-height:12mm!important}
 }
+
+.owner-age-switch{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 18px;padding:14px 16px;border:1px solid #c9dfed;border-radius:16px;background:#f7fbff;color:#244d68;font-weight:800}.owner-age-switch label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.owner-age-switch select{min-width:150px;border:2px solid #9cc6e4;border-radius:12px;padding:9px 12px;background:#fff;color:#173b5b;font:800 15px Nunito,Arial,sans-serif}.owner-age-switch select:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
