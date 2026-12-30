@@ -104,5 +104,42 @@ $("show").addEventListener("click",async()=>{
  }catch(e){msg.textContent=e.message||"We could not open this learning pack. Please sign in and try again.";}
 });
 const requestedAge=params.get("age");if(requestedAge&&[...$("age").options].some(x=>x.value===requestedAge))$("age").value=requestedAge;
-$("print").addEventListener("click",()=>window.print());
+$("print").addEventListener("click",()=>{
+ const popup=window.open("","_blank");
+ if(!popup){msg.textContent="Your browser blocked the print preview. Allow pop-ups for this site, then tap Print again.";return;}
+ const css=style.textContent;
+ const html=out.innerHTML;
+ popup.document.open();
+ popup.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONI'S Smart Start · Print</title><style>
+ *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{margin:0;padding:0;background:#fff;color:#173b5b;font-family:Arial,sans-serif}
+ @page{size:A4;margin:10mm}
+ .bar{display:none!important}
+ #out{width:100%;max-width:none;margin:0;padding:0}
+ .print-guide,.worksheet-page{width:auto;max-width:none;min-height:265mm;margin:0;padding:12mm;background:#fff;border:2px solid #c8dfed;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}
+ .print-guide h1,.worksheet-page h1{font-size:25pt;color:#173b5b;margin:12mm 0 5mm}
+ .print-guide h2{color:#b27b20;font-size:15pt;margin:10mm 0 3mm}
+ .print-guide p,.worksheet-page p{font-size:13pt;line-height:1.55}
+ .worksheet-page ol{padding-left:9mm}.worksheet-page li{font-size:15pt;line-height:1.6;margin:7mm 0;break-inside:avoid}
+ .worksheet-note{margin-top:16mm;padding:5mm;border-radius:3mm;background:#f1f8fc;font-size:11pt}
+ .print-brand{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-bottom:5mm;border-bottom:2px solid #e2eff6;font-size:9pt;font-weight:900;letter-spacing:.5px;color:#2878b9}
+ .card-sheet{width:auto;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,128mm);gap:4mm;break-after:page;page-break-after:always}
+ .collectible-card{min-height:128mm;padding:5mm;border:2.5px solid #8ebfe0;border-radius:5mm;background:#fff;display:flex;flex-direction:column;gap:3mm;overflow:hidden;break-inside:avoid}
+ .collectible-card.back{border-color:#e5c36b;background:#fffefa}
+ .collectible-top{display:flex;justify-content:space-between;gap:4px;font-size:8pt;font-weight:900;color:#47718c}
+ .collectible-art{display:grid;place-items:center;min-height:45mm;margin:2mm 0;border:1.5px solid #d4e7f2;border-radius:4mm;background:#f5fbff;font-size:43pt;font-weight:900}
+ .collectible-card h2{font-size:14pt;line-height:1.2;margin:1mm 0;color:#173b5b}
+ .collectible-card p{font-size:9.5pt;line-height:1.35;margin:1mm 0}
+ .collectible-card .back-label{font-size:8pt;font-weight:1000;letter-spacing:1px;color:#a7791b}
+ .collectible-card .answer{margin-top:auto;padding:3mm;border-radius:3mm;background:#f2f8fc;font-weight:900}
+ .collectible-footer{margin-top:auto;padding-top:2mm;border-top:1px dashed #c8dce8;font-size:8pt;font-weight:900;color:#64849a}
+ .back-sheet{direction:rtl}.back-sheet .collectible-card{direction:ltr}
+ .story-print-page{break-after:page;page-break-after:always}
+ </style></head><body><main id="out">${html}</main></body></html>`);
+ popup.document.close();
+ const doPrint=()=>{popup.focus();popup.print();};
+ popup.onload=()=>setTimeout(doPrint,350);
+ setTimeout(()=>{if(popup.document.readyState==="complete")doPrint();},700);
+ msg.textContent="Print preview opened in a separate page. Check the pages before printing.";
+});
 })();
