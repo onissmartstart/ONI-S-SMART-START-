@@ -32,7 +32,7 @@ style.textContent=`
 .collectible-card .answer{margin-top:auto;padding:3mm;border-radius:3mm;background:#f2f8fc;font-weight:900}
 .collectible-footer{margin-top:auto;padding-top:2mm;border-top:1px dashed #c8dce8;font-size:8pt;font-weight:900;color:#64849a}
 @media(max-width:700px){.card-sheet{grid-template-columns:1fr;grid-template-rows:auto}.collectible-card{min-height:120mm}.print-guide,.worksheet-page{padding:7mm}}
-@media print{@page{size:A4;margin:10mm}body{background:#fff!important;color:#173b5b!important}body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none!important}#out{max-width:none;margin:0;padding:0}.print-guide,.worksheet-page{width:auto;max-width:none;min-height:265mm;margin:0;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}.card-sheet{width:auto;max-width:none;margin:0;padding:0;gap:4mm;grid-template-rows:repeat(2,128mm)}.collectible-card{min-height:128mm}.card-sheet:last-child{break-after:auto;page-break-after:auto}}
+@media print{@page{size:A4;margin:10mm}.back-sheet{direction:rtl}.back-sheet .collectible-card{direction:ltr}body{background:#fff!important;color:#173b5b!important}body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none!important}#out{max-width:none;margin:0;padding:0}.print-guide,.worksheet-page{width:auto;max-width:none;min-height:265mm;margin:0;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}.card-sheet{width:auto;max-width:none;margin:0;padding:0;gap:4mm;grid-template-rows:repeat(2,128mm)}.collectible-card{min-height:128mm}.card-sheet:last-child{break-after:auto;page-break-after:auto}}
 `;
 document.head.append(style);
 async function fetchContent(age,subject){
@@ -76,11 +76,22 @@ function cardFace(item,index,total,subject,back){
 }
 function renderCards(age,subject,content){
  const items=content.items||[];if(!items.length)throw new Error("Flashcards for this pack are not ready yet.");
- for(let start=0;start<items.length;start+=4){
-  const front=el("section",null,"card-sheet"),back=el("section",null,"card-sheet");
-  items.slice(start,start+4).forEach((item,i)=>{const index=start+i;front.append(cardFace(item,index,items.length,subject,false));back.append(cardFace(item,index,items.length,subject,true));});
+ const cards=items.map((item,index)=>({item,index})).filter(x=>!x.item.story);
+ const stories=items.map((item,index)=>({item,index})).filter(x=>!!x.item.story);
+ for(let start=0;start<cards.length;start+=4){
+  const front=el("section",null,"card-sheet"),back=el("section",null,"card-sheet back-sheet");
+  cards.slice(start,start+4).forEach(({item,index})=>{front.append(cardFace(item,index,items.length,subject,false));back.append(cardFace(item,index,items.length,subject,true));});
   out.append(front,back);
  }
+ stories.forEach(({item,index})=>{
+  const page=el("section",null,"worksheet-page story-print-page");
+  page.append(brand(),el("h1",item.title||"Story time"),el("p",item.story));
+  page.append(el("h2","Think and tell"),el("p",item.followUpQuestion||item.task||"What happened in the story?"));
+  page.append(el("h2","What clue helped you?"),el("p","Tell the story in your own words. Point to a detail that helped you understand."));
+  if(item.followUpAnswer||item.answer){const key=el("div",null,"worksheet-note");key.append(el("strong","Adult guide"),el("p",item.followUpAnswer||item.answer));page.append(key);}
+  out.append(page);
+ });
+ msg.textContent="Front and back card sheets are paired in order. For double-sided printing, choose flip on the long edge.";
 }
 $("show").addEventListener("click",async()=>{
  const age=$("age").value,subject=$("sub").value,kind=$("kind").value;
