@@ -8,7 +8,7 @@ const SUPABASE_URL="https://osowkxxfntwpauajaarc.supabase.co",SUPABASE_ANON_KEY=
 const supabaseReady=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 let supabase=null;
 if(supabaseReady){try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}catch(error){console.warn("Optional progress sync is unavailable; activities will still work.",error);}}
-let age = ["2-3","3-4","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "3-4", selectedQuestions = [], position = 0, stars = 0, answered = new Set(), activityMode="quiz";
+let age = ["2-3","3-4","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "3-4", selectedQuestions = [], position = 0, stars = 0, answered = new Set(), activityMode="quiz",attempts=0;
 const $ = id => document.getElementById(id);
 const topicGrid = $("topicGrid"), panel = $("practiceArea");
 function topicsForAge(){return window.LIBRARY_DATA[department][age];}
@@ -40,13 +40,21 @@ function renderTopics(){
   topicGrid.append(section);
  });
 }
-function start(index){selectedQuestions=topicsForAge();position=index;activityMode="quiz";document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===activityMode));renderQuestion();panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});}
+function start(index){selectedQuestions=topicsForAge();position=index;attempts=0;activityMode="quiz";document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===activityMode));renderQuestion();panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});}
 function markCorrect(item,mode,options){
- const key=age+"|"+department+"|"+position+"|"+mode;
- $("practiceFeedback").textContent="Correct! "+(item[4]||"Well done. Keep going!");$("practiceFeedback").style.color="#287b52";
- if(!answered.has(key)){answered.add(key);stars++;if(selectedChild&&supabase){const childToken=sessionStorage.getItem("onis_child_session");if(childToken){fetch(SUPABASE_URL+"/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"x-child-session":childToken},body:JSON.stringify({action:"progress",department,activity_key:key,score:1})}).then(r=>{if(!r.ok)console.warn("Child progress could not be saved.");});}else{supabase.from("activity_progress").upsert({child_id:selectedChild,department,activity_key:key,score:1},{onConflict:"child_id,activity_key"}).then(({error})=>{if(error)console.warn("Progress could not be saved:",error.message);});}}}
- $("practiceScore").textContent="Stars earned: "+stars;$("nextQuestion").hidden=false;
- options.querySelectorAll("button").forEach(x=>x.disabled=true);
+ const key=age+'|'+department+'|'+position+'|'+mode;
+ $('practiceFeedback').textContent='Correct! '+(item[4]||'Well done. Keep going!');$('practiceFeedback').style.color='#287b52';
+ if(!answered.has(key)){
+  answered.add(key);stars++;
+  if(selectedChild&&supabase){
+   const childToken=sessionStorage.getItem('onis_child_session');
+   const payload={action:'progress',child_id:selectedChild,department,activity_key:key,skill:item[0],activity_title:item[0],attempt_count:attempts+1,first_try_correct:attempts===0};
+   const save=childToken?fetch(SUPABASE_URL+'/functions/v1/child-access',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'x-child-session':childToken},body:JSON.stringify(payload)}).then(async response=>({data:await response.json(),error:!response.ok})):supabase.functions.invoke('child-access',{body:payload});
+   Promise.resolve(save).then(({data,error})=>{if(error){console.warn('Progress could not be saved.');return;}if(data&&data.new_badges&&data.new_badges.length){$('practiceFeedback').textContent+=' New badge earned: '+data.new_badges.map(x=>x.title).join(', ')+'!';}}).catch(()=>console.warn('Progress could not be saved.'));
+  }
+ }
+ $('practiceScore').textContent='Stars earned: '+stars;$('nextQuestion').hidden=false;
+ options.querySelectorAll('button').forEach(x=>x.disabled=true);
 }
 function renderQuestion(){
  const item=selectedQuestions[position]; $("practiceTopic").textContent=labels[department]+" · "+item[0];$("practiceTitle").textContent=activityMode==="quiz"?"Quick quiz":activityMode==="fill"?"Fill in the gap":"Match the answer";$("practiceFeedback").textContent="";$("nextQuestion").hidden=true;
