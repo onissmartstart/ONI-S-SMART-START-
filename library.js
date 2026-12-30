@@ -65,7 +65,7 @@ function renderQuestion(){
   prompt.textContent=item[1]+" (Type the answer below.)";
   const input=document.createElement("input");input.className="gap-answer";input.type="text";input.placeholder="Your answer";input.setAttribute("aria-label","Type your answer");
   const check=document.createElement("button");check.className="option-button";check.textContent="Check answer";check.type="button";
-  check.addEventListener("click",()=>{if(input.value.trim().toLowerCase()===String(item[2][item[3]]).trim().toLowerCase()){markCorrect(item,activityMode,options);input.disabled=true;check.disabled=true;}else{$("practiceFeedback").textContent="Not quite. Try again, or look carefully at the question.";$("practiceFeedback").style.color="#b76532";}});
+  check.addEventListener("click",()=>{if(input.value.trim().toLowerCase()===String(item[2][item[3]]).trim().toLowerCase()){markCorrect(item,activityMode,options);input.disabled=true;check.disabled=true;}else{attempts++;$("practiceFeedback").textContent="Not quite. Try again, or look carefully at the question.";$("practiceFeedback").style.color="#b76532";}});
   input.addEventListener("keydown",e=>{if(e.key==="Enter")check.click();});options.append(input,check);return;
  }
  if(activityMode==="match"){
