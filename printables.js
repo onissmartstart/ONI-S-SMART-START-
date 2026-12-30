@@ -52,7 +52,10 @@ style.textContent=`
 document.head.append(style);
 async function fetchContent(age,subject){
  const headers={"Content-Type":"application/json","apikey":anon};
- if(token)headers["x-child-session"]=token;else if(parentToken)headers.Authorization="Bearer "+parentToken;
+ const ownerPreview=!!(await (async()=>{try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(url,anon);const {data:{user}}=await c.auth.getUser();return user?.email?.trim().toLowerCase()==="onissmartstart@gmail.com";}catch(e){return false;}})());
+ if((childId||ownerPreview)&&parentToken)headers.Authorization="Bearer "+parentToken;
+ else if(token)headers["x-child-session"]=token;
+ else if(parentToken)headers.Authorization="Bearer "+parentToken;
  const packCode=subject+"_"+age.replace("-","_");
  const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:packCode,child_id:childId})});
  const result=await response.json().catch(()=>({}));
