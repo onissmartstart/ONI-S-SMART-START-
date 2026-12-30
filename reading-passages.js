@@ -23,6 +23,18 @@
    ["What does Ben drink?",["Water","Paint","Milkshake"],0,"The story says he drinks water."]
   ]}
  ]);
+ add("3-4",[
+  {title:"Tomi's Yellow Cup",text:"Tomi has a yellow cup. He fills it with water. He takes a small drink and puts the cup on the table.",questions:[
+   ["What colour is Tomi's cup?",["Yellow","Blue","Red"],0,"The story says the cup is yellow."],
+   ["What does Tomi put in the cup?",["Water","Sand","Juice"],0,"He fills it with water."],
+   ["Where does he put the cup?",["On the table","Under the bed","In a shoe"],0,"The last sentence tells us."]
+  ]},
+  {title:"The Windy Day",text:"A strong wind blows. Sade holds her hat. A leaf spins across the path. Sade watches it dance.",questions:[
+   ["What does Sade hold?",["Her hat","A ball","A book"],0,"She holds her hat in the wind."],
+   ["What moves across the path?",["A leaf","A cup","A shoe"],0,"The leaf spins across the path."],
+   ["What makes the leaf move?",["The wind","A fish","A train"],0,"The wind is the clue."]
+  ]}
+ ]);
  add("4-5",[
   {title:"A Rainy Walk",text:"Ada put on her yellow raincoat and boots. She and Mum walked to the gate. They saw a tiny snail on a wet leaf. Ada watched it move slowly.",questions:[
    ["What colour was Ada's raincoat?",["Yellow","Purple","Black"],0,"The passage describes it as yellow."],
@@ -61,6 +73,20 @@
    ["Why did the bus stop?",["A goat was in the road","It ran out of music","The driver saw a kite"],0,"The goat had wandered into the road."],
    ["Who guided the goat away?",["Its owner","A passenger's baby","The bus conductor"],0,"The owner guided it to the side."],
    ["Why did the driver wait?",["To keep everyone safe","To buy a toy","To wash the bus"],0,"Waiting allowed the road to become safe."]
+  ]}
+ ]);
+ add("6-7",[
+  {title:"The Garden Helper",text:"After the rain, Kemi noticed that the small garden path was muddy. She placed three flat stones across the wet patch so her younger brother could cross without slipping. When the sun came out, the path began to dry. Kemi moved the stones back beside the flower bed.",questions:[
+   ["What was wrong with the path?",["It was muddy","It was covered in snow","It was full of toys"],0,"The passage says the path was muddy after the rain."],
+   ["Why did Kemi place stones across the wet patch?",["To help her brother cross safely","To hide the flowers","To make the rain fall"],0,"She wanted to stop him from slipping."],
+   ["What helped the path begin to dry?",["The sun","More rain","A bucket"],0,"The sun came out and the path began to dry."],
+   ["Which word best describes Kemi's action?",["Helpful","Careless","Unkind"],0,"She noticed a problem and made a safe path."]
+  ]},
+  {title:"The Missing Seed Packet",text:"Mr Ade asked the children to plant beans in small pots. When it was time to begin, Lami could not find the seed packet. She remembered placing it beside the watering can. The packet was not there, but a trail of soil led to the shelf. Lami looked behind the flower pots and found it tucked safely away.",questions:[
+   ["What were the children going to plant?",["Beans","Mango trees","Grass"],0,"Mr Ade asked them to plant beans."],
+   ["Where did Lami first remember leaving the packet?",["Beside the watering can","Under her chair","Inside her bag"],0,"She remembered putting it beside the watering can."],
+   ["Which clue helped Lami decide where to look?",["A trail of soil","A loud bell","A wet book"],0,"The soil trail led towards the shelf."],
+   ["Where did she find the packet?",["Behind the flower pots","In the garden gate","Inside a shoe"],0,"She found it tucked behind the pots."]
   ]}
  ]);
  add("7-8",[
