@@ -60,11 +60,9 @@ function referenceObjects(task,index,subject){
   star:"⭐",counter:"🔵",counters:"🔵",block:"🧱",blocks:"🧱",basket:"🧺",tomato:"🍅",bottle:"🍼",bottle:"🍼"
  };
  const found=[];
- for(const word of Object.keys(bank)){
-  if(new RegExp("\\b"+word.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\$&")+"\\b","i").test(t)&&!found.some(x=>x.label===word))found.push({label:word,icon:bank[word]});
- }
- const emojis=String(task||"").match(/\\p{Extended_Pictographic}/gu)||[];
- emojis.forEach((icon,i)=>{if(!found.some(x=>x.icon===icon))found.push({label:"object "+(i+1),icon});});
+ const tokens=t.match(/[a-z]+/g)||[];
+ for(const word of Object.keys(bank))if(tokens.includes(word)&&!found.some(x=>x.label===word))found.push({label:word,icon:bank[word]});
+ for(const [word,icon] of Object.entries(bank))if(String(task||"").includes(icon)&&!found.some(x=>x.icon===icon))found.push({label:word,icon});
  if(found.length>=2)return found.slice(0,4);
  const presets={
   english:[["moon","🌙"],["sun","☀️"],["cat","🐱"],["fish","🐟"]],
