@@ -70,10 +70,10 @@ function renderQuestion(){
  }
  if(activityMode==="match"){
   prompt.textContent="Read the question, then choose the answer that matches it: "+item[1];
-  item[2].forEach((value,i)=>{const b=document.createElement("button");b.className="option-button match-option";b.type="button";b.textContent="Match: "+value;b.addEventListener("click",()=>{if(i===item[3])markCorrect(item,activityMode,options);else{$("practiceFeedback").textContent="That pair doesn't match yet. Try another answer.";$("practiceFeedback").style.color="#b76532";}});options.append(b);});return;
+  item[2].forEach((value,i)=>{const b=document.createElement("button");b.className="option-button match-option";b.type="button";b.textContent="Match: "+value;b.addEventListener("click",()=>{if(i===item[3])markCorrect(item,activityMode,options);else{attempts++;$("practiceFeedback").textContent="That pair doesn't match yet. Try another answer.";$("practiceFeedback").style.color="#b76532";}});options.append(b);});return;
  }
  prompt.textContent=item[1];
- item[2].forEach((value,i)=>{const b=document.createElement("button");b.className="option-button";b.type="button";b.textContent=value;b.addEventListener("click",()=>{if(i===item[3])markCorrect(item,activityMode,options);else{$("practiceFeedback").textContent="Good try. Have another look and try again.";$("practiceFeedback").style.color="#b76532";}});options.append(b);});
+ item[2].forEach((value,i)=>{const b=document.createElement("button");b.className="option-button";b.type="button";b.textContent=value;b.addEventListener("click",()=>{if(i===item[3])markCorrect(item,activityMode,options);else{attempts++;$("practiceFeedback").textContent="Good try. Have another look and try again.";$("practiceFeedback").style.color="#b76532";}});options.append(b);});
 }
 document.querySelectorAll("[data-age]").forEach(btn=>{btn.setAttribute("aria-pressed",String(btn.dataset.age===age));btn.addEventListener("click",()=>{age=btn.dataset.age;document.querySelectorAll("[data-age]").forEach(x=>{const active=x===btn;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});renderTopics();panel.hidden=true;const url=new URL(location.href);url.searchParams.set("age",age);history.replaceState({}, "", url);});});
 $("nextQuestion").addEventListener("click",()=>{position=(position+1)%selectedQuestions.length;renderQuestion();});
