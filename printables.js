@@ -39,7 +39,7 @@ style.textContent=`
  body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .bar{display:none!important}
  #out{width:auto;max-width:none;margin:0;padding:0}
- .print-guide,.worksheet-page{box-sizing:border-box;width:auto;max-width:none;height:265mm;min-height:265mm;max-height:265mm;margin:0;padding:8mm;border-radius:0;box-shadow:none;break-after:page;page-break-after:always;overflow:hidden}
+ .print-guide,.worksheet-page{box-sizing:border-box;width:auto;max-width:none;height:auto;min-height:265mm;max-height:none;margin:0;padding:8mm;border-radius:0;box-shadow:none;break-after:page;page-break-after:always;overflow:visible}
  .worksheet-page li{break-inside:avoid}
  .worksheet-reference-objects{min-height:0}
  .worksheet-response-line{min-height:14mm}
@@ -127,12 +127,12 @@ function renderSheets(age,subject,content){
  sheets.forEach((sheet,sheetIndex)=>{
   addGuide(sheet.title,sheet.instructions+" "+GUIDE[subject],subject);
   const tasks=sheet.tasks.length?sheet.tasks:["Talk about what you noticed. Draw or explain one thing you learned."];
-  for(let start=0;start<tasks.length;start+=4){
+  for(let start=0;start<tasks.length;start+=2){
    const page=el("section",null,"worksheet-page");
    const part=tasks.length>4?" · Part "+(Math.floor(start/4)+1):"";
    page.append(brand(),el("h1",sheet.title+part),el("p","Name: ______________________________    Date: ______________"));
    const list=el("ol");
-   tasks.slice(start,start+4).forEach((task,index)=>{
+   tasks.slice(start,start+2).forEach((task,index)=>{
     const li=el("li",null,"worksheet-task");
     li.append(el("p",task));
     const refs=el("div",null,"worksheet-reference-objects");
