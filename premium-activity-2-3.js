@@ -1,13 +1,16 @@
 (async function(){
- const $=id=>document.getElementById(id),status=$("activityStatus"),root=$("premiumActivity"),params=new URLSearchParams(location.search),pack=params.get("pack")||"english",itemId=params.get("id"),gameId=params.get("game"),data=window.SMART_START_PLUS_23;
+ const $=id=>document.getElementById(id),status=$("activityStatus"),root=$("premiumActivity"),params=new URLSearchParams(location.search),pack=params.get("pack")||"english",itemId=params.get("id"),gameId=params.get("game");let data={};
  const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access",token=sessionStorage.getItem("onis_child_session")||"",childId=params.get("child")||new URLSearchParams(location.search).get("child");
  let parentToken="",ownerPreview=false;
  try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(supabaseUrl,anon);const {data:{user}}=await c.auth.getUser();ownerPreview=user?.email?.trim().toLowerCase()==="onissmartstart@gmail.com";const {data:{session}}=await c.auth.getSession();parentToken=session?.access_token||"";}catch(e){}
  const code=pack+"_2_3";
- if(!ownerPreview){
-  try{const headers={"Content-Type":"application/json","apikey":anon};if(token)headers["x-child-session"]=token;else if(parentToken)headers.Authorization="Bearer "+parentToken;const res=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"pack_access",pack_code:code,child_id:childId})});const result=await res.json();if(!res.ok||!result.allowed)throw new Error("This collection is not unlocked for this child yet. Check the child's age band and confirmed Plus access.");}
-  catch(e){status.textContent=e.message||"Please return to your collection and check access.";return;}
- }
+ try{
+  const headers={"Content-Type":"application/json","apikey":anon};if(token)headers["x-child-session"]=token;else if(parentToken)headers.Authorization="Bearer "+parentToken;
+  const res=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:code,child_id:childId})});
+  const result=await res.json().catch(()=>({}));
+  if(!res.ok||!result.allowed||!result.content)throw new Error(result.error||"This collection is not unlocked for this child yet. Check the child's age band and confirmed Plus access.");
+  data[pack]=result.content.items||[];
+ }catch(e){status.textContent=e.message||"Please return to your collection and check access.";return;}
  const names={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
  if(!data||!data[pack]){status.textContent="This learning adventure could not be found.";return;}
  const item=(data[pack]||[]).find(x=>x.id===itemId);
