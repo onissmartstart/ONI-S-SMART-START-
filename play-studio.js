@@ -50,12 +50,13 @@ function start(id){const make=G[id](age.value),total=NAMES[id][2];let n=0;
   play.append(el("p","Turn "+(n+1)+" of "+total));const check=make(n),fb=el("p");fb.id="fb";
   const go=btn("✔ Check my work",()=>{if(check()){fb.textContent="Yes! You worked it out. ⭐";say("Yes, well done");go.textContent="Next →";go.onclick=()=>{n++;round();};}else fb.textContent="Not yet. Look carefully, change it and check again.";});
   play.append(el("br"),go,fb);})();}
-let owner=false,headers={"Content-Type":"application/json",apikey:anon};
+let headers={"Content-Type":"application/json",apikey:anon};
 const child=new URLSearchParams(location.search).get("child");
-const ready=(async()=>{try{const{createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(url,anon);const{data:{session}}=await c.auth.getSession();owner=session?.user?.email?.toLowerCase()==="onissmartstart@gmail.com"&&!!(await c.auth.getUser()).data.user;const t=sessionStorage.getItem("onis_child_session");if(session){const m=await c.from("memberships").select("id").eq("parent_id",session.user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1);owner=owner||!!m.data?.length;}if(t)headers["x-child-session"]=t;else if(session)headers.Authorization="Bearer "+session.access_token;}catch(e){}})();
-async function open(id){await ready;play.textContent="Checking access…";let ok=owner;
- if(!ok)try{const r=await fetch(url+"/functions/v1/child-access",{method:"POST",headers,body:JSON.stringify({action:"pack_access",pack_code:NAMES[id][1]+"_"+age.value.replace("-","_"),child_id:child})});ok=r.ok&&(await r.json()).allowed===true;}catch(e){}
- if(ok)start(id);else play.textContent="This game is not unlocked for this child yet. Please sign in to the parent account.";}
+const ready=(async()=>{try{const{createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(url,anon);const{data:{session}}=await c.auth.getSession();const t=sessionStorage.getItem("onis_child_session");if(t)headers["x-child-session"]=t;else if(session)headers.Authorization="Bearer "+session.access_token;}catch(e){}})();
+async function open(id){await ready;play.textContent="Checking access…";let ok=false;
+ try{const r=await fetch(url+"/functions/v1/child-access",{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:NAMES[id][1]+"_"+age.value.replace("-","_"),child_id:child})});const data=await r.json().catch(()=>({}));ok=r.ok&&data.allowed===true;}catch(e){}
+ if(ok)start(id);else play.textContent="This game is not unlocked for this child yet, or the Plus collection for this age has not been released. Please sign in and choose the correct child profile.";
+}
 Object.keys(NAMES).forEach(id=>menu.append(btn(NAMES[id][0],()=>open(id))));
 const q=new URLSearchParams(location.search).get("age");if(q)age.value=q;
 age.onchange=()=>play.replaceChildren();
