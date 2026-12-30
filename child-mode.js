@@ -1,7 +1,21 @@
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",supabase=createClient(URL,KEY),tokenKey="onis_child_session";
 const pairPanel=document.getElementById("pairPanel"),learningPanel=document.getElementById("learningPanel"),message=document.getElementById("pairMessage");
+const badgeIcons={first_steps:"🚀",practice_star:"⭐",curious_learner:"🔎",all_round_learner:"🌈"};
+async function loadChildBadges(){
+ const token=sessionStorage.getItem(tokenKey),shelf=document.getElementById("childBadgeShelf"),list=document.getElementById("childBadgeList"),status=document.getElementById("badgeStatus");
+ if(!token||!shelf||!list)return;shelf.hidden=false;status.textContent="Loading your badges…";
+ try{
+  const response=await fetch(URL+"/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"x-child-session":token},body:JSON.stringify({action:"badges"})});
+  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Badges are unavailable.");
+  list.replaceChildren();
+  if(!data.badges.length){status.textContent="Your badge shelf is waiting for its first achievement. Complete a learning activity to earn one!";return;}
+  status.textContent=data.badges.length+" badge"+(data.badges.length===1?"":"s")+" earned. Keep going!";
+  data.badges.forEach(b=>{const item=document.createElement("article");item.className="child-badge";const icon=document.createElement("span");icon.textContent=badgeIcons[b.badge_code]||"🏅";const title=document.createElement("strong");title.textContent=b.title;const desc=document.createElement("small");desc.textContent=b.description||"A learning achievement";item.append(icon,title,desc);list.append(item);});
+ }catch(e){status.textContent=e.message||"We couldn't load your badges. Refresh to try again.";}
+}
 function showChild(child){pairPanel.hidden=true;learningPanel.hidden=false;document.getElementById("childHeading").textContent="Hello, "+child.nickname+"!";document.getElementById("childIntro").textContent="This is your learning space. Choose a subject to begin.";const links=document.getElementById("childLinks");links.replaceChildren();const deps=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];deps.forEach(dep=>{const a=document.createElement("a");a.className="child-subject-card";a.href=dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);const title=dep==="english"?"English & Phonics":dep==="maths"?"Maths":"Reading",hint=dep==="english"?"Words, sounds and writing":dep==="maths"?"Numbers and problem-solving":"Stories and understanding";a.innerHTML='<span class="child-subject-icon">'+(dep==="english"?"Aa":dep==="maths"?"1+":"📖")+'</span><span><strong>'+title+'</strong><small>'+hint+'</small></span><span class="child-subject-arrow">›</span>';links.append(a);});
+loadChildBadges();
 if(child.age_band==="2-3"){
  const pack=document.createElement("a");pack.className="child-subject-card";pack.href="premium-pack-2-3.html?child="+encodeURIComponent(child.id);
  pack.innerHTML='<span class="child-subject-icon">✦</span><span><strong>Smart Start Plus Packs</strong><small>Sound cards, number games and stories</small></span><span class="child-subject-arrow">›</span>';links.append(pack);
