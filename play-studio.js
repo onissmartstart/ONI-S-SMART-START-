@@ -23,9 +23,9 @@ beads(a){return()=>{let q,ans;
  const add=(t,f)=>play.append(btn(t,()=>{f();draw();}));
  if(a==="6-7"||a==="7-8"){add("+ ten-bar 🟨",()=>tens=Math.min(9,tens+1));add("− ten-bar",()=>tens=Math.max(0,tens-1));}
  add("+ bead 🔵",()=>ones=Math.min(20,ones+1));add("− bead",()=>ones=Math.max(0,ones-1));draw();say(q);return()=>tens*10+ones===ans;};},
-sort(a){const[title,groups]=SORT[a];const all=mix(Object.entries(groups).flatMap(([g,s])=>list(s).map(v=>[v,g])));return i=>{const[v,g]=all[i%all.length];let pick;
+sort(a){const source=PLAY_DATA.sort;if(!Array.isArray(source)||!source[1])return()=>false;const[title,groups]=source;const all=mix(Object.entries(groups).flatMap(([g,s])=>list(s).map(v=>[v,g])));return i=>{const[v,g]=all[i%all.length];let pick;
  play.append(el("h2",title),el("div",v,"big"));const trays=el("div","","trays");Object.keys(groups).forEach(k=>{const b=btn(k,()=>{pick=k;[...trays.children].forEach(c=>c.classList.toggle("on",c===b));});trays.append(b);});play.append(trays,btn("🔊 Hear it",()=>say(v)));return()=>pick===g;};},
-order(a){return i=>{const right=SEQ[a][i%SEQ[a].length].split("|");let made=[];const mat=el("div","","mat"),tray=el("div");
+order(a){const sequence=Array.isArray(PLAY_DATA.seq)?PLAY_DATA.seq:[];return i=>{if(!sequence.length)return false;const right=sequence[i%sequence.length].split("|");let made=[];const mat=el("div","","mat"),tray=el("div");
  play.append(el("h2","Put these in order. Tap what comes first."),mat,tray);
  let mixed=mix(right);if(mixed[0]===right[0])mixed.push(mixed.shift());
  const cards=mixed.map(s=>{const b=btn(s,()=>{made.push(s);mat.textContent=made.join(" → ");b.disabled=true;});tray.append(b);return b;});
@@ -39,7 +39,7 @@ function start(id){const make=G[id](age.value),total=NAMES[id][2];let n=0;
   play.append(el("br"),go,fb);})();}
 let headers={"Content-Type":"application/json",apikey:anon};
 const child=new URLSearchParams(location.search).get("child");
-const back=document.getElementById("playStudioBack");if(back&&child)back.href="premium-pack-2-3.html?child="+encodeURIComponent(child);
+const query=new URLSearchParams(location.search),selectedAge=query.get("age")||"2-3";if(query.has("age")&&[...age.options].some(o=>o.value===selectedAge))age.value=selectedAge;const back=document.getElementById("playStudioBack");if(back)back.href="premium-pack-2-3.html?age="+encodeURIComponent(selectedAge)+(child?"&child="+encodeURIComponent(child):"");
 const ready=(async()=>{try{const{createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(url,anon);const{data:{session}}=await c.auth.getSession();const t=sessionStorage.getItem("onis_child_session");if(t)headers["x-child-session"]=t;else if(session)headers.Authorization="Bearer "+session.access_token;}catch(e){}})();
 async function open(id){await ready;play.textContent="Checking access…";let ok=false;
  try{const r=await fetch(url+"/functions/v1/child-access",{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:NAMES[id][1]+"_"+age.value.replace("-","_"),child_id:child})});const data=await r.json().catch(()=>({}));ok=r.ok&&data.allowed===true;if(ok)PLAY_DATA=data.content?.playStudio||{};}catch(e){}
