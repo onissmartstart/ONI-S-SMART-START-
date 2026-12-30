@@ -1,38 +1,97 @@
-(function(){
+(async function(){
 const $=id=>document.getElementById(id),out=$("out"),msg=$("msg");
 const url="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
-const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e;};
-const GUIDE={english:"Say the sound, not the letter name. Keep it short and clear: /m/ is mmm, /t/ has no 'uh' after it. Then find the sound in a real word.",maths:"Start with real objects. Touch, move and count them before looking at numbers. Ask: how do you know?",reading:"Read aloud and point to the words. Stop to ask what is happening and why. Accept the child's own words.",bonus:"Explore together with real, safe things. Name it, point to it, then talk about what it does."};
+const endpoint=url+"/functions/v1/child-access";
+const params=new URLSearchParams(location.search),childId=params.get("child");
+const token=sessionStorage.getItem("onis_child_session")||"";
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
 const ICON={moon:"🌙",sun:"☀️",apple:"🍎",top:"🔝",pig:"🐷",igloo:"🛖",nest:"🪺",cat:"🐱",kite:"🪁",egg:"🥚",hat:"🎩",rain:"🌧️",dog:"🐶",goat:"🐐",leaf:"🍃",fish:"🐟",ball:"⚽",umbrella:"☂️",jam:"🍓",van:"🚐",web:"🕸️",zebra:"🦓",box:"📦",duck:"🦆",head:"🙂",hands:"👐",feet:"🦶",eyes:"👀",ears:"👂",nose:"👃",mouth:"👄",red:"🔴",blue:"🔵",yellow:"🟡",green:"🟢",sight:"👀",hearing:"👂",smell:"👃",taste:"👅",touch:"✋"};
-// Each line: title | what to understand | tasks separated by ;
-const S={
-"2-3":{english:["Sound hunt|Words begin with sounds.|Circle what begins with /m/: 🌙 ☀️ 🗺️;Circle what begins with /s/: 🧦 🐷 ☀️","Trace and say|Letters are how we write sounds.|Trace with a finger:  m  m  m;Trace with a finger:  s  s  s"],maths:["Count and touch|One touch, one number.|🍎 🍎   How many?  1  2  3;⭐ ⭐ ⭐   How many?  2  3  4","Shapes and patterns|A pattern repeats.|🔴 🔵 🔴 🔵 ___;Point to the circle:  ⬜ ⚪ 🔺"],reading:["Listen and tell|Words tell us about something.|The cat is on the mat. Where is the cat?;Mum has a red cup. What colour is it?","First and next|Things happen in order.|Draw what you do first: wash or dry hands?;Draw what goes on first: sock or shoe?"],bonus:["My body and senses|Each part helps us.|Point to what you see with: 👀 👂 👃;Colour a circle red:  ◯"]},
-"3-4":{english:["First sounds|The first sound starts the word.|/b/: circle 🐝 🐱 ⚽;/t/: circle 🌳 🐶 🐢","Rhyme time|Rhyming words end alike.|Which rhymes with cat: hat or dog?;Which rhymes with fan: cup or van?"],maths:["Count to 10|The last number counted is the total.|⭐⭐⭐⭐⭐⭐ How many? ___;Draw 8 dots.","Bigger and smaller|Compare by matching one to one.|Circle more: 🍌🍌🍌 or 🍌🍌🍌🍌🍌;Draw a big ball and a small ball."],reading:["Story order|Stories have a beginning and end.|A seed is planted. It grows. What came first?;Draw what happens at the end.","How do they feel?|Clues show feelings.|Tobi claps and smiles. How does he feel?;Ada is crying. What could help?"]},
-"4-5":{english:["Blend it|Sounds join to make words.|s-a-t makes ___;p-i-n makes ___;d-o-g makes ___","Missing middle|Every word here has a vowel.|c _ t (a pet);s _ n (in the sky);p _ g (farm animal)"],maths:["Add with objects|Adding joins groups.|🍎🍎 + 🍎🍎🍎 = ___;4 + 1 = ___;Draw 3 + 3.","Shapes|Sides and corners name a shape.|How many sides has a triangle? ___;Draw a square and a circle."],reading:["Read and draw|A sentence makes a picture.|A red hen sat on a box.;The dog has a big bone.","Who and where|Find the clue in the words.|Sam is in the shop. Where is Sam?;Lola fed the fish. Who fed it?"]},
-"5-6":{english:["Two letters, one sound|sh, ch and th each make one sound.|__ip (a boat);__ick (a baby hen);__ree (3)","Sentences|A sentence has a capital and a full stop.|Fix: the cat ran;Fix: i can hop;Write one sentence."],maths:["Add and take away|Taking away leaves fewer.|9 + 6 = ___;15 − 7 = ___;Draw to show 12 − 4.","Tens and ones|Ten ones make one ten.|14 = ___ ten and ___ ones;Draw 2 tens and 3 ones."],reading:["The wet day|Use clues from the text.|Read: Ben took his umbrella. Puddles were everywhere.;What was the weather? How do you know?","Predict|A good guess uses a clue.|The cup is at the edge. The dog wags its tail. What may happen?;Why do you think so?"]},
-"6-7":{english:["Nouns and verbs|Nouns name, verbs do.|Circle the noun: The girl sings.;Circle the verb: Birds fly.;Write a noun and a verb.","Magic e|A final e can change the vowel sound.|hop → hope. What changed?;Add e: cap, kit, not"],maths:["Place value|A digit's place gives its value.|47 = ___ tens ___ ones;Write 6 tens and 2 ones.;38 + 25 = ___","Equal groups|Multiplying counts equal groups.|3 groups of 4 = ___;Draw 5 groups of 2.;2 × 6 = ___"],reading:["The lost key|Find facts in the story.|Read: Nia looked in her bag, then her coat. The key was in the coat.;Where did Nia look first?;Where was the key?","Main idea|The main idea is what it is mostly about.|Read: Bees visit flowers. They carry pollen. This helps plants make seeds.;Say the main idea in your own words."]},
-"7-8":{english:["Joining words|and, but, because join ideas.|I wore a coat ___ it was cold.;I like tea ___ not coffee.;Write a sentence with 'but'.","Describing words|Adjectives tell us more.|Add two adjectives: The ___, ___ dog.;Rewrite: The house stood."],maths:["Multiply and share|Division undoes multiplication.|6 × 4 = ___;24 ÷ 4 = ___;Share 15 sweets among 3 children.","Fractions|Fractions are equal parts.|Shade half: ▢▢▢▢;Find a quarter of 12: ___;Is 1/3 bigger than 1/4? Why?"],reading:["The garden plan|Read between the lines.|Read: Tayo frowned at the dry leaves, then hurried to fill the can.;Why did Tayo frown?;What will he do next?","Fact or opinion|A fact can be checked.|A week has seven days.;Blue is the best colour.;Write one of each."]}};
-function guide(title,text){const p=el("section",null,"page guide");const b=el("div",null,"brand");b.append(el("span","ONI'S SMART START 🦉"),el("span","BUILDING LITTLE MINDS"));p.append(b,el("h1",title),el("h3","Understand it first"),el("p",text),el("h3","How to do it"),el("p","1. Talk and show with real things. 2. Let the child try. 3. Ask: how do you know? Praise the thinking, not speed."));return p;}
-function sheets(a,s){S[a][s].forEach(line=>{const[t,u,tasks]=line.split("|");out.append(guide(t,u+" "+GUIDE[s]));const p=el("section",null,"page");p.append(el("div","ONI'S SMART START · AGE "+a+" 🌼","brand"),el("h1",t),el("p","Name: ________________   Date: ________"));const o=el("ol");tasks.split(";").forEach(q=>o.append(el("li",q)));p.append(o,el("p","⭐ I tried and I can explain my thinking."));out.append(p);});}
-const HUE={english:"#8fc2df",maths:"#a7d98c",reading:"#c9b2ee",bonus:"#f6b27a"};
-function owl(s,label){const d=document.createElement("div");d.className="art";const t=String(label);const size=t.length>5?22:t.length>2?30:44;d.innerHTML='<svg viewBox="0 0 220 130" width="100%" height="100%"><path d="M14 52 10 28 27 40Q42 32 56 40L73 28 69 54Q78 100 42 112Q6 100 14 52Z" fill="'+HUE[s]+'" stroke="#356b8c" stroke-width="3"/><circle cx="29" cy="62" r="12" fill="#fff"/><circle cx="55" cy="62" r="12" fill="#fff"/><circle cx="31" cy="63" r="5"/><circle cx="53" cy="63" r="5"/><path d="m42 72-7 9h14z" fill="#f1b94d"/><text x="150" y="82" text-anchor="middle" font-weight="900" font-size="'+size+'" fill="none" stroke="#1d5278" stroke-width="1.4" stroke-dasharray="4 2"></text></svg>';d.querySelector("text").textContent=t;return d;}
-function trace(label,sound){const w=el("div",null,"trace bar"),c=el("canvas"),x=c.getContext("2d");c.width=600;c.height=300;const guide=()=>{x.clearRect(0,0,600,300);x.font="bold "+(label.length>4?100:200)+"px Arial";x.textAlign="center";x.textBaseline="middle";x.setLineDash([8,8]);x.lineWidth=4;x.strokeStyle="#7fa9c6";x.strokeText(label,300,155);x.setLineDash([]);};guide();
- let on=false,last,ac,osc;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*300/r.height];};
- const stop=()=>{on=false;c.classList.remove("on");if(osc){osc.stop();osc=null;}};
- c.onpointerdown=e=>{on=true;last=pt(e);c.setPointerCapture(e.pointerId);c.classList.add("on");navigator.vibrate?.(30);const AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=ac||new AC();ac.resume();osc=ac.createOscillator();const g=ac.createGain();g.gain.value=.08;osc.frequency.value=220;osc.connect(g).connect(ac.destination);osc.start();}};
- c.onpointermove=e=>{if(!on)return;const p=pt(e);x.beginPath();x.moveTo(...last);x.lineTo(...p);x.strokeStyle="#2878b9";x.lineWidth=16;x.lineCap="round";x.stroke();last=p;navigator.vibrate?.(8);if(osc)osc.frequency.value=180+p[1];};
- c.onpointerup=c.onpointercancel=stop;
- const b=(t,f)=>{const n=el("button",t);n.onclick=f;return n;};
- w.append(c,el("br"),b("🔊 Hear it",()=>{const u=new SpeechSynthesisUtterance(sound||label);u.rate=.8;speechSynthesis.speak(u);}),b("Clear",guide),b("Close",()=>{stop();w.remove();}));document.body.append(w);}
-function cards(a,s){const list=a==="2-3"?window.SMART_START_PLUS_23[s]:window.SS_SET(a,s);out.append(guide("Before you play",GUIDE[s]));let grid;
- list.forEach((x,i)=>{if(i%4===0){grid=el("section",null,"cards");out.append(grid);}const c=el("article",null,(x.story||"").length>220?"card long":"card"),top=el("div",null,"top");top.append(el("span","ONI'S SMART START"),el("span",(i+1)+"/"+list.length+" ★"));
- const word=String(x.word||x.answer||"").toLowerCase(),sym=String(x.sym??x.symbol??x.numeral??ICON[word]??"★");
- c.append(top,owl(s,sym),el("h3",x.title),el("p",x.story||x.teach||""),el("p",x.story?(x.followUpQuestion||x.task):x.task),el("p","💡 How do you know? Show me.","tip"));
- if((s==="english"||s==="maths")&&/^[a-z0-9]+$/i.test(sym)){const t=el("button","✏️ Trace","bar");t.onclick=()=>trace(sym,x.mouthCue);c.append(t);}grid.append(c);});}
-async function allowed(a,s){try{const{createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(url,anon);const{data:{session}}=await c.auth.getSession();if(session&&(await c.auth.getUser()).data.user?.email?.toLowerCase()==="onissmartstart@gmail.com")return true;if(session&&s!=null){const m=await c.from("memberships").select("id").eq("parent_id",session.user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1);if(m.data?.length)return true;}const h={"Content-Type":"application/json",apikey:anon},t=sessionStorage.getItem("onis_child_session");if(t)h["x-child-session"]=t;else if(session)h.Authorization="Bearer "+session.access_token;const r=await fetch(url+"/functions/v1/child-access",{method:"POST",headers:h,body:JSON.stringify({action:"pack_access",pack_code:s+"_"+a.replace("-","_"),child_id:new URLSearchParams(location.search).get("child")})});return r.ok&&(await r.json()).allowed===true;}catch(e){return false;}}
-$("show").onclick=async()=>{const a=$("age").value,s=$("sub").value,k=$("kind").value;out.replaceChildren();$("print").disabled=true;
- if(k==="sheets"&&!S[a][s]){msg.textContent="That set is not ready yet.";return;}msg.textContent="Checking access…";if(!await allowed(a,s)){msg.textContent="Please sign in to an account with this pack.";return;}
- msg.textContent="";k==="cards"?cards(a,s):sheets(a,s);$("print").disabled=false;};
-const q=new URLSearchParams(location.search).get("age");if(q){$("age").value=q;$("kind").value="cards";}
-$("print").onclick=()=>window.print();
+const GUIDE={english:"Say the sound, not the letter name. Keep it short and clear. Then find the sound in a familiar word.",maths:"Start with real objects. Touch, move and count them before looking at numerals. Ask: how do you know?",reading:"Read aloud and point to the words. Pause to ask what is happening, why it happened and which clue helped.",bonus:"Explore together with real, safe things. Name it, point to it, and talk about what it does."};
+let parentToken="";
+try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(url,anon);const {data:{session}}=await client.auth.getSession();parentToken=session?.access_token||"";}catch(e){}
+const back=document.querySelector(".bar a");if(back&&childId)back.href="premium-pack-2-3.html?child="+encodeURIComponent(childId);
+const style=document.createElement("style");
+style.textContent=`
+#out{max-width:210mm;margin:0 auto;padding:8px 10px 30px;color:#173b5b}
+.print-guide,.worksheet-page{box-sizing:border-box;width:190mm;max-width:100%;min-height:250mm;margin:12px auto;padding:12mm;background:#fff;border:2px solid #c8dfed;border-radius:5mm;box-shadow:0 6px 22px #173b5b12}
+.print-brand{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-bottom:5mm;border-bottom:2px solid #e2eff6;font-size:9pt;font-weight:900;letter-spacing:.5px;color:#2878b9}
+.print-guide h1,.worksheet-page h1{font-size:25pt;color:#173b5b;margin:12mm 0 5mm}
+.print-guide h2{color:#b27b20;font-size:15pt;margin:10mm 0 3mm}
+.print-guide p,.worksheet-page p{font-size:13pt;line-height:1.55}
+.worksheet-page ol{padding-left:9mm}
+.worksheet-page li{font-size:15pt;line-height:1.6;margin:7mm 0;break-inside:avoid}
+.worksheet-note{margin-top:16mm;padding:5mm;border-radius:3mm;background:#f1f8fc;font-size:11pt}
+.card-sheet{box-sizing:border-box;width:190mm;max-width:100%;margin:10px auto;padding:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,128mm);gap:5mm;break-after:page;page-break-after:always}
+.collectible-card{box-sizing:border-box;min-height:128mm;padding:5mm;border:2.5px solid #8ebfe0;border-radius:5mm;background:#fff;display:flex;flex-direction:column;gap:3mm;overflow:hidden;break-inside:avoid}
+.collectible-card.back{border-color:#e5c36b;background:#fffefa}
+.collectible-top{display:flex;justify-content:space-between;gap:4px;font-size:8pt;font-weight:900;color:#47718c}
+.collectible-art{display:grid;place-items:center;min-height:45mm;margin:2mm 0;border:1.5px solid #d4e7f2;border-radius:4mm;background:#f5fbff;font-size:43pt;font-weight:900}
+.collectible-card h2{font-size:14pt;line-height:1.2;margin:1mm 0;color:#173b5b}
+.collectible-card p{font-size:9.5pt;line-height:1.35;margin:1mm 0}
+.collectible-card .back-label{font-size:8pt;font-weight:1000;letter-spacing:1px;color:#a7791b}
+.collectible-card .answer{margin-top:auto;padding:3mm;border-radius:3mm;background:#f2f8fc;font-weight:900}
+.collectible-footer{margin-top:auto;padding-top:2mm;border-top:1px dashed #c8dce8;font-size:8pt;font-weight:900;color:#64849a}
+@media(max-width:700px){.card-sheet{grid-template-columns:1fr;grid-template-rows:auto}.collectible-card{min-height:120mm}.print-guide,.worksheet-page{padding:7mm}}
+@media print{@page{size:A4;margin:10mm}body{background:#fff!important;color:#173b5b!important}body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none!important}#out{max-width:none;margin:0;padding:0}.print-guide,.worksheet-page{width:auto;max-width:none;min-height:265mm;margin:0;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}.card-sheet{width:auto;max-width:none;margin:0;padding:0;gap:4mm;grid-template-rows:repeat(2,128mm)}.collectible-card{min-height:128mm}.card-sheet:last-child{break-after:auto;page-break-after:auto}}
+`;
+document.head.append(style);
+async function fetchContent(age,subject){
+ const headers={"Content-Type":"application/json","apikey":anon};
+ if(token)headers["x-child-session"]=token;else if(parentToken)headers.Authorization="Bearer "+parentToken;
+ const packCode=subject+"_"+age.replace("-","_");
+ const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:packCode,child_id:childId})});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||!result.allowed||!result.content)throw new Error(result.error||"This age-group pack is not unlocked or has not been released yet.");
+ return result.content;
+}
+function brand(){const b=el("div",null,"print-brand");b.append(el("span","ONI'S SMART START 🦉"),el("span","BUILDING LITTLE MINDS"));return b;}
+function addGuide(title,text,subject){const p=el("section",null,"print-guide");p.append(brand(),el("h1",title),el("h2","Understand it first"),el("p",text||GUIDE[subject]),el("h2","How to explore"),el("p","Talk about the idea. Show it with real objects. Let your child try. Then ask: “How do you know?” Praise careful thinking, not speed."));out.append(p);}
+function renderSheets(age,subject,content){
+ let sheets=content.printableSheets||[];
+ if(!sheets.length)sheets=(content.worksheets||[]).map(x=>[x.title,x.instructions,(x.tasks||[]).join(";")].join("|"));
+ if(!sheets.length)throw new Error("Worksheets for this pack are not ready yet.");
+ sheets.forEach((line,index)=>{
+  const parts=String(line).split("|"),title=parts[0]||"Learning sheet",understand=parts[1]||GUIDE[subject],tasks=(parts[2]||"").split(";").filter(Boolean);
+  addGuide(title,understand+" "+GUIDE[subject],subject);
+  const page=el("section",null,"worksheet-page");page.append(brand(),el("h1",title),el("p","Name: ______________________________    Date: ______________"));
+  const list=el("ol");tasks.forEach(task=>list.append(el("li",task)));page.append(list,el("p","⭐ I tried. I can explain my thinking."),el("p","Adult note: invite the child to point, speak, draw or use real objects where appropriate.","worksheet-note"));out.append(page);
+ });
+}
+function cardFace(item,index,total,subject,back){
+ const card=el("article",null,"collectible-card"+(back?" back":""));
+ const top=el("div",null,"collectible-top");top.append(el("span","ONI'S SMART START · "+subject.toUpperCase()),el("span",String(index+1).padStart(2,"0")+" / "+total));card.append(top);
+ if(!back){
+  const word=String(item.word||item.answer||item.symbol||item.numeral||"").toLowerCase();
+  const symbol=item.symbol||item.numeral||ICON[word]||item.word||"✦";
+  card.append(el("div",symbol,"collectible-art"),el("h2",item.title||"Learning card"),el("p",item.example||item.story||item.teach||"Look closely. Say what you notice."));
+  card.append(el("div","COLLECT · NOTICE · DISCOVER","collectible-footer"));
+ }else{
+  card.append(el("div","THE BACK · UNDERSTAND & TRY","back-label"),el("h2",item.title||"Learning card"),el("p",item.teach||"Talk about what this card is teaching."));
+  if(item.example)card.append(el("p","Look and listen: "+item.example));
+  if(item.task)card.append(el("p","Your turn: "+item.task));
+  if(item.answer)card.append(el("p","Answer clue: "+item.answer,"answer"));
+  card.append(el("div","Ask: “How do you know?”","collectible-footer"));
+ }
+ return card;
+}
+function renderCards(age,subject,content){
+ const items=content.items||[];if(!items.length)throw new Error("Flashcards for this pack are not ready yet.");
+ for(let start=0;start<items.length;start+=4){
+  const front=el("section",null,"card-sheet"),back=el("section",null,"card-sheet");
+  items.slice(start,start+4).forEach((item,i)=>{const index=start+i;front.append(cardFace(item,index,items.length,subject,false));back.append(cardFace(item,index,items.length,subject,true));});
+  out.append(front,back);
+ }
+}
+$("show").addEventListener("click",async()=>{
+ const age=$("age").value,subject=$("sub").value,kind=$("kind").value;
+ out.replaceChildren();$("print").disabled=true;msg.textContent="Checking your family's access…";
+ try{
+  const content=await fetchContent(age,subject);
+  msg.textContent="";
+  if(kind==="cards")renderCards(age,subject,content);else renderSheets(age,subject,content);
+  $("print").disabled=false;
+ }catch(e){msg.textContent=e.message||"We could not open this learning pack. Please sign in and try again.";}
+});
+const requestedAge=params.get("age");if(requestedAge&&[...$("age").options].some(x=>x.value===requestedAge))$("age").value=requestedAge;
+$("print").addEventListener("click",()=>window.print());
 })();
