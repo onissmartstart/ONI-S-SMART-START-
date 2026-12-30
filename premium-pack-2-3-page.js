@@ -1,5 +1,5 @@
 (async function(){
- const $=id=>document.getElementById(id),status=$("packStatus"),app=$("packApp"),data=window.SMART_START_PLUS_23;
+ const $=id=>document.getElementById(id),status=$("packStatus"),app=$("packApp");let data={worksheets:{}};
  const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access";
  const token=sessionStorage.getItem("onis_child_session")||"",params=new URLSearchParams(location.search),childId=params.get("child");
  let ownerPreview=false;
@@ -13,9 +13,13 @@
   else{
    try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(supabaseUrl,anon);const {data:{session}}=await client.auth.getSession();if(session?.access_token){parentToken=session.access_token;headers.Authorization="Bearer "+session.access_token;}}catch(e){}
   }
-  const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"pack_access",pack_code:code,child_id:childId})});
+  const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:code,child_id:childId})});
   const result=await response.json().catch(()=>({}));
-  return response.ok&&result.allowed===true;
+  if(!response.ok||!result.allowed||!result.content)return false;
+  const subject=code.split("_")[0];
+  data[subject]=result.content.items||[];
+  data.worksheets[subject]=result.content.worksheets||[];
+  return true;
  }
  async function saveProgress(item,attempts){
   if(current==="bonus"||(!token&&!childId)||(!token&&!parentToken))return false;
