@@ -92,10 +92,11 @@ function renderGames(){
   const owl=document.createElement("div");owl.className="card-back-owl";owl.textContent="🦉";
   const heading=document.createElement("h2");heading.textContent=item.numeral?"Let's explore number "+item.numeral:item.symbol==="ck"?"Meet the ck spelling":"Let's explore the sound "+item.symbol;
   const word=document.createElement("p");word.className="card-back-word";word.textContent=item.numeral?(item.numeral+" · "+item.word):(item.word||"Listen and say");
-  const sound=document.createElement("p");sound.textContent=item.numeral?"Build a set of "+item.numeral+" objects. Touch each one as you count.":(item.mouthCue||"Say the sound slowly. Listen for it at the beginning or end of a word.");
-  const clue=document.createElement("div");clue.className="card-back-clue";clue.textContent=item.numeral?"I can count, make a group and check the total.":"Look around. Can you find another object with this sound?";
+  const picture=document.createElement("div");picture.className="card-back-picture";picture.textContent=item.numeral?Array.from({length:Math.min(10,item.numeral)},()=>"●").join(" "):({apple:"🍎",moon:"🌙",sun:"☀️",cat:"🐱",dog:"🐶",fish:"🐟",pig:"🐷",duck:"🦆",ball:"⚽",egg:"🥚",orange:"🍊",leaf:"🍃",kite:"🪁",nest:"🪺",hat:"🎩",goat:"🐐",jam:"🍓",van:"🚐",zebra:"🦓",box:"📦"}[String(item.word||"").toLowerCase()]||"🔎");
+  const sound=document.createElement("p");sound.className="card-back-teach";sound.textContent=item.numeral?"Build a set of "+item.numeral+" objects. Touch each one as you count.":(item.symbol==="ck"?"Say duck. Listen to the /k/ sound at the end. The letters c and k work together.":"Say "+item.symbol+" as "+(item.mouthCue||"its sound")+". Then say "+item.word+" and listen for the sound.");
+  const clue=document.createElement("div");clue.className="card-back-clue";clue.textContent=item.numeral?"Try it: Can you find "+item.numeral+" safe objects? Count them one by one.":"Try it: Find something nearby that begins with this sound. Tell a grown-up what you found.";
   const footer=document.createElement("small");footer.textContent="ONI'S SMART START · LOOK · LISTEN · SAY · EXPLORE";
-  back.append(series,owl,heading,word,sound,clue,footer);set.append(front,back);document.body.append(set);
+  back.append(series,owl,heading,word,picture,sound,clue,footer);set.append(front,back);document.body.append(set);
   window.print();set.remove();
  }
  function openLesson(item,index){
@@ -134,20 +135,56 @@ function renderGames(){
   const subtitle=document.createElement("p");subtitle.className="worksheet-subtitle";subtitle.textContent="I can explore, think and show what I know.";
   const name=document.createElement("p");name.className="worksheet-name";name.textContent="My name: ______________________________   Date: ______________";
   const intro=document.createElement("p");intro.className="worksheet-instructions";intro.textContent=sheet.instructions;
-  const list=document.createElement("ol");sheet.tasks.forEach((task,index)=>{const li=document.createElement("li");li.className="worksheet-task";const prompt=document.createElement("p");prompt.textContent=task;const refs=document.createElement("div");refs.className="worksheet-reference-objects";refs.textContent=worksheetObjects(task,index);const space=document.createElement("div");space.className="worksheet-response";space.textContent="Draw, circle, match or write here";li.append(prompt,refs,space);list.append(li);});
+  const list=document.createElement("ol");sheet.tasks.forEach((task,index)=>{
+   const li=document.createElement("li");li.className="worksheet-task";
+   const prompt=document.createElement("p");prompt.className="worksheet-task-prompt";prompt.textContent=task;
+   const refs=document.createElement("div");refs.className="worksheet-reference-objects";
+   const objects=worksheetObjects(task,index);objects.forEach((obj,i)=>{const item=document.createElement("span");item.className="worksheet-object";item.textContent=obj;refs.append(item);});
+   const action=document.createElement("p");action.className="worksheet-do-this";action.textContent=worksheetAction(task,index);
+   const space=document.createElement("div");space.className="worksheet-response";space.textContent=worksheetResponse(task,index);
+   li.append(prompt,refs,action,space);list.append(li);
+  });
   const guide=document.createElement("p");guide.className="worksheet-grownup";guide.textContent="Grown-up guide: "+sheet.printNote;
   const foot=document.createElement("div");foot.className="worksheet-footer";foot.textContent="I looked. I thought. I tried. I am a Smart Start learner!";
-  page.append(top,h,subtitle,name,intro,list,guide,foot);document.body.append(page);window.print();page.remove();
+  page.append(top,h,subtitle,name,intro,list,guide,foot);document.body.append(page);
+  const cleanup=()=>{page.remove();window.removeEventListener("afterprint",cleanup);};window.addEventListener("afterprint",cleanup);
+  window.print();setTimeout(()=>{if(page.isConnected)cleanup();},1500);
+ }
+ function worksheetAction(task,index){
+  const t=String(task).toLowerCase();
+  if(/→|blend|sound|letter|sock|moon|sun|top|cat|map/.test(t))return "Say the sounds slowly. Then point to or circle the matching picture.";
+  if(/pattern|○|□|△/.test(t))return "Look carefully. Draw or choose what should come next.";
+  if(/sort|colour|color|red|blue/.test(t))return "Find the matching group. Circle the objects that belong together.";
+  if(/where|who|what colour|what color/.test(t))return "Listen to the sentence. Point to the answer and tell us how you know.";
+  return "Touch and count each object once. Then circle the number that tells how many.";
+ }
+ function worksheetResponse(task,index){
+  const t=String(task).toLowerCase();
+  if(/→|blend|sound|letter|sock|moon|sun|top|cat|map/.test(t))return "My answer:  ○  ○  ○     Say it aloud: __________________";
+  if(/pattern|○|□|△/.test(t))return "Draw the next shape here:  __________________";
+  if(/where|who|what colour|what color/.test(t))return "I think the answer is: __________________________";
+  return "I counted:  1   2   3   4   5       My total: ______";
  }
  function worksheetObjects(task,index){
-  const t=String(task).toLowerCase();let icons=["🍎","🍌","🍊","🍐"];
-  if(/sound|letter|word|read|rhyme|begin/.test(t))icons=["🐱","☀️","🐟","🍎"];
-  else if(/shape|circle|square|triangle/.test(t))icons=["🔵","🟨","🔺","🟢"];
-  else if(/colour|color|red|blue|yellow|green/.test(t))icons=["🔴","🔵","🟡","🟢"];
-  else if(/count|number|more|less|add|take|how many|quantity/.test(t))icons=["🍎","🧸","🚗","⭐"];
-  else if(/body|hand|eye|nose|ear/.test(t))icons=["👀","👂","👃","✋"];
-  else if(/story|first|next|last/.test(t))icons=["🌱","🌿","🌼","📖"];
-  return icons.join("     ");
+  const t=String(task).toLowerCase();
+  if(/\/m\//.test(t))return ["🌙","☀️","🎩"];
+  if(/\/s\//.test(t))return ["🧦","🐷","🍎"];
+  if(/\/t\//.test(t))return ["🎩","🗺️","🥚"];
+  if(/c\s*·\s*a\s*·\s*t/.test(t))return ["🐱","🐶","🐟"];
+  if(/m\s*·\s*a\s*·\s*p/.test(t))return ["🗺️","🍎","🌙"];
+  if(/s\s*·\s*u\s*·\s*n/.test(t))return ["☀️","🐱","🚗"];
+  if(/1\s*●/.test(t))return ["🍎"];
+  if(/2\s*●/.test(t))return ["🍎","🍎"];
+  if(/3\s*●/.test(t))return ["🍎","🍎","🍎"];
+  if(/4\s*●/.test(t))return ["🍎","🍎","🍎","🍎"];
+  if(/5\s*●/.test(t))return ["🍎","🍎","🍎","🍎","🍎"];
+  if(/○/.test(t))return ["⚪","🟦","⚪","🟦","❔"];
+  if(/△/.test(t))return ["🔺","⚪","🔺","⚪","❔"];
+  if(/sort:/.test(t))return ["🔴","🔵","🔴","🔵"];
+  if(/cat/.test(t))return ["🐱","🐶","🐟"];
+  if(/cup/.test(t))return ["🥤","🍎","⚽"];
+  if(/boy/.test(t))return ["👦","👨","👩"];
+  return ["🍎","🍌","🍊","🍐"];
  }
  renderTabs();current=available[0];renderTabs();renderCollection();
 })();
