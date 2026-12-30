@@ -21,6 +21,7 @@ style.textContent=`
 .worksheet-page ol{padding-left:9mm}
 .worksheet-page li{font-size:15pt;line-height:1.6;margin:7mm 0;break-inside:avoid}
 .worksheet-note{margin-top:16mm;padding:5mm;border-radius:3mm;background:#f1f8fc;font-size:11pt}
+.worksheet-task{padding:3mm 0;border-bottom:1px dashed #c8dce8}.worksheet-reference-objects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;margin:4mm 0}.worksheet-reference-object{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1mm;min-height:23mm;padding:2mm;border:1px solid #d6e7f1;border-radius:3mm;background:#f8fcff;text-align:center}.worksheet-reference-object span{font-size:23pt}.worksheet-reference-object small{font-size:8pt;font-weight:800}.worksheet-response-line{min-height:13mm;margin-top:2mm;border-bottom:1px solid #aabfce}
 .card-sheet{box-sizing:border-box;width:190mm;max-width:100%;margin:10px auto;padding:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,128mm);gap:5mm;break-after:page;page-break-after:always}
 .collectible-card{box-sizing:border-box;min-height:128mm;padding:5mm;border:2.5px solid #8ebfe0;border-radius:5mm;background:#fff;display:flex;flex-direction:column;gap:3mm;overflow:hidden;break-inside:avoid}
 .collectible-card.back{border-color:#e5c36b;background:#fffefa}
@@ -46,6 +47,33 @@ async function fetchContent(age,subject){
 }
 function brand(){const b=el("div",null,"print-brand");b.append(el("span","ONI'S SMART START 🦉"),el("span","BUILDING LITTLE MINDS"));return b;}
 function addGuide(title,text,subject){const p=el("section",null,"print-guide");p.append(brand(),el("h1",title),el("h2","Understand it first"),el("p",text||GUIDE[subject]),el("h2","How to explore"),el("p","Talk about the idea. Show it with real objects. Let your child try. Then ask: “How do you know?” Praise careful thinking, not speed."));out.append(p);}
+function referenceObjects(task,index,subject){
+ const t=String(task||"").toLowerCase();
+ const bank={
+  moon:"🌙",sun:"☀️",apple:"🍎",banana:"🍌",orange:"🍊",pear:"🍐",grapes:"🍇",strawberry:"🍓",lemon:"🍋",
+  pig:"🐷",cat:"🐱",dog:"🐶",fish:"🐟",duck:"🦆",goat:"🐐",puppy:"🐶",turtle:"🐢",monkey:"🐒",
+  train:"🚆",ship:"🚢",boat:"⛵",plane:"✈️",kite:"🪁",bus:"🚌",car:"🚗",ball:"⚽",book:"📘",seed:"🌱",plant:"🪴",
+  flower:"🌼",leaf:"🍃",water:"💧",rain:"🌧️",umbrella:"☂️",bell:"🔔",pencil:"✏️",sock:"🧦",shoe:"👟",
+  nose:"👃",eyes:"👀",ears:"👂",hands:"👐",fingers:"🤏",knees:"🦵",feet:"🦶",skull:"💀",
+  circle:"⚪",square:"🟦",triangle:"🔺",rectangle:"▭",cube:"🧊",red:"🔴",blue:"🔵",yellow:"🟡",green:"🟢",
+  hearing:"👂",smell:"👃",taste:"👅",touch:"✋",sight:"👀",magnet:"🧲",ice:"🧊",root:"🌱",roots:"🌱",
+  star:"⭐",counter:"🔵",counters:"🔵",block:"🧱",blocks:"🧱",basket:"🧺",tomato:"🍅",bottle:"🍼",bottle:"🍼"
+ };
+ const found=[];
+ for(const word of Object.keys(bank)){
+  if(new RegExp("\\b"+word.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\$&")+"\\b","i").test(t)&&!found.some(x=>x.label===word))found.push({label:word,icon:bank[word]});
+ }
+ const emojis=String(task||"").match(/\\p{Extended_Pictographic}/gu)||[];
+ emojis.forEach((icon,i)=>{if(!found.some(x=>x.icon===icon))found.push({label:"object "+(i+1),icon});});
+ if(found.length>=2)return found.slice(0,4);
+ const presets={
+  english:[["moon","🌙"],["sun","☀️"],["cat","🐱"],["fish","🐟"]],
+  maths:[["apple","🍎"],["banana","🍌"],["orange","🍊"],["star","⭐"]],
+  reading:[["book","📘"],["plant","🪴"],["kite","🪁"],["bus","🚌"]],
+  bonus:[["eyes","👀"],["ears","👂"],["nose","👃"],["hands","👐"]]
+ };
+ return (presets[subject]||presets.english).map(([label,icon],i)=>({label,icon})).slice(0,4);
+}
 function renderSheets(age,subject,content){
  const structured=Array.isArray(content.worksheets)?content.worksheets:[];
  const sheets=structured.length?structured.map(x=>({
@@ -58,15 +86,23 @@ function renderSheets(age,subject,content){
   return {title:parts[0]||"Learning sheet",instructions:parts[1]||GUIDE[subject],tasks:(parts[2]||"").split(";").filter(Boolean),note:"Use real objects, pictures or spoken answers where appropriate."};
  });
  if(!sheets.length)throw new Error("Worksheets for this pack are not ready yet.");
- sheets.forEach(sheet=>{
+ sheets.forEach((sheet,sheetIndex)=>{
   addGuide(sheet.title,sheet.instructions+" "+GUIDE[subject],subject);
   const page=el("section",null,"worksheet-page");
   page.append(brand(),el("h1",sheet.title),el("p","Name: ______________________________    Date: ______________"));
+  page.append(el("p","I can explore, think and show what I know.","worksheet-note"));
   const list=el("ol");
-  sheet.tasks.forEach(task=>{
-   const li=el("li",task);
-   li.append(el("p","Show your thinking. Draw, point, write or use objects."));
-   li.append(el("p","My answer: ______________________________________________"));
+  sheet.tasks.forEach((task,index)=>{
+   const li=el("li",null,"worksheet-task");
+   li.append(el("p",task));
+   const refs=el("div",null,"worksheet-reference-objects");
+   referenceObjects(task,index+sheetIndex,subject).forEach(object=>{
+    const chip=el("div",null,"worksheet-reference-object");
+    chip.append(el("span",object.icon),el("small",object.label));
+    refs.append(chip);
+   });
+   li.append(refs,el("p","Show your thinking. Draw, point, write or use real objects."));
+   li.append(el("div",null,"worksheet-response-line"));
    list.append(li);
   });
   page.append(list,el("p","⭐ I tried. I can explain my thinking."));
