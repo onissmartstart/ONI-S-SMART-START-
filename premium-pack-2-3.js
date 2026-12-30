@@ -50,7 +50,7 @@
  ["ma-take-real","Take one away","Make a group of three. Move one object away and count what remains.","3 counters. Take 1 away.","How many are left?","2",["1","2","3"]],
  ["ma-number-line","Number order","Numbers have an order. Say the counting sequence slowly and notice which number comes next.","1, 2, 3, __","What number comes after 3?","4",["2","4","5"]]
  ];
- moreMaths.slice(0,4).forEach(x=>maths.push(make(x[0],x[1],"Mathematical thinking",x[2],x[3],x[4],x[5],x[6],"hands-on")));
+ moreMaths.slice(0,4).forEach(x=>maths.push(make(x[0],x[1],"Mathematical thinking",x[2],x[3],x[4],x[5],x[6],x[0].startsWith("ma-match-quantity")?"count":"hands-on")));
  const reading=[];
  const books=[
  ["Mina's Red Ball","Mina has a red ball. She rolls it to Dad. The ball stops by a chair. Mina picks it up.","What colour is Mina's ball?","red","Mina has a red ball.","What does Mina do with the ball?","rolls it"],
