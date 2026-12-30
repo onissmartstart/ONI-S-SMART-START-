@@ -22,3 +22,27 @@
 .trace-model span{font-size:54px;font-weight:1000;color:#2d668d}.trace-model small{font-size:10px;letter-spacing:1px;font-weight:900;color:#43657a}
 .trace-canvas{display:block;width:100%;height:auto;max-width:620px;margin:14px auto;border:2px dashed #b9d3e3;border-radius:16px;background:white;touch-action:none}
 .trace-practice .plus-button{margin:5px}.trace-challenge{padding:12px;border-radius:12px;background:#fff4d9;color:#75591f;font-weight:800}
+
+/* Correct print targets for the two-sided collectible card */
+.plus-card-print-set{display:none}
+.plus-print-face{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:5mm;width:90mm;height:125mm;padding:8mm;border:3px double #477b9b;border-radius:7mm;background:#f7fbff;color:#234e6a;text-align:center;break-after:page;page-break-after:always;overflow:hidden}
+.plus-print-brand{width:100%;padding-bottom:4mm;border-bottom:2px solid #d5e8f3;color:#37779d;font-size:9pt;font-weight:1000;letter-spacing:1.2px}
+.plus-print-emblem{display:grid;place-items:center;width:38mm;height:38mm;border:4px solid white;border-radius:12mm;background:#cce8fa;color:#204e70;font-size:40pt;font-weight:1000;box-shadow:0 5px 0 #8ebbd8}
+.plus-print-picture{font-size:36pt}.plus-print-face h2{margin:0;color:#204d6c;font-size:20pt}.plus-print-face p{margin:0;font-size:11pt;line-height:1.5}
+.plus-print-owl{font-size:42pt}.plus-print-challenge{width:100%;padding:6mm;border:1px dashed #d5ae55;border-radius:5mm;background:#fff8e8;font-size:11pt;font-weight:900}.plus-print-face small{font-size:8pt;font-weight:900;letter-spacing:1px}
+.game-target{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:85px;margin:14px 0;padding:15px;border:3px dashed #9bbfd4;border-radius:20px;background:#fffdf5;color:#31566f}
+.game-target strong{width:100%;font-size:15px}.game-target>span{color:#607d90;font-size:13px}.basket-chip{display:inline-flex;align-items:center;padding:10px 14px;border:2px solid #79b88a;border-radius:14px;background:#eaf8ef;color:#285e3e;font-weight:1000}
+.game-object{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:82px;min-height:82px;font-size:27px}
+.game-object small{font-size:11px;font-weight:900;color:#45667d}.game-object.selected{border-color:#4c9a70;background:#e8f8ee;box-shadow:0 0 0 3px #bfe5cb}
+.game-feedback{min-height:32px;margin:12px 0;padding:12px;border-radius:12px;background:#f2f7fb;color:#355b74;font-weight:900;line-height:1.5}
+.game-feedback.success{background:#e8f7ed;color:#286443}.game-feedback.try-again{background:#fff3e7;color:#86551e}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ html,body{height:auto!important;min-height:0!important;background:#fff!important}
+ body>*{display:none!important}
+ body>.plus-card-print-set{display:block!important;position:static!important;width:90mm!important;margin:0 auto!important;padding:0!important;transform:none!important}
+ .plus-card-print-set .plus-print-face{display:flex!important;visibility:visible!important;position:relative!important;left:auto!important;top:auto!important;margin:0!important;box-shadow:none!important}
+ .plus-card-print-set .plus-print-face *{visibility:visible!important}
+ .plus-card-print-set .plus-print-front{break-after:page!important;page-break-after:always!important}
+ .plus-card-print-set .plus-print-back{break-after:auto!important;page-break-after:auto!important}
+}
