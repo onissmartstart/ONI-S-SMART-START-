@@ -2,17 +2,25 @@
  const $=id=>document.getElementById(id),status=$("packStatus"),app=$("packApp"),data=window.SMART_START_PLUS_23;
  const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access";
  const token=sessionStorage.getItem("onis_child_session")||"",params=new URLSearchParams(location.search),childId=params.get("child");
- let access={},current="english";
+ let access={},current="english",parentToken="";
  const collections={english:{label:"English & Phonics",intro:"Explore listening, single sounds, early blending, CVC words, the special ck spelling, simple sentences and sound cards.",learn:"A sound is what we hear and say. Letters are the marks we see. We listen carefully, say the sound clearly, then notice it in a word."},maths:{label:"Maths",intro:"Explore number cards 1–20, counting, number recognition, shapes, patterns, comparing, tracing and early operations with real objects.",learn:"Maths begins with real things. Touch, move, compare and count objects before choosing a number or answer."},reading:{label:"Reading",intro:"Enjoy original read-aloud stories, picture talk, listening, story order, prediction, feelings and simple comprehension.",learn:"Reading is making meaning. Listen to the whole idea, build a picture in your mind, find clues and tell what you understand."},bonus:{label:"Bonus: My World",intro:"Discover body parts, colours and the five senses through safe, guided activities.",learn:"We learn about ourselves and the world by noticing, naming and exploring safely."}};
  async function check(code){
   const headers={"Content-Type":"application/json","apikey":anon};
   if(token)headers["x-child-session"]=token;
   else{
-   try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(supabaseUrl,anon);const {data:{session}}=await client.auth.getSession();if(session?.access_token)headers.Authorization="Bearer "+session.access_token;}catch(e){}
+   try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(supabaseUrl,anon);const {data:{session}}=await client.auth.getSession();if(session?.access_token){parentToken=session.access_token;headers.Authorization="Bearer "+session.access_token;}}catch(e){}
   }
   const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"pack_access",pack_code:code})});
   const result=await response.json().catch(()=>({}));
   return response.ok&&result.allowed===true;
+ }
+ async function saveProgress(item,attempts){
+  if(current==="bonus"||(!token&&!childId)||(!token&&!parentToken))return false;
+  const headers={"Content-Type":"application/json","apikey":anon};
+  if(token)headers["x-child-session"]=token;else headers.Authorization="Bearer "+parentToken;
+  const body={action:"progress",department:current,activity_key:"plus-2-3:"+item.id,skill:item.area||"Smart Start Plus",activity_title:item.title,attempt_count:attempts,first_try_correct:attempts===1};
+  if(!token)body.child_id=childId;
+  try{const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify(body)});return response.ok;}catch(e){return false;}
  }
  const codes={english:"english_2_3",maths:"maths_2_3",reading:"reading_2_3",bonus:"bonus_2_3"};
  for(const key of Object.keys(codes)){try{access[key]=await check(codes[key]);}catch(e){access[key]=false;}}
@@ -62,8 +70,8 @@
   const area=document.createElement("section");area.className="lesson-step lesson-question-area";const q=document.createElement("p");q.className="lesson-question";q.textContent=item.task;area.append(q);
   if(item.story){const story=document.createElement("p");story.textContent=item.story;story.style.lineHeight="1.8";story.style.fontSize="17px";area.insertBefore(story,q);}
   if(item.followUpQuestion){const follow=document.createElement("p");follow.textContent=item.followUpQuestion;follow.style.fontWeight="900";area.append(follow);}
-  const options=document.createElement("div");options.className="lesson-options";const feedback=document.createElement("p");feedback.className="lesson-feedback";feedback.id="lessonFeedback";let answered=false;
-  (item.choices||[]).forEach(choice=>{const b=document.createElement("button");b.type="button";b.textContent=choice;b.addEventListener("click",()=>{if(answered)return;answered=true;const correct=String(choice).trim().toLowerCase()===String(item.answer).trim().toLowerCase();if(correct){feedback.textContent="That's it! You understood the idea. Tell someone how you knew.";feedback.style.color="#287b52";if(navigator.vibrate)navigator.vibrate([35,25,65]);if(window.smartStartPlaySound)window.smartStartPlaySound("correct");}else{feedback.textContent="Good try. Let's look at the example again, then have another go.";feedback.style.color="#a45e27";if(navigator.vibrate)navigator.vibrate(35);answered=false;} });options.append(b);});
+  const options=document.createElement("div");options.className="lesson-options";const feedback=document.createElement("p");feedback.className="lesson-feedback";feedback.id="lessonFeedback";let answered=false,attempts=0;
+  (item.choices||[]).forEach(choice=>{const b=document.createElement("button");b.type="button";b.textContent=choice;b.addEventListener("click",()=>{if(answered)return;attempts++;answered=true;const correct=String(choice).trim().toLowerCase()===String(item.answer).trim().toLowerCase();if(correct){feedback.textContent="That's it! You understood the idea. Tell someone how you knew.";feedback.style.color="#287b52";saveProgress(item,attempts).then(saved=>{if(!saved&&current!=="bonus"&&(token||childId))feedback.textContent+=" Your answer is right, but progress could not sync.";});if(navigator.vibrate)navigator.vibrate([35,25,65]);if(window.smartStartPlaySound)window.smartStartPlaySound("correct");}else{feedback.textContent="Good try. Let's look at the example again, then have another go.";feedback.style.color="#a45e27";if(navigator.vibrate)navigator.vibrate(35);answered=false;} });options.append(b);});
   area.append(options,feedback);const controls=document.createElement("div");controls.className="lesson-actions";const read=document.createElement("button");read.type="button";read.textContent="🔊 Read the question";read.addEventListener("click",()=>speak((item.story||"")+" "+item.task));controls.append(read);area.append(controls);lesson.append(area);
  }
  function renderWorksheets(){
