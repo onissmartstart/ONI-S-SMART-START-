@@ -33,7 +33,21 @@ style.textContent=`
 .collectible-card .answer{margin-top:auto;padding:3mm;border-radius:3mm;background:#f2f8fc;font-weight:900}
 .collectible-footer{margin-top:auto;padding-top:2mm;border-top:1px dashed #c8dce8;font-size:8pt;font-weight:900;color:#64849a}
 @media(max-width:700px){.card-sheet{grid-template-columns:1fr;grid-template-rows:auto}.collectible-card{min-height:120mm}.print-guide,.worksheet-page{padding:7mm}}
-@media print{@page{size:A4;margin:10mm}.back-sheet{direction:rtl}.back-sheet .collectible-card{direction:ltr}body{background:#fff!important;color:#173b5b!important}body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none!important}#out{max-width:none;margin:0;padding:0}.print-guide,.worksheet-page{width:auto;max-width:none;min-height:265mm;margin:0;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}.card-sheet{width:auto;max-width:none;margin:0;padding:0;gap:4mm;grid-template-rows:repeat(2,128mm)}.collectible-card{min-height:128mm}.card-sheet:last-child{break-after:auto;page-break-after:auto}}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ html,body{height:auto!important;min-height:0!important;background:#fff!important}
+ body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .bar{display:none!important}
+ #out{width:auto;max-width:none;margin:0;padding:0}
+ .print-guide,.worksheet-page{box-sizing:border-box;width:auto;max-width:none;height:265mm;min-height:265mm;max-height:265mm;margin:0;padding:8mm;border-radius:0;box-shadow:none;break-after:page;page-break-after:always;overflow:hidden}
+ .worksheet-page li{break-inside:avoid}
+ .worksheet-reference-objects{min-height:0}
+ .worksheet-response-line{min-height:14mm}
+ .card-sheet{box-sizing:border-box;width:auto;max-width:none;margin:0;padding:0;gap:4mm;grid-template-rows:repeat(2,128mm);break-after:page;page-break-after:always}
+ .collectible-card{min-height:128mm}
+ .back-sheet{direction:rtl}.back-sheet .collectible-card{direction:ltr}
+ #out>:last-child{break-after:auto!important;page-break-after:auto!important}
+}
 `;
 document.head.append(style);
 async function fetchContent(age,subject){
