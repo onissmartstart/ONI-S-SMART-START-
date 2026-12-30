@@ -84,7 +84,7 @@ function renderGames(){
   card.append(head,art,word,cue);return card;
  }
  function printFlashcard(item){
-  document.querySelector(".flashcard-print")?.remove();
+  document.querySelectorAll(".worksheet-print,.flashcard-print-set,.plus-card-print-set").forEach(n=>n.remove());
   const set=document.createElement("div");set.className="flashcard-print-set";
   const front=makeFlashcard(item);front.classList.add("flashcard-print","flashcard-front");
   const back=document.createElement("section");back.className="flashcard-print flashcard-back";
@@ -97,7 +97,7 @@ function renderGames(){
   const clue=document.createElement("div");clue.className="card-back-clue";clue.textContent=item.numeral?"Try it: Can you find "+item.numeral+" safe objects? Count them one by one.":"Try it: Find something nearby that begins with this sound. Tell a grown-up what you found.";
   const footer=document.createElement("small");footer.textContent="ONI'S SMART START · LOOK · LISTEN · SAY · EXPLORE";
   back.append(series,owl,heading,word,picture,sound,clue,footer);set.append(front,back);document.body.append(set);
-  const cleanup=()=>{set.remove();window.removeEventListener('afterprint',cleanup);};window.addEventListener('afterprint',cleanup);window.print();setTimeout(()=>{if(set.isConnected)cleanup();},60000);
+  window.print();
  }
  function openLesson(item,index){
   lesson.hidden=false;lesson.replaceChildren();lesson.scrollIntoView({behavior:"smooth",block:"start"});
@@ -128,7 +128,7 @@ function renderGames(){
   sheets.forEach(sheet=>{const card=document.createElement("article");card.className="worksheet-card";const title=document.createElement("h3");title.textContent=sheet.title;const p=document.createElement("p");p.textContent=sheet.instructions;const btn=document.createElement("button");btn.type="button";btn.textContent="Print worksheet";btn.addEventListener("click",()=>printSheet(sheet));card.append(title,p,btn);grid.append(card);});worksheetArea.append(h,grid);
  }
  function printSheet(sheet){
-  document.querySelector(".worksheet-print")?.remove();
+  document.querySelectorAll(".worksheet-print,.flashcard-print-set,.plus-card-print-set").forEach(n=>n.remove());
   const page=document.createElement("section");page.className="worksheet-print";
   const top=document.createElement("div");top.className="worksheet-brandline";const brand=document.createElement("strong");brand.textContent="ONI'S SMART START";const pack=document.createElement("span");pack.textContent="SMART START PLUS · AGE 2–3";top.append(brand,pack);
   const h=document.createElement("h1");h.textContent=sheet.title;
@@ -141,15 +141,15 @@ function renderGames(){
    const refs=document.createElement("div");refs.className="worksheet-reference-objects";
    worksheetObjects(task,index).forEach(obj=>{const item=document.createElement("span");item.className="worksheet-object";const picture=document.createElement("span");picture.className="worksheet-picture";picture.textContent=obj.icon;const caption=document.createElement("small");caption.textContent=obj.label;item.append(picture,caption);refs.append(item);});
    const action=document.createElement("p");action.className="worksheet-do-this";action.textContent=worksheetAction(task,index);
-   const answer=document.createElement("div");answer.className="worksheet-answer-row";["A","B","C"].forEach(letter=>{const bubble=document.createElement("span");bubble.textContent=letter;answer.append(bubble);});
+   const answer=document.createElement("div");answer.className="worksheet-answer-row";(/●/.test(task)?["1","2","3","4","5"]:/pattern|○|△|wash hands|socks/i.test(task)?[]:["A","B","C"]).forEach(letter=>{const bubble=document.createElement("span");bubble.textContent=letter;answer.append(bubble);});
    const space=document.createElement("div");space.className="worksheet-response";space.textContent=worksheetResponse(task,index);
    li.append(prompt,refs,action,answer,space);list.append(li);
   });
   const guide=document.createElement("p");guide.className="worksheet-grownup";guide.textContent="Grown-up guide: "+sheet.printNote;
   const foot=document.createElement("div");foot.className="worksheet-footer";foot.textContent="I looked. I thought. I tried. I am a Smart Start learner!";
   page.append(top,h,subtitle,name,intro,list,guide,foot);document.body.append(page);
-  const cleanup=()=>{page.remove();window.removeEventListener("afterprint",cleanup);};window.addEventListener("afterprint",cleanup);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()));setTimeout(()=>{if(page.isConnected)cleanup();},60000);
+  
+  requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()));
  }
  function worksheetAction(task,index){
   const t=String(task).toLowerCase();
@@ -173,7 +173,7 @@ function renderGames(){
   const t=String(task).toLowerCase();
   if(/\/m\//.test(t))return [{icon:"🌙",label:"moon"},{icon:"☀️",label:"sun"},{icon:"🎩",label:"hat"}];
   if(/\/s\//.test(t))return [{icon:"🧦",label:"sock"},{icon:"🐷",label:"pig"},{icon:"🍎",label:"apple"}];
-  if(/\/t\//.test(t))return [{icon:"🎩",label:"top"},{icon:"🗺️",label:"map"},{icon:"🥚",label:"egg"}];
+  if(/\/t\//.test(t))return [{icon:"⛺",label:"tent"},{icon:"🗺️",label:"map"},{icon:"🥚",label:"egg"}];
   if(/c\s*·\s*a\s*·\s*t/.test(t))return [{icon:"🐱",label:"cat"},{icon:"🐶",label:"dog"},{icon:"🐟",label:"fish"}];
   if(/m\s*·\s*a\s*·\s*p/.test(t))return [{icon:"🗺️",label:"map"},{icon:"🍎",label:"apple"},{icon:"🌙",label:"moon"}];
   if(/s\s*·\s*u\s*·\s*n/.test(t))return [{icon:"☀️",label:"sun"},{icon:"🐱",label:"cat"},{icon:"🚗",label:"car"}];
