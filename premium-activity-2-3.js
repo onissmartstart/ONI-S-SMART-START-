@@ -6,7 +6,10 @@
  try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const c=createClient(supabaseUrl,anon);const {data:{user}}=await c.auth.getUser();ownerPreview=user?.email?.trim().toLowerCase()==="onissmartstart@gmail.com";const {data:{session}}=await c.auth.getSession();parentToken=session?.access_token||"";}catch(e){}
  const code=pack+"_"+age.replace("-","_");
  try{
-  const headers={"Content-Type":"application/json","apikey":anon};if(token)headers["x-child-session"]=token;else if(parentToken)headers.Authorization="Bearer "+parentToken;
+  const headers={"Content-Type":"application/json","apikey":anon};
+  if((childId||ownerPreview)&&parentToken)headers.Authorization="Bearer "+parentToken;
+  else if(token)headers["x-child-session"]=token;
+  else if(parentToken)headers.Authorization="Bearer "+parentToken;
   const res=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"get_pack_content",pack_code:code,child_id:childId})});
   const result=await res.json().catch(()=>({}));
   if(!res.ok||!result.allowed||!result.content)throw new Error(result.error||"This collection is not unlocked for this child yet. Check the child's age band and confirmed Plus access.");
