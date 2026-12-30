@@ -38,6 +38,14 @@ const baselineAssessments={
   {department:"reading",skill:"Retrieval",prompt:"Read a short 3-sentence passage and ask your child to find a stated detail."},
   {department:"reading",skill:"Inference",prompt:"Say 'Ada came inside with wet shoes and an umbrella.' Ask what may have happened outside and which clues helped."}
  ],
+ "6-7":[
+  {department:"english",skill:"Long vowel patterns",prompt:"Show cake, cat and cap. Ask which word has the long a sound and what the silent e changes."},
+  {department:"english",skill:"Sentence punctuation",prompt:"Ask your child to correct a sentence that needs a capital letter and question mark."},
+  {department:"maths",skill:"Place value",prompt:"Build 46 with tens and ones. Ask what the 6 represents and why."},
+  {department:"maths",skill:"Two-digit addition",prompt:"Ask your child to solve 24 + 13 using tens and ones, then explain the steps."},
+  {department:"reading",skill:"Inference with clues",prompt:"Say: Wet footprints led from the door to the kitchen. Ask what may have happened and which clue supports the answer."},
+  {department:"reading",skill:"Main idea",prompt:"Read a short paragraph about bees helping flowers. Ask what the whole paragraph is mostly about."}
+ ],
  "7-8":[
   {department:"english",skill:"Pronouns",prompt:"Ask your child to replace “Ada and I” with a pronoun, then replace “the girls” with a pronoun."},
   {department:"english",skill:"Commas in a list",prompt:"Ask your child to write the sentence “I bought rice, beans and yam.” with the correct punctuation."},
@@ -52,6 +60,11 @@ const freshExamples={
   maths:[{skill:"Counting objects",prompt:"Put 4 blocks down, add 1 more and ask your child how many there are altogether."},{skill:"Shapes",prompt:"Show a triangle and a circle. Ask which one has three sides."}],
   reading:[{skill:"Naming pictures",prompt:"Show a picture of a bus, a spoon and a banana. Ask your child to find the vehicle and say what it is used for."},{skill:"Book handling",prompt:"Give your child a familiar book and ask them to show the front cover and turn to the next page."}]
  },
+ "3-4":{
+  english:[{skill:"Rhyme and sound awareness",prompt:"Say cat, hat and sun. Ask which two rhyme and what part sounds the same."},{skill:"Following directions",prompt:"Ask your child to touch their head, clap twice, then explain which action came first."}],
+  maths:[{skill:"Pattern reasoning",prompt:"Make a red-blue-blue pattern. Ask your child to continue it for three turns and explain the repeating unit."},{skill:"Missing quantity",prompt:"Show 5 counters, hide some under a cup and leave 2 visible. Ask how many are hidden and how they know."}],
+  reading:[{skill:"Inference with familiar clues",prompt:"Say: The ground was wet and Tola's umbrella was dripping. Ask what may have happened and which clues support the answer."},{skill:"Story sequencing",prompt:"Describe three familiar actions in mixed order. Ask your child to put them in order and explain the first step."}]
+ },
  "4-5":{
   english:[{skill:"CVC blending",prompt:"Ask your child to blend /d/ /o/ /g/ and say the word."},{skill:"Letter sounds",prompt:"Show the letters f, m and t in mixed order. Ask your child to say each sound."}],
   maths:[{skill:"Counting in twos",prompt:"Continue the pattern: 12, 14, 16, __, 20."},{skill:"Comparing numbers",prompt:"Which is greater, 13 or 9? Ask your child to explain how they know."}],
@@ -61,6 +74,11 @@ const freshExamples={
   english:[{skill:"Digraphs",prompt:"Which word begins with /ch/: chair, fish or sun? Ask your child to explain the sound."},{skill:"Blending",prompt:"Ask your child to blend /sh/ /o/ /p/ to make a word."}],
   maths:[{skill:"Number bonds",prompt:"Complete 9 + __ = 15. Ask your child to show how they found the missing number."},{skill:"Addition",prompt:"A child has 8 beads and gets 6 more. How many beads do they have now?"}],
   reading:[{skill:"Inference",prompt:"Tunde put on his boots and picked up an umbrella before leaving. What might the weather be like? Which clues helped?"},{skill:"Retrieval",prompt:"Read a short two-sentence story and ask your child to find one detail stated in it."}]
+ },
+ "6-7":{
+  english:[{skill:"Syllables",prompt:"Say butterfly slowly. Ask your child to clap each syllable and count them."},{skill:"Prefixes",prompt:"Ask what un- changes in the word kind, then use unkind in a sentence."}],
+  maths:[{skill:"Arrays",prompt:"Arrange 3 rows of 4 counters. Ask how many there are and how the rows help."},{skill:"Fractions",prompt:"Fold a paper circle into four equal parts. Ask what one part is called."}],
+  reading:[{skill:"Cause and effect",prompt:"Say: The plant drooped because its soil was dry. Ask what happened and why."},{skill:"Vocabulary in context",prompt:"Use the sentence The sturdy box did not bend. Ask what sturdy means and which clue helps."}]
  },
  "7-8":{
   english:[{skill:"Pronouns",prompt:"Replace 'the players' in this sentence with a pronoun: 'The players are ready.' "},{skill:"Commas in a list",prompt:"Ask your child to write a list sentence naming three fruits, using commas correctly."}],
