@@ -21,6 +21,20 @@ async function loadHistory(){
  for(const r of data.requests){const p=document.createElement("p");const label=r.purchase_type==="membership"?"Smart Start Plus · "+r.item_code.replaceAll("_"," "):"Learning pack · "+r.item_code;p.textContent=label+" · "+money(r.amount_kobo)+" · "+r.status.toUpperCase()+" · "+r.reference;wrap.append(p);}
  document.getElementById("premiumHistoryPanel").hidden=false;
 }
+const individualPackAge=document.getElementById("individualPackAge");
+const packNames={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
+function syncIndividualPackChoices(){
+ const age=individualPackAge?.value||"2-3",ageLabel=age.replace("-", "–");
+ document.querySelectorAll("[data-pack-subject]").forEach(button=>{
+  const subject=button.dataset.packSubject;
+  button.dataset.code=subject+"_"+age.replace("-","_");
+  button.textContent="Get "+packNames[subject]+" · Ages "+ageLabel;
+  const label=button.closest(".plan-card")?.querySelector("[data-pack-age-label]");
+  if(label)label.textContent="AGES "+ageLabel+" · "+(subject==="bonus"?20:60)+" ACTIVITIES";
+ });
+}
+individualPackAge?.addEventListener("change",syncIndividualPackChoices);
+syncIndividualPackChoices();
 document.querySelectorAll("[data-type][data-code]").forEach(button=>button.addEventListener("click",async()=>{
  const original=button.textContent;button.disabled=true;button.textContent="Preparing bank details…";message.textContent="";
  try{
