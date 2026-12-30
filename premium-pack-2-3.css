@@ -26,3 +26,11 @@
  .flashcard-print .flashcard-orb{width:34mm;height:34mm;font-size:32pt}
  .flashcard-print.ck-card .flashcard-orb{width:40mm;font-size:25pt}
 }
+
+.counting-game{margin:15px 0;padding:15px;border:1px solid #cfe2ef;border-radius:16px;background:#fff}
+.counting-game>p:first-child{margin:0 0 12px;color:#47667f;font-size:14px;font-weight:800}
+.counting-objects{display:flex;flex-wrap:wrap;gap:9px}
+.counting-object{display:grid;place-items:center;width:43px;height:43px;border:2px solid #c6deef;border-radius:13px;background:#eff8ff;color:#2878b9;font-size:23px;cursor:pointer}
+.counting-object.counted{background:#e6f5ec;border-color:#8bc6a1;color:#367e51;opacity:.75}
+.counting-object:disabled{cursor:default}
+.counting-progress{margin:11px 0 0;color:#286b4c;font-size:13px;font-weight:900}
