@@ -18,10 +18,10 @@ style.textContent=`
 .print-guide h1,.worksheet-page h1{font-size:25pt;color:#173b5b;margin:12mm 0 5mm}
 .print-guide h2{color:#b27b20;font-size:15pt;margin:10mm 0 3mm}
 .print-guide p,.worksheet-page p{font-size:13pt;line-height:1.55}
-.worksheet-page ol{padding-left:9mm}
-.worksheet-page li{font-size:15pt;line-height:1.6;margin:7mm 0;break-inside:avoid}
-.worksheet-note{margin-top:16mm;padding:5mm;border-radius:3mm;background:#f1f8fc;font-size:11pt}
-.worksheet-task{padding:3mm 0;border-bottom:1px dashed #c8dce8}.worksheet-reference-objects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;margin:4mm 0}.worksheet-reference-object{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1mm;min-height:23mm;padding:2mm;border:1px solid #d6e7f1;border-radius:3mm;background:#f8fcff;text-align:center}.worksheet-reference-object span{font-size:23pt}.worksheet-reference-object small{font-size:8pt;font-weight:800}.worksheet-response-line{min-height:13mm;margin-top:2mm;border-bottom:1px solid #aabfce}
+.worksheet-page ol{padding-left:8mm}
+.worksheet-page li{font-size:12pt;line-height:1.35;margin:3mm 0;break-inside:avoid}
+.worksheet-note{margin-top:8mm;padding:4mm;border-radius:3mm;background:#f1f8fc;font-size:9pt}
+.worksheet-task{padding:2mm 0;border-bottom:1px dashed #c8dce8}.worksheet-reference-objects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm;margin:2mm 0}.worksheet-reference-object{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1mm;min-height:18mm;padding:1.5mm;border:1px solid #d6e7f1;border-radius:3mm;background:#f8fcff;text-align:center}.worksheet-reference-object span{font-size:20pt}.worksheet-reference-object small{font-size:7.5pt;font-weight:800}.worksheet-response-line{min-height:18mm;margin-top:1mm;border-bottom:1px solid #aabfce}
 .card-sheet{box-sizing:border-box;width:190mm;max-width:100%;margin:10px auto;padding:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,128mm);gap:5mm;break-after:page;page-break-after:always}
 .collectible-card{box-sizing:border-box;min-height:128mm;padding:5mm;border:2.5px solid #8ebfe0;border-radius:5mm;background:#fff;display:flex;flex-direction:column;gap:3mm;overflow:hidden;break-inside:avoid}
 .collectible-card.back{border-color:#e5c36b;background:#fffefa}
@@ -72,41 +72,66 @@ function referenceObjects(task,index,subject){
  };
  return (presets[subject]||presets.english).map(([label,icon],i)=>({label,icon})).slice(0,4);
 }
+function referenceObjects(task,index,subject){
+ const t=String(task||"").toLowerCase();
+ const bank={
+  moon:"🌙",sun:"☀️",apple:"🍎",banana:"🍌",orange:"🍊",pear:"🍐",grapes:"🍇",strawberry:"🍓",lemon:"🍋",
+  pig:"🐷",cat:"🐱",dog:"🐶",fish:"🐟",duck:"🦆",goat:"🐐",puppy:"🐶",turtle:"🐢",monkey:"🐒",
+  train:"🚆",ship:"🚢",boat:"⛵",plane:"✈️",kite:"🪁",bus:"🚌",car:"🚗",ball:"⚽",book:"📘",seed:"🌱",plant:"🪴",
+  flower:"🌼",leaf:"🍃",water:"💧",rain:"🌧️",umbrella:"☂️",bell:"🔔",pencil:"✏️",sock:"🧦",shoe:"👟",
+  nose:"👃",eyes:"👀",ears:"👂",hands:"👐",fingers:"🤏",knees:"🦵",feet:"🦶",skull:"💀",
+  circle:"⚪",square:"🟦",triangle:"🔺",rectangle:"▭",cube:"🧊",red:"🔴",blue:"🔵",yellow:"🟡",green:"🟢",
+  hearing:"👂",smell:"👃",taste:"👅",touch:"✋",sight:"👀",magnet:"🧲",ice:"🧊",root:"🌱",roots:"🌱",
+  star:"⭐",counter:"🔵",counters:"🔵",block:"🧱",blocks:"🧱",basket:"🧺",tomato:"🍅",bottle:"🍼"
+ };
+ const found=[],tokens=t.match(/[a-z]+/g)||[];
+ for(const word of Object.keys(bank))if(tokens.includes(word)&&!found.some(x=>x.label===word))found.push({label:word,icon:bank[word]});
+ for(const [word,icon] of Object.entries(bank))if(String(task||"").includes(icon)&&!found.some(x=>x.icon===icon))found.push({label:word,icon});
+ if(found.length>=2)return found.slice(0,4);
+ const presets={
+  english:[["moon","🌙"],["sun","☀️"],["cat","🐱"],["fish","🐟"]],
+  maths:[["apple","🍎"],["banana","🍌"],["orange","🍊"],["star","⭐"]],
+  reading:[["book","📘"],["plant","🪴"],["kite","🪁"],["bus","🚌"]],
+  bonus:[["eyes","👀"],["ears","👂"],["nose","👃"],["hands","👐"]]
+ };
+ return (presets[subject]||presets.english).map(([label,icon])=>({label,icon})).slice(0,4);
+}
 function renderSheets(age,subject,content){
  const structured=Array.isArray(content.worksheets)?content.worksheets:[];
  const sheets=structured.length?structured.map(x=>({
-  title:x.title||"Learning sheet",
-  instructions:x.instructions||GUIDE[subject],
-  tasks:Array.isArray(x.tasks)?x.tasks:[],
-  note:x.printNote||""
+  title:x.title||"Learning sheet",instructions:x.instructions||GUIDE[subject],
+  tasks:Array.isArray(x.tasks)?x.tasks:[],note:x.printNote||""
  })):(content.printableSheets||[]).map(line=>{
   const parts=String(line).split("|");
-  return {title:parts[0]||"Learning sheet",instructions:parts[1]||GUIDE[subject],tasks:(parts[2]||"").split(";").filter(Boolean),note:"Use real objects, pictures or spoken answers where appropriate."};
+  return {title:parts[0]||"Learning sheet",instructions:parts[1]||GUIDE[subject],
+   tasks:(parts[2]||"").split(";").filter(Boolean),note:"Use real objects, pictures or spoken answers where appropriate."};
  });
  if(!sheets.length)throw new Error("Worksheets for this pack are not ready yet.");
  sheets.forEach((sheet,sheetIndex)=>{
   addGuide(sheet.title,sheet.instructions+" "+GUIDE[subject],subject);
-  const page=el("section",null,"worksheet-page");
-  page.append(brand(),el("h1",sheet.title),el("p","Name: ______________________________    Date: ______________"));
-  page.append(el("p","I can explore, think and show what I know.","worksheet-note"));
-  const list=el("ol");
-  sheet.tasks.forEach((task,index)=>{
-   const li=el("li",null,"worksheet-task");
-   li.append(el("p",task));
-   const refs=el("div",null,"worksheet-reference-objects");
-   referenceObjects(task,index+sheetIndex,subject).forEach(object=>{
-    const chip=el("div",null,"worksheet-reference-object");
-    chip.append(el("span",object.icon),el("small",object.label));
-    refs.append(chip);
+  const tasks=sheet.tasks.length?sheet.tasks:["Talk about what you noticed. Draw or explain one thing you learned."];
+  for(let start=0;start<tasks.length;start+=4){
+   const page=el("section",null,"worksheet-page");
+   const part=tasks.length>4?" · Part "+(Math.floor(start/4)+1):"";
+   page.append(brand(),el("h1",sheet.title+part),el("p","Name: ______________________________    Date: ______________"));
+   const list=el("ol");
+   tasks.slice(start,start+4).forEach((task,index)=>{
+    const li=el("li",null,"worksheet-task");
+    li.append(el("p",task));
+    const refs=el("div",null,"worksheet-reference-objects");
+    referenceObjects(task,index+sheetIndex+start,subject).forEach(object=>{
+     const chip=el("div",null,"worksheet-reference-object");
+     chip.append(el("span",object.icon),el("small",object.label));refs.append(chip);
+    });
+    li.append(refs,el("p","Show your thinking. Draw, point, write or use real objects."));
+    li.append(el("div",null,"worksheet-response-line"));
+    list.append(li);
    });
-   li.append(refs,el("p","Show your thinking. Draw, point, write or use real objects."));
-   li.append(el("div",null,"worksheet-response-line"));
-   list.append(li);
-  });
-  page.append(list,el("p","⭐ I tried. I can explain my thinking."));
-  if(sheet.note)page.append(el("p","Grown-up guide: "+sheet.note,"worksheet-note"));
-  page.append(el("p","ONI'S SMART START · I looked. I thought. I tried.","collectible-footer"));
-  out.append(page);
+   page.append(list,el("p","⭐ I tried. I can explain my thinking."));
+   if(sheet.note)page.append(el("p","Grown-up guide: "+sheet.note,"worksheet-note"));
+   page.append(el("p","ONI'S SMART START · I looked. I thought. I tried.","collectible-footer"));
+   out.append(page);
+  }
  });
 }
 function cardFace(item,index,total,subject,back){
