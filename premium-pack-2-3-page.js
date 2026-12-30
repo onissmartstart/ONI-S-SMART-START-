@@ -1,0 +1,61 @@
+(async function(){
+ const $=id=>document.getElementById(id),status=$("packStatus"),app=$("packApp"),data=window.SMART_START_PLUS_23;
+ const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access";
+ const token=sessionStorage.getItem("onis_child_session")||"",params=new URLSearchParams(location.search),childId=params.get("child");
+ let access={},current="english";
+ const collections={english:{label:"English & Phonics",intro:"Explore listening, single sounds, early blending, CVC words, the special ck spelling, simple sentences and sound cards.",learn:"A sound is what we hear and say. Letters are the marks we see. We listen carefully, say the sound clearly, then notice it in a word."},maths:{label:"Maths",intro:"Explore number cards 1–20, counting, number recognition, shapes, patterns, comparing, tracing and early operations with real objects.",learn:"Maths begins with real things. Touch, move, compare and count objects before choosing a number or answer."},reading:{label:"Reading",intro:"Enjoy original read-aloud stories, picture talk, listening, story order, prediction, feelings and simple comprehension.",learn:"Reading is making meaning. Listen to the whole idea, build a picture in your mind, find clues and tell what you understand."},bonus:{label:"Bonus: My World",intro:"Discover body parts, colours and the five senses through safe, guided activities.",learn:"We learn about ourselves and the world by noticing, naming and exploring safely."}};
+ async function check(code){
+  const headers={"Content-Type":"application/json","apikey":anon};
+  if(token)headers["x-child-session"]=token;
+  else{
+   try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(supabaseUrl,anon);const {data:{session}}=await client.auth.getSession();if(session?.access_token)headers.Authorization="Bearer "+session.access_token;}catch(e){}
+  }
+  const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"pack_access",pack_code:code})});
+  const result=await response.json().catch(()=>({}));
+  return response.ok&&result.allowed===true;
+ }
+ const codes={english:"english_2_3",maths:"maths_2_3",reading:"reading_2_3",bonus:"bonus_2_3"};
+ for(const key of Object.keys(codes)){try{access[key]=await check(codes[key]);}catch(e){access[key]=false;}}
+ const available=Object.keys(codes).filter(k=>access[k]);
+ if(!available.length){status.innerHTML='These learning packs are for Smart Start Plus members and families who have purchased the individual pack. <a href="pricing.html">View Smart Start Plus</a> or sign in to the parent account, then return here. If you have already paid, access appears after the owner confirms your payment.';return;}
+ status.hidden=true;app.hidden=false;
+ const tabs=$("packTabs"),list=$("packList"),intro=$("packIntro"),lesson=$("packLesson"),worksheetArea=$("worksheets");
+ const labels={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
+ function speak(text){if(!("speechSynthesis" in window)){say("Audio reading is not available in this browser.");return;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.rate=.78;utterance.pitch=1.04;speechSynthesis.speak(utterance);}
+ function say(text){const feedback=$("lessonFeedback");if(feedback)feedback.textContent=text;}
+ function renderTabs(){
+  tabs.replaceChildren();available.forEach(key=>{const b=document.createElement("button");b.className="pack-tab"+(key===current?" active":"");b.type="button";b.textContent=labels[key];b.setAttribute("role","tab");b.setAttribute("aria-selected",String(key===current));b.addEventListener("click",()=>{current=key;renderTabs();renderCollection();lesson.hidden=true;});tabs.append(b);});
+ }
+ function renderCollection(){
+  const pack=data[current],items=pack||[];intro.textContent=collections[current].intro;$("packCount").textContent=items.length+" learning activities";list.replaceChildren();
+  items.forEach((item,index)=>{const card=document.createElement("article");card.className="pack-item";const meta=document.createElement("small");meta.textContent="Activity "+(index+1)+" · "+item.area;const h=document.createElement("h3");h.textContent=item.title;const p=document.createElement("p");p.textContent=item.task;const btn=document.createElement("button");btn.type="button";btn.textContent="Understand this first →";btn.addEventListener("click",()=>openLesson(item,index));card.append(meta,h,p,btn);list.append(card);});
+  renderWorksheets();
+ }
+ function openLesson(item,index){
+  lesson.hidden=false;lesson.replaceChildren();lesson.scrollIntoView({behavior:"smooth",block:"start"});
+  const top=document.createElement("div");top.className="lesson-top";const meta=document.createElement("span");meta.className="pack-kicker";meta.textContent=labels[current]+" · Activity "+(index+1);const close=document.createElement("button");close.type="button";close.textContent="Close ×";close.addEventListener("click",()=>lesson.hidden=true);top.append(meta,close);
+  const title=document.createElement("h2");title.className="lesson-lesson-title";title.textContent=item.title;
+  const step=document.createElement("section");step.className="lesson-step";const sh=document.createElement("h3");sh.textContent="1. Let's understand it";const sp=document.createElement("p");sp.textContent=item.teach||collections[current].learn;step.append(sh,sp);
+  const model=document.createElement("section");model.className="lesson-step";const mh=document.createElement("h3");mh.textContent="2. Watch and listen to an example";const mp=document.createElement("p");mp.className="lesson-example";mp.textContent=item.example||"Let's look closely together.";model.append(mh,mp);
+  const actions=document.createElement("div");actions.className="lesson-actions";const hear=document.createElement("button");hear.type="button";hear.textContent="🔊 Hear it";hear.addEventListener("click",()=>speak((item.teach||"")+ " "+(item.example||"")+" "+(item.task||"")));actions.append(hear);
+  if(item.symbol){const card=document.createElement("div");card.className="lesson-step";const name=document.createElement("h3");name.textContent="ONI'S Sound Scout card";const big=document.createElement("p");big.className="lesson-example";big.textContent=item.symbol+"   "+(item.mouthCue||"");const word=document.createElement("p");word.textContent="Word clue: "+item.word;card.append(name,big,word);lesson.append(top,title,step,model,card,actions);}else if(item.numeral){const card=document.createElement("div");card.className="lesson-step";const name=document.createElement("h3");name.textContent="ONI'S Number Explorer card";const big=document.createElement("p");big.className="lesson-example";big.textContent=item.numeral+" · "+item.word;const trace=document.createElement("p");trace.textContent="Trace the number in the air with one finger. Start at the top and follow its shape.";card.append(name,big,trace);lesson.append(top,title,step,model,card,actions);}else{lesson.append(top,title,step,model,actions);}
+  const begin=document.createElement("button");begin.type="button";begin.className="pack-action primary";begin.textContent="I understand. Let's try!";begin.addEventListener("click",()=>showQuestion(item));const ready=document.createElement("section");ready.className="lesson-step";ready.append(begin);lesson.append(ready);
+ }
+ function showQuestion(item){
+  const old=lesson.querySelector(".lesson-question-area");if(old)old.remove();
+  const area=document.createElement("section");area.className="lesson-step lesson-question-area";const q=document.createElement("p");q.className="lesson-question";q.textContent=item.task;area.append(q);
+  if(item.story){const story=document.createElement("p");story.textContent=item.story;story.style.lineHeight="1.8";story.style.fontSize="17px";area.insertBefore(story,q);}
+  if(item.followUpQuestion){const follow=document.createElement("p");follow.textContent=item.followUpQuestion;follow.style.fontWeight="900";area.append(follow);}
+  const options=document.createElement("div");options.className="lesson-options";const feedback=document.createElement("p");feedback.className="lesson-feedback";feedback.id="lessonFeedback";let answered=false;
+  (item.choices||[]).forEach(choice=>{const b=document.createElement("button");b.type="button";b.textContent=choice;b.addEventListener("click",()=>{if(answered)return;answered=true;const correct=String(choice).trim().toLowerCase()===String(item.answer).trim().toLowerCase();if(correct){feedback.textContent="That's it! You understood the idea. Tell someone how you knew.";feedback.style.color="#287b52";if(navigator.vibrate)navigator.vibrate([35,25,65]);if(window.smartStartPlaySound)window.smartStartPlaySound("correct");}else{feedback.textContent="Good try. Let's look at the example again, then have another go.";feedback.style.color="#a45e27";if(navigator.vibrate)navigator.vibrate(35);answered=false;} });options.append(b);});
+  area.append(options,feedback);const controls=document.createElement("div");controls.className="lesson-actions";const read=document.createElement("button");read.type="button";read.textContent="🔊 Read the question";read.addEventListener("click",()=>speak((item.story||"")+" "+item.task));controls.append(read);area.append(controls);lesson.append(area);
+ }
+ function renderWorksheets(){
+  worksheetArea.replaceChildren();const sheets=data.worksheets[current]||[];if(!sheets.length)return;const h=document.createElement("h2");h.textContent="Printable practice sheets";const grid=document.createElement("div");grid.className="worksheet-grid";
+  sheets.forEach(sheet=>{const card=document.createElement("article");card.className="worksheet-card";const title=document.createElement("h3");title.textContent=sheet.title;const p=document.createElement("p");p.textContent=sheet.instructions;const btn=document.createElement("button");btn.type="button";btn.textContent="Print worksheet";btn.addEventListener("click",()=>printSheet(sheet));card.append(title,p,btn);grid.append(card);});worksheetArea.append(h,grid);
+ }
+ function printSheet(sheet){
+  let old=document.querySelector(".worksheet-print");if(old)old.remove();const page=document.createElement("section");page.className="worksheet-print";const h=document.createElement("h1");h.textContent="ONI'S Smart Start · "+sheet.title;const intro=document.createElement("p");intro.textContent=sheet.instructions;const name=document.createElement("p");name.textContent="Name: __________________________     Date: ______________";const list=document.createElement("ol");sheet.tasks.forEach(task=>{const li=document.createElement("li");li.textContent=task;const space=document.createElement("div");space.className="write-space";li.append(space);list.append(li);});const note=document.createElement("p");note.textContent="Adult guide: "+sheet.printNote;page.append(h,name,intro,list,note);document.body.append(page);window.print();page.remove();
+ }
+ renderTabs();current=available[0];renderTabs();renderCollection();
+})();
