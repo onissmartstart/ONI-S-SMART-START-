@@ -58,6 +58,20 @@ const assessment={
    {skill:"Retrieval",level:"ONE STEP EASIER",prompt:"Read a short three-sentence passage. Ask your child to find one detail stated in it."},
    {skill:"Sequencing",level:"STARTING POINT",prompt:"“First, Sade washed the apples. Then she cut them.” Ask what she did first."}]}
  ],
+  "6-7":[
+  {department:"english",subject:"English & Phonics",levels:[
+   {skill:"Long vowel patterns",level:"CHALLENGE",prompt:"Show cake, cat and cap. Ask which word has the long a sound, what the silent e changes, and for another example."},
+   {skill:"Prefixes and meaning",level:"ONE STEP EASIER",prompt:"Ask what un- changes in unhappy and unkind. Then ask your child to use one word in a sentence."},
+   {skill:"Sentence punctuation",level:"STARTING POINT",prompt:"Say: where is my bag and ask your child to write it with the correct capital letter and punctuation."}]},
+  {department:"maths",subject:"Maths",levels:[
+   {skill:"Two-digit addition",level:"CHALLENGE",prompt:"Ask your child to solve 24 + 13 by partitioning tens and ones, then explain why the answer is 37."},
+   {skill:"Subtraction",level:"ONE STEP EASIER",prompt:"Show 42 counters or a number line. Ask your child to work out 42 − 18 and explain the steps."},
+   {skill:"Arrays",level:"STARTING POINT",prompt:"Arrange 3 rows of 4 counters. Ask how many counters there are and how the rows help with counting."}]},
+  {department:"reading",subject:"Reading",levels:[
+   {skill:"Inference with evidence",level:"CHALLENGE",prompt:"Say: Wet footprints led from the door to the kitchen. Ask what may have happened and which two clues support the idea."},
+   {skill:"Main idea and detail",level:"ONE STEP EASIER",prompt:"Read a short paragraph about bees helping flowers. Ask what the whole paragraph is mostly about, then name one detail."},
+   {skill:"Vocabulary in context",level:"STARTING POINT",prompt:"Read: The sturdy box did not bend. Ask what sturdy means and which clue helped your child work it out."}]}
+ ],
  "7-8":[
   {department:"english",subject:"English & Phonics",levels:[
    {skill:"Commas in a list",level:"CHALLENGE",prompt:"Ask your child to write: “I packed a book, pencil and ruler.” Check the commas and full stop."},
