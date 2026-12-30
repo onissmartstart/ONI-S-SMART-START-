@@ -85,9 +85,12 @@
  @page{size:A4 portrait;margin:10mm}
  html,body{height:auto!important;min-height:0!important;background:#fff!important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body:has(>.worksheet-print)>*:not(.worksheet-print),body:has(>.flashcard-print-set)>*:not(.flashcard-print-set),body:has(>.plus-card-print-set)>*:not(.plus-card-print-set){display:none!important}
- body>.worksheet-print{display:block!important;position:static!important;width:100%!important;min-height:0!important;padding:6mm!important;box-sizing:border-box!important}
- body>.flashcard-print-set,body>.plus-card-print-set{display:block!important;width:90mm!important;margin:0 auto!important}
+ body.print-only-worksheet>:not(.worksheet-print),
+ body.print-only-flashcards>:not(.flashcard-print-set),
+ body.print-only-plus-cards>:not(.plus-card-print-set){display:none!important}
+ body.print-only-worksheet>.worksheet-print{display:block!important;position:static!important;width:100%!important;min-height:0!important;padding:6mm!important;box-sizing:border-box!important;background:#fff!important}
+ body.print-only-flashcards>.flashcard-print-set,
+ body.print-only-plus-cards>.plus-card-print-set{display:block!important;width:90mm!important;margin:0 auto!important}
  .flashcard-print-set .flashcard-print,.plus-card-print-set .plus-print-face{display:flex!important;flex-direction:column;align-items:center;justify-content:space-around;width:90mm!important;height:125mm!important;margin:0!important;box-sizing:border-box!important;box-shadow:none!important;overflow:hidden!important;break-inside:avoid}
  .flashcard-print-set .flashcard-front,.plus-card-print-set .plus-print-front{break-after:page;page-break-after:always}
  .flashcard-print-set .flashcard-back{padding:8mm!important;border:3px double #477b9b!important;border-radius:8mm;background:#f7fbff!important;text-align:center;color:#234e6a}
