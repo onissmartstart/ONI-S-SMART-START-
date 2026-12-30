@@ -15,7 +15,7 @@ async function loadChildBadges(){
  }catch(e){status.textContent=e.message||"We couldn't load your badges. Refresh to try again.";}
 }
 function showChild(child){pairPanel.hidden=true;learningPanel.hidden=false;document.getElementById("childHeading").textContent="Hello, "+child.nickname+"!";document.getElementById("childIntro").textContent="This is your learning space. Choose a subject to begin.";const links=document.getElementById("childLinks");links.replaceChildren();const deps=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];deps.forEach(dep=>{const a=document.createElement("a");a.className="child-subject-card";a.href=dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);const title=dep==="english"?"English & Phonics":dep==="maths"?"Maths":"Reading",hint=dep==="english"?"Words, sounds and writing":dep==="maths"?"Numbers and problem-solving":"Stories and understanding";a.innerHTML='<span class="child-subject-icon">'+(dep==="english"?"Aa":dep==="maths"?"1+":"📖")+'</span><span><strong>'+title+'</strong><small>'+hint+'</small></span><span class="child-subject-arrow">›</span>';links.append(a);});
-loadChildBadges();
+
 if(child.age_band==="2-3"){
  const pack=document.createElement("a");pack.className="child-subject-card";pack.href="premium-pack-2-3.html?child="+encodeURIComponent(child.id);
  pack.innerHTML='<span class="child-subject-icon">✦</span><span><strong>Smart Start Plus Packs</strong><small>Sound cards, number games and stories</small></span><span class="child-subject-arrow">›</span>';links.append(pack);
