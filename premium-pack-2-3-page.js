@@ -13,7 +13,7 @@
   else{
    try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(supabaseUrl,anon);const {data:{session}}=await client.auth.getSession();if(session?.access_token){parentToken=session.access_token;headers.Authorization="Bearer "+session.access_token;}}catch(e){}
   }
-  const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"pack_access",pack_code:code})});
+  const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action:"pack_access",pack_code:code,child_id:childId})});
   const result=await response.json().catch(()=>({}));
   return response.ok&&result.allowed===true;
  }
