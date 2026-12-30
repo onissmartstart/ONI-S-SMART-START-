@@ -129,7 +129,7 @@ function renderSheets(age,subject,content){
   const tasks=sheet.tasks.length?sheet.tasks:["Talk about what you noticed. Draw or explain one thing you learned."];
   for(let start=0;start<tasks.length;start+=2){
    const page=el("section",null,"worksheet-page");
-   const part=tasks.length>4?" · Part "+(Math.floor(start/4)+1):"";
+   const part=tasks.length>4?" · Part "+(Math.floor(start/2)+1):"";
    page.append(brand(),el("h1",sheet.title+part),el("p","Name: ______________________________    Date: ______________"));
    const list=el("ol");
    tasks.slice(start,start+2).forEach((task,index)=>{
