@@ -8,6 +8,19 @@ const SUPABASE_URL="https://osowkxxfntwpauajaarc.supabase.co",SUPABASE_ANON_KEY=
 const supabaseReady=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 let supabase=null;
 if(supabaseReady){try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}catch(error){console.warn("Optional progress sync is unavailable; activities will still work.",error);}}
+if(selectedChild&&supabase&&!sessionStorage.getItem("onis_child_session")){
+ const {data:{user}}=await supabase.auth.getUser();
+ if(user){
+  const {data:child}=await supabase.from("child_profiles").select("id,parent_id").eq("id",selectedChild).eq("parent_id",user.id).maybeSingle();
+  if(child){
+   const {data:membership}=await supabase.from("memberships").select("id").eq("parent_id",user.id).eq("status","active").gt("ends_at",new Date().toISOString()).in("plan_code",["plus_monthly","plus_six_months","plus_yearly"]).limit(1).maybeSingle();
+   if(!membership){
+    const {data:primary}=await supabase.from("child_profiles").select("id").eq("parent_id",user.id).order("created_at",{ascending:true}).limit(1).maybeSingle();
+    if(primary&&primary.id!==selectedChild){location.replace("pricing.html?notice=plus-required");return;}
+   }
+  }
+ }
+}
 let age = ["2-3","3-4","4-5","5-6","7-8"].includes(requestedAge) ? requestedAge : "3-4", selectedQuestions = [], position = 0, stars = 0, answered = new Set(), activityMode="quiz",attempts=0;
 const $ = id => document.getElementById(id);
 const topicGrid = $("topicGrid"), panel = $("practiceArea");
