@@ -30,11 +30,16 @@
  const available=ownerPreview?Object.keys(codes):Object.keys(codes).filter(k=>access[k]);
  if(!available.length){status.innerHTML='These learning packs are for Smart Start Plus members and families who have purchased the individual pack. <a href="pricing.html">View Smart Start Plus</a> or sign in to the parent account, then return here. If you have already paid, access appears after the owner confirms your payment.';return;}
  if(ownerPreview){const note=document.createElement("p");note.className="owner-preview-note";note.textContent="Owner preview · All ages 2–3 packs are open for review. Parent purchase and membership restrictions remain unchanged.";status.before(note);}
- status.hidden=true;app.hidden=false;
+ status.hidden=true;app.hidden=false;addFreeExplore();
  const tabs=$("packTabs"),list=$("packList"),intro=$("packIntro"),lesson=$("packLesson"),worksheetArea=$("worksheets"),gamesArea=$("packGames");
  const labels={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
  function speak(text){if(!("speechSynthesis" in window)){say("Audio reading is not available in this browser.");return;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.rate=.78;utterance.pitch=1.04;speechSynthesis.speak(utterance);}
  function say(text){const feedback=$("lessonFeedback");if(feedback)feedback.textContent=text;}
+function addFreeExplore(){
+ const panel=document.createElement("section");panel.className="free-explore-panel";
+ const copy=document.createElement("div");const h=document.createElement("strong");h.textContent="Want to explore beyond Plus?";const p=document.createElement("p");p.textContent="Your child's free learning library stays available too. Try more free English, Maths and Reading activities at any time.";copy.append(h,p);
+ const links=document.createElement("div");links.className="free-explore-links";[["English","english.html?age=2-3"],["Maths","maths.html?age=2-3"],["Reading","reading.html?age=2-3"]].forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.textContent="Free "+label;links.append(a);});panel.append(copy,links);app.insertBefore(panel,app.querySelector("#packTabs"));
+ }
  function renderTabs(){
   tabs.replaceChildren();available.forEach(key=>{const b=document.createElement("button");b.className="pack-tab"+(key===current?" active":"");b.type="button";b.textContent=labels[key];b.setAttribute("role","tab");b.setAttribute("aria-selected",String(key===current));b.addEventListener("click",()=>{current=key;renderTabs();renderCollection();lesson.hidden=true;});tabs.append(b);});
  }
@@ -79,9 +84,19 @@ function renderGames(){
   card.append(head,art,word,cue);return card;
  }
  function printFlashcard(item){
-  const existing=document.querySelector(".flashcard-print");if(existing)existing.remove();
-  const printable=makeFlashcard(item);printable.classList.add("flashcard-print");document.body.append(printable);
-  window.print();printable.remove();
+  document.querySelector(".flashcard-print")?.remove();
+  const set=document.createElement("div");set.className="flashcard-print-set";
+  const front=makeFlashcard(item);front.classList.add("flashcard-print","flashcard-front");
+  const back=document.createElement("section");back.className="flashcard-print flashcard-back";
+  const series=document.createElement("div");series.className="card-back-series";series.textContent=item.numeral?"NUMBER EXPLORER":item.symbol==="ck"?"SPELLING TEAM":"SOUND SCOUT";
+  const owl=document.createElement("div");owl.className="card-back-owl";owl.textContent="🦉";
+  const heading=document.createElement("h2");heading.textContent=item.numeral?"Let's explore number "+item.numeral:item.symbol==="ck"?"Meet the ck spelling":"Let's explore the sound "+item.symbol;
+  const word=document.createElement("p");word.className="card-back-word";word.textContent=item.numeral?(item.numeral+" · "+item.word):(item.word||"Listen and say");
+  const sound=document.createElement("p");sound.textContent=item.numeral?"Build a set of "+item.numeral+" objects. Touch each one as you count.":(item.mouthCue||"Say the sound slowly. Listen for it at the beginning or end of a word.");
+  const clue=document.createElement("div");clue.className="card-back-clue";clue.textContent=item.numeral?"I can count, make a group and check the total.":"Look around. Can you find another object with this sound?";
+  const footer=document.createElement("small");footer.textContent="ONI'S SMART START · LOOK · LISTEN · SAY · EXPLORE";
+  back.append(series,owl,heading,word,sound,clue,footer);set.append(front,back);document.body.append(set);
+  window.print();set.remove();
  }
  function openLesson(item,index){
   lesson.hidden=false;lesson.replaceChildren();lesson.scrollIntoView({behavior:"smooth",block:"start"});
@@ -112,13 +127,27 @@ function renderGames(){
   sheets.forEach(sheet=>{const card=document.createElement("article");card.className="worksheet-card";const title=document.createElement("h3");title.textContent=sheet.title;const p=document.createElement("p");p.textContent=sheet.instructions;const btn=document.createElement("button");btn.type="button";btn.textContent="Print worksheet";btn.addEventListener("click",()=>printSheet(sheet));card.append(title,p,btn);grid.append(card);});worksheetArea.append(h,grid);
  }
  function printSheet(sheet){
-  let old=document.querySelector(".worksheet-print");if(old)old.remove();const page=document.createElement("section");page.className="worksheet-print";
-  const h=document.createElement("h1");h.textContent="ONI'S Smart Start · "+sheet.title;
-  const name=document.createElement("p");name.textContent="Little learner: ____________________   Date: ______________";
-  const intro=document.createElement("p");intro.textContent=sheet.instructions;
-  const list=document.createElement("ol");sheet.tasks.forEach((task,index)=>{const li=document.createElement("li");const strong=document.createElement("strong");strong.textContent=(index+1)+". "+task;const space=document.createElement("div");space.className="write-space";const draw=document.createElement("div");draw.className="draw-box";li.append(strong,space,draw);list.append(li);});
-  const note=document.createElement("p");note.textContent="Grown-up guide: "+sheet.printNote;const footer=document.createElement("p");footer.className="worksheet-footer";footer.textContent="I looked. I thought. I tried. I am a Smart Start learner!";
-  page.append(h,name,intro,list,note,footer);document.body.append(page);window.print();page.remove();
+  document.querySelector(".worksheet-print")?.remove();
+  const page=document.createElement("section");page.className="worksheet-print";
+  const top=document.createElement("div");top.className="worksheet-brandline";top.innerHTML="<span>ONI'S SMART START</span><span>SMART START PLUS · AGE 2–3</span>";
+  const h=document.createElement("h1");h.textContent=sheet.title;
+  const subtitle=document.createElement("p");subtitle.className="worksheet-subtitle";subtitle.textContent="I can explore, think and show what I know.";
+  const name=document.createElement("p");name.className="worksheet-name";name.textContent="My name: ______________________________   Date: ______________";
+  const intro=document.createElement("p");intro.className="worksheet-instructions";intro.textContent=sheet.instructions;
+  const list=document.createElement("ol");sheet.tasks.forEach((task,index)=>{const li=document.createElement("li");li.className="worksheet-task";const prompt=document.createElement("p");prompt.textContent=task;const refs=document.createElement("div");refs.className="worksheet-reference-objects";refs.textContent=worksheetObjects(task,index);const space=document.createElement("div");space.className="worksheet-response";space.textContent="Draw, circle, match or write here";li.append(prompt,refs,space);list.append(li);});
+  const guide=document.createElement("p");guide.className="worksheet-grownup";guide.textContent="Grown-up guide: "+sheet.printNote;
+  const foot=document.createElement("div");foot.className="worksheet-footer";foot.textContent="I looked. I thought. I tried. I am a Smart Start learner!";
+  page.append(top,h,subtitle,name,intro,list,guide,foot);document.body.append(page);window.print();page.remove();
+ }
+ function worksheetObjects(task,index){
+  const t=String(task).toLowerCase();let icons=["🍎","🍌","🍊","🍐"];
+  if(/sound|letter|word|read|rhyme|begin/.test(t))icons=["🐱","☀️","🐟","🍎"];
+  else if(/shape|circle|square|triangle/.test(t))icons=["🔵","🟨","🔺","🟢"];
+  else if(/colour|color|red|blue|yellow|green/.test(t))icons=["🔴","🔵","🟡","🟢"];
+  else if(/count|number|more|less|add|take|how many|quantity/.test(t))icons=["🍎","🧸","🚗","⭐"];
+  else if(/body|hand|eye|nose|ear/.test(t))icons=["👀","👂","👃","✋"];
+  else if(/story|first|next|last/.test(t))icons=["🌱","🌿","🌼","📖"];
+  return icons.join("     ");
  }
  renderTabs();current=available[0];renderTabs();renderCollection();
 })();
