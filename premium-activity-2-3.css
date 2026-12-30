@@ -46,3 +46,16 @@
  .plus-card-print-set .plus-print-front{break-after:page!important;page-break-after:always!important}
  .plus-card-print-set .plus-print-back{break-after:auto!important;page-break-after:auto!important}
 }
+
+/* Tactile object cards for individual learning tasks */
+.activity-workbench{border:2px solid #d7e9f5;background:linear-gradient(145deg,#fff,#f4faff)}
+.activity-task-prompt{font-size:20px!important;font-weight:1000!important;color:#204b6c!important;line-height:1.5}
+.activity-workbench-hint{color:#60798b;font-size:14px;line-height:1.5}
+.activity-object-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0;padding:15px;border:1px solid #dceaf2;border-radius:20px;background:#f7fbfe}
+.activity-object{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:88px;min-height:92px;padding:10px;border:2px solid #c8e1f2;border-radius:18px;background:#fff;color:#244f6c;box-shadow:0 4px 0 #d9e8f0;cursor:grab}
+.activity-object-art{font-size:34px}.activity-object small{font-size:12px;font-weight:900}
+.activity-object.selected{border-color:#4b9b70;background:#eaf8ef;box-shadow:0 0 0 3px #c6e8d0}
+.activity-answer-mat{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:90px;margin:14px 0;padding:14px;border:3px dashed #a7c7d9;border-radius:20px;background:#fffdf6;color:#31566f}
+.activity-answer-mat>strong{width:100%}.activity-answer-mat>span{font-size:13px;color:#668093}
+.activity-picked{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid #80bd94;border-radius:15px;background:#eaf8ef;color:#285e3e}
+.activity-picked span{font-size:28px}.activity-picked strong{font-size:14px}
