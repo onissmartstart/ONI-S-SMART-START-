@@ -46,6 +46,39 @@ Deno.serve(async(req)=>{
   if(b.error||s.error)return reply({error:"Could not load your tutor data."},500);
   return reply({bookings:b.data,slots:s.data});
  }
+ if(body.action==="list_parents"){
+  const {data:profiles,error:profilesError}=await admin.from("parent_profiles")
+   .select("id,parent_name,created_at").order("created_at",{ascending:false});
+  if(profilesError)return reply({error:"Could not load the parent directory."},500);
+  if(!profiles?.length)return reply({parents:[]});
+  const parentIds=profiles.map((profile:any)=>profile.id);
+  const {data:children,error:childrenError}=await admin.from("child_profiles")
+   .select("parent_id,nickname").in("parent_id",parentIds).order("created_at",{ascending:true});
+  if(childrenError)return reply({error:"Could not load the parent directory."},500);
+  const childrenByParent=new Map<string,string[]>();
+  for(const child of children||[]){
+   const names=childrenByParent.get(child.parent_id)||[];
+   names.push(child.nickname);
+   childrenByParent.set(child.parent_id,names);
+  }
+  const emailByParent=new Map<string,string>();
+  const perPage=1000;
+  for(let page=1;;page++){
+   const {data:userPage,error:userError}=await admin.auth.admin.listUsers({page,perPage});
+   if(userError)return reply({error:"Could not load parent contact details."},500);
+   const users=userPage?.users||[];
+   for(const authUser of users){
+    if(authUser.email)emailByParent.set(authUser.id,authUser.email);
+   }
+   if(users.length<perPage)break;
+  }
+  const parents=profiles.map((profile:any)=>({
+   name:profile.parent_name,
+   email:emailByParent.get(profile.id)||"",
+   children:childrenByParent.get(profile.id)||[]
+  }));
+  return reply({parents});
+ }
  if(body.action==="update_booking"){
   if(!["awaiting_payment","declined"].includes(body.status)||typeof body.booking_id!=="string")return reply({error:"Invalid booking update."},400);
   const {data:booking,error:readError}=await admin.from("tutoring_bookings").select("*,child_profiles(nickname),parent_profiles(parent_name)").eq("id",body.booking_id).maybeSingle();
