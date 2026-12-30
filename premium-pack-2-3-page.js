@@ -2,6 +2,9 @@
  const $=id=>document.getElementById(id),status=$("packStatus"),app=$("packApp");let data={worksheets:{}};
  const supabaseUrl="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",endpoint=supabaseUrl+"/functions/v1/child-access";
  const token=sessionStorage.getItem("onis_child_session")||"",params=new URLSearchParams(location.search),childId=params.get("child"),age=(["2-3","3-4","4-5","5-6","6-7","7-8"].includes(params.get("age"))?params.get("age"):"2-3"),ageCode=age.replace("-","_");
+ document.title="Smart Start Plus · Ages "+age+" | ONI'S Smart Start";
+ const heroAge=document.querySelector(".pack-hero .pack-kicker");if(heroAge)heroAge.textContent="SMART START PLUS · AGE "+age;
+ const collectionAge=document.querySelector("#packApp .pack-toolbar .pack-kicker");if(collectionAge)collectionAge.textContent="YOUR AGE "+age+" COLLECTION";
  const printablesLink=document.getElementById("plusPrintablesLink");if(printablesLink)printablesLink.href="printables.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):"");
  const playStudioLink=document.getElementById("plusPlayStudioLink");if(playStudioLink)playStudioLink.href="play-studio.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):"");
  let ownerPreview=false;
