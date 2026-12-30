@@ -1,7 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const client=createClient("https://osowkxxfntwpauajaarc.supabase.co","sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9");
 const status=document.getElementById("plusLearningStatus"),list=document.getElementById("plusChildList");
-const ageLabels={"2-3":"2–3 years","3-4":"3–4 years","4-5":"4–5 years","5-6":"5–6 years","7-8":"7–8 years"};
+const ageLabels={"2-3":"2–3 years","3-4":"3–4 years","4-5":"4–5 years","5-6":"5–6 years","6-7":"6–7 years","7-8":"7–8 years"};
 async function load(){
  const childToken=sessionStorage.getItem("onis_child_session");
  if(childToken){
@@ -31,8 +31,9 @@ async function load(){
   const note=document.createElement("p");note.className="child-progress";
   const action=document.createElement("a");action.className="topic-start dashboard-action-link";
   if(child.age_band==="2-3"){action.href="premium-pack-2-3.html?child="+encodeURIComponent(child.id);action.textContent="Open ages 2–3 collection →";note.textContent=membership?"Your Plus membership unlocks the age-appropriate collection.":"The collection will check any approved individual pack purchases for this child.";}
-  else{action.href="learning-corner.html";action.textContent="Explore the free age-group library →";note.textContent="The dedicated Plus collection for this age group has not been released yet. Your membership remains active; this collection will appear here when ready.";}
-  card.append(title,age,note,action);list.append(card);
+  else{const q="?age="+child.age_band+"&child="+encodeURIComponent(child.id);action.href="printables.html"+q;action.textContent="Open cards and worksheets →";note.textContent=membership?"Your Plus membership includes this age group's collection.":"This collection needs an active Smart Start Plus membership.";}
+  card.append(title,age,note,action);
+  if(child.age_band!=="2-3"){const g=document.createElement("a");g.className="topic-start dashboard-action-link";g.href="play-studio.html?age="+child.age_band+"&child="+encodeURIComponent(child.id);g.textContent="Play the games →";card.append(g);}list.append(card);
  }
 }
 load();
