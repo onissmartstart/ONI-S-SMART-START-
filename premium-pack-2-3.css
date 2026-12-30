@@ -17,3 +17,12 @@
 .flashcard-orb{width:104px;height:104px;border-radius:32px}
 .number-card .flashcard-mascot svg path:first-child{fill:#8bbf9b;stroke:#477e5a}
 .number-card .flashcard-mascot svg path:nth-of-type(2){fill:#6da77d;stroke:#477e5a}
+
+@media print{
+ body *{visibility:hidden!important}
+ .flashcard-print,.flashcard-print *{visibility:visible!important}
+ .flashcard-print{display:block!important;position:absolute!important;left:50%!important;top:18mm!important;transform:translateX(-50%)!important;width:90mm!important;max-width:90mm!important;margin:0!important;box-shadow:none!important;break-inside:avoid}
+ .flashcard-print .flashcard-art{min-height:48mm}
+ .flashcard-print .flashcard-orb{width:34mm;height:34mm;font-size:32pt}
+ .flashcard-print.ck-card .flashcard-orb{width:40mm;font-size:25pt}
+}
