@@ -1,0 +1,18 @@
+.topic-help-page{width:min(820px,100%);margin:auto;padding:24px var(--gutter) 56px}
+.topic-back{display:inline-block;margin:0 0 18px;color:var(--navy);font-weight:800}
+.topic-help-card{padding:clamp(22px,5vw,44px);border-radius:28px;background:#fff;box-shadow:0 12px 34px #183b5612}
+.topic-help-card h1{margin:8px 0 12px;font:700 clamp(30px,5vw,42px)/1.15 var(--display);color:var(--navy)}
+.topic-intro{font-size:18px;line-height:1.65;color:var(--ink)}
+.topic-steps{display:grid;gap:12px;margin:22px 0}
+.topic-step{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;padding:14px;border-radius:16px;background:#f1f7fc}
+.topic-step b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#dceefa;color:#174d75}
+.topic-step p{margin:4px 0;line-height:1.55}
+.topic-example{padding:18px;border-radius:18px;background:#fff5df}
+.topic-example h2{margin:0 0 8px;font:700 22px var(--display);color:#714d11}
+.topic-example p{margin:0;line-height:1.6}
+.topic-original-question{margin:18px 0;padding:12px;border-left:4px solid #8db8d5;background:#f7fbff;font-size:14px}
+.topic-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.topic-actions .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:14px;text-decoration:none;font-weight:800}
+.topic-actions .secondary{border:1px solid #b8d4e8;background:#fff;color:#174d75}
+.topic-grownup{margin:20px 0 0;padding-top:16px;border-top:1px solid #e3edf4;color:#5c6c78;font-size:14px;line-height:1.55}
+@media(max-width:520px){.topic-actions{display:grid}.topic-actions .button{width:100%}}
