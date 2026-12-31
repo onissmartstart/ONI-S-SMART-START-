@@ -1,5 +1,5 @@
 // ONI'S Smart Start server. The website on GitHub Pages calls this, and only this talks to the database.
-import {Problem} from "./lib.js";
+import {Problem,isToken} from "./lib.js";
 import {login} from "./login.js";
 import {child,family} from "./children.js";
 import {payments} from "./payments.js";
@@ -22,7 +22,7 @@ export default {
   if(request.method!=="POST")return reply({error:"Not allowed."},405);
   try{
    const body=await readBody(request);
-   const result=await services[service](body,request,env);
+   const result=await services[service](body,signedIn(request,body),env);
    return result instanceof Response?new Response(result.body,{headers}):reply(result);
   }catch(error){
    if(error instanceof Problem)return reply({...error.extra,error:error.message},error.status);
@@ -37,6 +37,15 @@ export default {
    env.DB.prepare("delete from attempts where started<?").bind(Math.floor(Date.now()/1000)-86400)]);
  }
 };
+
+/** Pages send the login inside the message, not as a header. A header would make the browser ask permission first,
+ *  which is a second trip for every request and counts towards the day's free requests. */
+function signedIn(request,body){
+ const headers=new Headers(request.headers);
+ if(isToken(body.parent_token))headers.set("Authorization","Bearer "+body.parent_token);
+ if(isToken(body.child_token))headers.set("x-child-session",body.child_token);
+ return {headers};
+}
 
 async function readBody(request){
  const tooBig=new Problem("That's too much to send at once.",413);

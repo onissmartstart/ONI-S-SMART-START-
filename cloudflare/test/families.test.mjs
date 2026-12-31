@@ -106,3 +106,28 @@ test("paid lessons open only for the right child in a family that has paid",asyn
  assert.equal((await s.api("child",pack("maths_4_5"))).status,401);assert.equal((await s.api("child",pack("maths_4_5"),p.key)).status,400);
  for(const code of ["","x","maths_2_9","maths_3_5","maths_4_5' or 1=1 --","maths_4_5\n",null])assert.notEqual((await open(code)).status,500,String(code));
 });
+test("lessons open in one request, and only new ones are sent again",async()=>{
+ const p=await s.parent({plus:true,ages:["4-5","6-7"]}),open=(packs,as=p.key,extra={child_id:p.child.id})=>s.api("child",{action:"open_packs",packs,...extra},as);
+ const first=(await open([{code:"maths_4_5"},{code:"english_4_5"},{code:"maths_6_7"},{code:"bonus_4_5"}])).data,{version,content}=first.packs.maths_4_5;
+ assert.equal(first.child_age,"4-5");assert.ok(content&&version);assert.deepEqual([first.packs.english_4_5.access,first.packs.maths_6_7.access,first.packs.bonus_4_5.access],["unavailable","age_mismatch","unavailable"]);
+ assert.deepEqual((await open([{code:"maths_4_5",have:version}])).data.packs.maths_4_5,{allowed:true,version,same:true});
+ assert.deepEqual((await open([{code:"maths_4_5",have:"2020-01-01"}])).data.packs.maths_4_5.content,content);
+ // Keeping a copy never replaces paying: access is checked with or without one.
+ const free=await s.parent();assert.deepEqual((await open([{code:"maths_4_5",have:version}],free.key,{child_id:free.child.id})).data.packs.maths_4_5,{allowed:false,access:"locked"});
+ await s.db.prepare("update memberships set ends_at='2020-01-01' where parent_id=?").bind(p.user.id).run();assert.deepEqual((await open([{code:"maths_4_5",have:version}])).data.packs.maths_4_5,{allowed:false,access:"locked"});
+});
+test("opening lessons is refused for the wrong person, and odd requests are never a server error",async()=>{
+ const a=await s.parent({plus:true}),b=await s.parent({plus:true}),packs=[{code:"maths_4_5"}],open=(body,as)=>s.api("child",{action:"open_packs",packs,...body},as);
+ assert.equal((await open({child_id:a.child.id},b.key)).status,403);assert.equal((await open({},a.key)).status,400);assert.equal((await open({child_id:a.child.id})).status,401);assert.equal((await open({child_id:a.child.id},token())).status,401);assert.equal((await open({child_id:a.child.id},{child:token()})).status,401);
+ // A connected device always opens its own child's lessons, whatever child it asks for.
+ const tablet=await s.device(a);assert.ok((await open({child_id:b.child.id},tablet)).data.packs.maths_4_5.allowed);
+ for(const odd of [undefined,null,"maths_4_5",[],[null],[{}],[{code:["maths_4_5"]}],[{code:"maths_4_6"}],[{code:"maths_4_5' or 1=1"}],[{code:"maths_4_5~0"}]])assert.equal((await open({child_id:a.child.id,packs:odd},a.key)).status,400,JSON.stringify(odd));
+ const owner=(await s.api("child",{action:"open_packs",packs:[{code:"english_4_5"},{code:"bonus_4_5"}]},boss)).data.packs;assert.ok(owner.english_4_5.content);assert.equal(owner.bonus_4_5.access,"content_missing");
+});
+test("the login works inside the message, and a made-up one doesn't",async()=>{
+ const p=await s.parent({plus:true}),tablet=await s.device(p);
+ assert.equal((await s.api("family",{action:"me",brief:true,parent_token:p.key})).data.children[0].finished,undefined);
+ assert.equal((await s.api("child",{action:"validate",child_token:tablet.child})).status,200);
+ for(const parent_token of [token(),"x",["a"],null,"Bearer "+p.key])assert.equal((await s.api("family",{action:"me",parent_token})).status,401);
+ assert.equal((await s.api("family",{action:"me",parent_token:p.key},null,{origin:"https://evil.example"})).status,403);
+});

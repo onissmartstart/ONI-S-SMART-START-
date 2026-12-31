@@ -45,7 +45,7 @@ render();
 async function checkPlan(){
  if(!child||SS.isChildDevice(child))return;
  if(!SS.login())return;
- const {children,plus}=await SS.me(),mine=children.findIndex(c=>c.id===child);
+ const {children,plus}=await SS.me(true),mine=children.findIndex(c=>c.id===child);
  if(mine>0&&!plus)location.replace("pricing.html?notice=plus-required");
 }
 checkPlan().catch(error=>console.warn("Couldn't check the family's plan:",error.message));

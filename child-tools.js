@@ -6,7 +6,7 @@ export async function openChild(status,{onlyChild=false}={}){
  const say=(text,href,label)=>{status.hidden=false;status.replaceChildren(text,...(href?[" ",el("a",{class:"topic-start",href,text:label})]:[]));return null;};
  if(!SS.login())return say("Please log in to open your child's private learning record.",SS.loginUrl(),"Parent login");
  let children;
- try{({children}=await SS.me());}
+ try{({children}=await SS.me(true));}
  catch(error){return error.status===401?say("Please log in to open your child's private learning record.",SS.loginUrl(),"Parent login"):say(error.message);}
  if(!children.length)return say("Add a child profile before using this tool.","dashboard.html","Open family dashboard");
  const id=new URLSearchParams(location.search).get("child"),child=children.find(c=>c.id===id)||(onlyChild&&children.length===1&&!id?children[0]:null);

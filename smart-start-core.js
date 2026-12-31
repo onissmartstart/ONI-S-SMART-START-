@@ -29,6 +29,7 @@ function saveChild(token,child){if(token)store(tokenKey,token);if(child)store(pr
 function clearChild(){
  for(const name of [tokenKey,profileKey]){attempt(()=>localStorage.removeItem(name));attempt(()=>sessionStorage.removeItem(name));}
  document.cookie=tokenKey+"=; Max-Age=0; Path=/; SameSite=Lax; Secure";
+ forgetPacks();
 }
 /* True only when this device is connected to the child whose page is open. */
 function isChildDevice(childId){return !!(childId&&childToken()&&childProfile()?.id===childId);}
@@ -41,21 +42,22 @@ function login(){
 }
 function saveLogin(value){attempt(()=>localStorage.setItem(loginKey,JSON.stringify(value)));}
 function clearLogin(){attempt(()=>localStorage.removeItem(loginKey));}
-async function logout(){try{await call("login",{action:"logout"},{as:"parent"});}catch{}clearLogin();}
+async function logout(){try{await call("login",{action:"logout"},{as:"parent"});}catch{}clearLogin();forgetPacks();}
 
 function problem(message,status,data){const error=new Error(message);error.status=status||0;error.data=data||null;return error;}
 /* Calls the server and returns its data, or throws an Error with a message people can act on.
    error.status is 0 when the server could not be reached.
    as: "child", "parent" or "none". Set retry only for requests that are safe to repeat. */
 async function call(service,body,{as="none",retry=false}={}){
- const headers={"Content-Type":"application/json"};
- if(as==="child"){const token=childToken();if(!token)throw problem("This device isn't connected. Ask your parent to connect it again.",401);headers["x-child-session"]=token;}
- if(as==="parent"){const saved=login();if(!saved)throw problem("Please log in to your parent account.",401);headers.Authorization="Bearer "+saved.token;}
+ // The login travels inside the message. As a header, the browser would first make a second trip to ask permission.
+ const message={...body};
+ if(as==="child"){message.child_token=childToken();if(!message.child_token)throw problem("This device isn't connected. Ask your parent to connect it again.",401);}
+ if(as==="parent"){message.parent_token=login()?.token;if(!message.parent_token)throw problem("Please log in to your parent account.",401);}
  const tries=retry?3:1;let last;
  for(let n=0;n<tries;n++){
   if(n)await wait(n*900);
   let response;
-  try{response=await fetch(server+"/api/"+service,{method:"POST",headers,body:JSON.stringify(body)});}
+  try{response=await fetch(server+"/api/"+service,{method:"POST",body:JSON.stringify(message)});}
   catch{last=problem(OFFLINE,0);continue;}
   const data=await response.json().catch(()=>null);
   if(response.ok&&data)return data;
@@ -68,8 +70,9 @@ async function call(service,body,{as="none",retry=false}={}){
 /* Same as call(), but returns {data,error} instead of throwing. */
 async function invoke(name,body,options){try{return {data:await call(name,body,options),error:null};}catch(error){return {data:null,error};}}
 
-/* Everything about the logged-in family: user, children, plus (their running plan or null), packs and pin_set. */
-const me=()=>call("family",{action:"me"},{as:"parent",retry:true});
+/* Everything about the logged-in family: user, children, plus (their running plan or null), packs and pin_set.
+   brief leaves out how many activities each child has finished, which only the dashboard shows. */
+const me=(brief=false)=>call("family",{action:"me",brief},{as:"parent",retry:true});
 /* Only decides what the page shows. The server checks owner access itself. */
 const isOwner=()=>login()?.user.owner===true;
 
@@ -103,16 +106,35 @@ async function learn(body,{childId="",owner=false,retry=false}={}){
 /* Records a finished activity and returns any new badges. Throws if it couldn't be saved. */
 const saveActivity=(childId,record)=>learn({action:"progress",...record},{childId,retry:true});
 
-/* Loads one Plus collection. Always resolves, with either the content or the real reason it didn't open. */
-async function pack(subject,age,{childId="",owner=false}={}){
- const no=(reason,message)=>({ok:false,reason,message,content:null});
- let result;
- try{result=await learn({action:"get_pack_content",pack_code:subject+"_"+age.replace("-","_")},{childId,owner,retry:true});}
- catch(error){return no(error.status===401?"signin":error.status===400?"choose_child":error.status===403?"wrong_family":"offline",error.message);}
- if(result.allowed&&result.content)return {ok:true,reason:"",message:"",content:result.content};
- if(result.access==="age_mismatch")return no("age_mismatch","This collection is for ages "+age.replace("-","–")+", but this child's profile is set to ages "+String(result.child_age||"").replace("-","–")+".");
- if(result.access==="unavailable"||result.access==="content_missing")return no("unavailable","This collection is still being prepared. Please check again soon.");
- return no("locked","This collection isn't unlocked for this family yet. If you have already paid, it opens as soon as your payment is confirmed.");
+/* Lessons that have opened before are kept on this device, so they don't travel again until they change.
+   The server still checks the family's access every time, and logging out or disconnecting removes them. */
+const SHELF="smart-start-lessons",place=code=>new URL("lessons-on-this-device/"+code,location.href).href;
+const shelf=async use=>{try{return "caches" in window?await use(await caches.open(SHELF)):undefined;}catch{return undefined;}};
+function forgetPacks(){try{window.caches?.delete(SHELF).catch(()=>{});}catch{/* This browser keeps nothing. */}}
+
+/* Loads Plus collections in one request. Always resolves with one result for each subject: the content, or the real reason it didn't open. */
+async function packs(subjects,age,{childId="",owner=false}={}){
+ const no=(reason,message)=>({ok:false,reason,message,content:null}),codes=subjects.map(subject=>subject+"_"+age.replace("-","_"));
+ const kept=await Promise.all(codes.map(code=>shelf(box=>box.match(place(code))))),ask=have=>learn({action:"open_packs",packs:codes.map((code,i)=>({code,have:have&&kept[i]?.headers.get("x-version")||""}))},{childId,owner,retry:true});
+ const read=(result,i)=>result.packs[codes[i]]?.same?kept[i].json().catch(()=>null):result.packs[codes[i]]?.content;
+ let result,lessons;
+ try{
+  result=await ask(true);lessons=await Promise.all(codes.map((_,i)=>read(result,i)));
+  // If a kept copy turns out to be damaged, fetch everything fresh.
+  if(codes.some((code,i)=>result.packs[code]?.allowed&&!lessons[i])){result=await ask(false);lessons=codes.map(code=>result.packs[code]?.content);}
+ }catch(error){const why=no(error.status===401?"signin":error.status===400?"choose_child":error.status===403?"wrong_family":"offline",error.message);return codes.map(()=>why);}
+ return codes.map((code,i)=>{
+  const {allowed,access,version,same}=result.packs[code]||{};
+  if(allowed&&lessons[i]){
+   if(!same)shelf(box=>box.put(place(code),new Response(JSON.stringify(lessons[i]),{headers:{"Content-Type":"application/json","x-version":version}})));
+   return {ok:true,reason:"",message:"",content:lessons[i]};
+  }
+  if(kept[i])shelf(box=>box.delete(place(code)));
+  if(access==="age_mismatch")return no("age_mismatch","This collection is for ages "+age.replace("-","–")+", but this child's profile is set to ages "+String(result.child_age||"").replace("-","–")+".");
+  if(access==="unavailable"||access==="content_missing")return no("unavailable","This collection is still being prepared. Please check again soon.");
+  return no("locked","This collection isn't unlocked for this family yet. If you have already paid, it opens as soon as your payment is confirmed.");
+ });
 }
-window.SmartStart={server,login,saveLogin,logout,me,isOwner,loginUrl,el,call,invoke,saveActivity,pack,childToken,childProfile,saveChild,clearChild,isChildDevice};
+const pack=async(subject,age,options)=>(await packs([subject],age,options))[0];
+window.SmartStart={server,login,saveLogin,logout,me,isOwner,loginUrl,el,call,invoke,saveActivity,pack,packs,childToken,childProfile,saveChild,clearChild,isChildDevice};
 })();

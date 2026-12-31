@@ -14,8 +14,9 @@
   ],
   // Clears out expired logins and codes once a night.
   "triggers": { "crons": ["23 3 * * *"] },
-  // Runs the program near the database, which makes each request quicker.
-  "placement": { "mode": "smart" },
+  // Runs the program in London, next to the database, so the two talk in a moment instead of across an ocean.
+  // "smart" placement needs steady traffic from many places before it does this, so a small site has to say it.
+  "placement": { "region": "aws:eu-west-2" },
   "observability": {
     "enabled": true,
     "logs": { "enabled": true, "head_sampling_rate": 1 },
