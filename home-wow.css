@@ -1,0 +1,37 @@
+/* A more memorable first visit: bright, playful and unmistakably Smart Start. */
+.hero{position:relative;isolation:isolate;min-height:620px;padding:clamp(52px,7vw,92px) 8%;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:clamp(28px,5vw,70px);background:radial-gradient(circle at 92% 14%,#ffe7a8 0 7%,transparent 7.2%),radial-gradient(circle at 7% 85%,#d9f3e7 0 12%,transparent 12.2%),linear-gradient(125deg,#fff7e8 0%,#eff8ff 48%,#f3efff 100%);overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;left:-220px;top:-220px;border-radius:50%;background:#fff0d5;opacity:.75}
+.hero:after{content:"✦";position:absolute;right:6%;top:7%;font-size:42px;color:#e9a653;opacity:.7;animation:homeTwinkle 3.2s ease-in-out infinite}
+.hero-copy{position:relative;z-index:2;max-width:660px}
+.hero-copy>.eyebrow{padding:9px 14px;border:1px solid #d9e7f2;border-radius:999px;background:#ffffffd9;box-shadow:0 5px 18px #234e6810}
+.hero h1{max-width:720px;margin:20px 0 17px;font-size:clamp(42px,5.7vw,72px);line-height:1.035;letter-spacing:-.045em}
+.hero h1 span{color:#2878b9;background:linear-gradient(90deg,#2878b9,#795fc0 72%,#e18c4e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-copy>p{max-width:570px;font-size:clamp(16px,1.5vw,18px);line-height:1.75}
+.hero-actions{gap:13px;flex-wrap:wrap}
+.hero-actions .button{padding:15px 22px;border-radius:15px;box-shadow:0 7px 0 #1e6093,0 14px 25px #2878b92b}
+.hero-actions .text-link{padding:12px 3px}
+.hero-note{display:inline-flex!important;align-items:center;gap:8px;margin-top:22px!important;padding:8px 12px;border-radius:12px;background:#fff8e9;color:#825c25!important;font-weight:900}
+.hero-art{position:relative;isolation:isolate;width:min(100%,510px);height:440px;min-height:380px;border:10px solid #ffffffb8;border-radius:43% 57% 52% 48%/48% 43% 57% 52%;background:radial-gradient(circle at 50% 47%,#fff 0 23%,transparent 23.5%),radial-gradient(circle at 27% 28%,#c9e9ff 0 20%,transparent 20.5%),radial-gradient(circle at 76% 73%,#ffe3c3 0 18%,transparent 18.5%),linear-gradient(135deg,#d9efff,#e8e0ff 54%,#fff0d9);box-shadow:0 25px 65px #315b791b, inset 0 0 0 1px #fff;transform:rotate(1deg);animation:homeArtBob 7s ease-in-out infinite}
+.hero-art:before{content:"";position:absolute;z-index:0;width:82%;height:82%;left:9%;top:9%;border:2px dashed #ffffffb8;border-radius:50%;pointer-events:none}
+.hero-art:after{content:"PLAY  ·  THINK  ·  DISCOVER";position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;padding:9px 15px;border:1px solid #ffffff;background:#ffffffdf;border-radius:999px;color:#315775;font-size:10px;letter-spacing:2px;font-weight:1000;box-shadow:0 8px 18px #315b7915}
+.sun{z-index:1;width:104px;height:104px;right:12%;top:8%;background:radial-gradient(circle at 35% 32%,#fff5c7,#ffd077 70%);box-shadow:0 0 0 12px #ffffff55,0 10px 25px #e6a84b35;animation:homeSun 6s ease-in-out infinite}
+.floating-letter{z-index:2;display:grid;place-items:center;width:104px;height:112px;border:5px solid #fff;border-radius:27px;background:#fff;color:#2878b9;font-size:72px;font-weight:1000;line-height:1;text-shadow:none;box-shadow:0 15px 30px #1b52722b}
+.letter-a{left:10%;top:18%;transform:rotate(-12deg);animation:homeTileA 5s ease-in-out infinite}
+.letter-b{right:11%;bottom:20%;color:#ee9251;background:#fff8ef;transform:rotate(10deg);animation:homeTileB 5.7s ease-in-out infinite}
+.book-stack{z-index:2;left:32%;top:39%;padding:22px 34px;border:4px solid #fff;border-radius:19px;background:linear-gradient(145deg,#fff,#fff5df);box-shadow:0 16px 30px #234a672c;transform:rotate(-7deg);font-size:27px}
+.book-stack b{color:#e7a34d}
+.pencil{z-index:2;left:20%;bottom:12%;font-size:72px;filter:drop-shadow(0 8px 7px #a45f3233)}
+.art-caption{z-index:2;right:9%;bottom:9%;padding:8px 11px;border:1px solid #ffffffb8;border-radius:11px;background:#ffffffd9;color:#315775;font-size:11px;letter-spacing:1px}
+.trust-strip{position:relative;z-index:1;gap:clamp(15px,4vw,50px);flex-wrap:wrap;padding:22px 5%;background:#fff;border-bottom:1px solid #e5eef5;box-shadow:0 8px 20px #244d6810}
+.trust-strip span{padding:7px 12px;border-radius:999px;background:#f4f9fd;color:#49677c}
+.plus-home-promo{border:1px solid #ffffff35}
+.learning-corner-teaser{max-width:1120px;margin:58px auto;padding:32px;border:1px solid #dceaf5;border-radius:28px;background:linear-gradient(120deg,#f4faff,#fff7ed);box-shadow:0 14px 35px #173b5b0b}
+.learning-teaser-art{border-radius:30px;background:radial-gradient(circle at 28% 28%,#fff 0 8%,transparent 8.5%),linear-gradient(145deg,#d7edff,#f4eaff 60%,#ffe8c9)}
+@keyframes homeArtBob{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
+@keyframes homeSun{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(8deg)}}
+@keyframes homeTileA{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-9px)}}
+@keyframes homeTileB{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(6deg) translateY(9px)}}
+@keyframes homeTwinkle{0%,100%{opacity:.4;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(20deg)}}
+@media(max-width:900px){.hero{min-height:0;grid-template-columns:1fr;padding:52px 7% 44px;text-align:center}.hero-copy{margin:auto}.hero-copy>p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-art{height:360px;max-width:430px;margin:12px auto 0}.hero-note{margin-left:auto;margin-right:auto}}
+@media(max-width:560px){.hero{padding:42px 6% 34px;gap:18px}.hero h1{font-size:clamp(39px,11vw,54px)}.hero-art{height:300px;min-height:280px;border-width:7px}.floating-letter{width:78px;height:84px;border-width:4px;border-radius:21px;font-size:55px}.book-stack{padding:17px 23px;font-size:22px}.pencil{font-size:58px}.sun{width:75px;height:75px}.art-caption{font-size:9px;right:5%;bottom:10%}.hero-art:after{font-size:8px;letter-spacing:1.2px;bottom:4%;padding:8px 10px}.trust-strip{padding:14px 5%;gap:8px}.trust-strip span{font-size:11px}.learning-corner-teaser{margin:30px 14px;padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero-art,.sun,.letter-a,.letter-b{animation:none!important}}
