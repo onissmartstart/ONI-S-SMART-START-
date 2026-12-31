@@ -1,8 +1,9 @@
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",supabase=createClient(URL,KEY),tokenKey="onis_child_session";
-function readChildValue(key){const value=localStorage.getItem(key)||sessionStorage.getItem(key);if(value)localStorage.setItem(key,value);sessionStorage.removeItem(key);return value;}
-function saveChildValue(key,value){localStorage.setItem(key,value);sessionStorage.removeItem(key);}
-function clearChildValue(key){localStorage.removeItem(key);sessionStorage.removeItem(key);}
+function readChildCookie(){const match=document.cookie.match(/(?:^|; )onis_child_session=([^;]+)/);try{return match?decodeURIComponent(match[1]):"";}catch{return "";}}
+function readChildValue(key){const value=localStorage.getItem(key)||sessionStorage.getItem(key)||(key===tokenKey?readChildCookie():"");if(value)localStorage.setItem(key,value);sessionStorage.removeItem(key);return value;}
+function saveChildValue(key,value){localStorage.setItem(key,value);sessionStorage.removeItem(key);if(key===tokenKey)document.cookie=tokenKey+"="+encodeURIComponent(value)+"; Max-Age=2592000; Path=/; SameSite=Lax; Secure";}
+function clearChildValue(key){localStorage.removeItem(key);sessionStorage.removeItem(key);if(key===tokenKey)document.cookie=tokenKey+"=; Max-Age=0; Path=/; SameSite=Lax; Secure";}
 const pairPanel=document.getElementById("pairPanel"),learningPanel=document.getElementById("learningPanel"),message=document.getElementById("pairMessage");
 const badgeIcons={first_steps:"🚀",practice_star:"⭐",curious_learner:"🔎",all_round_learner:"🌈"};
 async function loadChildBadges(){
