@@ -22,6 +22,9 @@ async function loadHistory(){
  document.getElementById("premiumHistoryPanel").hidden=false;
 }
 const individualPackAge=document.getElementById("individualPackAge");
+const purchaseParams=new URLSearchParams(location.search);
+const requestedAge=purchaseParams.get("age");
+if(individualPackAge&&["2-3","3-4","4-5","5-6","6-7","7-8"].includes(requestedAge))individualPackAge.value=requestedAge;
 const packNames={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
 function syncIndividualPackChoices(){
  const age=individualPackAge?.value||"2-3",ageLabel=age.replace("-", "–");
@@ -35,6 +38,12 @@ function syncIndividualPackChoices(){
 }
 individualPackAge?.addEventListener("change",syncIndividualPackChoices);
 syncIndividualPackChoices();
+const requestedPack=purchaseParams.get("pack");
+if(["english","maths","reading","bonus"].includes(requestedPack)){
+ const chosen=document.querySelector(`[data-pack-subject="${requestedPack}"]`);
+ const card=chosen?.closest(".plan-card");
+ if(card){card.classList.add("pack-selected");card.setAttribute("aria-label","Selected learning pack");setTimeout(()=>card.scrollIntoView({behavior:"smooth",block:"center"}),250);}
+}
 document.querySelectorAll("[data-type][data-code]").forEach(button=>button.addEventListener("click",async()=>{
  const original=button.textContent;button.disabled=true;button.textContent="Preparing bank details…";message.textContent="";
  try{
