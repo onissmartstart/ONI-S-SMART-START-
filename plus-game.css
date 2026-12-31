@@ -1,0 +1,52 @@
+/* Smart Start Plus adventures: the picture moves gently, the question stays perfectly still. */
+.adventure{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.scene{--at:0;--sky-a:#d8efff;--sky-b:#f4fbff;--ground:#bfe3b4;position:relative;height:clamp(170px,34vw,250px);overflow:hidden;border-radius:26px;background:linear-gradient(var(--sky-a),var(--sky-b));scroll-margin-top:84px}
+.ground{position:absolute;inset:auto -10% -34px;height:92px;border-radius:50% 50% 0 0/60% 60% 0 0;background:var(--ground)}
+.scenery{position:absolute;font-size:clamp(34px,7vw,56px);line-height:1;opacity:.75;animation:scene-drift 9s ease-in-out infinite}
+.s1{left:7%;bottom:44px}.s2{left:36%;bottom:52px;animation-delay:-3s;font-size:clamp(26px,5vw,40px)}.s3{right:26%;bottom:50px;animation-delay:-5s}.s4{right:5%;bottom:46px;animation-delay:-7s}
+.scene-hero{position:absolute;left:calc(8% + 62%*var(--at));bottom:20px;z-index:1;font-size:clamp(58px,12vw,88px);line-height:1;transition:left 1s var(--ease,ease);animation:scene-bob 3.4s ease-in-out infinite}
+.scene-hero.hop{animation:scene-hop .8s ease-out,scene-bob 3.4s ease-in-out .8s infinite}
+.scene-thing{position:absolute;right:9%;top:16px;z-index:1;display:grid;place-items:center;min-width:76px;height:76px;padding:0 10px;border-radius:24px;background:#ffffffd9;font-size:44px;line-height:1;animation:scene-bob 4.2s ease-in-out -1.4s infinite}
+.scene-thing:empty{display:none}
+.scene.party .scenery{animation-duration:2.6s;opacity:1}
+.place-forest{--sky-a:#d5eedd;--sky-b:#f1faf0;--ground:#9fcf97}.place-sea{--sky-a:#c9ecfb;--sky-b:#eefaff;--ground:#7fc4e3}.place-river{--sky-a:#d6f0f6;--sky-b:#f3fbf8;--ground:#92cfe2}
+.place-castle{--sky-a:#e5defa;--sky-b:#fbf6ff;--ground:#b9d9a8}.place-city{--sky-a:#dbe7f7;--sky-b:#f8fafd;--ground:#c9d2dc}.place-hills{--sky-a:#d9ecfb;--sky-b:#fbfdf4;--ground:#b2d69a}
+.place-space{--sky-a:#26305f;--sky-b:#5b5aa0;--ground:#8f8bc4}.place-sky{--sky-a:#bfe3ff;--sky-b:#eef8ff;--ground:#ffffff}.place-home{--sky-a:#fdebd2;--sky-b:#fff9ef;--ground:#e5c79c}
+.place-garden{--sky-a:#e2f5d8;--sky-b:#fbfff4;--ground:#a9d88f}.place-desert{--sky-a:#ffe4b8;--sky-b:#fff7e6;--ground:#eccb8c}.place-body{--sky-a:#ffdfe2;--sky-b:#fff6f5;--ground:#f5b9bd}
+/* The trail: a stop for every part of the story */
+.trail{display:flex;justify-content:space-between;gap:4px;margin:0;padding:0;list-style:none;background:linear-gradient(#e2dff5,#e2dff5) center/calc(100% - 30px) 5px no-repeat}
+.trail li{display:grid;place-items:center;flex:0 1 clamp(27px,8vw,40px);min-width:0;aspect-ratio:1;border:3px solid #e2dff5;border-radius:50%;background:#fff;font-size:clamp(13px,3.8vw,20px);line-height:1}
+.trail .done{border-color:#8fcdaa;background:var(--green-bg)}.trail .here{border-color:#6a56c0;box-shadow:0 0 0 4px #6a56c024}
+.story-line{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:var(--cream)}
+.story-line .told{flex:1;margin:0;color:var(--navy);font:600 clamp(19px,2.8vw,23px)/1.4 var(--display)}
+.story-line .listen{flex:none;margin:0}
+.pocket{display:flex;justify-content:space-between;color:var(--muted);font-size:var(--small);font-weight:800}
+.pocket :only-child{margin-left:auto}
+.pocket[hidden]{display:none}
+.stage>.begin{width:100%}
+.challenge{display:grid;gap:14px}
+.challenge-task{margin:6px 0 0;color:var(--navy);font:600 clamp(22px,3.4vw,28px)/1.35 var(--display);text-align:center;text-wrap:balance;white-space:pre-line}
+.challenge .game-objects{margin:6px 0}
+.challenge .sound-chips{justify-content:center;margin:4px 0 20px}
+.challenge .plus-feedback{margin:0}
+.tile-art{font-size:46px;line-height:1.15}.game-object small{font-size:18px;font-weight:800}
+.game-objects.small{--across:5}.game-objects.small .game-object{min-height:76px;font-size:36px}
+.game-object.packed{opacity:.35;box-shadow:none;transform:translateY(4px)}
+.game-object.tried{opacity:.45}
+.basket{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px 10px;min-height:78px;margin-bottom:14px;padding:12px;border:3px solid #dfb46a;border-top-width:8px;border-radius:14px 14px 34px 34px;background:#fff4dc;font-size:32px;line-height:1.15}
+.challenge-area>.plus-button{width:100%}
+.won{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;color:var(--navy);font-weight:800}
+.won-item{font-size:46px;line-height:1;animation:hop .5s var(--ease,ease)}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork-path{display:grid;justify-items:center;gap:8px;padding:22px 12px;border:3px solid #d9d2f3;border-radius:26px;background:#f6f3ff;color:var(--navy);font:600 clamp(18px,3vw,22px)/1.25 var(--display);transition:transform .2s var(--ease,ease),border-color .2s,background-color .2s}
+.fork-path span{font-size:58px;line-height:1.1}
+.fork-path:hover{border-color:#6a56c0;background:#fff;transform:translateY(-4px)}
+.bag{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 12px;font-size:36px;line-height:1.1}
+.bag-title{margin:0 0 6px}
+@keyframes scene-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes scene-hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-34px) rotate(-5deg)}65%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes scene-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(7px,-5px)}}
+/* On a phone the picture steps back so the question shows without scrolling */
+@media(max-width:520px){.adventure{gap:12px}.scene{height:138px;border-radius:22px}.ground{height:80px}.scenery{font-size:32px}.s1{bottom:32px}.s2{bottom:38px;font-size:26px}.s3{bottom:34px;right:36%}.s4{bottom:32px}.scene-hero{bottom:12px;font-size:56px}.scene-thing{top:12px;right:6%;min-width:58px;height:58px;border-radius:19px;font-size:34px}
+.story-line{gap:10px;padding:12px 14px}.story-line .listen{min-width:50px;min-height:50px;padding:0;font-size:22px}.listen .word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.challenge{gap:12px}.challenge-task{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.scene *,.won-item{animation:none!important;transition:none!important}}

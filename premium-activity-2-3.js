@@ -18,7 +18,7 @@
  status.hidden=true;root.hidden=false;
  const card=document.createElement("article");card.className="plus-activity-card";root.append(card);
  const ribbon=document.createElement("span");ribbon.className="plus-ribbon";ribbon.textContent=names[pack]+" · Ages "+age.replace("-","–");card.append(ribbon);
- const title=document.createElement("h1");title.textContent=gameId?gameTitle(gameId):item.title;card.append(title);
+ const title=document.createElement("h1");title.textContent=gameId?gameData[gameId]?.title||gameTitle(gameId):item.title;card.append(title);
  function gameTitle(id){return ({ "sound-hunt":"Sound Scout Hunt","blend-builder":"Blend Builder","word-match":"Word Detective","count-and-tap":"Count & Tap","pattern-play":"Pattern Parade","shape-sort":"Shape Sorting Party","story-sequencer":"Story Sequencer","picture-clues":"Picture Clue Detective","what-happens-next":"What Happens Next?","body-bingo":"Body Parts Bingo","colour-search":"Colour Search","five-senses":"Five Senses Explorer"})[id]||"Learning Game";}
  function say(t){if(!("speechSynthesis"in window))return;t=String(t).replace(/\/([a-z]+)\//gi,"$1").replace(/_{2,}/g," blank ").replace(/\p{Extended_Pictographic}\uFE0F?/gu,"");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.78;u.pitch=1.05;speechSynthesis.speak(u);}
  function panel(label,text,cls){const p=document.createElement("section");p.className=cls;const l=stepLabel(label);const body=document.createElement("p");body.textContent=text;p.append(l,body);return p;}
@@ -34,7 +34,13 @@
   try{await SS.saveActivity(childId,{department:pack,activity_key:"plus-"+age+":"+item.id,skill:item.area||"Smart Start Plus",activity_title:item.title,attempt_count:attempts,first_try_correct:attempts===1});}
   catch(error){feedback.append(document.createElement("br"),"Your answer is right, but we couldn't save it to your progress. "+error.message);}
  }
- if(gameId){renderGame(gameId);return;}
+ if(gameId){
+  const game=gameData[gameId];
+  if(game?.pool)PlusGame.play(card,game,{id:gameId,age,say,shape,react,backHref:backLink?.href||"plus-learning.html",
+   help:(note,q,wrongAnswer)=>window.ONIWrongAnswerSupport?.show(note,{topic:game.title,skill:game.title,department:pack,age,question:q.task,answer:q.answer,choices:q.choices||[],explanation:q.why||"",task:q.task,type:q.format?.type||"choice",wrongAnswer,premium:true,childId,pack})});
+  else renderGame(gameId);
+  return;
+ }
  card.append(panel("1 · Understand",item.teach||"Let's look carefully and learn together.", "teaching-panel"));
  // A story has its own book below, so it isn't printed twice.
  if(!item.story||(item.example&&item.example!==item.story))card.append(panel("2 · Watch and listen",item.example||item.task,"example-panel"));

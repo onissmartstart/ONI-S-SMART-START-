@@ -1,5 +1,5 @@
 (async function(){
- const $=id=>document.getElementById(id),SS=window.SmartStart,status=$("packStatus"),app=$("packApp"),data={worksheets:{}};
+ const $=id=>document.getElementById(id),SS=window.SmartStart,status=$("packStatus"),app=$("packApp"),data={worksheets:{},games:{}};
  const token=SS.childToken(),params=new URLSearchParams(location.search),childId=params.get("child"),age=(["2-3","3-4","4-5","5-6","6-7","7-8"].includes(params.get("age"))?params.get("age"):"2-3"),ageCode=age.replace("-","_");
  document.title="Smart Start Plus · Ages "+age+" | ONI'S Smart Start";
  const heroAge=document.querySelector(".pack-hero .pack-kicker");if(heroAge)heroAge.textContent="Smart Start Plus · Ages "+age.replace("-","–");
@@ -12,8 +12,8 @@
   bonus:"Explore with real, safe things. Name what you notice, guess what might happen, then talk about what did."
  };
  const subjects=["english","maths","reading","bonus"];
- const results=await Promise.all(subjects.map(subject=>SS.pack(subject,age,{childId:childId||"",owner:ownerPreview})));
- subjects.forEach((subject,i)=>{if(!results[i].ok)return;data[subject]=results[i].content.items||[];data.worksheets[subject]=results[i].content.worksheets||[];});
+ const results=await SS.packs(subjects,age,{childId:childId||"",owner:ownerPreview});
+ subjects.forEach((subject,i)=>{if(!results[i].ok)return;data[subject]=results[i].content.items||[];data.worksheets[subject]=results[i].content.worksheets||[];data.games[subject]=results[i].content.games||{};});
  const available=subjects.filter((_,i)=>results[i].ok),offline=results.some(r=>r.reason==="offline");
  const link=(text,href)=>{const a=document.createElement("a");a.className="pack-action";a.href=href;a.textContent=text;return a;};
  const tryAgain=()=>{const b=document.createElement("button");b.type="button";b.className="pack-action primary";b.textContent="Try again";b.addEventListener("click",()=>location.reload());return b;};
@@ -63,7 +63,9 @@ function renderGames(){
   const heading=document.createElement("h2");heading.textContent="Games";
   const grid=document.createElement("div");grid.className="game-grid";
   const sets={english:[["sound-hunt","Sound Scout Hunt","Listen for a sound, then find the word that begins with it.","🔎"],["blend-builder","Blend Builder","Slide sounds together to build a word.","🧩"],["word-match","Word Detective","Match a word to the sound pattern you can hear.","⭐"]],maths:[["count-and-tap","Count & Tap","Touch each object once, then tell how many.","🔢"],["pattern-play","Pattern Parade","Spot the repeating part and finish the pattern.","🎨"],["shape-sort","Shape Sorting Party","Sort shapes by their sides, corners and curves.","🔷"]],reading:[["story-sequencer","Story Sequencer","Put story events in order and explain your clue.","📖"],["picture-clues","Picture Clue Detective","Listen to a scene and infer what may be happening.","🕵️"],["what-happens-next","What Happens Next?","Make a sensible prediction using a story clue.","💭"]],bonus:[["body-bingo","Body Parts Bingo","Listen to a clue and find the body part.","🙋"],["colour-search","Colour Search","Find and sort objects by colour.","🌈"],["five-senses","Five Senses Explorer","Choose which sense helps in each situation.","👀"]]};
-  (sets[current]||[]).forEach(([id,title,desc,icon])=>{grid.append(el("a",{class:"game-card",href:open({game:id})},el("span",{class:"game-icon","aria-hidden":"true",text:icon}),el("strong",{text:title}),el("span",{text:desc})));});
+  const own=data.games[current]||{};
+  // Each age has its own story, so the card shows that story's name and hero.
+  (sets[current]||[]).map(([id,title,desc,icon])=>own[id]?.pool?[id,own[id].title,own[id].intro,own[id].hero]:[id,title,desc,icon]).forEach(([id,title,desc,icon])=>{grid.append(el("a",{class:"game-card",href:open({game:id})},el("span",{class:"game-icon","aria-hidden":"true",text:icon}),el("strong",{text:title}),el("span",{text:desc})));});
   gamesArea.append(heading,grid);
  }
  // Worksheets wait behind one line, like the lessons. Each opens in the Print Studio, ready to print.
