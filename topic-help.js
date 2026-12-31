@@ -1,26 +1,47 @@
 (function(){
- const p=new URLSearchParams(location.search),topic=(p.get("topic")||"this skill").slice(0,120),dept=p.get("department")||"",age=p.get("age")||"",question=p.get("question")||"",passage=p.get("passage")||"";
- const title=document.getElementById("topicTitle"),intro=document.getElementById("topicIntro"),steps=document.getElementById("topicSteps"),practice=document.getElementById("topicPractice"),original=document.getElementById("topicQuestion"),tutor=document.getElementById("topicTutoring"),again=document.getElementById("topicTryAgain"),back=document.getElementById("topicBack");
- const patterns=[
-  [/blend|cvc|phon|sound|digraph|vowel|rhyme|letter|ck/i,"Listen for the sounds in the word. Say each sound clearly, then blend them from left to right. If two letters work together, keep them together as one sound.","Stretch the word slowly, tap once for each sound you hear, then say the whole word smoothly.","Say /s/ /u/ /n/. Blend the sounds. What word do they make?"],
-  [/count|number|sequence|addition|add|subtraction|take away|multiplication|times|division|share|fraction|place value|bond|measure|money|time/i,"Use objects, drawings or a number line to make the maths visible. Work out what the question is asking before choosing an operation.","Show the amount with counters or quick drawings. Move or group them, then count again to check.","Make 8 with two groups. How many different ways can you split 8?"],
-  [/inference|predict|comprehension|retrieval|story|reading|detail|main idea|cause|effect|sequence|author|character|summari/i,"Go back to the words in the story. Find a clue, say what it tells you, and connect that clue to your answer. A strong answer can point to evidence.","Ask: What do I know? Which words show it? What might that mean?","Read: “Mina took an umbrella and wore her boots.” What might the weather be like? Which clues helped?"],
-  [/shape|geometry|pattern|sort|classif|position/i,"Look at the features, not just the name. Count sides and corners, compare sizes, or find the part that repeats.","Describe what you notice. Sort examples by one feature, then explain why each one belongs.","A shape has four straight sides and four corners. What shapes could it be?"],
-  [/punctuation|comma|sentence|writing|spelling|pronoun|verb|noun|adjective|adverb|conjunction|contraction|grammar|tense|capital/i,"Read the whole sentence aloud. Check who or what it is about, what is happening, and which punctuation marks help the reader understand it.","Build a sentence orally first. Then check its capital letter, word order and ending punctuation.","Say a sentence about a dog that is running. What is the naming word? What is the action word?"],
-  [/vocab|meaning|word/i,"Read the word in its sentence. Look at the words around it for clues, then replace it with a word you know and see whether the sentence still makes sense.","Read the sentence before and after the unfamiliar word. Ask what those details suggest.","“The brittle twig snapped.” If it snapped easily, what might brittle mean?"]
- ];
- const match=patterns.find(([re])=>re.test(topic+" "+question));
- const teaching=match?match[1]:"Read the instruction slowly, pick out the important information and explain what you think the question is asking. Try a small example before attempting the full task.";
- const practiceText=match?match[3]:"Use a familiar object or everyday example. Ask your child to show an answer, then explain how they know.";
- title.textContent="Let's understand "+topic.toLowerCase();
- intro.textContent="A wrong answer does not mean your child cannot do it. It shows us what to practise next"+(age?" for ages "+age.replace("-", "–"):"")+".";
- const list=match?[["Notice",teaching],["Work it out",match[2]],["Check", "Ask your child to explain their thinking. If the answer changes, ask what clue helped them decide."]]:[["Notice","Read the question and identify the skill it is testing."],["Work it out","Try a smaller example with objects, pictures or spoken steps."],["Check","Ask your child to explain their thinking and check the answer another way."]];
- list.forEach(([heading,copy],i)=>{const row=document.createElement("div");row.className="topic-step";const n=document.createElement("b");n.textContent=String(i+1);const body=document.createElement("p");const strong=document.createElement("strong");strong.textContent=heading+": ";body.append(strong,copy);row.append(n,body);steps.append(row);});
- practice.textContent=practiceText;
- if(question||passage){original.hidden=false;original.textContent=(passage?"Story: "+passage+" ":"")+(question?"Original question: "+question:"");}
- const q=new URLSearchParams({topic,department:dept,age});tutor.href="booking.html?"+q.toString();
+ const p=new URLSearchParams(location.search);
+ const get=k=>(p.get(k)||"").slice(0,1600);
+ const topic=get("topic")||"this skill",skill=get("skill")||topic,dept=get("department"),age=get("age"),question=get("question"),passage=get("passage"),answer=get("answer"),choices=get("choices").split(" | ").filter(Boolean),teaching=get("teaching"),example=get("example"),explanation=get("explanation"),task=get("task");
+ const $=id=>document.getElementById(id);
+ const title=$("topicTitle"),intro=$("topicIntro"),steps=$("topicSteps"),practice=$("topicPractice"),original=$("topicQuestion"),tutor=$("topicTutoring"),again=$("topicTryAgain"),back=$("topicBack");
+ const clean=s=>String(s||"").trim().replace(/\s+/g," ");
+ const answerText=clean(answer);
+ const q=clean(question||task);
+ const isPhonics=/phon|sound|blend|cvc|digraph|vowel|letter|rhyme|syllable|ck/i.test(skill+" "+q);
+ const isMath=/math|count|number|add|subtract|multiply|divide|fraction|shape|pattern|measure|time|money|share/i.test(skill+" "+q);
+ const isReading=/read|story|comprehension|infer|predict|retriev|character|sequence|passage|clue/i.test(skill+" "+q);
+ const isGrammar=/grammar|punct|sentence|noun|verb|adjective|pronoun|tense|capital|spelling|writing/i.test(skill+" "+q);
+ title.textContent=q?"Let's solve this question":"Let's understand "+skill.toLowerCase();
+ intro.textContent=q?"You were working on this exact question. Let's look at what it asks, identify the clue and see why the answer fits." : "Let's focus on the skill: "+skill+".";
+ steps.replaceChildren();
+ function addStep(label,copy){const row=document.createElement("div");row.className="topic-step";const n=document.createElement("b");n.textContent=String(steps.children.length+1);const body=document.createElement("p");const strong=document.createElement("strong");strong.textContent=label+": ";body.append(strong,copy);row.append(n,body);steps.append(row);}
+ if(q)addStep("Read the question",q);
+ if(choices.length)addStep("Look at the options","Compare each option with the question. Cross out any option that does not answer exactly what was asked: "+choices.join(", ")+".");
+ if(teaching)addStep("Remember this idea",teaching);
+ else if(isPhonics)addStep("Listen for the sounds","Say the word slowly. Identify each sound you can hear, then blend the sounds without adding extra vowel sounds.");
+ else if(isMath)addStep("Show the maths","Use the numbers or objects named in the question. Draw, group, count or calculate one step at a time, then check that your result answers the question.");
+ else if(isReading)addStep("Find the evidence","Return to the passage and point to the exact word or sentence that supports the answer. For an inference, connect that clue to what you already know.");
+ else if(isGrammar)addStep("Check how the words work","Read the whole sentence. Identify the job of the word or punctuation mark asked about, then check that it makes the sentence correct and clear.");
+ else addStep("Work from the clue","Use the key word or detail in the question. Explain what it means and how it helps you choose an answer.");
+ if(answerText){
+  addStep("The correct answer",answerText);
+  let why=clean(explanation||example);
+  if(!why){
+   if(isPhonics)why="Say "+answerText+" aloud and listen for the sound or spelling pattern named in the question. Check that the sounds match the letters in the word.";
+   else if(isMath)why="Use the numbers and operation in the question to check "+answerText+". Show the working with objects, a drawing or a number line so your child can see why it is correct.";
+   else if(isReading)why="Check "+answerText+" against the passage. The answer should be supported by the detail or clue in the text, not just a guess.";
+   else if(isGrammar)why="Put "+answerText+" back into the original sentence and read it aloud. Check that it does the job the question asks about.";
+   else why="Compare "+answerText+" with the exact instruction. It is correct when it answers what the question asks, not just because it looks familiar.";
+  }
+  addStep("Why it fits",why);
+ }else if(explanation)addStep("A useful clue",explanation);
+ if(passage)addStep("Use the passage",passage);
+ practice.textContent=answerText&&q?"Cover the correct answer. Ask your child to answer the question again, then explain: “Which clue helped you choose "+answerText+"?”":q?"Ask your child to say what the question is asking in their own words, then try it again using the steps above.":"Practise "+skill+" with one new example and ask your child to explain how they know.";
+ if(original&&(q||passage)){original.hidden=false;original.textContent=(passage?"Passage: "+passage+"\n":"")+(q?"Question: "+q:"")+(choices.length?"\nOptions: "+choices.join(" · "):"");}
+ const params=new URLSearchParams({topic:skill,department:dept,age});
+ tutor.href="booking.html?"+params.toString();
  const activityPage={english:"english.html",maths:"maths.html",reading:"reading.html"}[dept]||"learning-corner.html";
  again.href=activityPage+(age?"?age="+encodeURIComponent(age):"");
  back.href=again.href;
- document.title="Learn "+topic+" | ONI'S Smart Start";
+ document.title="Question help: "+skill+" | ONI'S Smart Start";
 })();
