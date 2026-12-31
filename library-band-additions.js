@@ -76,4 +76,80 @@ story("6-7","The Rain Jar","Class 2 wanted to know how much rain fell each day. 
 add("reading","6-7",[
 ["Inference with evidence","What is Dayo most likely planning?",["A surprise birthday party","A trip to the market","A reading lesson"],0,"The candle, the cake and the hiding are all clues.","Dayo put the last candle on the cake, switched off the lights and told everyone to hide."]
 ]);
+
+/* Expanded free practice: fresh, age-banded questions with varied response modes.
+   These are appended only, preserving every existing activity number and saved-progress key. */
+add("english","2-3",[
+["Listening and memory","Listen: touch your ears, then point to the door. What should you do second?",["Touch your ears","Point to the door","Clap"],1,"You listened to both instructions and remembered the second one."],
+["Sound awareness","Which two words begin with the same sound: fish, fan, sun?",["fish and fan","fish and sun","fan and sun"],0,"Fish and fan both begin with /f/."]
+]);
+add("english","3-4",[
+["Phonological awareness","Which word has a different first sound: moon, milk, leaf?",["moon","milk","leaf"],2,"Moon and milk begin with /m/. Leaf begins with /l/."],
+["Vocabulary and meaning","A cup is empty. What would make it full?",["Pour in some water","Turn it upside down","Put it on a table"],0,"Adding water makes an empty cup full."]
+]);
+add("english","4-5",[
+["Phoneme awareness","Which word is left when you take /s/ away from 'stop'?",["top","shop","step"],0,"Take away the /s/ sound and stop becomes top."],
+["Sentence building","Which words complete this sentence? 'The birds ___ in the tree.'",["sings","sing","singing"],1,"'The birds sing' is a complete sentence. The plural subject birds takes sing."]
+]);
+add("english","5-6",[
+["Phonics and spelling","Type the word made by blending /ch/ /i/ /n/.",["chin","chip","thin"],0,"The sounds /ch/ /i/ /n/ blend to make chin."],
+["Grammar","Which word is the verb in this sentence: 'The puppy chased the ball.'",["puppy","chased","ball"],1,"Chased tells us the action, so it is the verb."]
+]);
+add("english","6-7",[
+["Spelling patterns","Which word has the same vowel sound as 'train'?",["snail","said","sit"],0,"Train and snail both have the long a sound."],
+["Grammar","Choose the correct word: 'The children ___ playing outside.'",["is","are","was"],1,"Children is plural, so we use are."]
+]);
+add("english","7-8",[
+["Word classes","In 'The remarkably bright star shone', which word is the adverb?",["bright","remarkably","star"],1,"Remarkably describes how bright the star was, so it is an adverb."],
+["Punctuation","Which punctuation belongs at the end? 'What an amazing goal__'",[".","?","!"],2,"An exclamation mark shows strong feeling or excitement."]
+]);
+add("maths","2-3",[
+["Counting and quantity","There are 5 toy cars. One rolls away. How many can you still see?",["3","4","5"],1,"Five take away one leaves four."],
+["Shape properties","Which object has a round face like a circle?",["A dinner plate","A book","A brick"],0,"A dinner plate has a round face."]
+]);
+add("maths","3-4",[
+["Number comparison","Which number is one more than 6?",["5","7","8"],1,"Counting one more after six gives seven."],
+["Pattern reasoning","Complete the repeating pattern: red, yellow, red, yellow, __.",["Red","Blue","Yellow"],0,"The two-colour pattern repeats red, yellow."]
+]);
+add("maths","4-5",[
+["Counting in twos","Count in twos: 4, 6, 8, __.",["9","10","12"],1,"The numbers increase by two each time. Eight plus two is ten."],
+["Part-whole reasoning","There are 9 shells. 4 are large. How many are small?",["4","5","6"],1,"Nine shells altogether, with four large, leaves five small."]
+]);
+add("maths","5-6",[
+["Addition and subtraction","A basket has 27 oranges. 9 are taken out. How many remain?",["16","18","19"],1,"27 minus 9 equals 18."],
+["Place value","In the number 46, what is the value of the 4?",["4","40","400"],1,"The 4 is in the tens place, so its value is 40."]
+]);
+add("maths","6-7",[
+["Multiplication reasoning","There are 5 bags with 4 marbles in each. How many marbles are there altogether?",["9","20","25"],1,"Five groups of four make 20."],
+["Fractions","A pizza is cut into 4 equal pieces. What fraction is one piece?",["One half","One third","One quarter"],2,"One of four equal pieces is one quarter."]
+]);
+add("maths","7-8",[
+["Division reasoning","Thirty-six pencils are shared equally among 4 tables. How many go on each table?",["8","9","10"],1,"36 divided by 4 equals 9."],
+["Perimeter","A rectangle is 5 cm long and 3 cm wide. What is its perimeter?",["8 cm","15 cm","16 cm"],2,"Add all four sides: 5 + 3 + 5 + 3 = 16 cm."]
+]);
+add("reading","2-3",[
+["Listening comprehension","Listen: 'The baby is sleeping.' Which action is the baby doing?",["Sleeping","Eating","Running"],0,"The sentence tells us the baby is sleeping."],
+["Picture and word meaning","Which word describes a loud sound?",["Whisper","Bang","Hush"],1,"Bang is a word that describes a loud, sudden sound."]
+]);
+add("reading","3-4",[
+["Story understanding","Kemi put on her raincoat before going outside. What might the weather be like?",["Rainy","Very hot","Snowy"],0,"A raincoat is useful when it is raining."],
+["Sequence and recall","Listen: 'First wash your hands. Then eat your food.' What should happen first?",["Eat your food","Wash your hands","Go to sleep"],1,"The word first tells us to wash our hands before eating."]
+]);
+add("reading","4-5",[
+["Retrieval and detail","'Tunde planted a seed in a pot and watered it.' What did Tunde put in the pot?",["A seed","A stone","A toy"],0,"The sentence says he planted a seed."],
+["Vocabulary in context","'The tiny ant carried a crumb.' What does tiny mean?",["Very small","Very loud","Very fast"],0,"Tiny means very small."]
+]);
+add("reading","5-6",[
+["Inference and evidence","Ada took an umbrella and wore boots. What is the best explanation?",["It may rain","She is going swimming","It is bedtime"],0,"An umbrella and boots are clues that she expects rain."],
+["Sequencing","Put these events in the correct order: plant seed, water it, see a sprout.",["Plant, water, sprout","Water, sprout, plant","Sprout, plant, water"],0,"A seed is planted, watered and then may grow into a sprout."]
+]);
+add("reading","6-7",[
+["Inference","'Kunle checked the door twice before leaving.' What does this suggest?",["He wanted to make sure it was locked","He had lost his shoes","He was looking for food"],0,"Checking twice suggests he wanted to be sure the door was secure."],
+["Main idea","A passage explains how bees collect nectar and help flowers grow. What is its main idea?",["How bees help plants","How to build a hive","Why flowers close at night"],0,"The details are about bees collecting nectar and helping flowers."]
+]);
+add("reading","7-8",[
+["Inference with evidence","'Mira saved a little money each week until she could buy a bicycle.' Which quality does this show?",["Patience and planning","Carelessness","Impatience"],0,"Saving regularly towards a goal shows planning and patience."],
+["Fact and opinion","Which sentence is an opinion?",["Water freezes at 0°C","A week has seven days","Rainy days are the best"],2,"'The best' expresses a personal view, so it is an opinion."]
+]);
+
 })();
