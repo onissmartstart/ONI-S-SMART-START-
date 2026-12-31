@@ -4,7 +4,7 @@
  const labels={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
  function url(page,context){
   const p=new URLSearchParams();
-  Object.entries(context).forEach(([key,value])=>{if(value!==undefined&&value!==null&&String(value).trim())p.set(key,String(value).slice(0,240));});
+  Object.entries(context).forEach(([key,value])=>{if(value!==undefined&&value!==null&&String(value).trim())p.set(key,String(value).slice(0,1600));});
   return page+"?"+p.toString();
  }
  function show(target,context={}){
@@ -15,7 +15,7 @@
   const topic=String(context.topic||"this skill").trim();
   const department=labels[context.department]?" "+labels[context.department]:"";
   const age=String(context.age||"").trim();
-  const explanation=url(root,{topic,skill:context.skill||"",department:context.department||"",age,question:context.question||"",passage:context.passage||"",answer:context.answer||"",choices:Array.isArray(context.choices)?context.choices.join(" | "):context.choices||"",teaching:context.teaching||"",example:context.example||"",explanation:context.explanation||"",task:context.task||""});
+  const explanation=url(root,{topic,skill:context.skill||"",department:context.department||"",age,question:context.question||"",passage:context.passage||"",answer:context.answer||"",choices:Array.isArray(context.choices)?context.choices.join(" | "):context.choices||"",teaching:context.teaching||"",example:context.example||"",explanation:context.explanation||"",task:context.task||"",type:context.type||"",wrongAnswer:context.wrongAnswer||""});
   const tutoring=url("booking.html",{topic,department:context.department||"",age});
   panel.replaceChildren();
   const heading=document.createElement("strong");heading.textContent="Let's learn this together";
