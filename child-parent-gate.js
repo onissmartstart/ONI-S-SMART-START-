@@ -1,8 +1,8 @@
 (() => {
  const endpoint="https://osowkxxfntwpauajaarc.supabase.co/functions/v1/child-access",publicKey="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",tokenKey="onis_child_session";
- const getChildToken=()=>{const value=localStorage.getItem(tokenKey)||getChildToken();if(value)localStorage.setItem(tokenKey,value);sessionStorage.removeItem(tokenKey);return value;};
+ const getChildToken=()=>{const value=localStorage.getItem(tokenKey)||sessionStorage.getItem(tokenKey)||"";if(value)localStorage.setItem(tokenKey,value);sessionStorage.removeItem(tokenKey);return value;};
  async function request(action,password){
-  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publicKey,"x-child-session":sessionStorage.getItem(tokenKey)||""},body:JSON.stringify({action,password})});
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publicKey,"x-child-session":getChildToken()},body:JSON.stringify({action,password})});
   let data={};try{data=await response.json();}catch{}
   if(!response.ok||!data.success)throw new Error(data.error||"We couldn't verify the parent password.");return data;
  }
