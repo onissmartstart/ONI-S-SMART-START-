@@ -139,4 +139,32 @@ if(file==="play-studio.html"){
   return makeCard("locked","PLAY STUDIO ACCESS","Unlock more hands-on learning.","This Montessori-inspired game belongs to the age-matched learning pack. Choose just the relevant pack for ₦10,000, or compare family Plus.","Get "+name+" · ₦10,000",packUrl(gameSubject,ageFromPage()),"Compare family Plus",plusUrl);
  });
 }
+
+if(file==="learning-profile.html"){
+ const finish=document.getElementById("assessmentFinish");
+ if(finish){
+  const card=makeCard("method","YOU'VE FOUND THE STARTING POINT","Turn what you've noticed into purposeful practice.","Use your child's starting profile to choose age-matched learning. Start with one subject pack or compare the wider family membership.","Browse packs for this age",packUrl(null,ageFromPage()),"Explore Smart Start Plus",plusUrl);
+  finish.insertAdjacentElement("afterend",card);card.hidden=true;
+  const reveal=()=>{if(!finish.hidden){card.hidden=false;card.classList.add("premium-discovery-revealed");}};
+  new MutationObserver(reveal).observe(finish,{attributes:true,attributeFilter:["hidden"]});reveal();
+ }
+}
+if(file==="progress-record.html"){
+ const content=document.getElementById("toolContent"),target=document.querySelector(".account-card");
+ if(content&&target){
+  const card=makeCard("method","FROM PROGRESS TO THE NEXT STEP","Ready to build on these learning wins?","Choose an age-matched English, Maths or Reading pack for more guided practice, games and printable resources. Or compare the full family Plus membership.","Browse age-matched packs",packUrl(null,ageFromPage()),"Compare family Plus",plusUrl);
+  target.insertAdjacentElement("afterend",card);card.hidden=true;
+  const reveal=()=>{if(!content.hidden){card.hidden=false;card.classList.add("premium-discovery-revealed");}};
+  new MutationObserver(reveal).observe(content,{attributes:true,attributeFilter:["hidden"]});reveal();
+ }
+}
+if(file==="understanding-check.html"){
+ const status=document.getElementById("checkStatus"),content=document.getElementById("toolContent"),target=document.querySelector(".account-card");
+ if(status&&content&&target){
+  const card=makeCard("method","YOU'VE CHECKED UNDERSTANDING","Now give that skill room to grow.","Once you've spotted what your child can apply independently and where support is still needed, choose age-matched practice to work on the next step.","Browse age-matched packs",packUrl(null,ageFromPage()),"Explore Smart Start Plus",plusUrl);
+  target.insertAdjacentElement("afterend",card);card.hidden=true;
+  const reveal=()=>{const message=(status.textContent||"").toLowerCase();if(/saved|recorded|successfully/.test(message)&&!card.dataset.revealed){card.dataset.revealed="true";card.hidden=false;card.classList.add("premium-discovery-revealed");}};
+  new MutationObserver(reveal).observe(status,{subtree:true,childList:true,characterData:true});reveal();
+ }
+}
 })();
