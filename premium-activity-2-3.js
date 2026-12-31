@@ -1,5 +1,5 @@
 (async function(){
- const SS=window.SmartStart,$=id=>document.getElementById(id),status=$("activityStatus"),root=$("premiumActivity"),params=new URLSearchParams(location.search),pack=["english","maths","reading","bonus"].includes(params.get("pack"))?params.get("pack"):"english",itemId=params.get("id"),gameId=params.get("game");if(gameId){location.replace("play?"+new URLSearchParams({age:SS.place().age,subject:pack}));return;}let data={};
+ const SS=window.SmartStart,$=id=>document.getElementById(id),status=$("activityStatus"),root=$("premiumActivity"),params=new URLSearchParams(location.search),pack=["english","maths","reading","bonus"].includes(params.get("pack"))?params.get("pack"):"english",itemId=params.get("id");let data={};
  const token=SS.childToken(),{child:childId,age}=SS.place();
  const opened=await SS.pack(pack,age,{childId,owner:await SS.isOwner()});
  if(!opened.ok){

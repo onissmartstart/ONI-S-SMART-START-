@@ -23,7 +23,7 @@ PAID ACTIVITIES
 PAGE ADDRESSES
 - Links leave out .html: /pricing, /collection, /play. GitHub Pages opens the matching file.
 - Smart Start Plus pages: plus, collection, activities, play (Play Studio), print (Print Studio) and learn (one activity).
-- Old addresses are sent to the new ones by moved.js, through 404.html. If you rename a page, add its old name there.
+- Old addresses (/ONI-S-SMART-START-/ and the earlier page names) are not forwarded. They show 404.html.
 
 MAIN FILES
 - site-shell.css: header, footer, buttons, forms and the bank transfer card. styles.css: home, Plus and pricing pages.
