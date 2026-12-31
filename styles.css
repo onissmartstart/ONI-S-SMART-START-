@@ -229,3 +229,69 @@
 .guide-links li+li{margin-top:0}
 .guide-links a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:760px){.guide-part,.guide-ages>div{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Gentle playful motion: decorative only, with reduced-motion support. */
+@keyframes oni-gentle-bop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-4px) rotate(-1deg); }
+  70% { transform: translateY(1px) rotate(1deg); }
+}
+@keyframes oni-soft-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes oni-tiny-wiggle {
+  0%, 88%, 100% { transform: rotate(0); }
+  91% { transform: rotate(-4deg); }
+  95% { transform: rotate(4deg); }
+  98% { transform: rotate(-2deg); }
+}
+
+/* Small decorative pieces move; content and page layout stay in place. */
+.hero .ask-sun { transform-box: fill-box; transform-origin: center; animation: oni-gentle-bop 5.2s ease-in-out infinite; }
+.note-icon { animation: oni-soft-float 5.8s ease-in-out infinite; }
+.note-card:nth-child(2) .note-icon { animation-delay: -1.8s; }
+.meet-strip img { animation: oni-gentle-bop 6.4s ease-in-out infinite; }
+.plus-steps { animation: oni-soft-float 6.2s ease-in-out infinite; }
+.extras .emoji { animation: oni-tiny-wiggle 6s ease-in-out infinite; }
+.extras li:nth-child(2n) .emoji { animation-delay: -2.4s; }
+
+/* Cards get a responsive lift on hover or keyboard focus, not constant motion. */
+.collection,
+.plan-card,
+.note-card,
+.plus-home,
+.ask-cards label {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .collection:hover,
+  .plan-card:hover,
+  .note-card:hover,
+  .plus-home:hover {
+    transform: translateY(-3px);
+  }
+  .ask-cards label:hover { transform: translateY(-2px); }
+  .button:hover { animation: oni-gentle-bop .42s ease-in-out; }
+}
+.button:active { transform: translateY(2px) scale(.985); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .ask-sun,
+  .note-icon,
+  .meet-strip img,
+  .plus-steps,
+  .extras .emoji,
+  .button:hover {
+    animation: none !important;
+  }
+  .collection,
+  .plan-card,
+  .note-card,
+  .plus-home,
+  .ask-cards label,
+  .button {
+    transition: none !important;
+  }
+}
