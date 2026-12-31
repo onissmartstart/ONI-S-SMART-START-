@@ -1,0 +1,60 @@
+/* Every way to answer, shared by the free activities and Smart Start Plus. Used with answer-formats.js. */
+/* Answers: they lift, press, and then show what happened */
+.option-button{position:relative;min-height:68px;padding:13px 18px;border:2px solid #cbdeed;border-radius:18px;background:#fff;box-shadow:0 4px 0 #cbdeed;color:var(--navy);font:700 19px/1.3 var(--body);overflow-wrap:anywhere;transition:border-color .16s,background-color .16s,transform .1s,box-shadow .1s}
+.option-button:hover:not(:disabled){border-color:var(--blue);background:var(--wash);box-shadow:0 4px 0 var(--blue)}
+.option-button:active:not(:disabled),.option-button.tried,.option-button.right{transform:translateY(4px);box-shadow:none}
+.option-button.tried,.option-button.tried:hover:not(:disabled){border:2px dashed #d3a27d;background:#fff6ec;box-shadow:none;color:#74512f}
+.option-button:disabled{border-color:var(--line);box-shadow:none;color:var(--muted)}
+.option-button.right,.option-button.right:disabled{padding-inline:46px;border:2px solid #3f9366;background:var(--mint);color:#1a5a3a}
+.option-button.right::after,.multi-option.right::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:17px;margin-top:-12px;border:solid currentColor;border-width:0 3.500px 3.500px 0;border-radius:2px;transform:rotate(42deg)}
+.check-answer,.check-answer:hover:not(:disabled){justify-self:start;min-width:220px;border-color:var(--blue);background:var(--blue);box-shadow:0 4px 0 #14486f;color:#fff}
+.check-answer:hover:not(:disabled){background:var(--blue-dark)}
+.check-answer:active:not(:disabled){box-shadow:none}
+.check-answer:disabled{display:none}
+
+/* Typing, matching, ordering, sorting and choosing more than one */
+.typed-answer{display:grid;gap:14px;max-width:420px}
+.typed-answer label{font-size:16px}
+.typed-answer input{min-height:62px;margin:-6px 0 0;border-width:2px;border-radius:16px;font-weight:800;font-size:23px}
+.typed-answer input:disabled{border-color:#3f9366;background:var(--mint);color:#1a5a3a}
+.task-guidance{margin:0;color:var(--muted);font-size:16px}
+.sound-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.sound-chip{display:inline-grid;place-items:center;min-width:64px;min-height:64px;padding:6px 16px 10px;border-radius:16px;background:var(--gold);box-shadow:0 4px 0 #dcb04a;color:#4b3808;font:600 32px/1 var(--display)}
+.matching-task,.order-task,.sort-task{display:grid;gap:6px}
+.multi-task{display:grid;gap:10px}
+.matching-row,.order-row,.sort-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 20px;align-items:center;min-width:0;margin:0;padding:12px 0;border:0}
+.matching-row+.matching-row,.order-row+.order-row,.sort-row+.sort-row{border-top:1px solid var(--line)}
+.row-item{color:var(--navy);font:600 21px/1.3 var(--display)}
+.row-item.symbol{font-size:46px;line-height:1}
+.pick-list{display:flex;flex-wrap:wrap;gap:8px}
+.pick{position:relative;display:inline-grid}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-width:56px;min-height:50px;padding:8px 16px;border:2px solid #cbdeed;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:17px;line-height:1.3;text-align:center;transition:background-color .16s,border-color .16s,transform .1s}
+.pick input:hover:not(:disabled)+span{border-color:var(--blue);background:var(--wash)}
+.pick input:active:not(:disabled)+span{transform:translateY(2px)}
+.pick input:checked+span{border-color:var(--navy);background:var(--navy);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--orange);outline-offset:3px}
+.pick input:disabled{cursor:default}
+.pick input:disabled:not(:checked)+span{border-color:var(--line);color:var(--muted)}
+.pick input:disabled:checked+span{border-color:#3f9366;background:var(--mint);color:#1a5a3a}
+.multi-option{position:relative;display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 18px;border:2px solid #cbdeed;border-radius:18px;background:#fff;font-weight:700;font-size:18px;line-height:1.35;cursor:pointer;transition:border-color .16s,background-color .16s}
+.multi-option:hover{border-color:var(--blue)}
+.multi-option:has(input:checked){border-color:var(--navy);background:var(--sky)}
+.multi-option:has(input:disabled){border-color:var(--line);color:var(--muted);cursor:default}
+.multi-option.right{padding-right:46px;border-color:#3f9366!important;background:var(--mint)!important;color:#1a5a3a!important}
+.multi-option input{flex:none;width:26px;height:26px}
+.multi-option input:disabled{display:none}
+.task-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.matching-task .check-answer,.order-task .check-answer,.sort-task .check-answer,.multi-task .check-answer{margin-top:10px}
+/* Theory: write or say it, then compare with a good answer */
+.theory-task,.model-answer{display:grid;gap:14px}
+.theory-task label:not(.multi-option){font-size:16px}
+.theory-task textarea{min-height:132px;margin:-6px 0 0;padding:14px 16px;border-width:2px;border-radius:16px;font-weight:600;font-size:19px;line-height:1.55;resize:vertical}
+.model-answer{padding:20px;border-radius:20px;background:var(--cream);animation:rise .3s var(--ease)}
+.model-answer strong{color:var(--navy);font:600 18px/1.3 var(--display)}
+.model-answer p{margin:-6px 0 4px;color:var(--ink);font-weight:600;font-size:18px;line-height:1.6}
+.model-answer .multi-option input:disabled{display:block}
+@media(max-width:560px){
+ .check-answer,.check-answer:hover:not(:disabled){width:100%}
+ .matching-row,.order-row,.sort-row{grid-template-columns:minmax(0,1fr)}
+}

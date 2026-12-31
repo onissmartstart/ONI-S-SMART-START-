@@ -46,41 +46,5 @@
 .pack-area>summary small{color:var(--muted);font:600 var(--small)/1.3 var(--body);white-space:nowrap}
 .pack-area>ul{margin-bottom:14px}
 .pack-worksheets{margin-top:30px}
-.worksheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.worksheet-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:22px;background:var(--cream)}
-.worksheet-card h3{margin-bottom:2px;font-size:18px}
-.worksheet-card p{margin:0;color:#5b5a49;font-size:var(--small);line-height:1.45}
-.worksheet-card button{flex:none;min-height:46px;padding:10px 20px;border:1.5px solid #ecd6ab;border-radius:14px;background:#fff;color:var(--navy);font-weight:800}
-.worksheet-card button:hover{border-color:var(--orange)}
-@media(max-width:900px){.game-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.pack-tabs{grid-template-columns:1fr 1fr;gap:8px}.pack-tab{justify-content:flex-start;padding-inline:12px 6px;font-size:16.5px}.game-grid,.worksheet-grid{grid-template-columns:minmax(0,1fr)}.game-card{padding:15px 16px}}
-
-/* The printed worksheet. It stays hidden until the Print button is used. */
-.worksheet-print{display:none}
-@media print{
- @page{size:A4 portrait;margin:12mm}
- html,body{height:auto;min-height:0;background:#fff}
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body.print-only-worksheet>:not(.worksheet-print){display:none!important}
- body.print-only-worksheet>.worksheet-print{display:flex;flex-direction:column;min-height:270mm;background:#fff;color:#22333f}
- .worksheet-brandline{display:flex;justify-content:space-between;gap:12px;padding-bottom:2.5mm;border-bottom:1.5px solid #cfe3f3;color:#1b5f96;font-size:10pt;font-weight:800}
- .worksheet-print h1{margin:7mm 0 1.5mm;font-size:27pt;line-height:1.1}
- .worksheet-subtitle{margin:0;color:#3f5566;font-size:12pt;line-height:1.45}
- .worksheet-name{display:grid;grid-template-columns:2.2fr 1fr;gap:8mm;margin:8mm 0 6mm;font-size:11pt;font-weight:800}
- .worksheet-name span{border-bottom:1.2px solid #7c97ab;padding-bottom:1mm}
- .worksheet-print ol{flex:1;display:flex;flex-direction:column;gap:6mm;margin:0;padding:0;list-style:none;counter-reset:task}
- .worksheet-task{position:relative;flex:1 0 auto;display:flex;flex-direction:column;padding-left:13mm;counter-increment:task;break-inside:avoid}
- .worksheet-task::before{content:counter(task);position:absolute;left:0;top:0;display:grid;place-items:center;width:9mm;height:9mm;border-radius:50%;background:#1b5f96;color:#fff;font:700 13pt/1 var(--display)}
- .worksheet-task-prompt{margin:1mm 0 3mm;color:#173b5b;font-size:15pt;font-weight:800;line-height:1.35}
- .worksheet-reference-objects{display:flex;flex-wrap:wrap;gap:4mm;margin-bottom:3mm}
- .worksheet-object{display:flex;flex-direction:column;align-items:center;gap:1mm;min-width:24mm;padding:2.5mm 3mm;border-radius:4mm;background:#eff6fc}
- .worksheet-picture{font-size:30pt;line-height:1.15}
- .worksheet-object small{font-size:10pt;font-weight:800}
- .worksheet-do-this{margin:0 0 3mm;color:#3f5566;font-size:11pt}
- .worksheet-answer-row{display:flex;gap:6mm;margin:0 0 3mm}
- .worksheet-answer-row span{display:grid;place-items:center;width:10mm;height:10mm;border:1.5px solid #577b91;border-radius:50%;font-size:11pt;font-weight:800}
- .worksheet-response{flex:1;min-height:18mm;padding:3mm 4mm;border:1.2px dashed #9db6c7;border-radius:4mm;color:#3f5566;font-size:10.5pt}
- .open-task .worksheet-response{min-height:32mm}
- .worksheet-grownup{margin:6mm 0 0;padding:3mm 4mm;border-radius:3mm;background:#fff6e2;color:#4c4326;font-size:10pt;line-height:1.45}
- .worksheet-footer{margin-top:4mm;color:#3f5566;font-size:10.5pt;font-weight:800;text-align:center}
-}
+.pack-worksheets>.pack-action{margin-top:14px}
+@media(max-width:600px){.pack-tabs{grid-template-columns:1fr 1fr;gap:8px}.pack-tab{justify-content:flex-start;padding-inline:12px 6px;font-size:16.5px}.game-grid{grid-template-columns:minmax(0,1fr)}.game-card{padding:15px 16px}}

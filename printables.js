@@ -1,134 +1,117 @@
+/* Print Studio: worksheets (one page each, with answers for grown-ups), question cards and stories. */
 (async function(){
-const $=id=>document.getElementById(id),out=$("out"),msg=$("msg");
-const SS=window.SmartStart;
-const params=new URLSearchParams(location.search),childId=params.get("child");
-const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
-const ICON={moon:"🌙",sun:"☀️",apple:"🍎",top:"🔝",pig:"🐷",igloo:"🛖",nest:"🪺",cat:"🐱",kite:"🪁",egg:"🥚",hat:"🎩",rain:"🌧️",dog:"🐶",goat:"🐐",leaf:"🍃",fish:"🐟",ball:"⚽",umbrella:"☂️",jam:"🍓",van:"🚐",web:"🕸️",zebra:"🦓",box:"📦",duck:"🦆",head:"🙂",hands:"👐",feet:"🦶",eyes:"👀",ears:"👂",nose:"👃",mouth:"👄",red:"🔴",blue:"🔵",yellow:"🟡",green:"🟢",sight:"👀",hearing:"👂",smell:"👃",taste:"👅",touch:"✋"};
-const GUIDE={english:"Say the sound, not the letter name. Keep it short and clear. Then find the sound in a familiar word.",maths:"Start with real objects. Touch, move and count them before looking at numerals. Ask: how do you know?",reading:"Read aloud and point to the words. Pause to ask what is happening, why it happened and which clue helped.",bonus:"Explore together with real, safe things. Name it, point to it, and talk about what it does."};
-const back=document.querySelector(".bar a");if(back)back.href="premium-pack-2-3.html?age="+encodeURIComponent(params.get("age")||"2-3")+(childId?"&child="+encodeURIComponent(childId):"");
-async function fetchContent(age,subject){
- const result=await SS.pack(subject,age,{childId:childId||"",owner:await SS.isOwner()});
- if(!result.ok)throw new Error(result.message);
- return result.content;
-}
-function brand(){const b=el("div",null,"print-brand");b.append(el("span","ONI'S Smart Start"),el("span","No Child Is Dull."));return b;}
-/* A short note for the grown-up at the top of the first page, so it doesn't use up a sheet of paper. */
-function guide(text){const box=el("aside",null,"sheet-guide");box.append(el("strong","For grown-ups"),el("p",text+" Then ask: “How do you know?”"));return box;}
-function nameLine(){const line=el("div",null,"sheet-name");line.append(el("span","Name"),el("span","Date"));return line;}
-function referenceObjects(task){
- const t=String(task||"").toLowerCase();
- const bank={
-  moon:"🌙",sun:"☀️",apple:"🍎",banana:"🍌",orange:"🍊",pear:"🍐",grapes:"🍇",strawberry:"🍓",lemon:"🍋",
-  pig:"🐷",cat:"🐱",dog:"🐶",fish:"🐟",duck:"🦆",goat:"🐐",puppy:"🐶",turtle:"🐢",monkey:"🐒",
-  train:"🚆",ship:"🚢",boat:"⛵",plane:"✈️",kite:"🪁",bus:"🚌",car:"🚗",ball:"⚽",book:"📘",seed:"🌱",plant:"🪴",
-  flower:"🌼",leaf:"🍃",water:"💧",rain:"🌧️",umbrella:"☂️",bell:"🔔",pencil:"✏️",sock:"🧦",shoe:"👟",
-  nose:"👃",eyes:"👀",ears:"👂",hands:"👐",fingers:"🤏",knees:"🦵",feet:"🦶",skull:"💀",
-  circle:"⚪",square:"🟦",triangle:"🔺",rectangle:"▭",cube:"🧊",red:"🔴",blue:"🔵",yellow:"🟡",green:"🟢",
-  hearing:"👂",smell:"👃",taste:"👅",touch:"✋",sight:"👀",magnet:"🧲",ice:"🧊",root:"🌱",roots:"🌱",
-  star:"⭐",counter:"🔵",counters:"🔵",block:"🧱",blocks:"🧱",basket:"🧺",tomato:"🍅",bottle:"🍼"
- };
- const found=[],tokens=t.match(/[a-z]+/g)||[];
- for(const word of Object.keys(bank))if(tokens.includes(word)&&!found.some(x=>x.label===word))found.push({label:word,icon:bank[word]});
- for(const [word,icon] of Object.entries(bank))if(String(task||"").includes(icon)&&!found.some(x=>x.icon===icon))found.push({label:word,icon});
- // Only pictures the task names. A picture that has nothing to do with it would send a child the wrong way.
- return found.slice(0,4);
-}
-function renderSheets(age,subject,content){
- const structured=Array.isArray(content.worksheets)?content.worksheets:[];
- const sheets=structured.length?structured.map(x=>({
-  title:x.title||"Learning sheet",instructions:x.instructions||GUIDE[subject],
-  tasks:Array.isArray(x.tasks)?x.tasks:[],note:x.printNote||""
- })):(content.printableSheets||[]).map(line=>{
-  const parts=String(line).split("|");
-  return {title:parts[0]||"Learning sheet",instructions:parts[1]||GUIDE[subject],
-   tasks:(parts[2]||"").split(";").filter(Boolean),note:"Use real objects, pictures or spoken answers where appropriate."};
- });
- if(!sheets.length)throw new Error("Worksheets for this pack are not ready yet.");
- sheets.forEach(sheet=>{
-  const tasks=sheet.tasks.length?sheet.tasks:["Talk about what you noticed. Draw or explain one thing you learned."];
-  for(let start=0;start<tasks.length;start+=2){
-   const page=el("section",null,"worksheet-page");
-   const part=tasks.length>2?" · Part "+(start/2+1):"";
-   page.append(brand(),el("h2",sheet.title+part,"sheet-title"),nameLine());
-   if(!start)page.append(guide([sheet.instructions,sheet.instructions===GUIDE[subject]?"":GUIDE[subject]].filter(Boolean).join(" ")));
-   const list=el("ol");
-   tasks.slice(start,start+2).forEach((task,index)=>{
-    const li=el("li",null,"worksheet-task"),pictures=referenceObjects(task);li.dataset.number=start+index+1;
-    li.append(el("p",task));
-    if(pictures.length){
-     const refs=el("div",null,"worksheet-reference-objects");
-     pictures.forEach(object=>{const chip=el("div",null,"worksheet-reference-object");chip.append(el("span",object.icon),el("small",object.label));refs.append(chip);});
-     li.append(refs);
-    }
-    li.append(el("div","Draw, write or show your answer here.","worksheet-response-line"));
-    list.append(li);
-   });
-   page.append(list);
-   if(sheet.note)page.append(el("p","Grown-up guide: "+sheet.note,"worksheet-note"));
-   page.append(el("p","⭐ I looked. I thought. I tried.","collectible-footer"));
-   out.append(page);
-  }
- });
-}
+const SS=window.SmartStart,$=id=>document.getElementById(id),out=$("out"),msg=$("msg");
+const params=new URLSearchParams(location.search),childId=params.get("child")||"";
+const el=(tag,cls,...kids)=>{const node=document.createElement(tag);if(cls)node.className=cls;node.append(...kids.filter(kid=>kid!==undefined&&kid!==null));return node;};
+const button=(text,run,cls="")=>{const b=el("button",("button "+cls).trim(),text);b.type="button";b.addEventListener("click",run);return b;};
 const NAMES={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
-const labelled=(label,text)=>{const p=el("p");p.append(el("b",label+": "),text);return p;};
-function cardFace(item,index,total,subject,back){
- const card=el("article",null,"collectible-card"+(back?" back":""));
- const top=el("div",null,"collectible-top");top.append(el("span","ONI'S Smart Start · "+NAMES[subject]),el("span",(index+1)+" of "+total));card.append(top);
- if(!back){
-  const word=String(item.word||item.answer||item.symbol||item.numeral||"").toLowerCase();
-  const symbol=item.symbol||item.numeral||ICON[word]||item.word,art=el("div",symbol,"collectible-art");
-  if(!symbol){const picture=el("img");picture.src="assets/subject-"+subject+".svg";picture.alt="";art.append(picture);}
-  card.append(art,el("h2",item.title||"Learning card"),el("p",item.example||item.story||item.teach||"Look closely. Say what you notice."));
-  card.append(el("div","Look. Think. Then turn me over.","collectible-footer"));
- }else{
-  card.append(el("div","Understand it, then try","back-label"),el("h2",item.title||"Learning card"),el("p",item.teach||"Talk about what this card is teaching."));
-  if(item.example)card.append(labelled("Look and listen",item.example));
-  if(item.task)card.append(labelled("Your turn",item.task));
-  if(item.answer)card.append(el("p","Answer: "+item.answer,"answer"));
-  card.append(el("div","Ask: “How do you know?”","collectible-footer"));
- }
- return card;
-}
-function renderCards(age,subject,content){
- const items=content.items||[];if(!items.length)throw new Error("Flashcards for this pack are not ready yet.");
- const cards=items.map((item,index)=>({item,index})).filter(x=>!x.item.story);
- const stories=items.map((item,index)=>({item,index})).filter(x=>!!x.item.story);
- for(let start=0;start<cards.length;start+=4){
-  const front=el("section",null,"card-sheet"),back=el("section",null,"card-sheet back-sheet");
-  cards.slice(start,start+4).forEach(({item,index})=>{front.append(cardFace(item,index,items.length,subject,false));back.append(cardFace(item,index,items.length,subject,true));});
-  out.append(front,back);
- }
- stories.forEach(({item,index})=>{
-  const page=el("section",null,"worksheet-page story-print-page");
-  page.append(brand(),el("h2",item.title||"Story time","sheet-title"),el("p",item.story));
-  page.append(el("h2","Think and tell"),el("p",item.followUpQuestion||item.task||"What happened in the story?"));
-  page.append(el("h2","What clue helped you?"),el("p","Tell the story in your own words. Point to a detail that helped you understand."));
-  if(item.followUpAnswer||item.answer){const key=el("div",null,"worksheet-note");key.append(el("strong","Adult guide"),el("p",item.followUpAnswer||item.answer));page.append(key);}
-  out.append(page);
- });
- msg.textContent="Print on both sides and choose “flip on the long edge”, so each back lands behind its front.";
-}
-$("show").addEventListener("click",async()=>{
- const age=$("age").value,subject=$("sub").value,kind=$("kind").value;
- out.replaceChildren();$("print").disabled=true;msg.textContent="Getting your sheets ready…";
- try{
-  const content=await fetchContent(age,subject);
-  msg.textContent="";
-  if(kind==="cards")renderCards(age,subject,content);else renderSheets(age,subject,content);
-  $("print").disabled=false;$("show").classList.remove("primary");
- }catch(e){msg.textContent=e.message||"We could not open this learning pack. Please sign in and try again.";}
-});
-/* A new choice means new sheets, so "Show the sheets" leads again. */
-for(const id of ["age","sub","kind"])$(id).addEventListener("change",()=>{out.replaceChildren();msg.textContent="";$("print").disabled=true;$("show").classList.add("primary");});
-const requestedAge=params.get("age");if(requestedAge&&[...$("age").options].some(x=>x.value===requestedAge))$("age").value=requestedAge;
-$("print").addEventListener("click",()=>{
- if(!out.children.length){msg.textContent="Choose a worksheet or card set before printing.";return;}
- const oldTitle=document.title;
- document.title="ONI'S Smart Start · Ages "+$("age").value+" · "+$("sub").value;
- msg.textContent="Opening your device's print preview…";
- try{window.print();}catch(e){msg.textContent="Print preview could not open. Use your browser's Print option.";document.title=oldTitle;}
-});
-window.addEventListener("afterprint",()=>{msg.textContent="";});
+let only=Number(params.get("sheet"))||0;
 
+/* ----- One sheet of paper ----- */
+const paper=(cls,...kids)=>el("section","paper "+cls,el("div","paper-in",...kids));
+const brand=right=>el("div","print-brand",el("span","","ONI'S Smart Start"),el("span","",right||"No Child Is Dull."));
+const nameLine=()=>el("div","sheet-name",el("span","","Name"),el("span","","Date"));
+const lines=count=>el("div","ruled",...Array.from({length:count},()=>el("i")));
+const letters="abcdefghijkl";
+const row=(i,rows,...kids)=>el("div","row",rows.length>1?el("span","letter",letters[i]):null,...kids);
+/* With no instruction of its own, a part's question becomes its heading. */
+const leads=s=>s.kind==="draw"||(!s.how&&["write","tick"].includes(s.kind)),ask=s=>s.q&&!leads(s)?el("p","ask",s.q):null;
+const PART={
+ trace:s=>[].concat(s.text).map(text=>el("div","trace-line"+(String(text).length>16?" long":String(text).length>7?" mid":""),el("span","",text),el("i"))),
+ circle:s=>s.rows.map((r,i)=>row(i,s.rows,el("span","q",r.q),el("span","options"+(r.options.some(o=>o.length>18)?" long":""),...r.options.map(o=>el("span","",o))))),
+ tick:s=>{const ring=/circle/i.test(s.how+s.q);return [ask(s),el("div","ticks"+(ring?" ring":"")+(s.options.some(o=>o.length>24)?" long":""),...s.options.map(o=>el("span","",ring?null:el("b"),o)))];},
+ match:s=>[el("div","pairs",el("div","",...s.left.map(t=>el("span","",t,el("b")))),el("div","",...s.right.map(t=>el("span","",el("b"),t))))],
+ fill:s=>s.rows.map((r,i)=>row(i,s.rows,el("span","q",r.q))),
+ sums:s=>[el("div","sum-grid",...s.rows.map(r=>el("span","",r.q+(/=|__/.test(r.q)?"":" ="),/__/.test(r.q)?null:el("b"))))],
+ count:s=>s.rows.map((r,i)=>row(i,s.rows,el("span","q",r.q),el("b","answer-box"))),
+ tf:s=>s.rows.map((r,i)=>row(i,s.rows,el("span","q",r.q),el("b","answer-box"))),
+ order:s=>[el("div","steps",...s.items.map(t=>el("span","",el("b"),t)))],
+ sort:s=>[el("div","bank",...s.items.map(t=>el("span","",t))),el("div","groups",...s.groups.map(g=>el("div","",el("strong","",g))))],
+ write:s=>[ask(s),lines(s.lines||3)],
+ draw:s=>[s.how?el("p","ask",s.how):null,el("div","draw-box")],
+ say:s=>[el("p","ask","🗣️ "+s.q)],
+ story:s=>[el("div","story-text",...String(s.text).split("\n").map(p=>el("p","",p)))]
+};
+function section(s){const box=el("section","part part-"+s.kind);const title=leads(s)?s.q:s.how;if(s.part||title)box.append(el("h3","",s.part?el("b","",s.part):null,title||""));box.append(...(PART[s.kind]?.(s)||[]).filter(Boolean));return box;}
+const answerFor=s=>s.rows?s.rows.map((r,i)=>(s.rows.length>1?letters[i]+") ":"")+r.a).join("   "):[].concat(s.a||[]).join(s.kind==="order"?" → ":"; ");
+function answers(sheet){
+ const list=el("dl","answers");
+ for(const s of sheet.sections){const text=answerFor(s);if(text)list.append(el("dt","",s.part||"•"),el("dd","",text));}
+ return el("section","answer-block",el("h3","",sheet.title),el("p","",sheet.help),list);
+}
+const worksheet=sheet=>paper("worksheet",brand(),el("h2","sheet-title",sheet.title),el("p","sheet-skill",sheet.skill),nameLine(),el("div","parts",...sheet.sections.map(section)),el("p","sheet-foot","⭐ I looked. I thought. I tried."));
+/* Older packs keep their worksheets as a plain list of tasks. */
+const modern=sheet=>sheet.sections?sheet:{title:sheet.title||"Learning sheet",skill:sheet.instructions||"",help:sheet.printNote||"",sections:(sheet.tasks||[]).slice(0,4).map((q,i)=>({kind:"draw",part:"ABCD"[i],how:"",q}))};
+
+/* ----- Fit everything on its page: tighten the spacing when needed, never cut anything off. ----- */
+function fit(){for(const page of out.querySelectorAll(".paper")){const inside=page.firstElementChild;for(const step of ["","snug","tight","tiny"]){page.classList.remove("snug","tight","tiny");if(step)page.classList.add(step);if(inside.scrollHeight<=inside.clientHeight+1)break;}}}
+/* The page on screen is the page on paper, only smaller on a phone. */
+const size=()=>out.style.setProperty("--fit",String(Math.min(1,(document.documentElement.clientWidth-24)/794)));
+addEventListener("resize",size);size();
+
+function printOnly(pages){
+ out.classList.add("some");pages.forEach(page=>page.classList.add("chosen"));
+ addEventListener("afterprint",()=>{out.classList.remove("some");pages.forEach(page=>page.classList.remove("chosen"));},{once:true});window.print();
+}
+const heading=(text,...buttons)=>el("div","sheet-bar",el("span","",text),...buttons);
+function renderSheets(content){
+ const all=(content.worksheets||[]).map(modern);if(!all.length)throw new Error("Worksheets for this pack are not ready yet.");
+ const shown=only&&all[only-1]?[all[only-1]]:all;
+ for(const sheet of shown){const page=worksheet(sheet);out.append(heading("Worksheet "+(all.indexOf(sheet)+1)+" of "+all.length,button("Print this one",()=>printOnly([page]))),page);}
+ // The answers come last, so they can stay with the grown-up.
+ const pages=[];
+ for(let at=0;at<shown.length;at+=4)pages.push(paper("answer-page",brand("For grown-ups"),el("h2","sheet-title","Answers"),...shown.slice(at,at+4).map(answers)));
+ out.append(heading("Answers for grown-ups",button("Print the answers",()=>printOnly(pages))),...pages);
+ if(shown.length<all.length)out.append(heading("",button("Show all "+all.length+" worksheets",()=>{only=0;show();},"primary")));
+ msg.textContent=shown.length>1?shown.length+" worksheets, one page each, then the answers. “Print” prints them all.":"";
+}
+
+/* ----- Cards to cut out, and stories ----- */
+/* An on-screen question, drawn the way a worksheet asks it. */
+function asSheet(item){
+ const f=item.format||{},q=item.followUpQuestion||item.task,az=list=>[...list].sort((a,b)=>String(a).localeCompare(String(b)));
+ if(f.type==="matching")return {kind:"match",how:q,left:f.pairs.map(p=>p.left),right:az(f.choices)};
+ if(f.type==="order")return {kind:"order",how:q,items:az(f.items)};
+ if(f.type==="sort")return {kind:"sort",how:q,groups:f.categories,items:az(f.items.map(x=>x.label))};
+ if(f.type==="multi")return {kind:"tick",how:q,options:az(f.choices)};
+ if(f.type==="truefalse")return {kind:"circle",how:q,rows:[{q:"",options:f.labels||["True","False"]}]};
+ if(!f.type&&item.choices?.length)return {kind:"circle",how:q,rows:[{q:"",options:az(item.choices)}]};
+ return {kind:"write",how:q,lines:f.type==="fill"?1:2};
+}
+function card(item,number,total,subject,back){
+ const face=el("article","print-card"+(back?" back":""),el("div","card-top",el("span","",NAMES[subject]),el("span","",number+" of "+total)));
+ if(back){face.append(el("strong","card-answer","Answer: "+item.answer),el("p","",item.why||""),el("p","card-teach",item.teach||""));return face;}
+ const big=String(item.numeral||item.symbol||item.word||""),choices=item.choices?.length?item.choices:item.format?.choices||item.format?.items?.map(x=>x.label||x)||[];
+ if(big)face.append(el("div","card-art"+(big.length>4?" word":""),item.icon?el("span","",item.icon):null,big));
+ face.append(el("h3","",item.title),el("p","",item.task));
+ if(choices.length)face.append(el("p","card-choices",[...choices].sort().join("   ·   ")));
+ return face;
+}
+function renderCards(content,subject){
+ const items=content.items||[],cards=items.filter(item=>!item.story),stories=new Map();
+ // Several lessons share one story, so the story prints once with all of its questions.
+ for(const item of items)if(item.story)stories.set(item.story,[...(stories.get(item.story)||[]),item]);
+ for(const [text,about] of stories)out.append(paper("story-page",brand(NAMES[subject]),el("h2","sheet-title",(about[0].icon||"📖")+" "+(about[0].title||"Story time").replace(/^Story time: /,"")),
+  el("div","story-text",...text.split("\n").map(p=>el("p","",p))),el("div","parts",...about.map((item,i)=>section({...asSheet(item),part:"ABCDEFGH"[i]})),section({kind:"draw",how:"",q:"Draw your favourite part."})),
+  el("p","story-answers","For grown-ups: "+about.map((item,i)=>"ABCDEFGH"[i]+") "+(item.followUpAnswer||item.answer)).join("   "))));
+ for(let at=0;at<cards.length;at+=4){const side=back=>paper("card-page"+(back?" back-page":""),...cards.slice(at,at+4).map((item,i)=>card(item,at+i+1,cards.length,subject,back)));out.append(side(false),side(true));}
+ if(!out.children.length)throw new Error("Cards for this pack are not ready yet.");
+ msg.textContent=cards.length?"For the cards, print on both sides and choose “flip on the long edge”, so each answer lands behind its question.":"";
+}
+
+async function show(){
+ const age=$("age").value,subject=$("sub").value,kind=$("kind").value;out.replaceChildren();$("print").disabled=true;msg.textContent="Getting your pages ready…";
+ try{
+  const result=await SS.pack(subject,age,{childId,owner:await SS.isOwner()});if(!result.ok)throw new Error(result.message);
+  msg.textContent="";if(kind==="cards")renderCards(result.content,subject);else renderSheets(result.content);
+  await document.fonts?.ready;fit();$("print").disabled=false;$("show").classList.remove("primary");
+ }catch(error){out.replaceChildren();msg.textContent=error.message||"We could not open this pack. Please sign in and try again.";}
+}
+const pick=(id,value)=>{if(value&&[...$(id).options].some(option=>option.value===value))$(id).value=value;};
+pick("age",params.get("age"));pick("sub",params.get("subject"));pick("kind",params.get("kind"));
+/* A new choice means new pages, so "Show the pages" leads again. */
+for(const id of ["age","sub","kind"])$(id).addEventListener("change",()=>{only=0;out.replaceChildren();msg.textContent="";$("print").disabled=true;$("show").classList.add("primary");});
+$("show").addEventListener("click",show);
+$("print").addEventListener("click",()=>{const title=document.title;document.title="ONI'S Smart Start · Ages "+$("age").value+" · "+NAMES[$("sub").value];addEventListener("afterprint",()=>{document.title=title;},{once:true});window.print();});
+if(params.get("subject"))show();
 })();
