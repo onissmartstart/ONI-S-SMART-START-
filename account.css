@@ -71,3 +71,60 @@
 .site-header nav a:focus-visible{
  outline:3px solid #f0b44d!important;outline-offset:3px!important;
 }
+
+
+/* Parent dashboard: clearer sections, calmer spacing and compact child cards. */
+.dashboard-page{max-width:1180px;padding-top:38px}
+.dashboard-page .account-heading{margin-bottom:24px}
+.dashboard-page .dashboard-card{max-width:1120px;width:100%;padding:clamp(16px,2.5vw,30px);border-radius:24px}
+.dashboard-content{display:grid;gap:18px}
+.dashboard-toolbar{padding:0 0 14px;border-bottom:1px solid #e7eef4}
+.dashboard-panel{min-width:0;padding:20px;border:1px solid #e2ebf2;border-radius:18px;background:#fff}
+.dashboard-panel h2{margin:5px 0 7px!important;font-size:21px!important}
+.dashboard-panel>p,.dashboard-section-heading p{margin:5px 0 12px;color:#657b8b;font-size:13px;line-height:1.65}
+.dashboard-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.dashboard-section-heading h2{margin:4px 0!important}
+.dashboard-children{background:#fbfdff}
+.dashboard-secondary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dashboard-plus-entry{background:linear-gradient(140deg,#f0f7ff,#fff 72%);border-color:#d7e8f5}
+.dashboard-membership{background:#fff}
+.dashboard-text-link{display:inline-flex;margin:12px 0 0 12px;color:#2878b9;font-size:13px;font-weight:900;text-decoration:none}
+.dashboard-tutoring .dashboard-section-heading{margin-bottom:8px}
+.dashboard-accordion,.child-manage-details,.child-create-details{border:1px solid #e0eaf2;border-radius:13px;background:#fff}
+.dashboard-accordion>summary,.child-manage-details>summary,.child-create-details>summary{padding:13px 15px;color:#234c69;font-size:13px;font-weight:900;cursor:pointer;list-style:none}
+.dashboard-accordion>summary::-webkit-details-marker,.child-manage-details>summary::-webkit-details-marker,.child-create-details>summary::-webkit-details-marker{display:none}
+.dashboard-accordion>summary:after,.child-manage-details>summary:after,.child-create-details>summary:after{content:"＋";float:right;color:#2878b9}
+.dashboard-accordion[open]>summary:after,.child-manage-details[open]>summary:after,.child-create-details[open]>summary:after{content:"−"}
+.dashboard-accordion>*:not(summary){margin-left:14px;margin-right:14px}
+.dashboard-accordion>.children-list{padding-bottom:14px}
+.dashboard-children>.child-create-details{margin:12px 0}
+.dashboard-children .child-form{padding:0 14px 14px}
+.dashboard-children .children-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 0}
+.personalised-child{min-width:0;padding:17px;gap:12px;background:#fff;border-color:#dce8f1;box-shadow:0 5px 18px #173b5b08}
+.child-card-heading{padding-bottom:8px;border-bottom:1px solid #edf2f6}
+.child-card-heading strong{font-size:17px}
+.child-card-heading span{white-space:nowrap}
+.personalised-child>.child-learning-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.personalised-child>.child-learning-links a{display:flex;align-items:center;justify-content:center;min-height:39px;padding:7px 6px;border-radius:10px;background:#f0f7fc;color:#24618b;text-align:center;font-size:11px;line-height:1.3}
+.personalised-child>.child-learning-links a:hover{background:#e4f1fb}
+.personalised-child>button.topic-start{align-self:stretch;justify-content:center;margin:0;background:#2878b9;color:#fff}
+.personalised-child>.child-progress{font-size:11px;line-height:1.5}
+.child-manage-details{padding:0;background:#fbfdff}
+.child-manage-details>*:not(summary){margin:12px}
+.child-manage-details .child-profile-edit{margin:12px}
+.child-manage-details .connected-devices-panel{display:grid;gap:8px}
+.child-manage-details .onis-way-tools{margin:12px}
+.child-manage-details>.dashboard-action-link{margin:12px}
+.dashboard-privacy{margin:0;padding:0 4px}
+.dashboard-card .dashboard-action-link{max-width:100%;text-align:center}
+@media(max-width:760px){
+ .dashboard-page{padding:28px 4% 48px}
+ .dashboard-page .dashboard-card{padding:14px}
+ .dashboard-secondary-grid{grid-template-columns:1fr}
+ .dashboard-panel{padding:15px}
+ .dashboard-section-heading{align-items:flex-start;flex-direction:column}
+ .dashboard-children .children-list{grid-template-columns:1fr}
+ .personalised-child>.child-learning-links{grid-template-columns:1fr 1fr}
+ .personalised-child>.child-learning-links a{min-height:42px;font-size:12px}
+ .dashboard-accordion>*:not(summary){margin-left:10px;margin-right:10px}
+}
