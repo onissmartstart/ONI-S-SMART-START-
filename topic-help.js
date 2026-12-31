@@ -20,7 +20,7 @@
  if(maths){
   const nums=(question.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
   const q=question.toLowerCase();
-  let op=/\b(each|every|groups? of|times as many|rows? of|\d+\s*[×x])\b/.test(q)?"multiply":/\b(shared? equally|share equally|among|each child|each person|divide|divided|groups? of equal)\b/.test(q)?"divide":/\b(left|remain|remaining|how many more|difference|take away|gave away|spent|lost|fewer|less than)\b/.test(q)?"subtract":/\b(altogether|in all|total|combined|together|more|added|and)\b/.test(q)||/[+] /.test(question)?"add":"";
+  let op=/\b(shared? equally|share equally|among|each child|each person|divide|divided|groups? of equal)\b/.test(q)?"divide":/\b(groups? of|times as many|rows? of|bags? with|boxes? with|\d+\s*[×x])\b/.test(q)?"multiply":/\b(left|remain|remaining|how many more|difference|take away|gave away|spent|lost|fewer|less than)\b/.test(q)?"subtract":(/\b(altogether|in all|total|combined|together|more|added)\b/.test(q)||(/\band\b/.test(q)&&nums.length>=2&&/\bhow many\b/.test(q)))||/[+] /.test(question)?"add":"";
   if(!op&&/[−-]/.test(question))op="subtract";if(!op&&/[×x]/.test(question))op="multiply";if(!op&&/[÷/]/.test(question))op="divide";
   const names={add:"addition (+)",subtract:"subtraction (−)",multiply:"multiplication (×)",divide:"division (÷)"};
   if(op){
@@ -43,7 +43,7 @@
    add("Find what the question wants","Look for the quantity or fact you need to find. Decide whether you are joining, taking away, making equal groups, sharing, comparing or spotting a pattern.");
    add("Show your thinking","Draw the quantities or use objects. Label each part, choose the operation that matches the situation, then calculate.");
   }
-  if(answer)add("Answer to this question",answer+". Say what the number represents and include the correct unit or object.");
+  if(answer){const unitMatch=question.match(/how many\s+([a-z]+(?:\s+[a-z]+)?)/i);const unit=unitMatch?unitMatch[1].replace(/[?.!,;:]+$/,""):"";const answerWithUnit=unit&&!new RegExp("\\b"+unit+"\\b","i").test(answer)?answer+" "+unit:answer;add("Answer to this question",answerWithUnit+". Say what the number represents and include the correct unit or object.");}
   let ex=example;
   if(!ex&&nums.length>=2&&op){
    const a=nums[0],b=nums[1],x=op==="subtract"?a+1:op==="divide"?(b*Math.max(2,Math.round(a/b))):Math.max(1,a-1),y=op==="subtract"?Math.max(1,b-1):op==="divide"?b:Math.max(1,b-1),sym={add:"+",subtract:"−",multiply:"×",divide:"÷"}[op];
