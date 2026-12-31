@@ -67,4 +67,25 @@ window.ACTIVITY_INTERACTIONS={
  "reading|7-8|Tomi watered the plant daily. Soon a new leaf appeared. Which action may have helped it grow?":{type:"truefalse",prompt:"Tomi watered the plant daily. Soon a new leaf appeared. The water may have helped the plant to grow. True or false?",answer:true},
  "reading|7-8|First, Bisi packed her bag. Next, she put on her shoes. What happened second?":{type:"matching",prompt:"First, Bisi packed her bag. Next, she put on her shoes. Match each time word to what happened.",choices:["packed her bag","put on her shoes"],pairs:[{left:"First",right:"packed her bag"},{left:"Next",right:"put on her shoes"}]},
  "reading|7-8|Which is an opinion?":{type:"multi",prompt:"Select the two statements that are facts.",choices:["A week has seven days.","Blue is the prettiest colour.","Water can be frozen."],answers:["A week has seven days.","Water can be frozen."]}
+
+ /* Fresh question formats for the expanded free practice bank */
+ "english|2-3|Which two words begin with the same sound: fish, fan, sun?":{type:"multi",prompt:"Select the two words that begin with the same sound.",choices:["fish","fan","sun"],answers:["fish","fan"]},
+ "english|3-4|Which word has a different first sound: moon, milk, leaf?":{type:"truefalse",prompt:"Moon and milk begin with the same sound. True or false?",answer:true},
+ "english|4-5|Which word is left when you take /s/ away from 'stop'?":{type:"fill",label:"Type the word",placeholder:"Word",answers:["top"]},
+ "english|5-6|Which word is the verb in this sentence: 'The puppy chased the ball.'":{type:"matching",prompt:"Match each word to its job in the sentence.",choices:["Naming word","Action word"],pairs:[{left:"puppy",right:"Naming word"},{left:"chased",right:"Action word"}]},
+ "english|6-7|Choose the correct word: 'The children ___ playing outside.'":{type:"fill",label:"Type the missing word",placeholder:"Missing word",answers:["are"]},
+ "english|7-8|In 'The remarkably bright star shone', which word is the adverb?":{type:"sort",prompt:"Sort each word into its word class.",categories:["Adverb","Adjective","Noun"],items:[{label:"remarkably",answer:"Adverb"},{label:"bright",answer:"Adjective"},{label:"star",answer:"Noun"}]},
+ "maths|2-3|There are 5 toy cars. One rolls away. How many can you still see?":{type:"fill",label:"How many cars remain?",placeholder:"Number",inputMode:"numeric",answers:["4"]},
+ "maths|3-4|Complete the repeating pattern: red, yellow, red, yellow, __.":{type:"fill",label:"Which colour comes next?",placeholder:"Colour",answers:["red"]},
+ "maths|4-5|Count in twos: 4, 6, 8, __.":{type:"fill",label:"Type the next number",placeholder:"Number",inputMode:"numeric",answers:["10"]},
+ "maths|5-6|In the number 46, what is the value of the 4?":{type:"truefalse",prompt:"In 46, the digit 4 has a value of 40. True or false?",answer:true},
+ "maths|6-7|A pizza is cut into 4 equal pieces. What fraction is one piece?":{type:"matching",prompt:"Match each fraction name to its number.",choices:["1/2","1/3","1/4"],pairs:[{left:"One half",right:"1/2"},{left:"One third",right:"1/3"},{left:"One quarter",right:"1/4"}]},
+ "maths|7-8|Thirty-six pencils are shared equally among 4 tables. How many go on each table?":{type:"fill",label:"Pencils on each table",placeholder:"Number",inputMode:"numeric",answers:["9"]},
+ "reading|2-3|Which word describes a loud sound?":{type:"truefalse",prompt:"'Bang' can describe a loud, sudden sound. True or false?",answer:true},
+ "reading|3-4|Listen: 'First wash your hands. Then eat your food.' What should happen first?":{type:"order",prompt:"Put the two actions in the order you should do them.",items:["Eat your food","Wash your hands"],answer:["Wash your hands","Eat your food"]},
+ "reading|4-5|'The tiny ant carried a crumb.' What does tiny mean?":{type:"multi",prompt:"Select the two words that mean something similar to tiny.",choices:["Small","Little","Huge"],answers:["Small","Little"]},
+ "reading|5-6|Put these events in the correct order: plant seed, water it, see a sprout.":{type:"order",prompt:"Put the events in the order they happen.",items:["See a sprout","Water the seed","Plant the seed"],answer:["Plant the seed","Water the seed","See a sprout"]},
+ "reading|6-7|'Kunle checked the door twice before leaving.' What does this suggest?":{type:"multi",prompt:"Select the two clues that suggest Kunle was being careful.",choices:["He checked the door twice","He checked before leaving","He ran down the road"],answers:["He checked the door twice","He checked before leaving"]},
+ "reading|7-8|Which sentence is an opinion?":{type:"truefalse",prompt:"'Rainy days are the best' is an opinion. True or false?",answer:true}
+
 };
