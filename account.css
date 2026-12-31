@@ -154,3 +154,11 @@
 .dashboard-tab-panel .dashboard-section-heading{margin-bottom:14px}
 .dashboard-tab-panel .dashboard-accordion{margin-top:12px}
 @media(max-width:560px){.dashboard-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.dashboard-tab{font-size:12px;min-height:44px}}
+
+/* Child profiles are selectable tabs within the Children dashboard tab. */
+.children-profile-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.children-profile-tab{min-height:42px;padding:9px 16px;border:1px solid #d7e6f0;border-radius:12px;background:#f5f9fc;color:#45677e;font:900 13px 'Nunito',sans-serif;cursor:pointer}
+.children-profile-tab.active,.children-profile-tab[aria-selected="true"]{background:#e7f3fc;border-color:#8bbce0;color:#175d91;box-shadow:0 3px 10px #173b5b0c}
+.children-profile-panel[hidden]{display:none!important}
+.children-profile-panel{margin-top:10px}
+@media(max-width:560px){.children-profile-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.children-profile-tab{min-width:0;padding:9px 8px}}
