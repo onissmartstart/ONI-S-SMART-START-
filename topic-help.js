@@ -1,7 +1,7 @@
 (function(){
  const p=new URLSearchParams(location.search);
  const get=k=>(p.get(k)||"").slice(0,1800);
- const clean=s=>String(s||"").trim().replace(/\\s+/g," ");
+ const clean=s=>String(s||"").trim().replace(/\s+/g," ");
  const topic=clean(get("topic"))||"this skill",skill=clean(get("skill"))||topic,dept=get("department"),age=get("age");
  const question=clean(get("question")||get("task")),passage=clean(get("passage")),answer=clean(get("answer")),wrong=clean(get("wrongAnswer"));
  const choices=get("choices").split(" | ").map(clean).filter(Boolean),teaching=clean(get("teaching")),example=clean(get("example")),explanation=clean(get("explanation")),type=get("type");
@@ -18,9 +18,9 @@
  if(question)add("Read the question",question);
  if(wrong)add("Your first answer","You chose “"+wrong+"”. That is our starting point. We will compare it with the clues and the method rather than simply memorising another answer.");
  if(maths){
-  const nums=(question.match(/\\d+(?:\\.\\d+)?/g)||[]).map(Number);
+  const nums=(question.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
   const q=question.toLowerCase();
-  let op=/\\b(each|every|groups? of|times as many|rows? of|\\d+\\s*[×x])\\b/.test(q)?"multiply":/\\b(shared? equally|share equally|among|each child|each person|divide|divided|groups? of equal)\\b/.test(q)?"divide":/\\b(left|remain|remaining|how many more|difference|take away|gave away|spent|lost|fewer|less than)\\b/.test(q)?"subtract":/\\b(altogether|in all|total|combined|together|more|added|and)\\b/.test(q)||/[+] /.test(question)?"add":"";
+  let op=/\b(each|every|groups? of|times as many|rows? of|\d+\s*[×x])\b/.test(q)?"multiply":/\b(shared? equally|share equally|among|each child|each person|divide|divided|groups? of equal)\b/.test(q)?"divide":/\b(left|remain|remaining|how many more|difference|take away|gave away|spent|lost|fewer|less than)\b/.test(q)?"subtract":/\b(altogether|in all|total|combined|together|more|added|and)\b/.test(q)||/[+] /.test(question)?"add":"";
   if(!op&&/[−-]/.test(question))op="subtract";if(!op&&/[×x]/.test(question))op="multiply";if(!op&&/[÷/]/.test(question))op="divide";
   const names={add:"addition (+)",subtract:"subtraction (−)",multiply:"multiplication (×)",divide:"division (÷)"};
   if(op){
@@ -85,7 +85,7 @@
  if(choices.length)add("Compare the choices",choices.map(c=>(c.toLowerCase()===answer.toLowerCase()?"✓ ":"• ")+c).join("   "));
  if(wrong&&answer&&wrong.toLowerCase()!==answer.toLowerCase())add("Learn from the difference","Your choice was “"+wrong+"”. Compare it with “"+answer+"”. Which clue or step shows that the correct answer fits the whole question?");
  practice.textContent=question?"Now try the original question again without looking at the worked steps. Explain each step aloud. Then solve the new example using the same method.":"Practise "+skill+" with a new example. Explain how you know, not just what you chose.";
- if(original&&(question||passage)){original.hidden=false;original.textContent=(passage?"Passage: "+passage+"\\n":"")+(question?"Question: "+question:"")+(wrong?"\\nYour answer: "+wrong:"")+(choices.length?"\\nOptions: "+choices.join(" · "):"");}
+ if(original&&(question||passage)){original.hidden=false;original.textContent=(passage?"Passage: "+passage+"\n":"")+(question?"Question: "+question:"")+(wrong?"\nYour answer: "+wrong:"")+(choices.length?"\nOptions: "+choices.join(" · "):"");}
  const params=new URLSearchParams({topic:skill,department:dept,age});tutor.href="booking.html?"+params.toString();
  const activityPage={english:"english.html",maths:"maths.html",reading:"reading.html"}[dept]||"learning-corner.html";
  again.href=activityPage+(age?"?age="+encodeURIComponent(age):"");back.href=again.href;document.title="Step-by-step help: "+skill+" | ONI'S Smart Start";
