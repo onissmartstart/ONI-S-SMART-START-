@@ -184,6 +184,15 @@ Deno.serve(async req=>{
   if(!record?.content)return reply({success:true,allowed:false,access:"content_missing"},404);
   return reply({success:true,allowed:true,access:owner?"owner_preview":"entitled",content:record.content});
  }
+ if(body.action==="revoke_current"){
+  const token=req.headers.get("x-child-session")||"";
+  if(!/^[a-f0-9]{64}$/.test(token))return reply({error:"This child session is missing. Please reconnect."},401);
+  const {data:session}=await admin.from("child_access_sessions").select("id").eq("token_hash",await hash(token)).is("revoked_at",null).maybeSingle();
+  if(!session)return reply({error:"This child session is already ended."},404);
+  const {error}=await admin.from("child_access_sessions").update({revoked_at:new Date().toISOString()}).eq("id",session.id).is("revoked_at",null);
+  if(error)return reply({error:"Could not end this learner connection."},500);
+  return reply({success:true});
+ }
  const auth=req.headers.get("Authorization")||"";
  const userClient=createClient(url,anon,{global:{headers:{Authorization:auth}}});
  const {data:{user}}=await userClient.auth.getUser();
