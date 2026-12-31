@@ -1,0 +1,12 @@
+(()=>{"use strict";
+const button=document.getElementById("menuToggle");
+const nav=document.getElementById("mainNav");
+if(!button||!nav)return;
+const close=()=>{nav.classList.remove("open");button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","Open navigation");};
+const open=()=>{nav.classList.add("open");button.setAttribute("aria-expanded","true");button.setAttribute("aria-label","Close navigation");};
+button.addEventListener("click",event=>{event.stopPropagation();nav.classList.contains("open")?close():open();});
+document.addEventListener("pointerdown",event=>{if(!nav.classList.contains("open"))return;if(nav.contains(event.target)||button.contains(event.target))return;close();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){close();button.focus();}});
+nav.addEventListener("click",event=>{if(event.target.closest("a"))close();});
+window.addEventListener("resize",()=>{if(window.innerWidth>760)close();});
+})();
