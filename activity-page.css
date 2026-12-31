@@ -85,3 +85,10 @@
 /* The note for parents stays quiet here, so "Next activity" is the one clear button. */
 .activity-page .premium-discovery-card{max-width:none;background:#fff9}
 .activity-page .premium-discovery-card .button.primary,.activity-page .premium-discovery-card .button.primary:hover{border-color:var(--sky-line);background:#fff;box-shadow:0 3px 0 var(--sky-line);color:var(--navy)}
+
+/* Explain-your-thinking step: a short oral or practical reasoning check before progress is awarded. */
+.activity-explanation{display:grid;gap:12px;text-align:left;padding:18px;border:2px solid #d8e8ff;border-radius:18px;background:#f7fbff}
+.activity-explanation h2{margin:0;font-size:1.2rem}
+.activity-explanation p{margin:0;line-height:1.55}
+.activity-explanation .task-guidance{font-size:.95rem;color:#40536b}
+.activity-explanation .option-button{width:100%}
