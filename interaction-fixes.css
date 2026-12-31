@@ -1,5 +1,5 @@
 /* Last-loaded interaction layer for links that must behave and look like controls. */
-main a.button,main a.primary,main a.topic-start,main a.dashboard-action-link,main a.card-link,main a.way-home-link,main a.way-tool-cta,main a.plus-home-button,main a.plus-main-cta,main a.baby-explorer-link,main a.plus-corner-callout>a,main a.child-subject-card,main a.free-explore-panel-link{
+main a.button,main a.primary,main a.topic-start,main a.dashboard-action-link,main a.card-link,main a.way-home-link,main a.way-tool-cta,main a.plus-home-button,main a.plus-main-cta,main a.baby-explorer-link,main .plus-corner-callout>a,main a.child-subject-card,main a.free-explore-panel-link{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
  min-height:44px!important;max-width:100%;padding:11px 17px!important;
  border:1px solid #2878b9!important;border-radius:14px!important;
@@ -8,7 +8,7 @@ main a.button,main a.primary,main a.topic-start,main a.dashboard-action-link,mai
  text-decoration:none!important;text-decoration-color:transparent!important;
  box-shadow:0 5px 13px #173b5b16!important;
 }
-main a.button:hover,main a.primary:hover,main a.topic-start:hover,main a.dashboard-action-link:hover,main a.card-link:hover,main a.way-home-link:hover,main a.way-tool-cta:hover,main a.plus-home-button:hover,main a.plus-main-cta:hover,main a.baby-explorer-link:hover,main a.plus-corner-callout>a:hover,main a.child-subject-card:hover{
+main a.button:hover,main a.primary:hover,main a.topic-start:hover,main a.dashboard-action-link:hover,main a.card-link:hover,main a.way-home-link:hover,main a.way-tool-cta:hover,main a.plus-home-button:hover,main a.plus-main-cta:hover,main a.baby-explorer-link:hover,main .plus-corner-callout>a:hover,main a.child-subject-card:hover{
  background:#1d639d!important;border-color:#1d639d!important;color:#fff!important;text-decoration:none!important;transform:translateY(-2px);box-shadow:0 8px 18px #173b5b24!important;
 }
 main a.plus-main-cta{background:#ffdc79!important;border-color:#ffdc79!important;color:#3c326d!important;box-shadow:0 5px 0 #c49d49!important}
