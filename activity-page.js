@@ -46,7 +46,18 @@ function teachingTip(){
  if(/punctuation|comma|sentence|writing|spelling|pronoun|verb|noun|adjective|adverb|conjunction|contraction|grammar|tense/.test(topic))return "Read the whole sentence aloud. Check what each word is doing and look for the punctuation that makes the meaning clear.";
  return "Read the question again, pick out the important clue and explain your thinking before choosing an answer.";
 }
-function wrong(tried){if(answered)return;tried?.classList.add("tried");attemptCount=Math.min(attemptCount+1,100);window.smartStartPlaySound?.("wrong");sayFeedback("Good try! Quick tip: "+teachingTip(),false);window.ONIWrongAnswerSupport?.show(feedback,{topic:item[0],department,age,question:interaction.prompt||item[1],passage:item[5]||""});}
+function correctAnswerForHelp(){
+ const x=interaction;
+ if(x.answers)return x.answers.join(", ");
+ if(x.pairs)return x.pairs.map(p=>p.left+" → "+p.right).join("; ");
+ if(x.answer!==undefined)return String(x.answer);
+ if(x.answer&&Array.isArray(x.answer))return x.answer.join(" → ");
+ if(x.type==="blend"&&x.sounds)return x.sounds.join(" · ")+" blended into a word";
+ if(x.type==="order"&&x.answer)return x.answer.join(" ");
+ if(x.type==="sort"&&x.items)return x.items.map(v=>v.label+" → "+v.answer).join("; ");
+ return item[2]?.[item[3]]||"";
+}
+function wrong(tried){if(answered)return;tried?.classList.add("tried");attemptCount=Math.min(attemptCount+1,100);window.smartStartPlaySound?.("wrong");sayFeedback("Good try! Quick tip: "+teachingTip(),false);window.ONIWrongAnswerSupport?.show(feedback,{topic:item[0],department,age,question:interaction.prompt||item[1],task:interaction.prompt||item[1],passage:item[5]||"",answer:correctAnswerForHelp(),choices:(interaction.choices||item[2]||[]).join(" · "),teaching:interaction.feedback||item[4]||"",example:item[5]||""});}
 function button(text,handler){const b=document.createElement("button");b.type="button";b.className="option-button";b.textContent=text;b.addEventListener("click",handler);return b;}
 function renderChoices(choices=item[2],correctIndex=item[3]){options.classList.toggle("long",choices.some(c=>c.length>22));options.classList.toggle("three",choices.length===3&&choices.every(c=>c.length<=22));mix(choices.map((text,i)=>({text,right:i===correctIndex}))).forEach(choice=>{const b=button(choice.text,()=>{if(!choice.right)return wrong(b);b.classList.add("right");finishCorrect();});options.append(b);});}
 function renderFill(){const wrap=document.createElement("div");wrap.className="typed-answer";const label=document.createElement("label");label.htmlFor="activityAnswer";label.textContent=interaction.label||"Type your answer";const input=document.createElement("input");input.id="activityAnswer";input.type="text";input.inputMode=interaction.inputMode||"text";input.autocomplete="off";input.setAttribute("aria-label",label.textContent);input.placeholder=interaction.placeholder||"Your answer";const check=button("Check answer",()=>submit());check.classList.add("check-answer");const accepted=(interaction.answers||[]).map(x=>String(x).trim().toLocaleLowerCase());function submit(){const value=input.value.trim().toLocaleLowerCase().replace(/\s+/g," ");if(!value){sayFeedback("Type an answer first, then check it.",false);input.focus();return;}accepted.includes(value)?finishCorrect():wrong();}input.addEventListener("keydown",e=>{if(e.key==="Enter")submit();});wrap.append(label,input,check);options.append(wrap);}
