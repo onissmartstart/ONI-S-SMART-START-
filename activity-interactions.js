@@ -66,7 +66,7 @@ window.ACTIVITY_INTERACTIONS={
  "reading|7-8|What does the passage show about Bisi, and which detail proves it?":{type:"multi",prompt:"Bisi is careful. Select the two details that best prove it.",choices:["She read the instructions twice","She checked each measurement","She did some cutting"],answers:["She read the instructions twice","She checked each measurement"]},
  "reading|7-8|Tomi watered the plant daily. Soon a new leaf appeared. Which action may have helped it grow?":{type:"truefalse",prompt:"Tomi watered the plant daily. Soon a new leaf appeared. The water may have helped the plant to grow. True or false?",answer:true},
  "reading|7-8|First, Bisi packed her bag. Next, she put on her shoes. What happened second?":{type:"matching",prompt:"First, Bisi packed her bag. Next, she put on her shoes. Match each time word to what happened.",choices:["packed her bag","put on her shoes"],pairs:[{left:"First",right:"packed her bag"},{left:"Next",right:"put on her shoes"}]},
- "reading|7-8|Which is an opinion?":{type:"multi",prompt:"Select the two statements that are facts.",choices:["A week has seven days.","Blue is the prettiest colour.","Water can be frozen."],answers:["A week has seven days.","Water can be frozen."]}
+ "reading|7-8|Which is an opinion?":{type:"multi",prompt:"Select the two statements that are facts.",choices:["A week has seven days.","Blue is the prettiest colour.","Water can be frozen."],answers:["A week has seven days.","Water can be frozen."]},
 
  /* Fresh question formats for the expanded free practice bank */
  "english|2-3|Which two words begin with the same sound: fish, fan, sun?":{type:"multi",prompt:"Select the two words that begin with the same sound.",choices:["fish","fan","sun"],answers:["fish","fan"]},
