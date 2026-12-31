@@ -184,6 +184,21 @@ Deno.serve(async req=>{
   if(!record?.content)return reply({success:true,allowed:false,access:"content_missing"},404);
   return reply({success:true,allowed:true,access:owner?"owner_preview":"entitled",content:record.content});
  }
+ if(body.action==="parent_end_session"){
+  const token=req.headers.get("x-child-session")||"";
+  const password=String(body.password||"");
+  if(!/^[a-f0-9]{64}$/.test(token)||!password)return reply({error:"Ask your parent to enter their account password."},400);
+  const {data:session}=await admin.from("child_access_sessions").select("id,parent_id").eq("token_hash",await hash(token)).is("revoked_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
+  if(!session)return reply({error:"This child session has expired. Ask your parent to reconnect this device."},401);
+  const {data:parentResult,error:parentError}=await admin.auth.admin.getUserById(session.parent_id);
+  if(parentError||!parentResult?.user?.email)return reply({error:"We couldn't identify the connected parent account. Please reconnect from the family dashboard."},401);
+  const verifier=createClient(url,anon);
+  const {data:verified,error:verifyError}=await verifier.auth.signInWithPassword({email:parentResult.user.email,password});
+  if(verifyError||verified?.user?.id!==session.parent_id)return reply({error:"That password wasn't recognised. Check the parent account password and try again."},401);
+  const {error}=await admin.from("child_access_sessions").update({revoked_at:new Date().toISOString()}).eq("id",session.id).is("revoked_at",null);
+  if(error)return reply({error:"Password verified, but the connection could not be ended. Please try again."},500);
+  return reply({success:true});
+ }
  if(body.action==="revoke_current"){
   const token=req.headers.get("x-child-session")||"";
   if(!/^[a-f0-9]{64}$/.test(token))return reply({error:"This child session is missing. Please reconnect."},401);
