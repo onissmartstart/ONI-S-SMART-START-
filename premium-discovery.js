@@ -3,7 +3,7 @@ const file=location.pathname.split("/").pop()||"index.html";
 const params=new URLSearchParams(location.search);
 const allowed=["2-3","3-4","4-5","5-6","6-7","7-8"];
 const validAge=value=>allowed.includes(value)?value:"3-4";
-const ageFromPage=()=>validAge(params.get("age")||document.querySelector("#ageFilters .age-button.active")?.dataset.age||document.querySelector(".age-button.active")?.dataset.age||"3-4");
+const ageFromPage=()=>validAge(document.querySelector("#ageFilters .age-button.active")?.dataset.age||document.querySelector(".age-picker .age-button.active")?.dataset.age||params.get("age")||"3-4");
 const childMode=()=>{try{return !!(params.get("child")&&sessionStorage.getItem("onis_child_session")&&JSON.parse(sessionStorage.getItem("onis_child_profile")||"null")?.id===params.get("child"));}catch{return false;}};
 if(childMode())return;
 const subjects={"english":{name:"English & Phonics",slug:"english"},"maths":{name:"Maths",slug:"maths"},"reading":{name:"Reading",slug:"reading"}};
@@ -19,7 +19,7 @@ if(["english.html","maths.html","reading.html"].includes(file)){
 if(file==="learning-corner.html"){
  const link=document.querySelector(".plus-corner-plans");
  const update=()=>{if(link)link.href="pricing.html?age="+encodeURIComponent(ageFromPage())+"#individual-packs";};
- update();document.querySelectorAll("#choose-age [data-age],.age-picker [data-age]").forEach(button=>button.addEventListener("click",()=>setTimeout(update,0)));
+ update();document.querySelectorAll(".age-picker [data-age]").forEach(button=>button.addEventListener("click",()=>{if(link)link.href="pricing.html?age="+encodeURIComponent(validAge(button.dataset.age))+"#individual-packs";}));
 }
 if(file==="activity.html"){
  const target=document.querySelector(".activity-help")||document.querySelector(".activity-card");
@@ -28,6 +28,10 @@ if(file==="activity.html"){
 if(file==="dashboard.html"){
  const target=document.querySelector(".dashboard-plus-entry");
  if(target){const card=makeCard("dashboard","GROW YOUR CHILD'S LEARNING LIBRARY","Choose the level of support that suits your family.","Smart Start Plus brings the deeper English, Maths and Reading collections together. Prefer one area first? Buy a single age-group pack for ₦10,000.", "Compare Smart Start Plus",plusUrl,"Browse individual packs","pricing.html#individual-packs");target.insertAdjacentElement("afterend",card);}
+}
+if(file==="booking.html"){
+ const target=document.querySelector(".account-heading");
+ if(target){const card=makeCard("booking","LEARNING BETWEEN LESSONS","Build practice around your child's tutoring.","Alongside one-to-one support, your child can explore age-matched activities at home. Choose a single subject pack or compare the wider Plus collection.","Browse individual packs","pricing.html#individual-packs","Explore Smart Start Plus",plusUrl);target.insertAdjacentElement("afterend",card);}
 }
 if(file==="account.html"){
  const target=document.querySelector(".account-help");
