@@ -145,7 +145,7 @@ add("reading","5-6",[
 ]);
 add("reading","6-7",[
 ["Inference","'Kunle checked the door twice before leaving.' What does this suggest?",["He wanted to make sure it was locked","He had lost his shoes","He was looking for food"],0,"Checking twice suggests he wanted to be sure the door was secure."],
-["Main idea","A passage explains how bees collect nectar and help flowers grow. What is its main idea?",["How bees help plants","How to build a hive","Why flowers close at night"],0,"The details are about bees collecting nectar and helping flowers."]
+["Main idea","Bees collect nectar from flowers and help flowers grow. What is the main idea?",["How bees help plants","How to build a hive","Why flowers close at night"],0,"The details are about bees collecting nectar and helping flowers."]
 ]);
 add("reading","7-8",[
 ["Inference with evidence","'Mira saved a little money each week until she could buy a bicycle.' Which quality does this show?",["Patience and planning","Carelessness","Impatience"],0,"Saving regularly towards a goal shows planning and patience."],
