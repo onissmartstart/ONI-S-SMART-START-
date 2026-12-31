@@ -3,11 +3,13 @@ const file=location.pathname.split("/").pop()||"index.html";
 const params=new URLSearchParams(location.search);
 const ages=["2-3","3-4","4-5","5-6","6-7","7-8"];
 const validAge=v=>ages.includes(v)?v:"3-4";
-const ageFromPage=()=>validAge(
- document.querySelector("#ageFilters .age-button.active")?.dataset.age||
- document.querySelector(".age-picker .age-button.active")?.dataset.age||
- document.getElementById("age")?.value||params.get("age")||"3-4"
-);
+const ageFromPage=()=>{
+ const selected=document.querySelector("#ageFilters .age-button.active")?.dataset.age||document.querySelector(".age-picker .age-button.active")?.dataset.age||document.getElementById("age")?.value||params.get("age");
+ if(ages.includes(selected))return selected;
+ const label=document.getElementById("childAge")?.textContent||document.getElementById("assessmentAge")?.textContent||"";
+ const match=label.match(/([2-7])\s*[–-]\s*([3-8])/);
+ return validAge(match?match[1]+"-"+match[2]:"3-4");
+};
 const childMode=()=>{try{return !!(params.get("child")&&sessionStorage.getItem("onis_child_session")&&JSON.parse(sessionStorage.getItem("onis_child_profile")||"null")?.id===params.get("child"));}catch{return false;}};
 if(childMode())return;
 const subjects={
