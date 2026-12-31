@@ -5,7 +5,9 @@
  const topic=clean(get("topic"))||"this skill",skill=clean(get("skill"))||topic,dept=get("department"),age=get("age");
  const question=clean(get("question")||get("task")),passage=clean(get("passage")),answer=clean(get("answer")),wrong=clean(get("wrongAnswer"));
  const choices=get("choices").split(" | ").map(clean).filter(Boolean),teaching=clean(get("teaching")),example=clean(get("example")),explanation=clean(get("explanation")),type=get("type");
- let premium=false;\n if(get("premium")==="1"&&window.SmartStart){try{const access=await window.SmartStart.pack(dept||"english",age||"2-3",{childId:get("child"),owner:await window.SmartStart.isOwner()});premium=!!access.ok;}catch(error){console.warn("Plus lesson access could not be checked:",error.message);}}\n const plusLesson=document.getElementById("plusDeepLesson");
+ let premium=false;
+ if(get("premium")==="1"&&window.SmartStart){try{const access=await window.SmartStart.pack(dept||"english",age||"2-3",{childId:get("child"),owner:await window.SmartStart.isOwner()});premium=!!access.ok;}catch(error){console.warn("Plus lesson access could not be checked:",error.message);}}
+ const plusLesson=document.getElementById("plusDeepLesson");
  const $=id=>document.getElementById(id),title=$("topicTitle"),intro=$("topicIntro"),steps=$("topicSteps"),practice=$("topicPractice"),original=$("topicQuestion"),tutor=$("topicTutoring"),again=$("topicTryAgain"),back=$("topicBack");
  const all=skill+" "+topic+" "+question+" "+teaching;
  const maths=dept==="maths"||/math|count|number|add|subtract|multiply|divide|fraction|shape|pattern|measure|time|money|share/i.test(all);
