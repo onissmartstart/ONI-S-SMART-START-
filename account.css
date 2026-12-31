@@ -128,3 +128,5 @@
  .personalised-child>.child-learning-links a{min-height:42px;font-size:12px}
  .dashboard-accordion>*:not(summary){margin-left:10px;margin-right:10px}
 }
+
+.dashboard-content[hidden]{display:none!important}
