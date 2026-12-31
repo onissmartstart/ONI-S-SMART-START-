@@ -1,12 +1,12 @@
 /* Asking for a private lesson. Times are always Lagos time, wherever the parent is. */
 const SS=window.SmartStart,{invoke,el}=SS,$=id=>document.getElementById(id),parent={as:"parent"};
-const status=$("bookingStatus"),form=$("bookingForm"),slotSelect=$("bookingSlot"),modeSelect=$("bookingMode"),durationSelect=$("bookingDuration");
+const status=$("bookingStatus"),form=$("bookingForm"),slotSelect=$("bookingSlot"),durationSelect=$("bookingDuration");
 let slots=[];
 const show=(text,href,label)=>{status.hidden=false;status.replaceChildren(text,...(href?[" ",el("a",{class:"button primary",href,text:label})]:[]));};
 const lagos=(date,options)=>new Date(date).toLocaleString("en-GB",{timeZone:"Africa/Lagos",...options});
 const time=date=>lagos(date,{hour:"numeric",minute:"2-digit"});
 function renderSlots(){
- const mode=modeSelect.value,length=Number(durationSelect.value)*60000,fits=slots.filter(s=>["Both",mode].includes(s.lesson_mode)&&new Date(s.ends_at)-new Date(s.starts_at)>=length);
+ const length=Number(durationSelect.value)*60000,fits=slots.filter(s=>s.lesson_mode==="Online"&&new Date(s.ends_at)-new Date(s.starts_at)>=length);
  slotSelect.replaceChildren(el("option",{value:"",text:fits.length?"Choose an available date and time":"No available times for this lesson"}),
   ...fits.map(s=>el("option",{value:s.id,text:lagos(s.starts_at,{weekday:"short",day:"numeric",month:"short",year:"numeric"})+" · "+time(s.starts_at)+"–"+time(s.ends_at)})));
  slotSelect.disabled=!fits.length;
@@ -29,12 +29,12 @@ async function init(){
  const query=new URLSearchParams(location.search),topic=query.get("topic"),department=query.get("department"),age=query.get("age");
  if(topic){const subject=department==="maths"?"Maths":department==="reading"?"Reading":department==="english"?"English & phonics":"";if(subject&&[...$("bookingSubject").options].some(option=>option.value===subject))$("bookingSubject").value=subject;$("bookingNotes").value=("I would like help with "+topic+(age?" (ages "+age.replace("-","–")+")":"")+".").slice(0,1000);}
 }
-modeSelect.addEventListener("change",renderSlots);durationSelect.addEventListener("change",renderSlots);
+durationSelect.addEventListener("change",renderSlots);
 form.addEventListener("submit",async event=>{
  event.preventDefault();
  if(!slotSelect.value)return show("Please choose one of the available lesson times.");
  const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent="Sending request…";
- const {data,error}=await invoke("tutoring",{action:"request_slot",child_id:$("bookingChild").value,slot_id:slotSelect.value,subject:$("bookingSubject").value,lesson_mode:modeSelect.value,frequency:$("bookingFrequency").value,notes:$("bookingNotes").value.trim(),lesson_duration_minutes:Number(durationSelect.value)},parent);
+ const {data,error}=await invoke("tutoring",{action:"request_slot",child_id:$("bookingChild").value,slot_id:slotSelect.value,subject:$("bookingSubject").value,lesson_mode:"Online",frequency:$("bookingFrequency").value,notes:$("bookingNotes").value.trim(),lesson_duration_minutes:Number(durationSelect.value)},parent);
  button.disabled=false;button.textContent="Send lesson request";
  if(error){show(error.message);status.scrollIntoView({block:"center"});if(error.status===409)await loadSlots();return;}
  const another=el("button",{type:"button",class:"topic-start",text:"Request another lesson"});
