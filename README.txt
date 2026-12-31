@@ -1,7 +1,7 @@
 ONI'S SMART START WEBSITE
 
 Early learning in English and phonics, maths and reading for ages 2 to 8.
-Live site: https://onissmartstart.github.io/ONI-S-SMART-START-/
+Live site: https://onissmartstart.github.io/
 Contact: onissmartstart@gmail.com
 
 HOW IT IS BUILT

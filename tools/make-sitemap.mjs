@@ -1,6 +1,6 @@
 // Writes sitemap.xml: the public pages, then one link for each free activity. Run: node tools/make-sitemap.mjs
 import fs from "node:fs";import vm from "node:vm";
-const root=new URL("../",import.meta.url),site="https://onissmartstart.github.io/ONI-S-SMART-START-/";
+const root=new URL("../",import.meta.url),site="https://onissmartstart.github.io/";
 const read=name=>fs.readFileSync(new URL(name,root),"utf8");
 const pages=fs.readdirSync(root).filter(f=>f.endsWith(".html")&&/rel="canonical"/.test(read(f))).sort((a,b)=>(b==="index.html")-(a==="index.html")||a.localeCompare(b));
 const window={};window.window=window;vm.createContext(window);
