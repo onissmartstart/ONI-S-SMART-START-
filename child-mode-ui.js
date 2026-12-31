@@ -1,6 +1,6 @@
 (() => {
- const params=new URLSearchParams(location.search),childId=params.get("child"),token=sessionStorage.getItem("onis_child_session");let profile=null;
- try{profile=JSON.parse(sessionStorage.getItem("onis_child_profile")||"null");}catch{}
+ const params=new URLSearchParams(location.search),childId=params.get("child"),token=localStorage.getItem("onis_child_session")||sessionStorage.getItem("onis_child_session");if(token)localStorage.setItem("onis_child_session",token);sessionStorage.removeItem("onis_child_session");let profile=null;
+ try{profile=JSON.parse(localStorage.getItem("onis_child_profile")||sessionStorage.getItem("onis_child_profile")||"null");}catch{}
  if(!childId||!token||!profile||profile.id!==childId)return;
  const header=document.querySelector(".site-header"),main=document.querySelector("main");if(!header||!main)return;
  const menu=header.querySelector(".menu-toggle"),nav=header.querySelector("nav");if(menu)menu.hidden=true;if(nav)nav.hidden=true;
@@ -17,6 +17,6 @@
   location.assign(anchor.href);
  },true);
  fetch("https://osowkxxfntwpauajaarc.supabase.co/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9","x-child-session":token},body:JSON.stringify({action:"validate"})}).then(response=>{
-  if(response.status===401){sessionStorage.removeItem("onis_child_session");sessionStorage.removeItem("onis_child_profile");location.replace("child-mode.html");}
+  if(response.status===401){localStorage.removeItem("onis_child_session");localStorage.removeItem("onis_child_profile");sessionStorage.removeItem("onis_child_session");sessionStorage.removeItem("onis_child_profile");location.replace("child-mode.html");}
  }).catch(()=>{});
 })();
