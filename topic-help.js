@@ -14,7 +14,7 @@
  // a fallback for older links that do not carry a recognised department.
  const knownDepartment=["english","maths","reading","bonus"].includes(dept);
  const maths=dept==="maths"||(!knownDepartment&&/math|count|number|add|subtract|multiply|divide|fraction|shape|pattern|measure|time|money|share/i.test(all));
- const phonics=(dept==="english"||!knownDepartment)&&/phon|sound|blend|cvc|digraph|vowel|letter|rhyme|syllable/i.test(all);
+ const phonics=(dept==="english"||!knownDepartment)&&/phon|sound|blend|cvc|digraph|vowel|letter|rhyme|syllable/i.test(skill+" "+topic);
  const reading=dept==="reading"||(!knownDepartment&&/read|story|comprehension|infer|predict|retriev|character|sequence|passage|clue/i.test(all));
  const grammar=(dept==="english"&&!phonics)||(!knownDepartment&&/grammar|punct|sentence|noun|verb|adjective|pronoun|tense|capital|spelling|writing/i.test(all));
  title.textContent=question?"Let's work through this step by step":"Let's understand "+skill.toLowerCase();
@@ -23,10 +23,11 @@
  function add(label,copy){if(!copy)return;const row=document.createElement("div");row.className="topic-step";const n=document.createElement("b");n.textContent=String(steps.children.length+1);const body=document.createElement("p"),strong=document.createElement("strong");strong.textContent=label+": ";body.append(strong,document.createTextNode(copy));row.append(n,body);steps.append(row);}
  if(question)add("Read the question",question);
  if(wrong)add("Your first answer","You chose “"+wrong+"”. That is our starting point. We will compare it with the clues and the method rather than simply memorising another answer.");
+ let nums=[],op="";
  if(maths){
-  const nums=(question.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+  nums=(question.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
   const q=question.toLowerCase();
-  let op=/\b(shared? equally|share equally|among|each child|each person|divide|divided|groups? of equal)\b/.test(q)?"divide":/\b(groups? of|times as many|rows? of|bags? with|boxes? with|\d+\s*[×x])\b/.test(q)?"multiply":/\b(left|remain|remaining|how many more|difference|take away|gave away|spent|lost|fewer|less than)\b/.test(q)?"subtract":(/\b(altogether|in all|total|combined|together|more|added)\b/.test(q)||(/\band\b/.test(q)&&nums.length>=2&&/\bhow many\b/.test(q)))||/[+] /.test(question)?"add":"";
+  op=/\b(shared? equally|share equally|among|each child|each person|divide|divided|groups? of equal)\b/.test(q)?"divide":/\b(groups? of|times as many|rows? of|bags? with|boxes? with|\d+\s*[×x])\b/.test(q)?"multiply":/\b(left|remain|remaining|how many more|difference|take away|gave away|spent|lost|fewer|less than)\b/.test(q)?"subtract":(/\b(altogether|in all|total|combined|together|more|added)\b/.test(q)||(/\band\b/.test(q)&&nums.length>=2&&/\bhow many\b/.test(q)))||/[+] /.test(question)?"add":"";
   if(!op&&/[−-]/.test(question))op="subtract";if(!op&&/[×x]/.test(question))op="multiply";if(!op&&/[÷/]/.test(question))op="divide";
   const names={add:"addition (+)",subtract:"subtraction (−)",multiply:"multiplication (×)",divide:"division (÷)"};
   if(op){
