@@ -4,6 +4,9 @@ const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YO
 const status=document.getElementById("dashboardStatus"),content=document.getElementById("dashboardContent");
 if(!configured){status.textContent="The dashboard is ready, but parent accounts are not live until the Supabase project URL and public anon key are connected.";throw new Error("Supabase is not configured.");}
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function activateDashboardTab(panelId){const tabs=[...document.querySelectorAll("[data-dashboard-tab]")];tabs.forEach(tab=>{const active=tab.dataset.dashboardTab===panelId;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active));});document.querySelectorAll(".dashboard-tab-panel").forEach(panel=>{panel.hidden=panel.id!==panelId;});}
+document.querySelectorAll("[data-dashboard-tab]").forEach(tab=>tab.addEventListener("click",()=>activateDashboardTab(tab.dataset.dashboardTab)));
+
 const focusOptions=[["english","English & phonics"],["maths","Maths"],["reading","Reading"],["balanced","A little of everything"]];
 const baselineAssessments={
  "2-3":[
