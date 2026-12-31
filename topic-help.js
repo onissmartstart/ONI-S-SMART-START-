@@ -46,12 +46,12 @@
   if(answer)add("Answer to this question",answer+". Say what the number represents and include the correct unit or object.");
   let ex=example;
   if(!ex&&nums.length>=2&&op){
-   const a=nums[0],b=nums[1],x=Math.max(1,a-1),y=Math.max(1,b-1),sym={add:"+",subtract:"−",multiply:"×",divide:"÷"}[op];
+   const a=nums[0],b=nums[1],x=op==="subtract"?a+1:op==="divide"?(b*Math.max(2,Math.round(a/b))):Math.max(1,a-1),y=op==="subtract"?Math.max(1,b-1):op==="divide"?b:Math.max(1,b-1),sym={add:"+",subtract:"−",multiply:"×",divide:"÷"}[op];
    const val=op==="add"?x+y:op==="subtract"?x-y:op==="multiply"?x*y:x/y;
    ex="There are "+x+" red counters and "+y+" blue counters. How many counters are there altogether? "+x+" + "+y+" = "+val+".";
    if(op==="subtract")ex="A child has "+x+" stickers and gives away "+y+". How many remain? "+x+" − "+y+" = "+val+".";
    if(op==="multiply")ex="There are "+x+" bags with "+y+" oranges in each. "+x+" × "+y+" = "+val+" oranges.";
-   if(op==="divide")ex=val+" objects are shared equally among "+y+" children. Each child receives "+val+" objects.";
+   if(op==="divide"){const each=x/y;ex=x+" objects are shared equally among "+y+" children. "+x+" ÷ "+y+" = "+each+", so each child receives "+each+" objects.";}
   }
   if(ex)add("A relevant example",ex);
  }else if(phonics){
