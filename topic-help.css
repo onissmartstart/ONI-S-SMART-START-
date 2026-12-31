@@ -16,3 +16,14 @@
 .topic-actions .secondary{border:1px solid #b8d4e8;background:#fff;color:#174d75}
 .topic-grownup{margin:20px 0 0;padding-top:16px;border-top:1px solid #e3edf4;color:#5c6c78;font-size:14px;line-height:1.55}
 @media(max-width:520px){.topic-actions{display:grid}.topic-actions .button{width:100%}}
+.plus-deep-lesson{margin:24px 0;padding:clamp(18px,4vw,28px);border:2px solid #e8c66f;border-radius:22px;background:linear-gradient(145deg,#fffaf0,#fff)}
+.plus-deep-lesson[hidden]{display:none}
+.plus-deep-lesson .plus-lesson-kicker{display:inline-block;margin-bottom:8px;color:#8a6219;font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.plus-deep-lesson h2{margin:0 0 8px;color:#634719;font:700 clamp(23px,4vw,30px)/1.2 var(--display)}
+.plus-deep-lesson>p{line-height:1.65}
+.plus-lesson-grid{display:grid;gap:12px;margin-top:18px}
+.plus-lesson-card{padding:15px;border-radius:15px;background:#fff;border:1px solid #f0e4c8}
+.plus-lesson-card h3{margin:0 0 6px;color:#614a20;font-size:16px}
+.plus-lesson-card p{margin:0;line-height:1.65}
+.plus-lesson-challenge{margin-top:16px;padding:16px;border-radius:15px;background:#f2f7ff}
+.plus-lesson-challenge strong{display:block;margin-bottom:6px;color:#174d75}
