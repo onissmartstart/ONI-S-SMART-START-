@@ -24,7 +24,7 @@ const select=document.createElement("select");select.setAttribute("aria-label","
 ageOptions.forEach(o=>{const option=document.createElement("option");option.value=o.value;option.textContent=o.label;select.append(option);});
 select.value=age;
 select.addEventListener("change",()=>{age=select.value;if(ageSelect)ageSelect.value=age;const destination=active==="play"?"play-studio.html":active==="print"?"printables.html":"premium-pack-2-3.html";location.href=url(destination);});
-ageWrap.append(select);inner.append(label,links,ageWrap);shell.append(inner);
+ageWrap.append(select);if(active==="family")ageWrap.hidden=true;inner.append(label,links,ageWrap);shell.append(inner);
 const siteHeader=document.querySelector(".site-header");
 const main=document.querySelector("main");
 if(siteHeader)siteHeader.insertAdjacentElement("afterend",shell);
