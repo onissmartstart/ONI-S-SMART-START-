@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),out=$("out"),msg=$("msg");
 const url="https://osowkxxfntwpauajaarc.supabase.co",anon="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
 const endpoint=url+"/functions/v1/child-access";
 const params=new URLSearchParams(location.search),childId=params.get("child");
-const token=sessionStorage.getItem("onis_child_session")||"";
+const token=(localStorage.getItem("onis_child_session")||sessionStorage.getItem("onis_child_session")||"");
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
 const ICON={moon:"🌙",sun:"☀️",apple:"🍎",top:"🔝",pig:"🐷",igloo:"🛖",nest:"🪺",cat:"🐱",kite:"🪁",egg:"🥚",hat:"🎩",rain:"🌧️",dog:"🐶",goat:"🐐",leaf:"🍃",fish:"🐟",ball:"⚽",umbrella:"☂️",jam:"🍓",van:"🚐",web:"🕸️",zebra:"🦓",box:"📦",duck:"🦆",head:"🙂",hands:"👐",feet:"🦶",eyes:"👀",ears:"👂",nose:"👃",mouth:"👄",red:"🔴",blue:"🔵",yellow:"🟡",green:"🟢",sight:"👀",hearing:"👂",smell:"👃",taste:"👅",touch:"✋"};
 const GUIDE={english:"Say the sound, not the letter name. Keep it short and clear. Then find the sound in a familiar word.",maths:"Start with real objects. Touch, move and count them before looking at numerals. Ask: how do you know?",reading:"Read aloud and point to the words. Pause to ask what is happening, why it happened and which clue helped.",bonus:"Explore together with real, safe things. Name it, point to it, and talk about what it does."};
