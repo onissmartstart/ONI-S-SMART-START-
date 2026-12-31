@@ -1,6 +1,68 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learning Profile Assessment | ONI'S Smart Start</title><meta name="description" content="A short, age-appropriate starting assessment for your child's ONI'S Smart Start Learning Profile."><link rel="stylesheet" href="site-shell.css"><link rel="stylesheet" href="brand-polish.css"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="playful-motion.css"><link rel="icon" href="logo.png"><meta name="theme-color" content="#fff8ef"><link rel="stylesheet" href="premium-discovery.css?v=2"></head>
-<body><header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav id="mainNav"><a href="index.html">Home</a><a href="learning-corner.html">Learning Corner</a><a href="onis-way.html">THE ONI'S WAY™</a><a href="dashboard.html">Family dashboard</a></nav></header>
-<main class="account-page learning-profile-page"><div class="account-heading"><span class="eyebrow">THE ONI'S WAY™ · Step 01</span><h1>Let's discover your child's starting point.</h1><p>A focused diagnostic across English, Maths and Reading. Each area begins with an age-banded challenge and steps down only when needed. Observe first, avoid teaching during the task, and record the child’s own method and explanation.</p></div><section class="account-card profile-assessment-card"><div id="profileStatus" class="account-message" aria-live="polite">Checking your parent account…</div><div id="profileChooser" hidden></div><div id="assessmentArea" hidden><div class="assessment-child-heading"><div><span class="profile-kicker">LEARNING PROFILE FOR</span><h2 id="assessmentChildName"></h2><p id="assessmentAge"></p></div><span class="assessment-spark" aria-hidden="true">✦</span></div><div class="assessment-progress"><div class="assessment-progress-track"><span id="assessmentProgressFill"></span></div><small id="assessmentProgressText">Area 1 of 3</small></div><div class="assessment-subject-pill" id="assessmentSubject"></div><div class="assessment-task"><span id="assessmentLevel" class="assessment-level">CHALLENGE</span><h3 id="assessmentSkill"></h3><p id="assessmentPrompt"></p><label for="assessmentOutcome">What did your child demonstrate?</label><select id="assessmentOutcome"><option value="">Choose an observation</option><option value="confident">Completed independently</option><option value="developing">Completed with some support</option><option value="needs_support">Not yet demonstrated</option></select><label for="assessmentEvidence">Record the response and evidence</label><input id="assessmentEvidence" maxlength="500" placeholder="Write their answer, strategy, explanation or support needed."><div class="assessment-actions"><button id="assessmentContinue" class="button primary" type="button">Save and continue</button><button id="assessmentSkip" class="topic-start" type="button">Skip this question</button></div><p class="assessment-tip">Give the instruction once and allow thinking time. Ask “How did you work that out?” without coaching. Independent answers move forward; supported or not-yet answers step down. Record the child’s actual reasoning, not just whether the final answer was correct.</p></div><div id="assessmentFinish" hidden><span class="assessment-finish-icon">✦</span><h2>Lovely work. We've found a starting point!</h2><p id="assessmentSummary"></p><button id="assessmentSave" class="button primary" type="button">Save Learning Profile</button></div></div></section></main>
-<footer><p>ONI'S Smart Start · No Child Is Dull.</p><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a></footer>
-<script type="module" src="learning-profile.js"></script><script>const b=document.getElementById("menuToggle"),n=document.getElementById("mainNav");b?.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});</script><script src="sound-effects.js" defer></script><script src="premium-discovery.js?v=3" defer></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://smart-start.oni-smart-start-preview.workers.dev; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Learning Profile | ONI'S Smart Start</title>
+<meta name="description" content="A short check to find your child's starting point, using The ONI'S Way™.">
+<link rel="canonical" href="https://onissmartstart.github.io/ONI-S-SMART-START-/learning-profile.html">
+<meta name="theme-color" content="#eaf5ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ONI'S Smart Start">
+<meta property="og:title" content="Learning Profile">
+<meta property="og:description" content="A short check to find your child's starting point, using The ONI'S Way™.">
+<meta property="og:image" content="https://onissmartstart.github.io/ONI-S-SMART-START-/icon-512.png">
+<meta property="og:url" content="https://onissmartstart.github.io/ONI-S-SMART-START-/learning-profile.html">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://smart-start.oni-smart-start-preview.workers.dev" crossorigin>
+<link rel="stylesheet" href="site-shell.css?v=20261231">
+<link rel="stylesheet" href="account.css?v=20261231">
+<script src="smart-start-core.js?v=20261231" defer></script>
+<script src="script.js?v=20261231" defer></script>
+<script type="module" src="learning-profile.js?v=20261231"></script>
+<script src="premium-discovery.js?v=20261231" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+<nav id="mainNav" aria-label="Main">
+<a href="learning-corner.html">Learning Corner</a>
+<a href="onis-way.html" aria-current="true">The ONI'S Way™</a>
+<a href="smart-start-plus.html">Smart Start Plus</a>
+<a href="booking.html">Tutoring</a>
+<a href="meet-mrs-oni.html" data-visitor-link>Meet Mrs Oni</a>
+<a href="plus-learning.html" data-family-link hidden>My Plus Learning</a>
+<a href="admin.html" data-owner-link hidden>Owner dashboard</a>
+<a class="nav-cta" href="account.html" data-account-link>Parent login</a>
+</nav>
+</header>
+<main id="main" class="account-page">
+<div class="account-heading"><span class="eyebrow">The ONI'S Way™ · Learning Profile</span><h1>Find your child's starting point</h1><p class="lede">A few short challenges to try together. Watch first, and try not to help.</p></div>
+<div id="profileStatus" class="account-message" role="status">Checking your parent account…</div>
+<section class="account-card" id="profileCard"><div id="profileChooser" class="choice-row" hidden></div>
+<div id="assessmentArea" hidden>
+<div class="assessment-child-heading"><h2 id="assessmentChildName"></h2><p id="assessmentAge"></p></div>
+<div class="assessment-progress"><div class="assessment-progress-track"><span id="assessmentProgressFill"></span></div><small id="assessmentProgressText"></small></div>
+<div class="assessment-task"><p id="assessmentLevel" class="assessment-tags"></p><h3 id="assessmentSkill"></h3><p id="assessmentPrompt" class="assessment-prompt"></p>
+<fieldset class="pick" id="assessmentOutcome"><legend>What did your child do?</legend><label><input type="radio" name="outcome" value="confident">Did it on their own</label><label><input type="radio" name="outcome" value="developing">Did it with some help</label><label><input type="radio" name="outcome" value="needs_support">Not yet</label></fieldset><p id="assessmentNote" class="pick-note" role="status"></p>
+<label for="assessmentEvidence">What did they say or try? (optional)</label><input id="assessmentEvidence" maxlength="500">
+<div class="actions"><button id="assessmentContinue" class="button primary" type="button">Save and continue</button><button id="assessmentSkip" class="text-link" type="button">Skip this one</button></div>
+<details class="fold"><summary>Tips for a fair check</summary><p>Give the instruction once and allow time to think. Then ask, “How did you work that out?” If they manage alone, we move on. If not, we try an easier step.</p></details></div>
+<div id="assessmentFinish" hidden><h2>Lovely work. You've found a starting point!</h2><p id="assessmentSummary"></p><button id="assessmentSave" class="button primary" type="button">Save Learning Profile</button></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div><strong>ONI'S Smart Start</strong><p class="footer-tagline">No Child Is Dull.</p></div>
+<nav class="footer-links" aria-label="More pages"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans and packs</a><a href="booking.html">Tutoring</a><a href="onis-way.html">The ONI'S Way™</a><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="curriculum.html">Curriculum guide</a></nav>
+<p class="footer-contact"><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><br>© <span id="year">2026</span> ONI'S Smart Start. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

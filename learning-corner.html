@@ -1,29 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://smart-start.oni-smart-start-preview.workers.dev; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Learning Corner | ONI'S Smart Start</title>
-<meta name="description" content="Explore playful, age-appropriate English, phonics, maths and reading activities at ONI'S Smart Start.">
-<meta name="theme-color" content="#fff8ef">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="brand-polish.css"><link rel="stylesheet" href="layout-fixes.css"><link rel="stylesheet" href="onis-way.css"><link rel="stylesheet" href="playful-motion.css"><link rel="stylesheet" href="interaction-fixes.css?v=1"><link rel="stylesheet" href="plus-marketing.css?v=3"><link rel="stylesheet" href="little-explorers.css?v=1">
-<link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="premium-discovery.css?v=2"></head>
-<body class="learning-corner-page">
-<header class="site-header"><a class="brand" href="index.html" aria-label="ONI'S Smart Start home"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav id="mainNav" aria-label="Main navigation"><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="onis-way.html">THE ONI'S WAY™</a><a href="learning-corner.html" aria-current="page">Learning Corner</a><a href="booking.html">Private tutoring</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="plus-learning.html">My Plus Learning</a><a href="account.html">Parent account</a><a class="nav-cta" href="dashboard.html">Family dashboard</a></nav></header>
-<main>
-<section class="learning-corner-hero"><div class="learning-corner-copy"><span class="eyebrow">A little wonder lives here</span><h1>Welcome to the <span>Learning Corner!</span></h1><p>Pick an age group, choose something you love and let's discover what you can do. Every little challenge is a chance to shine.</p><a class="button primary" href="#choose-age">Let's explore <span aria-hidden="true">✦</span></a></div><div class="learning-corner-art" aria-hidden="true"><span class="corner-bubble bubble-book oni-float">📚</span><span class="corner-bubble bubble-star oni-float delay">✦</span><span class="corner-bubble bubble-number oni-float">123</span><span class="corner-bubble bubble-pencil oni-float delay">✏️</span><div class="corner-sun">✦</div></div></section>
-<section class="baby-explorer-promo"><div class="baby-explorer-art" aria-hidden="true"><span class="baby-orbit">✦</span><span class="baby-cube">🧸</span><span class="baby-spark">♫</span></div><div class="baby-explorer-copy"><span class="baby-kicker">FROM 8 MONTHS+</span><h2>Our 8 months+ babies aren't left out!</h2><p>Little hands, curious eyes and growing voices deserve their own corner too. Discover gentle, playful activities for babies, guided by a grown-up and built around connection, movement, sounds and sensory discovery.</p><a class="baby-explorer-link" href="little-explorers.html">Enter Little Explorers →</a></div></section>
-<section class="section learning-corner-main" id="learn"><div class="section-heading" id="choose-age"><span class="eyebrow">Choose your adventure</span><h2>What shall we learn today?</h2><p>Choose an age group to find activities made for that stage of learning.</p></div>
-<div class="age-picker" role="group" aria-label="Choose an age group"><button class="age-button active" data-age="2-3" aria-pressed="true">2–3 years</button><button class="age-button" data-age="3-4" aria-pressed="false">3–4 years</button><button class="age-button" data-age="4-5" aria-pressed="false">4–5 years</button><button class="age-button" data-age="5-6" aria-pressed="false">5–6 years</button><button class="age-button" data-age="6-7" aria-pressed="false">6–7 years</button><button class="age-button" data-age="7-8" aria-pressed="false">7–8 years</button></div>
-<section class="plus-corner-callout"><div><span class="plus-corner-kicker">READY FOR MORE?</span><h2>Go beyond the starter activities.</h2><p>Each age band has deeper English, Maths and Reading collections with 60 activities per subject, guided games, teaching prompts and printable practice. Prefer one area first? Individual English, Maths, Reading and My World packs are ₦10,000 each. Plus membership also adds family learning history, badges and multiple connected devices.</p></div><a href="smart-start-plus.html">See what Smart Start Plus includes →</a><a class="plus-corner-plans" href="pricing.html">View plans and packs</a></section>
-<div class="learning-grid">
-<article class="learning-card phonics"><div class="card-icon">🔤</div><span class="card-tag">Sounds & words</span><h3>English & Phonics</h3><p>Explore letter sounds, blending, spelling and writing.</p><a class="card-link" href="english.html?age=2-3">Explore English <span>→</span></a></article>
-<article class="learning-card maths"><div class="card-icon">🔢</div><span class="card-tag">Numbers & patterns</span><h3>Maths</h3><p>Build number confidence through counting, patterns and problem-solving.</p><a class="card-link" href="maths.html?age=2-3">Explore Maths <span>→</span></a></article>
-<article class="learning-card reading"><div class="card-icon">📖</div><span class="card-tag">Stories & meaning</span><h3>Reading</h3><p>Enjoy stories, discover new words and think beyond the page.</p><a class="card-link" href="reading.html?age=2-3">Explore Reading <span>→</span></a></article>
-</div>
-<div class="activity-panel" id="activityPanel" aria-live="polite"><div class="activity-top"><span class="eyebrow">Let's practise</span><button id="closeActivity" aria-label="Close activity">×</button></div><h3 id="activityTitle">A little learning challenge</h3><p id="activityQuestion">Choose a learning area above to begin.</p><div id="activityOptions" class="activity-options"></div><div class="activity-footer"><span id="practiceProgress">Practice stars: 0</span><button id="nextChallenge" class="next-button" type="button" hidden>Next challenge →</button></div><p id="activityFeedback" class="feedback" aria-live="polite"></p></div>
+<meta name="description" content="350 free English, phonics, maths and reading activities for children aged 2 to 8. Pick an age and start.">
+<link rel="canonical" href="https://onissmartstart.github.io/ONI-S-SMART-START-/learning-corner.html">
+<meta name="theme-color" content="#eaf5ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ONI'S Smart Start">
+<meta property="og:title" content="Learning Corner">
+<meta property="og:description" content="350 free English, phonics, maths and reading activities for children aged 2 to 8. Pick an age and start.">
+<meta property="og:image" content="https://onissmartstart.github.io/ONI-S-SMART-START-/icon-512.png">
+<meta property="og:url" content="https://onissmartstart.github.io/ONI-S-SMART-START-/learning-corner.html">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site-shell.css?v=20261231">
+<link rel="stylesheet" href="styles.css?v=20261231">
+<script src="smart-start-core.js?v=20261231" defer></script>
+<script src="script.js?v=20261231" defer></script>
+<script src="sound-effects.js?v=20261231" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+<nav id="mainNav" aria-label="Main">
+<a href="learning-corner.html" aria-current="page">Learning Corner</a>
+<a href="onis-way.html">The ONI'S Way™</a>
+<a href="smart-start-plus.html">Smart Start Plus</a>
+<a href="booking.html">Tutoring</a>
+<a href="meet-mrs-oni.html" data-visitor-link>Meet Mrs Oni</a>
+<a href="plus-learning.html" data-family-link hidden>My Plus Learning</a>
+<a href="admin.html" data-owner-link hidden>Owner dashboard</a>
+<a class="nav-cta" href="account.html" data-account-link>Parent login</a>
+</nav>
+</header>
+<main id="main">
+<section class="corner-hero">
+<h1>Welcome to the <span>Learning Corner!</span></h1>
+<p class="lede">Choose an age, pick a subject and see what you can do.</p>
+<div class="age-picker" data-age-picker role="group" aria-label="Choose an age group"><button type="button" class="age-button" data-age="2-3">2–3 years</button><button type="button" class="age-button" data-age="3-4">3–4 years</button><button type="button" class="age-button" data-age="4-5">4–5 years</button><button type="button" class="age-button" data-age="5-6">5–6 years</button><button type="button" class="age-button" data-age="6-7">6–7 years</button><button type="button" class="age-button" data-age="7-8">7–8 years</button></div>
 </section>
-<section class="learning-corner-footer"><div><span class="eyebrow">A little reminder</span><h2>Every child learns in their own way.</h2><p>We celebrate curiosity, effort and understanding. There is no rush. Just one lovely step at a time.</p></div><a class="button light" href="onis-way.html">Discover THE ONI'S WAY™ →</a></section>
-</main><footer><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a><p>No Child Is Dull.</p><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><small>© <span id="year"></span> ONI'S Smart Start. All rights reserved.</small></footer>
-<script src="script.js"></script><script src="sound-effects.js" defer></script><script type="module" src="owner-nav.js"></script>
-<script src="menu-outside-close.js?v=1" defer></script><script src="premium-discovery.js?v=3" defer></script></body></html>
+<section class="section corner-subjects" aria-label="Subjects">
+<ul class="subject-grid">
+<li><a class="subject-card english" data-subject-link="english" href="english.html?age=2-3"><span class="subject-icon" aria-hidden="true">Aa</span><strong>English &amp; Phonics <span class="age-tag" data-age-label>Ages 2–3</span></strong><p>Letter sounds, blending, spelling and first sentences.</p><span class="subject-go">Let's go →</span></a></li>
+<li><a class="subject-card maths" data-subject-link="maths" href="maths.html?age=2-3"><span class="subject-icon" aria-hidden="true">123</span><strong>Maths <span class="age-tag" data-age-label>Ages 2–3</span></strong><p>Counting, shapes, patterns and solving problems.</p><span class="subject-go">Let's go →</span></a></li>
+<li><a class="subject-card reading" data-subject-link="reading" href="reading.html?age=2-3"><span class="subject-icon" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 9C14 6.800 9.500 6 4 6.300v19.200c5.500-.3 10 .5 13 2.700 3-2.200 7.500-3 13-2.700V6.300C24.500 6 20 6.800 17 9Zm0 0v19.200"/></svg></span><strong>Reading <span class="age-tag" data-age-label>Ages 2–3</span></strong><p>Stories, new words and finding clues in the text.</p><span class="subject-go">Let's go →</span></a></li>
+</ul>
+</section>
+<section class="section notes-grid" aria-label="More ways to learn">
+<article class="note-card"><span class="note-icon"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#2470ad" d="M22 101a7 7 0 0 1 7-7h62a7 7 0 0 1 7 7v3a7 7 0 0 1-7 7H29a7 7 0 0 1-7-7Z"/><rect x="55" y="20" width="10" height="66" rx="5" fill="#b9d3e6"/><rect x="18" y="75" width="84" height="20" rx="10" fill="#e8704a"/><rect x="25" y="56" width="70" height="20" rx="10" fill="#ffd166"/><rect x="32" y="37" width="56" height="20" rx="10" fill="#5bb583"/><circle cx="60" cy="24" r="15" fill="#3f7fd0"/></svg></span><h2>For babies from 8 months</h2><p>Six gentle play ideas for you and your baby, built around sounds, movement and touch.</p><a class="button" href="little-explorers.html">Open Little Explorers</a></article>
+<article class="note-card plus"><span class="note-icon"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="62" width="50" height="50" rx="13" fill="#3f7fd0"/><rect x="62" y="62" width="50" height="50" rx="13" fill="#e8704a"/><rect x="35" y="8" width="50" height="50" rx="13" fill="#ffd166"/><path fill="#fff" d="m60 19 4.400 8.900 9.800 1.400-7.100 6.900 1.700 9.800L60 41.400 51.200 46l1.700-9.800-7.100-6.900 9.800-1.400Z"/></svg></span><h2>Ready for more?</h2><p>Smart Start Plus has 60 activities in each subject for your child's age, with guided games, stories and worksheets.</p><a class="button" href="smart-start-plus.html">See what's in Plus</a></article>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div><strong>ONI'S Smart Start</strong><p class="footer-tagline">No Child Is Dull.</p></div>
+<nav class="footer-links" aria-label="More pages"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans and packs</a><a href="booking.html">Tutoring</a><a href="onis-way.html">The ONI'S Way™</a><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="curriculum.html">Curriculum guide</a></nav>
+<p class="footer-contact"><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><br>© <span id="year">2026</span> ONI'S Smart Start. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

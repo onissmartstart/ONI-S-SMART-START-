@@ -1,0 +1,56 @@
+/* Print Studio: worksheets and two-sided cards, on screen and on paper. */
+.bar{width:100%;max-width:calc(190mm + 2*var(--gutter));margin:0 auto;padding:clamp(18px,3vw,32px) var(--gutter) 8px}
+.bar h1{margin-bottom:6px;font-size:clamp(29px,4.6vw,42px)}
+.print-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;margin-top:20px}
+.bar .actions{gap:12px;margin-top:20px}
+.bar .button{min-width:130px}
+#msg{margin:18px 0 0}
+@media(max-width:620px){.print-controls{grid-template-columns:minmax(0,1fr);gap:10px}.print-controls label{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center}.print-controls select{margin:0}.bar .button{flex:1 1 auto}}
+/* The sheets, shown as paper */
+#out{max-width:calc(190mm + 24px);margin:0 auto;padding:12px 12px 36px;color:#22333f}
+.worksheet-page{display:flex;flex-direction:column;width:100%;min-height:262mm;margin:14px auto;padding:12mm;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #dfe9f1,var(--shadow)}
+.print-brand{display:flex;justify-content:space-between;gap:8px;padding-bottom:2.5mm;border-bottom:1.5px solid #cfe3f3;color:#1b5f96;font-size:10.5pt;font-weight:800}
+.worksheet-page .sheet-title{margin:7mm 0 0;font-size:clamp(20pt,6vw,27pt);line-height:1.12}
+.worksheet-page h2{margin:8mm 0 2mm;font-size:16pt}
+.worksheet-page>p{font-size:13pt;line-height:1.6}
+.sheet-name{display:grid;grid-template-columns:2.2fr 1fr;gap:8mm;margin:7mm 0 5mm;color:#173b5b;font-size:11pt;font-weight:800}
+.sheet-name span{padding-bottom:1mm;border-bottom:1.2px solid #7c97ab}
+.sheet-guide,.worksheet-note{margin:0 0 7mm;padding:3mm 4.5mm;border-radius:4mm;background:#fff6e2;color:#4c4326;font-size:10.5pt;line-height:1.45}
+.sheet-guide p,.worksheet-note p{margin:0}
+.worksheet-page ol{flex:1;display:flex;flex-direction:column;gap:7mm;margin:0;padding:0;list-style:none}
+.worksheet-task{position:relative;flex:1 0 auto;display:flex;flex-direction:column;padding-left:13mm;break-inside:avoid}
+.worksheet-task::before{content:attr(data-number);position:absolute;left:0;top:0;display:grid;place-items:center;width:9mm;height:9mm;border-radius:50%;background:#1b5f96;color:#fff;font:700 13pt/1 var(--display)}
+.worksheet-task>p{margin:1mm 0 3.5mm;color:#173b5b;font-size:15pt;font-weight:800;line-height:1.35}
+.worksheet-reference-objects{display:flex;flex-wrap:wrap;gap:4mm;margin-bottom:3.5mm}
+.worksheet-reference-object{display:grid;justify-items:center;gap:1mm;min-width:24mm;padding:2.5mm 3mm;border-radius:4mm;background:#eff6fc}
+.worksheet-reference-object span{font-size:30pt;line-height:1.15}
+.worksheet-reference-object small{font-size:10.5pt;font-weight:800}
+.worksheet-response-line{flex:1;min-height:34mm;padding:3mm 4mm;border:1.2px dashed #9db6c7;border-radius:4mm;color:#546a7a;font-size:10.5pt}
+.worksheet-note{margin:7mm 0 0;font-size:10.5pt}
+p.worksheet-note{font-size:10.5pt;line-height:1.45}
+.worksheet-page>.collectible-footer{margin:5mm 0 0;border:0;font-size:11pt;text-align:center}
+.card-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,128mm);gap:5mm;width:100%;margin:14px auto}
+.collectible-card{display:flex;flex-direction:column;gap:2.5mm;min-height:128mm;padding:6mm;border:2px solid #9cc8e8;border-radius:6mm;background:#fff;overflow:hidden;break-inside:avoid}
+.collectible-card.back{border-color:#ecca74;background:#fffdf6}
+.collectible-top{display:flex;justify-content:space-between;gap:6px;color:#3d6684;font-size:10.5px;font-size:max(8.5pt,11.5px);font-weight:800}
+.collectible-art{display:grid;place-items:center;min-height:52mm;margin:1mm 0 2mm;border-radius:5mm;background:linear-gradient(150deg,#e0f0ff,#f4f0ff);color:#173b5b;font:700 50pt/1.1 var(--display);overflow-wrap:anywhere}
+.collectible-art img{width:32mm;height:32mm}
+.collectible-card h2{margin:0;font-size:17pt;line-height:1.2}
+.collectible-card p{margin:0;font-size:11pt;line-height:1.42}
+.collectible-card b{color:#173b5b}
+.collectible-card .back-label{color:#8a5a0c;font-size:10.5pt;font-weight:800}
+.collectible-card .answer{margin-top:1mm;padding:2.5mm 4mm;border-radius:3.5mm;background:var(--green-bg);color:#1c5f3d;font-weight:800}
+.collectible-footer{margin-top:auto;padding-top:2.5mm;border-top:1px dashed #c8dce8;color:#4b6779;font-size:10.5pt;font-weight:800}
+@media(max-width:700px){.card-sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.collectible-card{min-height:0}.worksheet-page{min-height:0;padding:24px 20px}.worksheet-task{padding-left:0}.worksheet-task>p{min-height:9mm;padding:0 0 0 12mm}}
+@media print{
+ @page{size:A4 portrait;margin:11mm}
+ html,body{height:auto!important;min-height:0!important;background:#fff!important}
+ body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .bar{display:none!important}
+ #out{max-width:none;margin:0;padding:0}
+ .worksheet-page{min-height:270mm;margin:0;padding:0;border-radius:0;box-shadow:none;break-after:page}
+ .card-sheet{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,130mm);gap:5mm;margin:0;padding:.5mm;break-after:page}
+ .collectible-card{min-height:130mm}
+ .back-sheet{direction:rtl}.back-sheet .collectible-card{direction:ltr}
+ #out>:last-child{break-after:auto!important}
+}

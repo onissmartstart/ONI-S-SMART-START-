@@ -1,30 +1,38 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Achievement Badges | ONI'S Smart Start</title><link rel="stylesheet" href="site-shell.css"><link rel="stylesheet" href="brand-polish.css?v=cb110367"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#fff9e8">
-<style>
-.badges-home{max-width:900px;margin:0 auto;padding:28px 5% 70px}.badge-hero{display:flex;align-items:center;gap:18px;padding:25px;border:1px solid #f0dda2;border-radius:24px;background:linear-gradient(130deg,#fff8e5,#f4faff)}.badge-hero-icon{display:grid;place-items:center;width:76px;height:76px;flex:0 0 76px;border-radius:24px;background:#fff;font-size:42px;box-shadow:0 8px 20px #71561b16}.badge-hero h1{margin:0;color:#173b5b;font-size:clamp(25px,5vw,36px)}.badge-hero p{margin:5px 0 0;color:#667b8a;line-height:1.5}.badge-back{display:inline-flex;margin:0 0 18px;padding:10px 15px;border-radius:12px;background:#edf6ff;color:#236b9f;text-decoration:none;font-weight:900}.badge-status{margin:20px 0;padding:16px;border-radius:14px;background:#f5f9fc;color:#536d82;line-height:1.5}.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:22px}.achievement{display:flex;min-height:190px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:20px 15px;border:2px solid #ead69c;border-radius:22px;background:linear-gradient(150deg,#fffdf6,#fff);text-align:center;box-shadow:0 8px 18px #72591a0b}.achievement-icon{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#fff3c8;font-size:42px;box-shadow:inset 0 0 0 3px #f4dfa0}.achievement strong{color:#60491c;font-size:17px}.achievement p{margin:0;color:#6d7880;font-size:13px;line-height:1.45}.achievement time{color:#9a8148;font-size:11px;font-weight:800}.badge-footer-note{margin-top:25px;padding:15px;border-radius:15px;background:#f1f8ff;color:#536d82;font-size:13px;line-height:1.6}
-@media(max-width:560px){.badge-hero{align-items:flex-start;padding:20px}.badge-hero-icon{width:58px;height:58px;flex-basis:58px;font-size:32px}.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement{min-height:170px;padding:14px 9px}}
-</style></head><body><header class="site-header"><a class="brand" href="child-mode.html"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a></header>
-<main class="badges-home"><a class="badge-back" href="child-mode.html">← Back to my learning space</a>
-<section class="badge-hero"><div class="badge-hero-icon">🏆</div><div><h1 id="badgeHeading">My Achievement Badges</h1><p id="badgeIntro">Every badge celebrates a learning step, a curious question or a challenge you completed.</p></div></section>
-<p id="badgeStatus" class="badge-status" role="status" aria-live="polite">Checking your learning achievements…</p><section id="badgeGrid" class="badge-grid" aria-label="Earned achievement badges"></section>
-<p class="badge-footer-note">Keep exploring, practising and thinking carefully. New badges appear here when you earn them.</p></main><footer><p>ONI'S Smart Start · No Child Is Dull.</p></footer>
-<script type="module">
-import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",client=createClient(URL,KEY),token=sessionStorage.getItem("onis_child_session"),status=document.getElementById("badgeStatus"),grid=document.getElementById("badgeGrid");
-const icons={first_steps:"🚀",practice_star:"⭐",curious_learner:"🔎",all_round_learner:"🌈"};
-async function load(){
- if(!token){status.textContent="This learning space is not connected on this device. Please reconnect from your child's learning home.";return;}
- try{
-  const{data:session,error:sessionError}=await client.functions.invoke("child-access",{body:{action:"validate"},headers:{"x-child-session":token}});
-  if(sessionError||!session?.success)throw new Error("Your learning connection has ended. Ask a parent to reconnect this device.");
-  document.getElementById("badgeHeading").textContent=(session.child?.nickname||"My")+"’s Achievement Badges";
-  const response=await fetch(URL+"/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"x-child-session":token},body:JSON.stringify({action:"badges"})});
-  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"We couldn't load your badges.");
-  grid.replaceChildren();
-  if(!data.badges?.length){status.textContent="Your badge shelf is waiting for its first achievement. Complete a learning activity to earn your first badge!";return;}
-  status.textContent="You've earned "+data.badges.length+" badge"+(data.badges.length===1?"":"s")+". Well done!";
-  data.badges.forEach(b=>{const article=document.createElement("article");article.className="achievement";const icon=document.createElement("span");icon.className="achievement-icon";icon.textContent=icons[b.badge_code]||"🏅";const title=document.createElement("strong");title.textContent=b.title;const desc=document.createElement("p");desc.textContent=b.description||"A learning achievement";article.append(icon,title,desc);if(b.awarded_at){const date=document.createElement("time");date.textContent=new Date(b.awarded_at).toLocaleDateString();article.append(date);}grid.append(article);});
- }catch(error){status.textContent=error.message||"We couldn't load your badges. Please refresh and try again.";}
-}
-load();
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://smart-start.oni-smart-start-preview.workers.dev; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>My Badges | ONI'S Smart Start</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#eaf5ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://smart-start.oni-smart-start-preview.workers.dev" crossorigin>
+<link rel="stylesheet" href="site-shell.css?v=20261231">
+<link rel="stylesheet" href="account.css?v=20261231">
+<script src="smart-start-core.js?v=20261231" defer></script>
+<script src="script.js?v=20261231" defer></script>
+<script src="sound-effects.js?v=20261231" defer></script>
+<script src="my-badges.js?v=20261231" defer></script>
+</head>
+<body class="child-view">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="child-mode.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+</header>
+<main id="main" class="child-home">
+<a class="back-link" href="child-mode.html">← My learning space</a>
+<section class="child-welcome"><div><h1 id="badgeHeading">My badges</h1><p id="badgeStatus" role="status">Looking for your badges…</p></div><div class="child-mascot" aria-hidden="true">🏆</div></section>
+<section id="badgeGrid" class="badge-grid" aria-label="Badges you've earned"></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<p class="footer-tagline">No Child Is Dull.</p>
+</div></footer>
+</body>
+</html>

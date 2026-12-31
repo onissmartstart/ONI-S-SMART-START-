@@ -1,39 +1,87 @@
-.activity-page{max-width:900px;margin:0 auto;padding:35px 6% 70px}.activity-back{display:inline-block;margin-bottom:20px;color:#2878b9;font-weight:900;text-decoration:none}.activity-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#f0f8ff,#fff9ef);border:2px solid #d9eafb;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 14px 35px #173b5b10}.activity-sparkle{position:absolute;right:26px;top:18px;font-size:34px}.activity-card h1{font-size:clamp(30px,5vw,44px);line-height:1.15;color:#173b5b;margin:12px 0}.activity-question{font-size:clamp(18px,3vw,23px);font-weight:900;color:#243746;line-height:1.5;margin:22px 0}.activity-card .activity-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.activity-card .option-button{min-height:54px;border:2px solid #cfe2f2;background:#fff;border-radius:17px;padding:14px;color:#173b5b;font-size:16px}.activity-card .option-button:hover{background:#eaf5ff;border-color:#2878b9}.activity-card .option-button:disabled{opacity:.7}.activity-feedback{min-height:30px;font-weight:900;font-size:16px;margin:20px 0 4px}.activity-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #d9eafb;padding-top:18px;color:#2878b9;font-weight:900}.activity-bottom [hidden]{display:none}.activity-help{text-align:center;color:#627484;padding:18px}.activity-help p{margin:0}@media(max-width:600px){.activity-page{padding:22px 5% 50px}.activity-card{border-radius:21px}.activity-card .activity-options{grid-template-columns:1fr}.activity-bottom{align-items:stretch;flex-direction:column}.activity-bottom .button{text-align:center}}
-/* Task-specific controls: usable with touch, keyboard and screen readers. */
-.typed-answer{display:grid;gap:10px;max-width:480px}
-.typed-answer label{font-weight:900;color:#173b5b}
-.typed-answer input,.matching-row select{width:100%;min-height:52px;border:2px solid #cfe2f2;border-radius:14px;padding:12px 14px;background:#fff;color:#173b5b;font:inherit;font-size:17px}
-.check-answer{margin-top:12px;max-width:260px;background:#2878b9!important;color:#fff!important;border-color:#2878b9!important;font-weight:900}
-.matching-task{display:grid;gap:12px}
-.matching-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(150px,1.4fr);gap:12px;align-items:center;padding:12px;background:#fff;border:1px solid #d9eafb;border-radius:15px;color:#173b5b;font-weight:800}
-.task-guidance{font-weight:800;color:#426176;line-height:1.5}
-.sound-chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
-.sound-chip{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:8px 13px;border-radius:14px;background:#fff0c9;border:2px solid #f0d68f;color:#684c12;font-size:22px;font-weight:900}
-@media(max-width:480px){.matching-row{grid-template-columns:1fr;gap:7px}.typed-answer input{font-size:16px}}
+/* One free activity. The question is the biggest thing on the page, and everything is big enough for small fingers. */
+.activity-page{--tint:#e3f1ff;--tone:#1b5f96;width:100%;max-width:calc(780px + 2*var(--gutter));margin:0 auto;padding:clamp(8px,1.6vw,20px) var(--gutter) clamp(36px,5vw,60px);background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax)}
+.activity-page.maths{--tint:#ffecd3;--tone:#8f4410}
+.activity-page.reading{--tint:#e1f4e7;--tone:#1c5f3d}
+.activity-page .back-link{color:var(--tone)}
+.activity-card{padding:clamp(20px,4.6vw,44px);border-radius:28px;background:#fff}
+.activity-card .eyebrow{margin-bottom:4px;color:var(--tone)}
+.activity-card h1{margin:0;color:var(--muted);font-weight:500;font-size:18px;line-height:1.35}
+.activity-question{margin:clamp(12px,2vw,20px) 0 clamp(18px,3vw,28px);color:var(--navy);font:600 clamp(24px,3.5vw,33px)/1.28 var(--display);white-space:pre-line;text-wrap:pretty}
+.reading-passage{margin:18px 0 0;padding:18px 20px;border-radius:20px;background:#fff9ec;color:var(--ink);font-weight:600;font-size:clamp(18px,2.3vw,21px);line-height:1.7;white-space:pre-line}
+.reading-passage:not([hidden])+.activity-question{font-size:clamp(21px,2.7vw,26px)}
+.activity-options:empty{min-height:250px}
+.activity-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+/* Three short answers sit side by side; long ones stack, so they are easy to read. */
+.activity-options.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.activity-options.long{grid-template-columns:minmax(0,1fr)}
 
-/* Full-width task layouts inside the two-column answer grid. */
-.activity-card .activity-options>.typed-answer,
-.activity-card .activity-options>.matching-task,
-.activity-card .activity-options>.task-guidance,
-.activity-card .activity-options>.sound-chips{grid-column:1/-1}
-.matching-row select:disabled,.typed-answer input:disabled{opacity:.75;background:#f4f8fb}
+/* Answers: they lift, press, and then show what happened */
+.option-button{position:relative;min-height:68px;padding:13px 18px;border:2px solid #cbdeed;border-radius:18px;background:#fff;box-shadow:0 4px 0 #cbdeed;color:var(--navy);font:700 19px/1.3 var(--body);overflow-wrap:anywhere;transition:border-color .16s,background-color .16s,transform .1s,box-shadow .1s}
+.option-button:hover:not(:disabled){border-color:var(--blue);background:var(--wash);box-shadow:0 4px 0 var(--blue)}
+.option-button:active:not(:disabled),.option-button.tried,.option-button.right{transform:translateY(4px);box-shadow:none}
+.option-button.tried,.option-button.tried:hover:not(:disabled){border:2px dashed #d3a27d;background:#fff6ec;box-shadow:none;color:#74512f}
+.option-button:disabled{border-color:var(--line);box-shadow:none;color:var(--muted)}
+.option-button.right,.option-button.right:disabled{padding-inline:46px;border:2px solid #3f9366;background:var(--mint);color:#1a5a3a}
+.option-button.right::after,.multi-option.right::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:17px;margin-top:-12px;border:solid currentColor;border-width:0 3.500px 3.500px 0;border-radius:2px;transform:rotate(42deg)}
+.activity-options>:is(.typed-answer,.matching-task,.task-guidance,.sound-chips,.multi-task,.order-task,.sort-task,.task-choice-row,.curriculum-note,.check-answer){grid-column:1/-1}
+.check-answer,.check-answer:hover:not(:disabled){justify-self:start;min-width:220px;border-color:var(--blue);background:var(--blue);box-shadow:0 4px 0 #14486f;color:#fff}
+.check-answer:hover:not(:disabled){background:var(--blue-dark)}
+.check-answer:active:not(:disabled){box-shadow:none}
+.check-answer:disabled{display:none}
 
-.curriculum-note{margin:0 0 18px;padding:12px 15px;border-radius:14px;background:#f4f8ff;color:#426176;font-size:14px;line-height:1.5;font-weight:700}
-.task-choice-row{display:flex;gap:12px;flex-wrap:wrap}.multi-task,.order-task,.sort-task{display:grid;gap:10px}
-.multi-option,.order-row,.sort-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #d9eafb;border-radius:14px;color:#173b5b;font-weight:800}
-.multi-option input{width:22px;height:22px;accent-color:#2878b9}
-.order-row,.sort-row{justify-content:space-between}.order-row select,.sort-row select{min-width:145px;min-height:44px;border:2px solid #cfe2f2;border-radius:12px;padding:8px;background:#fff;color:#173b5b;font:inherit}
-.activity-card .activity-options>.multi-task,.activity-card .activity-options>.order-task,.activity-card .activity-options>.sort-task,.activity-card .activity-options>.task-choice-row{grid-column:1/-1}
-@media(max-width:480px){.order-row,.sort-row{align-items:stretch;flex-direction:column}.order-row select,.sort-row select{width:100%}}
+/* Feedback: a warm tip to try again, or a green well done */
+.activity-feedback{margin:0;scroll-margin-bottom:22px;font-weight:700;font-size:18px;line-height:1.5;color:#6b4412}
+.activity-feedback:not(:empty){margin-top:20px;padding:16px 20px;border-radius:18px;background:var(--cream);animation:rise .3s var(--ease)}
+.activity-feedback.is-right:not(:empty){background:var(--mint);color:#1a5a3a}
+.activity-save-note{display:block;margin-top:6px;color:var(--ink);font-weight:600;font-size:var(--small)}
+.activity-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;margin-top:20px;color:var(--muted);font-weight:800;scroll-margin-bottom:22px}
+#activityStars{filter:grayscale(1)}
+.activity-card.done #activityStars{color:#7a5510;filter:none;animation:star-pop .5s var(--ease)}
+@keyframes star-pop{40%{transform:scale(1.18)}}
 
-/* Consistent activity links and navigation buttons. */
-.activity-page a:not(.button){color:#2878b9;font-weight:800;text-decoration:none}
-.activity-page a:not(.button):hover{text-decoration:underline;color:#e48743}
-.activity-page .activity-back{display:inline-flex;align-items:center;min-height:42px;padding:9px 15px;border:1px solid #cfe2f2;border-radius:14px;background:#fff;color:#245d88}
-.activity-bottom .button,.activity-card .button.primary,.activity-card a.button{
- display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid #2878b9;border-radius:15px;background:#2878b9;color:#fff!important;font-weight:900;text-decoration:none!important;box-shadow:0 5px 13px #2878b926
+/* Typing, matching, ordering, sorting and choosing more than one */
+.typed-answer{display:grid;gap:14px;max-width:420px}
+.typed-answer label{font-size:16px}
+.typed-answer input{min-height:62px;margin:-6px 0 0;border-width:2px;border-radius:16px;font-weight:800;font-size:23px}
+.typed-answer input:disabled{border-color:#3f9366;background:var(--mint);color:#1a5a3a}
+.task-guidance{margin:0;color:var(--muted);font-size:16px}
+.grown-up-note{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:var(--small);line-height:1.5}
+.sound-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.sound-chip{display:inline-grid;place-items:center;min-width:64px;min-height:64px;padding:6px 16px 10px;border-radius:16px;background:var(--gold);box-shadow:0 4px 0 #dcb04a;color:#4b3808;font:600 32px/1 var(--display)}
+.matching-task,.order-task,.sort-task{display:grid;gap:6px}
+.multi-task{display:grid;gap:10px}
+.matching-row,.order-row,.sort-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 20px;align-items:center;min-width:0;margin:0;padding:12px 0;border:0}
+.matching-row+.matching-row,.order-row+.order-row,.sort-row+.sort-row{border-top:1px solid var(--line)}
+.row-item{color:var(--navy);font:600 21px/1.3 var(--display)}
+.row-item.symbol{font-size:46px;line-height:1}
+.pick-list{display:flex;flex-wrap:wrap;gap:8px}
+.pick{position:relative;display:inline-grid}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-width:56px;min-height:50px;padding:8px 16px;border:2px solid #cbdeed;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:17px;line-height:1.3;text-align:center;transition:background-color .16s,border-color .16s,transform .1s}
+.pick input:hover:not(:disabled)+span{border-color:var(--blue);background:var(--wash)}
+.pick input:active:not(:disabled)+span{transform:translateY(2px)}
+.pick input:checked+span{border-color:var(--navy);background:var(--navy);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--orange);outline-offset:3px}
+.pick input:disabled{cursor:default}
+.pick input:disabled:not(:checked)+span{border-color:var(--line);color:var(--muted)}
+.pick input:disabled:checked+span{border-color:#3f9366;background:var(--mint);color:#1a5a3a}
+.multi-option{position:relative;display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 18px;border:2px solid #cbdeed;border-radius:18px;background:#fff;font-weight:700;font-size:18px;line-height:1.35;cursor:pointer;transition:border-color .16s,background-color .16s}
+.multi-option:hover{border-color:var(--blue)}
+.multi-option:has(input:checked){border-color:var(--navy);background:var(--sky)}
+.multi-option:has(input:disabled){border-color:var(--line);color:var(--muted);cursor:default}
+.multi-option.right{padding-right:46px;border-color:#3f9366!important;background:var(--mint)!important;color:#1a5a3a!important}
+.multi-option input{flex:none;width:26px;height:26px}
+.multi-option input:disabled{display:none}
+.task-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.matching-task .check-answer,.order-task .check-answer,.sort-task .check-answer,.multi-task .check-answer{margin-top:10px}
+.curriculum-note{margin:14px 0 0;padding:0;color:var(--muted);font-size:var(--small)}
+@media(max-width:560px){
+ .activity-card{margin-inline:calc(8px - var(--gutter));border-radius:24px}
+ .activity-options,.activity-options.three{grid-template-columns:minmax(0,1fr)}
+ .activity-bottom{flex-wrap:wrap}.activity-bottom .button{flex:1 1 200px;min-height:56px}
+ .check-answer,.check-answer:hover:not(:disabled){width:100%}
+ .matching-row,.order-row,.sort-row{grid-template-columns:minmax(0,1fr)}
 }
-.activity-bottom .button:hover,.activity-card .button.primary:hover{background:#1f659f;border-color:#1f659f;transform:translateY(-1px)}
-.activity-page footer a[href^="mailto:"]{display:inline-flex;align-items:center;gap:6px;color:#2878b9;font-weight:900;text-decoration:none}
-.activity-page footer a[href^="mailto:"]:hover{text-decoration:underline}
-@media(max-width:600px){.activity-bottom .button,.activity-card .button.primary{width:100%;min-height:50px}}
+/* The note for parents stays quiet here, so "Next activity" is the one clear button. */
+.activity-page .premium-discovery-card{max-width:none;background:#fff9}
+.activity-page .premium-discovery-card .button.primary,.activity-page .premium-discovery-card .button.primary:hover{border-color:var(--sky-line);background:#fff;box-shadow:0 3px 0 var(--sky-line);color:var(--navy)}

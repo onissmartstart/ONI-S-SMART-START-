@@ -1,26 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/pricing.html</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/booking.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/account.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/dashboard.html</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html?age=2-3</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html?age=4-5</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html?age=5-6</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html?age=7-8</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html?age=2-3</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html?age=4-5</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html?age=5-6</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html?age=7-8</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html?age=2-3</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html?age=4-5</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html?age=5-6</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html?age=7-8</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/curriculum.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/english.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/learning-corner.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/learning-profile.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/little-explorers.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/maths.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/meet-mrs-oni.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/onis-way.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/pricing.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/progress-record.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/reading.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/smart-start-plus.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/understanding-check.html</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=2-3&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=2-3&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=2-3&amp;activity=2</loc></url>
@@ -31,6 +25,22 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=2-3&amp;activity=7</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=2-3&amp;activity=8</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=2-3&amp;activity=9</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=2-3&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=0</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=1</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=2</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=3</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=4</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=5</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=6</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=7</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=8</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=9</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=3-4&amp;activity=14</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=2</loc></url>
@@ -42,6 +52,11 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=8</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=9</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=4-5&amp;activity=15</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=2</loc></url>
@@ -53,6 +68,29 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=8</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=9</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=5-6&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=0</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=1</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=2</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=3</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=4</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=5</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=6</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=7</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=8</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=9</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=16</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=6-7&amp;activity=17</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=2</loc></url>
@@ -65,6 +103,11 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=9</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=10</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=english&amp;age=7-8&amp;activity=16</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=2-3&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=2-3&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=2-3&amp;activity=2</loc></url>
@@ -76,6 +119,24 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=2-3&amp;activity=8</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=2-3&amp;activity=9</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=2-3&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=2-3&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=0</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=1</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=2</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=3</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=4</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=5</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=6</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=7</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=8</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=9</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=3-4&amp;activity=16</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=2</loc></url>
@@ -88,6 +149,11 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=9</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=10</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=4-5&amp;activity=16</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=2</loc></url>
@@ -101,6 +167,31 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=10</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=11</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=16</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=5-6&amp;activity=17</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=0</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=1</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=2</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=3</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=4</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=5</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=6</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=7</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=8</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=9</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=16</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=17</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=18</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=6-7&amp;activity=19</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=2</loc></url>
@@ -115,6 +206,11 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=11</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=12</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=16</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=17</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=maths&amp;age=7-8&amp;activity=18</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=2-3&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=2-3&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=2-3&amp;activity=2</loc></url>
@@ -136,6 +232,29 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=2-3&amp;activity=18</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=2-3&amp;activity=19</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=2-3&amp;activity=20</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=2-3&amp;activity=21</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=0</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=1</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=2</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=3</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=4</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=5</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=6</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=7</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=8</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=9</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=16</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=17</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=18</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=19</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=20</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=3-4&amp;activity=21</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=2</loc></url>
@@ -158,6 +277,11 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=19</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=20</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=21</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=22</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=23</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=24</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=25</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=4-5&amp;activity=26</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=2</loc></url>
@@ -180,6 +304,38 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=19</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=20</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=21</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=22</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=23</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=24</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=25</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=5-6&amp;activity=26</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=0</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=1</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=2</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=3</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=4</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=5</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=6</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=7</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=8</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=9</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=10</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=11</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=12</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=13</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=14</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=15</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=16</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=17</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=18</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=19</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=20</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=21</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=22</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=23</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=24</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=25</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=6-7&amp;activity=26</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=0</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=1</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=2</loc></url>
@@ -204,6 +360,9 @@
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=21</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=22</loc></url>
   <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=23</loc></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/curriculum.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/onis-way.html</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=24</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=25</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=26</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=27</loc></url>
+  <url><loc>https://onissmartstart.github.io/ONI-S-SMART-START-/activity.html?department=reading&amp;age=7-8&amp;activity=28</loc></url>
 </urlset>

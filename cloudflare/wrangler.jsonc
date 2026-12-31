@@ -1,0 +1,24 @@
+{
+  // The small program between the website and the database. See SETUP.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "smart-start",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-31",
+  // Two secrets are kept by Cloudflare, never here: LOGIN_KEY and GMAIL_APP_PASSWORD.
+  "vars": {
+    "SITE_ORIGIN": "https://onissmartstart.github.io",
+    "OWNER_EMAIL": "onissmartstart@gmail.com"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "smart-start", "database_id": "d029e4f3-6796-4cfc-93d4-e118d92730e7" }
+  ],
+  // Clears out expired logins and codes once a night.
+  "triggers": { "crons": ["23 3 * * *"] },
+  // Runs the program near the database, which makes each request quicker.
+  "placement": { "mode": "smart" },
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

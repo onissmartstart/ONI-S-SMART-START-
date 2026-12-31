@@ -1,31 +1,39 @@
-import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9",supabase=createClient(URL,KEY),tokenKey="onis_child_session";
-function readChildCookie(){const match=document.cookie.match(/(?:^|; )onis_child_session=([^;]+)/);try{return match?decodeURIComponent(match[1]):"";}catch{return "";}}
-function readChildValue(key){const value=localStorage.getItem(key)||sessionStorage.getItem(key)||(key===tokenKey?readChildCookie():"");if(value)localStorage.setItem(key,value);sessionStorage.removeItem(key);return value;}
-function saveChildValue(key,value){localStorage.setItem(key,value);sessionStorage.removeItem(key);if(key===tokenKey)document.cookie=tokenKey+"="+encodeURIComponent(value)+"; Max-Age=2592000; Path=/; SameSite=Lax; Secure";}
-function clearChildValue(key){localStorage.removeItem(key);sessionStorage.removeItem(key);if(key===tokenKey)document.cookie=tokenKey+"=; Max-Age=0; Path=/; SameSite=Lax; Secure";}
+const {invoke,childToken,saveChild,clearChild,el}=window.SmartStart;
 const pairPanel=document.getElementById("pairPanel"),learningPanel=document.getElementById("learningPanel"),message=document.getElementById("pairMessage");
 async function requestPersistentStorage(){try{if(navigator.storage?.persist)await navigator.storage.persist();}catch{}}
 requestPersistentStorage();
-const badgeIcons={first_steps:"🚀",practice_star:"⭐",curious_learner:"🔎",all_round_learner:"🌈"};
-async function loadChildBadges(){
- const token=readChildValue(tokenKey),shelf=document.getElementById("childBadgeShelf"),list=document.getElementById("childBadgeList"),status=document.getElementById("badgeStatus");
- if(!token||!shelf||!list)return;shelf.hidden=false;status.textContent="Loading your badges…";
- try{
-  const response=await fetch(URL+"/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"x-child-session":token},body:JSON.stringify({action:"badges"})});
-  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Badges are unavailable.");
-  list.replaceChildren();
-  if(!data.badges.length){status.textContent="Your badge shelf is waiting for its first achievement. Complete a learning activity to earn one!";return;}
-  status.textContent=data.badges.length+" badge"+(data.badges.length===1?"":"s")+" earned. Keep going!";
-  data.badges.forEach(b=>{const item=document.createElement("article");item.className="child-badge";const icon=document.createElement("span");icon.textContent=badgeIcons[b.badge_code]||"🏅";const title=document.createElement("strong");title.textContent=b.title;const desc=document.createElement("small");desc.textContent=b.description||"A learning achievement";item.append(icon,title,desc);list.append(item);});
- }catch(e){status.textContent=e.message||"We couldn't load your badges. Refresh to try again.";}
+function showChild(child){pairPanel.hidden=true;learningPanel.hidden=false;document.getElementById("childHeading").textContent="Hello, "+child.nickname+"!";document.getElementById("childIntro").textContent="Tap a picture to start.";const links=document.getElementById("childLinks");links.replaceChildren();const deps=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];deps.forEach(dep=>{links.append(subjectCard(dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id),dep,dep==="english"?"English & Phonics":dep==="maths"?"Maths":"Reading"));});
+ links.append(subjectCard("premium-pack-2-3.html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id),"plus","Smart Start Plus"));
 }
-function showChild(child){pairPanel.hidden=true;learningPanel.hidden=false;document.getElementById("childHeading").textContent="Hello, "+child.nickname+"!";document.getElementById("childIntro").textContent="This is your learning space. Choose a subject to begin.";const links=document.getElementById("childLinks");links.replaceChildren();const deps=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];deps.forEach(dep=>{const a=document.createElement("a");a.className="child-subject-card";a.href=dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);const title=dep==="english"?"English & Phonics":dep==="maths"?"Maths":"Reading",hint=dep==="english"?"Words, sounds and writing":dep==="maths"?"Numbers and problem-solving":"Stories and understanding";a.innerHTML='<span class="child-subject-icon">'+(dep==="english"?"Aa":dep==="maths"?"1+":"📖")+'</span><span><strong>'+title+'</strong><small>'+hint+'</small></span><span class="child-subject-arrow">›</span>';links.append(a);});
-
-const pack=document.createElement("a");pack.className="child-subject-card";pack.href="premium-pack-2-3.html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id);
- pack.innerHTML='<span class="child-subject-icon">✦</span><span><strong>Smart Start Plus Collection</strong><small>Age-matched activities, games and printables · Ages '+String(child.age_band).replace("-","–")+'</small></span><span class="child-subject-arrow">›</span>';links.append(pack);}
-async function verifySaved(){const token=readChildValue(tokenKey);if(!token)return;const {data,error}=await supabase.functions.invoke("child-access",{body:{action:"validate"},headers:{"x-child-session":token}});if(error||!data?.success){const code=error?.context?.status||0;if(code===401){clearChildValue(tokenKey);clearChildValue("onis_child_profile");message.textContent="This connection has expired or was ended by your parent. Ask them to reconnect this device.";}else if(code===403){message.textContent=data?.error||"This child or device needs an active Smart Start Plus entitlement. Your saved connection has been kept.";}else{message.textContent="We couldn't check this connection. Check the internet connection and refresh this page. Your saved connection has been kept.";}return;}saveChildValue("onis_child_profile",JSON.stringify(data.child));document.getElementById("childIntro").textContent="Your connected learning space is ready on this device.";showChild(data.child);}
+/* A big picture and one name, so a child who can't read yet can still choose. */
+function subjectCard(href,picture,title){
+ return el("a",{class:"child-subject-card "+picture,href},el("img",{src:"assets/subject-"+picture+".svg",width:"88",height:"88",alt:""}),el("span",{text:title}));
+}
+/* The owl reads the greeting aloud, but only when it's tapped. */
+const owl=document.getElementById("owlHello");
+owl.addEventListener("click",()=>{
+ owl.classList.remove("hello");void owl.offsetWidth;owl.classList.add("hello");
+ if(!window.speechSynthesis)return;
+ const words=new SpeechSynthesisUtterance([document.getElementById("childHeading"),document.getElementById("childIntro")].map(line=>line.textContent).join(" "));
+ words.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(words);
+});
+/* The dashboard shows the code as 4820 1936, so this field shows it the same way and accepts it pasted. */
+document.getElementById("pairCode").addEventListener("input",event=>{
+ const field=event.target,numbers=field.value.replace(/\D/g,"").slice(0,8);
+ if(field.selectionStart===field.value.length)field.value=numbers.replace(/^(\d{4})(\d)/,"$1 $2");
+});
+async function verifySaved(){
+ if(!childToken())return;
+ message.textContent="Opening your learning space…";
+ const {data,error}=await invoke("child",{action:"validate"},{as:"child",retry:true});
+ if(error){
+  if(error.status===401){clearChild();message.textContent="This connection has ended. Ask your parent for a new code to connect this device again.";return;}
+  message.textContent=error.status===403?error.message:"We couldn't check this connection. Your device is still connected. Check the internet, then try again.";
+  const retry=document.createElement("button");retry.type="button";retry.className="topic-start";retry.textContent="Try again";retry.addEventListener("click",verifySaved);message.append(" ",retry);return;
+ }
+ message.textContent="";saveChild("",data.child);showChild(data.child);
+}
 verifySaved();
-document.getElementById("pairForm").addEventListener("submit",async e=>{e.preventDefault();const code=document.getElementById("pairCode").value.trim();message.textContent="Connecting…";const {data,error}=await supabase.functions.invoke("child-access",{body:{action:"redeem",code}});if(error||!data?.success){message.textContent=data?.error||error?.message||"Could not connect. Please try again.";return;}saveChildValue(tokenKey,data.token);saveChildValue("onis_child_profile",JSON.stringify(data.child));requestPersistentStorage();document.getElementById("pairCode").value="";showChild(data.child);});
-document.getElementById("childSwitchLearner").addEventListener("click",async()=>{const button=document.getElementById("childSwitchLearner");button.disabled=true;button.textContent="Switching…";try{const token=readChildValue(tokenKey);const response=await fetch(URL+"/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"x-child-session":token||""},body:JSON.stringify({action:"revoke_current"})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw new Error(data.error||"Could not switch learner.");clearChildValue(tokenKey);clearChildValue("onis_child_profile");location.reload();}catch(error){button.disabled=false;button.textContent="Switch learner";message.textContent=error.message||"Could not switch learner. Please try again.";}});
-document.getElementById("childLogout").addEventListener("click",async()=>{const allowed=await window.OniChildGate?.ask("parent_end_session");if(!allowed)return;clearChildValue(tokenKey);clearChildValue("onis_child_profile");location.reload();});
+document.getElementById("pairForm").addEventListener("submit",async e=>{e.preventDefault();const code=document.getElementById("pairCode").value.replace(/\D/g,"");message.textContent="Connecting…";const button=e.target.querySelector('[type="submit"]');button.disabled=true;const {data,error}=await invoke("child",{action:"redeem",code});button.disabled=false;if(error){message.textContent=error.message;return;}message.textContent="";saveChild(data.token,data.child);requestPersistentStorage();document.getElementById("pairCode").value="";showChild(data.child);});
+document.getElementById("childSwitchLearner").addEventListener("click",async()=>{const button=document.getElementById("childSwitchLearner");button.disabled=true;button.textContent="Switching…";try{await window.SmartStart.call("child",{action:"revoke_current"},{as:"child"});clearChild();location.reload();}catch(error){if([401,404].includes(error.status)){clearChild();location.reload();return;}button.disabled=false;button.textContent="Switch learner";message.textContent=error.message||"Could not switch learner. Please try again.";}});
+document.getElementById("childLogout").addEventListener("click",async()=>{const allowed=await window.OniChildGate?.ask("parent_end_session");if(!allowed)return;clearChild();location.reload();});

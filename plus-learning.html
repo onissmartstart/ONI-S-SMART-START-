@@ -1,5 +1,50 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Open the age-appropriate Smart Start Plus learning collection for each child."><title>My Plus Learning | ONI'S Smart Start</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="site-shell.css"><link rel="stylesheet" href="brand-polish.css"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="smart-start-plus.css?v=2"><link rel="stylesheet" href="plus-navigation.css?v=3"><link rel="stylesheet" href="interaction-fixes.css?v=1"><meta name="theme-color" content="#fffdf8"></head>
-<body><header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav id="mainNav" aria-label="Main navigation"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="plus-learning.html" aria-current="page">My Plus Learning</a><a href="dashboard.html">Family dashboard</a><a href="account.html">Parent account</a></nav></header>
-<main class="account-page"><div class="account-heading"><span class="eyebrow">YOUR FAMILY'S PREMIUM LEARNING</span><h1>My Plus Learning</h1><p>Choose a child to open the learning collection designed for their age group. Each child's age is checked before access is granted.</p></div><section class="account-card" style="padding:22px"><p id="plusLearningStatus" class="account-message" aria-live="polite">Checking your family account…</p><div id="plusChildList" class="children-list"></div><p class="privacy-note">Smart Start Plus membership covers the age-appropriate collection for each child in your family. Individual pack purchases unlock only the pack purchased. Choose a child to open the collection for their age group. Free Explorer activities remain available alongside your Plus learning.</p></section></main><footer><p>ONI'S Smart Start · No Child Is Dull.</p><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a></footer>
-<script type="module" src="plus-learning.js?v=42"></script><script src="plus-navigation.js?v=2" defer></script><script>const m=document.getElementById("menuToggle"),n=document.getElementById("mainNav");m?.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",String(o));});</script><script src="menu-outside-close.js?v=1" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://smart-start.oni-smart-start-preview.workers.dev; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>My Plus Learning | ONI'S Smart Start</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#eaf5ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://smart-start.oni-smart-start-preview.workers.dev" crossorigin>
+<link rel="stylesheet" href="site-shell.css?v=20261231">
+<link rel="stylesheet" href="account.css?v=20261231">
+<script src="smart-start-core.js?v=20261231" defer></script>
+<script src="script.js?v=20261231" defer></script>
+<script type="module" src="plus-learning.js?v=20261231"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+<nav id="mainNav" aria-label="Main">
+<a href="learning-corner.html">Learning Corner</a>
+<a href="onis-way.html">The ONI'S Way™</a>
+<a href="smart-start-plus.html">Smart Start Plus</a>
+<a href="booking.html">Tutoring</a>
+<a href="meet-mrs-oni.html" data-visitor-link>Meet Mrs Oni</a>
+<a href="plus-learning.html" aria-current="page" data-family-link hidden>My Plus Learning</a>
+<a href="admin.html" data-owner-link hidden>Owner dashboard</a>
+<a class="nav-cta" href="account.html" data-account-link>Parent login</a>
+</nav>
+</header>
+<main id="main" class="account-page">
+<div class="account-heading"><h1>My Plus Learning</h1></div>
+<p id="plusLearningStatus" class="account-message" role="status">Checking your family account…</p>
+<div id="plusChildList" class="card-list"></div>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div><strong>ONI'S Smart Start</strong><p class="footer-tagline">No Child Is Dull.</p></div>
+<nav class="footer-links" aria-label="More pages"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans and packs</a><a href="booking.html">Tutoring</a><a href="onis-way.html">The ONI'S Way™</a><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="curriculum.html">Curriculum guide</a></nav>
+<p class="footer-contact"><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><br>© <span id="year">2026</span> ONI'S Smart Start. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

@@ -1,44 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A fun, age-appropriate learning activity from ONI'S Smart Start.">
-<meta name="theme-color" content="#eaf5ff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://smart-start.oni-smart-start-preview.workers.dev; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Learning Activity | ONI'S Smart Start</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="site-shell.css">
-<link rel="stylesheet" href="brand-polish.css?v=cb110367">
-<link rel="stylesheet" href="library.css">
-<link rel="stylesheet" href="activity-page.css?v=4"><link rel="stylesheet" href="interaction-fixes.css?v=1">
-<link rel="stylesheet" href="premium-discovery.css?v=2"></head>
+<meta name="description" content="A short, playful learning activity from ONI'S Smart Start.">
+<meta name="theme-color" content="#eaf5ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site-shell.css?v=20261231">
+<link rel="stylesheet" href="activity-page.css?v=20261231">
+<script src="smart-start-core.js?v=20261231" defer></script>
+<script src="script.js?v=20261231" defer></script>
+<script src="child-mode-ui.js?v=20261231" defer></script>
+<script src="library-data.js?v=20261231" defer></script>
+<script src="library-extra-data.js?v=20261231" defer></script>
+<script src="reading-passages.js?v=20261231" defer></script>
+<script src="challenge-quality-data.js?v=20261231" defer></script>
+<script src="library-band-additions.js?v=20261231" defer></script>
+<script src="activity-interactions.js?v=20261231" defer></script>
+<script src="curriculum-map.js?v=20261231" defer></script>
+<script src="sound-effects.js?v=20261231" defer></script>
+<script src="activity-page.js?v=20261231" defer></script>
+<script src="premium-discovery.js?v=20261231" defer></script>
+</head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="index.html" aria-label="ONI'S Smart Start home"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a>
-<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav id="mainNav" aria-label="Main navigation">
-<a href="index.html">Home</a><a href="onis-way.html">The ONI'S Way™</a><a href="learning-corner.html">Learning Corner</a><a href="booking.html">Private tutoring</a><a href="smart-start-plus.html">Smart Start Plus</a><a class="nav-cta" href="account.html">Parent account</a>
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+<nav id="mainNav" aria-label="Main">
+<a href="learning-corner.html" aria-current="true">Learning Corner</a>
+<a href="onis-way.html">The ONI'S Way™</a>
+<a href="smart-start-plus.html">Smart Start Plus</a>
+<a href="booking.html">Tutoring</a>
+<a href="meet-mrs-oni.html" data-visitor-link>Meet Mrs Oni</a>
+<a href="plus-learning.html" data-family-link hidden>My Plus Learning</a>
+<a href="admin.html" data-owner-link hidden>Owner dashboard</a>
+<a class="nav-cta" href="account.html" data-account-link>Parent login</a>
 </nav>
 </header>
-<main class="activity-page">
-<a id="backToDepartment" class="activity-back" href="index.html">← Back to activities</a>
-<section class="activity-card">
-<div class="activity-sparkle" aria-hidden="true">⭐</div>
+<main id="main" class="activity-page">
+<a id="backToDepartment" class="back-link" href="learning-corner.html">← All activities</a>
+<section class="activity-card" aria-labelledby="activityTitle">
 <span class="eyebrow" id="activityMeta">A little learning challenge</span>
 <h1 id="activityTitle">Let's learn something new!</h1>
-<p id="activityQuestion" class="activity-question">Loading your activity…</p>
 <div id="readingPassage" class="reading-passage" hidden></div>
+<p id="activityQuestion" class="activity-question">Loading your activity…</p>
 <div id="activityOptions" class="activity-options"></div>
 <p id="activityFeedback" class="activity-feedback" aria-live="polite"></p>
 <div class="activity-bottom"><span id="activityStars">⭐ Stars: 0</span><a id="nextActivity" class="button primary" href="#" hidden>Next activity →</a></div>
 </section>
-<div class="activity-help"><p>Every little step counts. Have a go, learn from each try and keep shining!</p><p>With a connected child profile, completed activities are added to the ONI'S Progress Record. <a href="dashboard.html">View your family's learning tools</a>.</p></div>
 </main>
-<footer><p>ONI'S Smart Start · No Child Is Dull.</p><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a></footer>
-<script src="child-mode-ui.js"></script><script src="library-data.js"></script><script src="library-extra-data.js"></script><script src="reading-passages.js"></script><script src="activity-interactions.js"></script><script src="challenge-quality-data.js"></script><script src="curriculum-map.js"></script><script src="activity-page.js?v=4"></script>
-<script>
-const menuButton=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
-menuButton?.addEventListener("click",()=>{const opened=mainNav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(opened));menuButton.setAttribute("aria-label",opened?"Close navigation":"Open navigation");});
-</script>
-<script src="sound-effects.js" defer></script><script src="menu-outside-close.js?v=1" defer></script><script src="premium-discovery.js?v=3" defer></script></body></html>
+<footer class="site-footer"><div class="footer-inner">
+<div><strong>ONI'S Smart Start</strong><p class="footer-tagline">No Child Is Dull.</p></div>
+<nav class="footer-links" aria-label="More pages"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans and packs</a><a href="booking.html">Tutoring</a><a href="onis-way.html">The ONI'S Way™</a><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="curriculum.html">Curriculum guide</a></nav>
+<p class="footer-contact"><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><br>© <span id="year">2026</span> ONI'S Smart Start. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

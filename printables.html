@@ -1,72 +1,62 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#edf6ff">
-<title>Cards and Worksheets | ONI'S Smart Start</title>
-<link rel="icon" href="logo.png">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef6fc;color:#173b5b;font-family:Nunito,Arial,sans-serif}
-.bar{width:min(980px,calc(100% - 28px));margin:18px auto 14px;padding:22px;background:#fff;border:1px solid #d6e7f1;border-radius:22px;box-shadow:0 10px 28px #173b5b12}
-.bar>a{display:inline-block;margin-bottom:12px;color:#286b9b;font-weight:900;text-decoration:none}
-.bar h1{margin:4px 0 8px;font-size:clamp(24px,4vw,34px);color:#173b5b}
-.bar .intro{max-width:720px;margin:0 0 18px;color:#557287;line-height:1.6}
-.print-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
-.print-controls label{display:grid;gap:7px;font-size:13px;font-weight:900;color:#365b74}
-select,button{width:100%;min-height:46px;padding:11px 13px;border:2px solid #c6dfef;border-radius:13px;background:#fff;color:#173b5b;font:900 15px/1.2 Nunito,Arial,sans-serif}
-select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e9bd4c;outline-offset:2px}
-.button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.button-row button{width:auto;min-width:150px;cursor:pointer}
-#show{border-color:#246d9f;background:#246d9f;color:#fff}
-#print{border-color:#e5c36b;background:#fff8e8;color:#72531c}
-button:disabled{opacity:.48;cursor:not-allowed}
-#msg{min-height:24px;margin:13px 0 0;color:#47677e;font-weight:800;line-height:1.5}
-#out{width:min(900px,100%);margin:0 auto;padding:0 12px 32px}
-.print-guide,.worksheet-page{background:#fff}
-@media(max-width:720px){.print-controls{grid-template-columns:1fr}.bar{padding:18px}.button-row{display:grid;grid-template-columns:1fr}.button-row button{width:100%}}
-@media print{.bar{display:none!important}#out{width:auto;margin:0;padding:0;background:#fff}}
-</style>
-<link rel="stylesheet" href="premium-discovery.css?v=2"><link rel="stylesheet" href="plus-navigation.css?v=3"><link rel="stylesheet" href="interaction-fixes.css?v=1"></head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://smart-start.oni-smart-start-preview.workers.dev; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Print Studio | ONI'S Smart Start</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#eaf5ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://smart-start.oni-smart-start-preview.workers.dev" crossorigin>
+<link rel="stylesheet" href="site-shell.css?v=20261231">
+<link rel="stylesheet" href="printables.css?v=20261231">
+<link rel="stylesheet" href="plus-navigation.css?v=20261231">
+<script src="smart-start-core.js?v=20261231" defer></script>
+<script src="script.js?v=20261231" defer></script>
+<script src="child-mode-ui.js?v=20261231" defer></script>
+<script src="printables.js?v=20261231" defer></script>
+<script src="plus-navigation.js?v=20261231" defer></script>
+<script src="premium-discovery.js?v=20261231" defer></script>
+</head>
 <body>
-<header class="bar">
-<a href="premium-pack-2-3.html" id="backToCollection">← Back to my collection</a>
-<h1>ONI'S Smart Start Print Studio</h1>
-<p class="intro">Choose your child's age group and learning area. Worksheets open with a short grown-up guide, meaningful tasks and picture references. Flashcards are laid out as collectible fronts and backs for printing.</p>
-<div class="print-controls">
-<label for="age">Child's age group
-<select id="age">
-<option value="2-3">2–3 years</option>
-<option value="3-4">3–4 years</option>
-<option value="4-5">4–5 years</option>
-<option value="5-6">5–6 years</option>
-<option value="6-7">6–7 years</option>
-<option value="7-8">7–8 years</option>
-</select>
-</label>
-<label for="sub">Learning area
-<select id="sub">
-<option value="english">English & Phonics</option>
-<option value="maths">Maths</option>
-<option value="reading">Reading</option>
-<option value="bonus">My World</option>
-</select>
-</label>
-<label for="kind">What would you like to print?
-<select id="kind">
-<option value="sheets">Worksheets</option>
-<option value="cards">Flashcards and stories</option>
-</select>
-</label>
-</div>
-<div class="button-row">
-<button id="show" type="button">Show my collection</button>
-<button id="print" type="button" disabled>Print this collection</button>
-</div>
-<p id="msg" aria-live="polite">Your child's age and family access are checked before content opens.</p>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+<nav id="mainNav" aria-label="Main">
+<a href="learning-corner.html">Learning Corner</a>
+<a href="onis-way.html">The ONI'S Way™</a>
+<a href="smart-start-plus.html">Smart Start Plus</a>
+<a href="booking.html">Tutoring</a>
+<a href="meet-mrs-oni.html" data-visitor-link>Meet Mrs Oni</a>
+<a href="plus-learning.html" aria-current="true" data-family-link hidden>My Plus Learning</a>
+<a href="admin.html" data-owner-link hidden>Owner dashboard</a>
+<a class="nav-cta" href="account.html" data-account-link>Parent login</a>
+</nav>
 </header>
-<main id="out" aria-live="polite"></main>
-<script src="printables.js?v=13"></script>
-<script src="plus-navigation.js?v=3" defer></script><script src="premium-discovery.js?v=3" defer></script></body>
+<main id="main">
+<div class="bar">
+<h1>Print Studio</h1><p class="lede">Worksheets and two-sided cards to print at home.</p>
+<div class="print-controls">
+<label for="age">Age group<select id="age"><option value="2-3">2–3 years</option><option value="3-4">3–4 years</option><option value="4-5">4–5 years</option><option value="5-6">5–6 years</option><option value="6-7">6–7 years</option><option value="7-8">7–8 years</option></select></label>
+<label for="sub">Subject<select id="sub"><option value="english">English &amp; Phonics</option><option value="maths">Maths</option><option value="reading">Reading</option><option value="bonus">My World</option></select></label>
+<label for="kind">What to print<select id="kind"><option value="sheets">Worksheets</option><option value="cards">Flashcards and stories</option></select></label>
+</div>
+<div class="actions"><button id="show" type="button" class="button primary">Show the sheets</button><button id="print" type="button" class="button gold" disabled>Print</button></div>
+<p id="msg" class="account-message" aria-live="polite"></p>
+</div>
+<div id="out" aria-live="polite"></div>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div><strong>ONI'S Smart Start</strong><p class="footer-tagline">No Child Is Dull.</p></div>
+<nav class="footer-links" aria-label="More pages"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans and packs</a><a href="booking.html">Tutoring</a><a href="onis-way.html">The ONI'S Way™</a><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="curriculum.html">Curriculum guide</a></nav>
+<p class="footer-contact"><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><br>© <span id="year">2026</span> ONI'S Smart Start. All rights reserved.</p>
+</div></footer>
+</body>
 </html>

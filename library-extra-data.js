@@ -10,7 +10,7 @@ add("english","2-3",[
 ]);
 add("english","4-5",[
 ["Letter sounds","Which letter makes the first sound in fish?",["F","M","T"],0],
-["CVC blending","Blend s-u-n.",["Sin","Sun","Son"],1],
+["CVC blending","Blend s-u-n.",["Sin","Sun","Run"],1],
 ["Rhyming words","Which word rhymes with cake?",["Lake","Book","Fish"],0],
 ["Vocabulary","Which word means the same as happy?",["Glad","Angry","Sleepy"],0],
 ["Sentence building","Choose the sentence with spaces in the right places.",["Ilikemybook.","I like my book.","Il ikemy book."],1]
@@ -20,12 +20,12 @@ add("english","5-6",[
 ["Long and short vowels","Which word has a short i sound?",["Bike","Pin","Time"],1],
 ["Nouns and verbs","Which word is a naming word?",["Sing","Garden","Quickly"],1],
 ["Punctuation","Choose the sentence with the correct full stop.",["We can play.","We can play?","We can play,"],0],
-["Spelling","Choose the correct spelling.",["Becaus","Because","Becose"],1]
+["Spelling","Choose the correct spelling: 'We stayed inside ___ it was raining.'",["becaus","because","becose"],1]
 ]);
 add("english","7-8",[
 ["Adjectives","Which adjective best completes: 'The ____ kitten curled up.'",["soft","softly","sleep"],0],
 ["Adverbs","Choose the adverb: 'Musa spoke politely.'",["Musa","spoke","politely"],2],
-["Pronouns","Replace 'The girls' with the correct pronoun.",["She","They","It"],1],
+["Pronouns","Which pronoun can replace 'The girls' in this sentence: 'The girls are singing.'",["She","They","It"],1],
 ["Conjunctions","Complete: 'We stayed inside ____ it was raining.'",["because","but","or"],0],
 ["Sentence construction","Which is a compound sentence?",["The bird sang.","I read and my sister drew.","A very tall tree."],1]
 ]);
@@ -67,7 +67,7 @@ add("reading","2-3",[
 add("reading","4-5",[
 ["Finding details","The red bus stopped by the school. What colour was the bus?",["Blue","Red","Green"],1],
 ["Story sequence","What comes after the beginning?",["Middle","Before the beginning","The cover"],0],
-["Prediction","Bola puts on her raincoat and takes an umbrella. What might she expect?",["Rain","Snow indoors","A birthday cake"],0],
+["Prediction","Bola puts on her raincoat and takes an umbrella. What might she expect?",["Rain","Hot sunshine","A birthday cake"],0],
 ["Vocabulary","What does enormous mean?",["Very big","Very tiny","Very quiet"],0],
 ["Simple sentences","Read: 'The hen laid an egg.' What did the hen lay?",["A stone","An egg","A leaf"],1]
 ]);
@@ -75,13 +75,13 @@ add("reading","5-6",[
 ["Retrieval","Sam has two green pencils and one red pencil. How many pencils does he have?",["2","3","4"],1],
 ["Inference","Ngozi rubbed her hands and wore a thick sweater. How might she feel?",["Cold","Sleepy","Hungry"],0],
 ["Sequencing","First, Dad washed the car. Next, he dried it. What happened last?",["He dried it","He washed it","He bought it"],0],
-["Main idea","A text explains how to care for a puppy. What is its main idea?",["Caring for a puppy","Building a house","Making a cake"],0],
+["Main idea","What is the main idea of this text?",["How to look after a puppy","Why puppies have tails","Where to buy a puppy"],0,"Food, water, walks and rest are all part of looking after a puppy.","A puppy needs fresh water every day. Give it puppy food, not sweets. Take it for short walks and let it rest when it is tired."],
 ["Cause and effect","The glass fell and broke because it slipped. What caused it to break?",["It slipped and fell","It was full","It was clean"],0]
 ]);
 add("reading","7-8",[
 ["Inference","Amaka checked the clock, packed her bag and hurried to the door. What can you infer?",["She may be late","She is going to bed","She is cooking"],0],
 ["Vocabulary in context","The path was slippery after the rain. Slippery means…",["Easy to slide on","Very colourful","Full of flowers"],0],
-["Main idea","A paragraph describes how bees collect nectar and help plants. What is the main idea?",["How bees help plants","How fish swim","How to build a hive"],0],
+["Main idea","Which sentence gives the main idea of this paragraph?",["Baobab trees are useful to people and animals","Baobab trees have very thick trunks","Bats fly only at night"],0,"The thick trunk is one detail. The main idea covers the whole paragraph.","The baobab stores water in its thick trunk. People eat its fruit and use its bark to make rope. Birds nest in its branches, and bats drink from its flowers at night."],
 ["Fact and opinion","Which statement is an opinion?",["Lagos is in Nigeria.","A year has twelve months.","Reading is the best hobby."],2],
 ["Cause and effect","The plants wilted because nobody watered them. What happened because they lacked water?",["They wilted","They grew taller","They changed colour to blue"],0]
 ]);
@@ -115,7 +115,7 @@ add("english","5-6",[
 ["Vowel teams","Which word contains the /ee/ sound spelled 'ea'?",["bread","beach","head"],1],
 ["Grammar","Choose the correct word: 'The children ___ playing outside.'",["is","are","am"],1],
 ["Past tense","What is the past tense of 'carry'?",["carryed","carried","carrys"],1],
-["Sentence editing","Which sentence has the correct capital letters and punctuation?",["on monday, we visited aunt ada.","On Monday, we visited Aunt Ada.","On monday we visited aunt ada"],1]
+["Sentence editing","Which sentence has the correct capital letters and full stop?",["we live in lagos.","We live in Lagos.","We live in lagos"],1]
 ]);
 add("english","7-8",[
 ["Subject and predicate","In 'The little birds built a nest', which words are the predicate?",["The little birds","built a nest","a nest"],1],
@@ -124,21 +124,21 @@ add("english","7-8",[
 ["Punctuation and meaning","Which sentence uses the comma correctly?",["After lunch, we played outside.","After, lunch we played outside.","After lunch we, played outside."],0]
 ]);
 add("reading","4-5",[
-["Inference","Mira put on her boots and picked up a small bucket before going outside. What might she be planning to do?",["Play in puddles","Go to sleep","Bake a cake"],0,"Mira put on her boots and picked up a small bucket before going outside."],
-["Cause and effect","The puppy barked when the doorbell rang. What made the puppy bark?",["The doorbell rang","It saw its food","It was asleep"],0,"The puppy was asleep on the mat. The doorbell rang, and it jumped up and barked."],
-["Find a clue","Which word tells you that the tortoise did not move quickly?",["slowly","brightly","loudly"],0,"The tortoise moved slowly along the garden path."],
-["Predict and explain","Dark clouds gathered and the wind began to blow. What is most likely to happen next?",["It may rain","The ground will turn to ice","The sun will become a star"],0,"Dark clouds gathered and the wind began to blow."]
+["Inference","What might Mira be planning to do?",["Splash in the puddles","Go to sleep","Bake a cake"],0,"The rain, the boots and the bucket are all clues that she is going out to play in the puddles.","The rain had just stopped. Mira pulled on her boots, picked up a small bucket and ran outside."],
+["Cause and effect","What made the puppy bark?",["The doorbell rang","It saw its food","It was hungry"],0,"The bell rang first, then the puppy barked. The bell is the cause.","The puppy was asleep on the mat. The doorbell rang, and it jumped up and barked."],
+["Find a clue","Which word tells you that the tortoise did not move quickly?",["slowly","garden","path"],0,"Slowly means not quickly.","The tortoise moved slowly along the garden path."],
+["Predict and explain","What is most likely to happen next?",["It may rain","It may get very hot","It may be bedtime"],0,"Dark clouds and wind are clues that rain is coming.","Dark clouds gathered and the wind began to blow."]
 ]);
 add("reading","5-6",[
-["Inference from clues","Kola searched every pocket of his school bag and looked under his desk. What was he probably trying to find?",["A missing item","A new classroom","His lunch from yesterday"],0,"Kola searched every pocket of his school bag and looked under his desk."],
-["Cause and effect","Why did the class move their seedlings closer to the window?",["The plants needed more light","The plants wanted to read","The soil was too noisy"],0,"The seedlings looked pale in the dark corner, so the class moved them closer to the sunny window."],
-["Vocabulary in context","The path was narrow, so the children walked in single file. What does 'narrow' mean?",["Not wide","Very noisy","Extremely long"],0,"The path was narrow, so the children walked in single file."],
-["Main idea","Which is the best title for this passage?",["A Helpful Neighbour","The Lost Football","A Day at the Beach"],0,"When Mr Bello saw that his neighbour was ill, he offered to buy groceries and water the garden. His neighbour thanked him for being kind."]
+["Inference from clues","What was Kola probably trying to find?",["Something he had lost","A new classroom","His teacher"],0,"We search pockets and look under desks when something small is missing.","Kola searched every pocket of his school bag and looked under his desk."],
+["Cause and effect","Why did the class move their seedlings closer to the window?",["The plants needed more light","The plants needed more shade","The class wanted to throw them away"],0,"The plants were pale in the dark, so the class gave them sunlight.","The seedlings looked pale in the dark corner, so the class moved them closer to the sunny window."],
+["Vocabulary in context","What does 'narrow' mean here?",["Not wide","Very noisy","Extremely long"],0,"They had to walk one behind the other because the path was not wide.","The path was narrow, so the children walked in single file, one behind the other."],
+["Main idea","Which is the best title for this passage?",["A Helpful Neighbour","The Lost Football","A Day at the Beach"],0,"A good title tells what the whole passage is about: a neighbour who helps.","When Mr Bello saw that his neighbour was ill, he offered to buy groceries and water the garden. His neighbour thanked him for being kind."]
 ]);
 add("reading","7-8",[
-["Inference and evidence","Why did Sade take a torch before entering the storeroom?",["It was dark inside","She wanted to play football","She needed to water the plants"],0,"The power had gone out, and Sade could not see inside the storeroom. She picked up a torch before opening the door."],
-["Author's purpose","Why did the writer most likely include a list of steps for washing hands?",["To explain how to do something","To describe a character","To persuade readers to buy soap"],0,"First wet your hands. Next use soap and scrub carefully. Rinse well, then dry with a clean towel."],
-["Inference","What can you infer about the farmer when he covered the young plants before the cold night?",["He wanted to protect them","He wanted to hide them forever","He had finished harvesting"],0,"The weather report warned of a very cold night. The farmer covered the young plants before sunset."],
-["Summarising","Which sentence best summarises the passage?",["Teamwork helped the pupils finish their garden","The pupils disliked being outdoors","The garden grew without anyone's help"],0,"The pupils planned a school garden together. Some dug the soil, others planted seeds, and the rest watered the beds. By working as a team, they finished before the bell."]
+["Inference and evidence","Why did Sade take a torch before entering the storeroom?",["It was dark inside","She wanted to play football","She needed to water the plants"],0,"The power was out and she could not see, so she needed light.","The power had gone out, and Sade could not see inside the storeroom. She picked up a torch before opening the door."],
+["Author's purpose","Why did the writer most likely write this?",["To explain how to do something","To describe a character","To persuade readers to buy soap"],0,"Words like first, next and then show the writer is giving steps to follow.","First wet your hands. Next use soap and scrub carefully. Rinse well, then dry with a clean towel."],
+["Inference","Why did the farmer cover the young plants?",["He wanted to protect them","He wanted to hide them from his neighbours","He had finished harvesting"],0,"He heard the cold weather warning, then covered them. That tells us he wanted to keep them safe.","The weather report warned of a very cold night. The farmer covered the young plants before sunset."],
+["Summarising","Which sentence best summarises the passage?",["Teamwork helped the pupils finish their garden","The pupils disliked being outdoors","The garden grew without anyone's help"],0,"A summary keeps the most important idea: they worked as a team and finished.","The pupils planned a school garden together. Some dug the soil, others planted seeds, and the rest watered the beds. By working as a team, they finished before the bell."]
 ]);
 })();

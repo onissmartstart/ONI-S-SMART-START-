@@ -65,7 +65,7 @@
   {title:"Kola's New Neighbour",text:"A new family moved into the house next door. Kola noticed a boy carrying a box of books. He introduced himself and offered to help. The boy's name was Femi, and they soon discovered that they both enjoyed football.",questions:[
    ["Who moved into the house next door?",["A new family","Kola's teacher","A football team"],0,"The passage begins with a new family."],
    ["What was the boy carrying?",["A box of books","A basket of fish","A drum"],0,"Kola saw him carrying books."],
-   ["How did Kola help?",["He offered to help","He hid the box","He walked away"],0,"Kola introduced himself and offered help."],
+   ["What did Kola do when he saw the boy?",["Introduced himself and offered to help","Hid the box","Walked away"],0,"Kola said who he was and offered to help."],
    ["What did both boys enjoy?",["Football","Swimming","Baking"],0,"They discovered a shared interest in football."]
   ]},
   {title:"Why the Bus Stopped",text:"On the way to school, the bus slowed down near the market. A goat had wandered into the road. The driver waited patiently while its owner guided it back to the side. Soon, the journey continued safely.",questions:[

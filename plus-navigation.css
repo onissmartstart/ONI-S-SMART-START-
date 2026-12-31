@@ -1,1 +1,12 @@
-.plus-journey{position:static;top:auto;z-index:auto;background:#f4faff;border-bottom:1px solid #cfe2f0;box-shadow:0 4px 14px rgba(28,74,105,.07);padding:9px clamp(12px,4vw,42px);color:#173b5b}.plus-journey-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px}.plus-journey-label{font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:#54758c}.plus-journey-links{display:flex;align-items:center;gap:7px;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px 1px}.plus-journey a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #c9deed;border-radius:999px;background:#fff;color:#17496d;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}.plus-journey a[aria-current=page]{background:#17496d;border-color:#17496d;color:#fff}.plus-journey a:focus-visible{outline:3px solid #f0a23a;outline-offset:2px}.plus-journey .plus-age{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;white-space:nowrap}.plus-journey .plus-age select{max-width:115px;border:1px solid #c9deed;border-radius:10px;padding:8px;background:#fff;color:#173b5b;font:inherit}@media(max-width:700px){.plus-journey{position:static;top:auto}.plus-journey-inner{display:block}.plus-journey-label{display:block;margin:0 0 6px 3px}.plus-journey-links{padding-bottom:3px}.plus-journey .plus-age{margin:7px 0 0 3px}.plus-journey a{min-height:38px;padding:7px 11px;font-size:12px}}
+/* The row of Plus tools under the header */
+.plus-journey{padding:8px var(--gutter);background:var(--lilac)}
+.child-space-return+.plus-journey{margin-top:12px}
+.plus-journey-inner{display:flex;align-items:center;gap:6px;max-width:1060px;margin:0 auto}
+.plus-journey a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:8px 18px;border-radius:99px;color:#4b3587;font-weight:800;font-size:16px;white-space:pre;text-decoration:none;transition:background-color .16s}
+.plus-journey a:hover{background:#e0dcf8;color:#4b3587}
+.plus-journey a[aria-current=page]{background:var(--plus-dark);color:#fff}
+.plus-journey a:focus-visible{border-radius:99px}
+.plus-journey .plus-journey-family{margin-left:auto;padding-inline:10px;font-weight:700}
+@media(max-width:560px){.plus-journey{padding-inline:12px}.plus-journey-inner{gap:2px}.plus-journey a{padding:8px clamp(9px,3.4vw,14px);font-size:15.5px}.plus-journey a span{display:none}}
+@media(max-width:350px){.plus-journey{padding-inline:6px}.plus-journey-inner{gap:0}.plus-journey a{padding-inline:9px;font-size:15px}.plus-journey .plus-journey-family{padding-inline:6px}}
+@media print{.plus-journey{display:none}}

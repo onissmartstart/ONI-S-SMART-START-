@@ -1,78 +1,113 @@
-/* Supabase browser client. The publishable key is intended for browser use; database access must remain protected by RLS. */
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const SUPABASE_URL="https://osowkxxfntwpauajaarc.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
-const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
-const form=document.getElementById("accountForm"),message=document.getElementById("accountMessage"),submit=document.getElementById("accountSubmit"),forgot=document.getElementById("forgotPassword");
-const emailField=document.getElementById("email"),passwordField=document.getElementById("password"),client=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let mode="signup",busy=false;
-function accountEmailRedirect(){const next=new URLSearchParams(location.search).get("next");const safeNext=next&&/^pricing\.html(?:[?#].*)?$/.test(next)?next:null;return "https://onissmartstart.github.io/ONI-S-SMART-START-/account.html"+(safeNext?"?next="+encodeURIComponent(safeNext):"");}
-function dashboardDestination(){const params=new URLSearchParams(location.search),tool=params.get("tool"),next=params.get("next"),child=params.get("child");if(next&&/^pricing\.html(?:[?#].*)?$/.test(next))return next;if(next==="learning-profile")return "learning-profile.html"+(child?"?child="+encodeURIComponent(child):"");if(tool==="learning-profile")return "learning-profile.html";return ["progress-record","understanding-check"].includes(tool)?"dashboard.html?tool="+encodeURIComponent(tool)+"#childrenList":"dashboard.html";}
-function setMode(next){
- mode=next;
- document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
- document.getElementById("nameLabel").hidden=mode!=="signup";
- document.getElementById("parentName").required=mode==="signup";
- emailField.required=mode!=="reset";
- document.getElementById("passwordLabel").hidden=false;
- passwordField.required=true;
- passwordField.autocomplete=mode==="login"?"current-password":"new-password";
- forgot.hidden=mode!=="login";
- submit.textContent=mode==="login"?"Log in":mode==="reset"?"Save new password":"Create parent account";
+/* Parent login, new accounts and forgotten passwords.
+   The password never leaves this page. This device turns it into a "proof" with a deliberately slow scramble that every
+   browser has built in, and only the proof is sent. Creating an account and choosing a new password both use a code sent by email. */
+const SS=window.SmartStart,$=id=>document.getElementById(id);
+const form=$("loginForm"),message=$("accountMessage"),submit=$("loginSubmit"),email=$("email"),password=$("password"),code=$("emailCode"),parentName=$("parentName");
+/* After login, only ever go to one of this site's own family pages. Anything else in the link is ignored. */
+const FAMILY_PAGES=/^(pricing|booking|dashboard|plus-learning|plus-progress|premium-pack-2-3|learning-profile|progress-record|understanding-check)\.html(\?[\w=&%.\-]*)?(#[\w-]*)?$/;
+const params=new URLSearchParams(location.search),asked=params.get("next")||"",next=FAMILY_PAGES.test(asked)?asked:"";
+const LEAST=10,ROUNDS=600000;
+const bytes=text=>new TextEncoder().encode(text),hex=buffer=>Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,"0")).join("");
+const typedEmail=()=>email.value.trim().toLowerCase();
+
+async function prove(address,secret){
+ if(!window.crypto?.subtle)throw new Error("This browser is too old to log in safely. Please update it or try another one.");
+ const key=await crypto.subtle.importKey("raw",bytes(secret.normalize("NFKC")),"PBKDF2",false,["deriveBits"]);
+ return hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:bytes("onis-smart-start:"+address),iterations:ROUNDS},key,256));
 }
-document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{if(!busy){setMode(b.dataset.mode);message.textContent=mode==="login"?"Enter the email address and password used when you created your parent account.":"Create a parent account. Check your email for a confirmation link after signing up.";}}));
-forgot.addEventListener("click",async()=>{
- if(busy)return;
- const email=emailField.value.trim().toLowerCase();
- if(!email){message.textContent="Enter your parent email address first.";emailField.focus();return;}
- busy=true;forgot.disabled=true;message.textContent="Requesting a password reset…";
- try{
-  const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:"https://onissmartstart.github.io/ONI-S-SMART-START-/account.html?reset=1"});
-  message.textContent=error?"We couldn't send a reset email just now. Please try again later or contact Ms. Oni.":"If an account exists for that email, a password reset link will be sent. Check your inbox and spam folder.";
- }catch(e){message.textContent="We couldn't reach the account service. Please try again later.";}
- finally{busy=false;forgot.disabled=false;}
-});
-client?.auth.onAuthStateChange((event)=>{
- if(event==="PASSWORD_RECOVERY"){
-  setMode("reset");document.querySelectorAll("[data-mode]").forEach(b=>b.classList.remove("active"));
-  document.getElementById("nameLabel").hidden=true;emailField.required=false;passwordField.placeholder="Enter your new password";message.textContent="Enter a new password of at least 8 characters.";
+/* Returns what's wrong with a new password, or nothing. */
+function weakness(secret,address){
+ const letters=secret.toLowerCase().replace(/[^a-z]/g,""),plain=secret.toLowerCase().replace(/[^a-z0-9]/g,"");
+ if(secret.length<LEAST)return "Use at least "+LEAST+" characters. Three random words work well.";
+ if(new Set(plain).size<5||/^(?:0?1234567890?|9876543210?)\d*$/.test(plain)||/^(?:password|passw|qwerty(?:uiop)?|abc(?:defghij?k?)?|welcome|iloveyou|letmein|admin|onis?smartstart|smartstart|jesus(?:christ)?|nigeria)?$/.test(letters)&&plain.length<16)return "That password is too easy to guess. Try three random words.";
+ if(plain===address.replace(/[^a-z0-9]/g,"")||plain===address.split("@")[0].replace(/[^a-z0-9]/g,""))return "Please don't use your email address as your password.";
+ return "";
+}
+
+/* One form, four looks. "code" comes after "join" or "forgot", once the email is on its way. */
+let mode="login",from="",ticket="",proof=null,busy=false;
+const looks={
+ login:{button:"Log in",show:["emailField","passwordField"]},
+ join:{button:"Create account",show:["nameField","emailField","passwordField","passwordHint"]},
+ forgot:{button:"Email me a code",show:["forgotIntro","emailField"]},
+ code:{show:["codeField"]}
+};
+function look(which){
+ if(which==="code")from=mode;else{ticket="";proof=null;}
+ mode=which;
+ const show=new Set(looks[mode].show);if(mode==="code"&&from==="forgot"){show.add("passwordField");show.add("passwordHint");}
+ for(const id of ["forgotIntro","nameField","emailField","codeField","passwordField","passwordHint"])$(id).hidden=!show.has(id);
+ parentName.required=show.has("nameField");email.required=show.has("emailField");code.required=show.has("codeField");password.required=show.has("passwordField");
+ password.autocomplete=mode==="login"?"current-password":"new-password";$("passwordLabel").textContent=mode==="code"?"New password":"Password";
+ submit.textContent=looks[mode].button||(from==="join"?"Finish and open my account":"Save and log in");
+ $("loginTabs").hidden=mode==="code"||mode==="forgot";$("forgotPassword").hidden=mode!=="login";$("newCode").hidden=mode!=="code";$("backToLogin").hidden=mode!=="code"&&mode!=="forgot";
+ for(const tab of $("loginTabs").children)tab.setAttribute("aria-pressed",String(tab.dataset.mode===mode));
+}
+const say=(text,field)=>{message.textContent=text;if(field)field.focus();};
+
+async function sendCode(){
+ const address=typedEmail();code.value="";
+ const sent=await SS.call("login",{action:"send_code",email:address});ticket=sent.ticket;
+ if(mode!=="code"){if(mode==="forgot")password.value="";look("code");}
+ $("codeSent").textContent="We've emailed an 8-number code to "+address+". It can take a minute, and it may be in your spam folder.";
+ say("");code.focus();
+}
+async function enter(address,secret){
+ const mine=await prove(address,secret);
+ try{return await SS.call("login",{action:"login",email:address,proof:mine});}
+ catch(error){
+  const salt=error.data?.old_salt;
+  if(error.status!==401||!/^\$2[aby]\$10\$[./A-Za-z0-9]{22}$/.test(salt||""))throw error;
+  // It may be a password from the old website. Check it the old way, once, and the server keeps the new way from then on.
+  const {scramble}=await import("./old-login.js?v=20261231");
+  return SS.call("login",{action:"login",email:address,proof:mine,old_proof:hex(await crypto.subtle.digest("SHA-256",bytes(scramble(secret,salt))))});
  }
-});
+}
+function open(result){
+ SS.saveLogin(result);say("You're in. Opening your page…");
+ location.replace(next||(result.user.owner?"admin.html":"dashboard.html"));
+}
+
 form.addEventListener("submit",async event=>{
- event.preventDefault();
- if(busy)return;
- if(!configured){message.textContent="Parent accounts are not configured yet. No information has been sent.";return;}
- const email=emailField.value.trim().toLowerCase(),password=passwordField.value;
- if((mode!=="reset"&&!email)||!password){message.textContent="Enter the required information.";return;}
- if(password.length<8){message.textContent="Your password must contain at least 8 characters.";return;}
- busy=true;submit.disabled=true;submit.textContent=mode==="login"?"Checking login…":mode==="reset"?"Saving password…":"Creating account…";message.textContent="Please wait…";
+ event.preventDefault();if(busy)return;
+ const address=typedEmail(),secret=password.value;
+ if(mode!=="code"&&(!address||!email.checkValidity()))return say("Enter your email address, like name@example.com.",email);
+ if(mode==="join"&&!parentName.value.trim())return say("Enter your name.",parentName);
+ if(mode==="login"&&!secret)return say("Enter your password.",password);
+ if(mode==="code"&&code.value.replace(/\D/g,"").length!==8)return say("Enter the 8 numbers from the email.",code);
+ if(mode==="join"||(mode==="code"&&from==="forgot")){const problem=weakness(secret,address);if(problem)return say(problem,password);}
+ busy=true;submit.disabled=true;form.setAttribute("aria-busy","true");let done=false;
+ say({login:"Logging you in…",join:"Sending your code…",forgot:"Sending your code…",code:"Checking your code…"}[mode]);
  try{
-  let result;
-  if(mode==="reset")result=await client.auth.updateUser({password});
-  else if(mode==="signup")result=await client.auth.signUp({email,password,options:{data:{parent_name:document.getElementById("parentName").value.trim()},emailRedirectTo:accountEmailRedirect()}});
-  else result=await client.auth.signInWithPassword({email,password});
-  if(result.error){
-   const code=result.error.code||"",detail=(result.error.message||"").toLowerCase();
-   if(mode==="login"&&(code==="email_not_confirmed"||detail.includes("email not confirmed"))){
-    const resent=await client.auth.resend({type:"signup",email,options:{emailRedirectTo:accountEmailRedirect()}});
-    message.textContent=resent.error?"Your email address still needs confirmation. We couldn't resend the confirmation email just now. Please try again shortly.":"Your email address hasn't been confirmed yet. We've requested a fresh confirmation email. Check your inbox and spam folder.";
-   }else if(mode==="login"&&(code==="invalid_credentials"||detail.includes("invalid login credentials")))message.textContent="That email and password combination wasn't recognised. Check both and try again, or use Forgot password.";
-   else if(mode==="signup"&&(code==="user_already_exists"||detail.includes("already registered")))message.textContent="An account may already exist with this email address. Choose Log in instead.";
-   else message.textContent=mode==="reset"?"We couldn't update your password. Request a fresh reset link and try again.":"We couldn't complete that request just now. Please try again. If it keeps happening, contact Ms. Oni.";
-   return;
-  }
-  if(mode==="signup"){
-   if(result.data?.user&&Array.isArray(result.data.user.identities)&&result.data.user.identities.length===0){message.textContent="An account already exists with this email address. Please choose Log in or use Forgot password.";return;}
-   if(result.data?.session){message.textContent="Your account is ready. Opening your parent dashboard…";setTimeout(()=>location.assign(dashboardDestination()),500);}
-   else message.textContent="Your sign-up request was accepted. Check your inbox and spam folder for a confirmation email. If no email arrives, choose Log in or contact Ms. Oni before trying to register again.";
-  }else if(mode==="login"){
-   if(!result.data?.session){message.textContent="Your login details were accepted, but we couldn't start a session. Please try again.";return;}
-   message.textContent="Login successful. Opening your parent dashboard…";setTimeout(()=>location.assign(dashboardDestination()),500);
+  if(mode==="login"){open(await enter(address,secret));done=true;}
+  else if(mode==="code"){
+   // For a new account this was already worked out while the email was on its way.
+   proof=from==="join"&&proof||prove(address,secret);
+   open(await SS.call("login",{action:"set_password",ticket,code:code.value,proof:await proof,name:from==="join"?parentName.value.trim():""}));done=true;
   }else{
-   message.textContent="Your password has been updated. You can now log in with your new password.";
-   passwordField.value="";setMode("login");history.replaceState(null,"",location.pathname);
+   if(mode==="join"){proof=prove(address,secret);proof.catch(()=>{});}
+   await sendCode();
   }
- }catch(e){message.textContent="We couldn't reach the account service just now. Please try again in a moment.";}
- finally{busy=false;submit.disabled=false;submit.textContent=mode==="login"?"Log in":mode==="reset"?"Save new password":"Create parent account";}
+ }catch(error){say(error.message||"Something went wrong. Please try again.",mode==="login"?password:mode==="code"?code:email);}
+ // Once logged in, stay busy until the next page opens.
+ if(!done){busy=false;submit.disabled=false;form.removeAttribute("aria-busy");}
 });
-if(new URLSearchParams(location.search).get("reset")==="1"){setMode("reset");document.querySelectorAll("[data-mode]").forEach(b=>b.classList.remove("active"));document.getElementById("nameLabel").hidden=true;emailField.required=false;passwordField.placeholder="Enter your new password";message.textContent="Enter your new password below. If the link has expired, request a fresh password reset."; }
+$("newCode").addEventListener("click",async()=>{
+ if(busy)return;busy=true;$("newCode").disabled=true;say("Sending a new code…");
+ try{await sendCode();say("We've sent a new code. The old one still works until it runs out.");}catch(error){say(error.message);}
+ busy=false;$("newCode").disabled=false;
+});
+for(const tab of $("loginTabs").children)tab.addEventListener("click",()=>{if(!busy){look(tab.dataset.mode);say("");}});
+$("forgotPassword").addEventListener("click",()=>{if(!busy){look("forgot");say("",email);}});
+$("backToLogin").addEventListener("click",()=>{if(!busy){look("login");say("",email);}});
+$("showPassword").addEventListener("click",()=>{const shown=password.type==="password";password.type=shown?"text":"password";$("showPassword").textContent=shown?"Hide":"Show";$("showPassword").setAttribute("aria-label",shown?"Hide password":"Show password");});
+// Coming back with the browser's Back button can restore this page mid-login, so make it usable again.
+window.addEventListener("pageshow",event=>{if(event.persisted){busy=false;submit.disabled=false;form.removeAttribute("aria-busy");say("");}});
+
+const already=SS.login();
+look({signup:"join",forgot:"forgot"}[params.get("mode")]||"login");
+if(already){
+ if(mode==="forgot")email.value=already.user.email;
+ else message.append("You're already logged in as "+already.user.email+". ",SS.el("a",{class:"text-link",href:next||"dashboard.html",text:"Open your family dashboard"}));
+}
+form.hidden=false;

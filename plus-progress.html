@@ -1,5 +1,58 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Start Plus Learning | ONI'S Smart Start</title><link rel="stylesheet" href="site-shell.css"><link rel="stylesheet" href="brand-polish.css"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="smart-start-plus.css?v=3"><link rel="icon" href="logo.png"><meta name="theme-color" content="#fffdf8"></head>
-<body><header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a><nav><a href="dashboard.html">Family dashboard</a><a href="pricing.html">Smart Start Plus</a></nav></header>
-<main class="account-page"><div class="account-heading"><span class="eyebrow">SMART START PLUS</span><h1>Learning progress and achievements</h1><p>See the skills your child has practised, the progress they've made and the badges they've earned.</p></div><section class="account-card plus-learning-card"><p id="plusStatus" class="account-message" role="status">Checking membership…</p><div id="plusContent" hidden><div class="plus-hero"><span class="plus-sparkle" aria-hidden="true">✦</span><p class="plus-kicker">YOUR LEARNING JOURNEY</p><h2>Little steps. Real progress. Big reasons to smile.</h2><p>See what your child has achieved and what they are working towards next.</p><div class="plus-hero-stats" id="plusSummary" aria-live="polite"></div><button type="button" class="plus-celebrate" id="celebrateBadges">Celebrate earned badges</button><p class="plus-celebration-message" id="celebrationMessage" role="status" aria-live="polite" hidden></p></div><label for="plusChild">Choose a child</label><select id="plusChild"></select><section class="plus-badges-section"><div class="plus-section-heading"><span class="plus-kicker">YOUR TROPHY SHELF</span><h2>Achievement badges</h2></div><p id="badgeIntro" class="privacy-note"></p><div id="badgeGrid" class="plus-badge-grid"></div></section><section><div class="plus-section-heading"><span class="plus-kicker">EVERY STEP COUNTS</span><h2>Learning history</h2></div><p class="privacy-note">Your child's completed activities and learning checks, newest first.</p><div id="historyList" class="plus-history-list"></div></section><section><div class="plus-section-heading"><span class="plus-kicker">WHAT'S NEXT?</span><h2>Suggested learning path</h2></div><p id="learningPath" class="plus-path"></p></section><a class="topic-start dashboard-action-link" href="dashboard.html">Back to family dashboard</a></div></section></main>
-<footer><p>ONI'S Smart Start · No Child Is Dull.</p></footer><script src="sound-effects.js" defer></script><script type="module" src="smart-start-plus.js?v=3"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://smart-start.oni-smart-start-preview.workers.dev; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Badges and Progress | ONI'S Smart Start</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#eaf5ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://smart-start.oni-smart-start-preview.workers.dev" crossorigin>
+<link rel="stylesheet" href="site-shell.css?v=20261231">
+<link rel="stylesheet" href="account.css?v=20261231">
+<script src="smart-start-core.js?v=20261231" defer></script>
+<script src="script.js?v=20261231" defer></script>
+<script type="module" src="smart-start-plus.js?v=20261231"></script>
+<script src="sound-effects.js?v=20261231" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+<nav id="mainNav" aria-label="Main">
+<a href="learning-corner.html">Learning Corner</a>
+<a href="onis-way.html">The ONI'S Way™</a>
+<a href="smart-start-plus.html">Smart Start Plus</a>
+<a href="booking.html">Tutoring</a>
+<a href="meet-mrs-oni.html" data-visitor-link>Meet Mrs Oni</a>
+<a href="plus-learning.html" aria-current="true" data-family-link hidden>My Plus Learning</a>
+<a href="admin.html" data-owner-link hidden>Owner dashboard</a>
+<a class="nav-cta" href="account.html" data-account-link>Parent login</a>
+</nav>
+</header>
+<main id="main" class="account-page">
+<div class="account-heading"><h1>Badges and learning history</h1></div>
+<p id="plusStatus" class="account-message" role="status">Checking membership…</p>
+<div id="plusContent" hidden>
+<div class="child-choice"><label class="sr-only" for="plusChild">Child</label><select id="plusChild"></select></div>
+<div class="plus-band progress-hero"><h2>Little steps. Real progress.</h2><div class="plus-hero-stats" id="plusSummary" aria-live="polite"></div><button type="button" class="button gold" id="celebrateBadges">Celebrate!</button><p class="plus-celebration-message" id="celebrationMessage" role="status" hidden></p></div>
+<section class="account-card"><h2>Badges</h2><p id="badgeIntro" class="muted"></p><div id="badgeGrid" class="plus-badge-grid"></div></section>
+<section class="account-card"><h2>What to practise next</h2><p id="learningPath"></p></section>
+<section class="account-card"><h2>Learning history</h2><div id="historyList" class="plus-history-list"></div></section>
+<a class="text-link" href="dashboard.html">← Family dashboard</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div><strong>ONI'S Smart Start</strong><p class="footer-tagline">No Child Is Dull.</p></div>
+<nav class="footer-links" aria-label="More pages"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans and packs</a><a href="booking.html">Tutoring</a><a href="onis-way.html">The ONI'S Way™</a><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="curriculum.html">Curriculum guide</a></nav>
+<p class="footer-contact"><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><br>© <span id="year">2026</span> ONI'S Smart Start. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

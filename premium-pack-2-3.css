@@ -1,117 +1,86 @@
-:root{--pack-ink:#173b5b;--pack-blue:#2878b9;--pack-muted:#647b8e;--pack-line:#dce9f2}.pack-page{max-width:1120px;margin:auto;padding:28px 5% 72px;color:var(--pack-ink)}.pack-hero{padding:clamp(28px,5vw,54px);border-radius:28px;background:linear-gradient(130deg,#e7f4ff,#fff7e9);margin-bottom:26px}.pack-kicker{font-size:11px;font-weight:1000;letter-spacing:1.3px;color:#2878b9}.pack-hero h1{font-size:clamp(34px,6vw,56px);line-height:1.06;margin:12px 0;color:#173b5b}.pack-hero p{max-width:720px;color:#536c80;font-size:17px;line-height:1.7}.pack-principles{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.pack-principles span{padding:8px 13px;border:1px solid #c8dff0;border-radius:99px;background:#ffffffb8;font-size:12px;font-weight:900}.pack-status{padding:20px;border:1px solid var(--pack-line);border-radius:17px;background:#fff;color:var(--pack-muted);line-height:1.6}.pack-status a{color:var(--pack-blue);font-weight:900}.pack-toolbar{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:28px 0 16px}.pack-toolbar h2{margin:6px 0;color:var(--pack-ink);font-size:clamp(24px,4vw,32px)}.pack-count{padding:9px 12px;border-radius:12px;background:#f0f7fc;font-size:12px;font-weight:900}.pack-tabs{display:flex;gap:9px;overflow:auto;padding:4px 1px 13px}.pack-tab{white-space:nowrap;border:1px solid #cddfeb;background:#fff;color:#294e6b;border-radius:99px;padding:11px 16px;font:900 13px 'Nunito',sans-serif;cursor:pointer}.pack-tab.active{background:#245d8c;color:#fff;border-color:#245d8c}.pack-intro{padding:18px 20px;border-radius:17px;background:#f4f9fd;margin:6px 0 18px;color:#526c80;line-height:1.65}.pack-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.pack-item{display:flex;flex-direction:column;gap:9px;padding:18px;border:1px solid var(--pack-line);border-radius:17px;background:white}.pack-item small{font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:1000;color:#347eae}.pack-item h3{margin:0;font-size:18px;color:var(--pack-ink)}.pack-item p{margin:0;color:var(--pack-muted);font-size:13px;line-height:1.5}.pack-item button,.pack-action{align-self:flex-start;border:0;border-radius:99px;background:#e8f3fc;color:#205c8b;padding:10px 15px;font:900 13px 'Nunito',sans-serif;cursor:pointer}.pack-item button:hover,.pack-action.primary{background:#245d8c;color:white}.pack-lesson{margin:26px 0;padding:clamp(20px,4vw,34px);border:2px solid #d8e9f6;border-radius:23px;background:#f8fbfe}.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lesson-top button{border:0;background:transparent;color:#587185;font-weight:900;cursor:pointer}.lesson-lesson-title{font-size:clamp(24px,4vw,34px);margin:10px 0;color:#173b5b}.lesson-step{padding:18px;margin:14px 0;border-radius:15px;background:white;border:1px solid var(--pack-line)}.lesson-step h3{font-size:15px;margin:0 0 8px;color:#2a6c9c}.lesson-step p{line-height:1.7;color:#526b7f;margin:0}.lesson-example{font-size:21px;font-weight:1000;color:#173b5b}.lesson-question{font-size:19px;font-weight:900;line-height:1.5;margin:18px 0}.lesson-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lesson-options button{padding:13px 9px;border:1px solid #cbddeb;border-radius:13px;background:#fff;color:#244e6e;font:900 14px 'Nunito',sans-serif;cursor:pointer}.lesson-options button:focus,.lesson-options button:hover{outline:2px solid #7cb9e4}.lesson-feedback{min-height:28px;font-weight:900;margin:12px 0}.lesson-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.lesson-actions button{border:0;border-radius:99px;padding:11px 15px;background:#e9f3fb;color:#205b88;font-weight:900;cursor:pointer}.pack-worksheets{margin-top:34px}.pack-worksheets h2{font-size:23px}.worksheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.worksheet-card{padding:18px;border:1px solid var(--pack-line);border-radius:17px;background:#fff}.worksheet-card h3{margin:0 0 8px}.worksheet-card p,.worksheet-card li{color:var(--pack-muted);line-height:1.6;font-size:13px}.worksheet-card button{border:0;border-radius:99px;padding:10px 15px;background:#245d8c;color:#fff;font-weight:900;cursor:pointer}.worksheet-print{display:none}@media(max-width:650px){.pack-toolbar{align-items:flex-start;flex-direction:column}.pack-list,.worksheet-grid{grid-template-columns:1fr}.lesson-options{grid-template-columns:1fr}.pack-page{padding-inline:4%}}
-.smart-flashcard{position:relative;overflow:hidden;max-width:440px;margin:16px auto;padding:17px;border:2px solid #d5e7f5;border-radius:23px;background:linear-gradient(145deg,#f4faff 0%,#fff 65%,#fff7e9 100%);box-shadow:0 12px 28px #173b5b16;color:#173b5b}
-.flashcard-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:9px;font-weight:1000;letter-spacing:1px;color:#47789c}
-.flashcard-head span:last-child{padding:6px 9px;border-radius:99px;background:#e4f1fb;color:#236b9f}
-.flashcard-art{position:relative;display:grid;place-items:center;min-height:155px;margin:14px 0 8px;border-radius:18px;background:radial-gradient(circle at 50% 48%,#fff 0 30%,#e8f4ff 31% 100%)}
-.flashcard-orb{display:grid;place-items:center;width:116px;height:116px;border:5px solid #fff;border-radius:36px;background:linear-gradient(145deg,#cce8fb,#8fc5eb);box-shadow:0 9px 0 #6ca8d1;color:#174b72;font-size:64px;font-weight:1000;text-shadow:0 2px #fff}
-.number-card .flashcard-orb{background:linear-gradient(145deg,#ffe8b9,#f7c86e);box-shadow:0 9px 0 #dba54e;color:#76501b}
-.ck-card .flashcard-orb{width:145px;background:linear-gradient(145deg,#e6ddff,#b7a4ef);box-shadow:0 9px 0 #9881d0;color:#43306f;font-size:48px}
-.flashcard-star{position:absolute;top:16px;right:22%;font-size:31px;color:#e6b84e;text-shadow:0 2px #fff}
-.flashcard-word{text-align:center;font-size:25px;font-weight:1000;letter-spacing:.2px}
-.flashcard-cue{margin:7px 0 0;text-align:center;color:#627b8e;font-size:13px;line-height:1.5}
+/* A Plus collection: subject tabs, games, activities and worksheets. Topic rows come from library.css. */
+.pack-page{width:100%;max-width:calc(1060px + 2*var(--gutter));margin:0 auto;padding:clamp(18px,3vw,32px) var(--gutter) clamp(36px,5vw,60px);--tone:#1b5f96;--tint:#e3f1ff}
+.pack-page:has(.pack-tab.maths.active){--tone:#8f4410;--tint:#ffecd3}
+.pack-page:has(.pack-tab.reading.active){--tone:#1c5f3d;--tint:#e1f4e7}
+.pack-page:has(.pack-tab.bonus.active){--tone:#4a4fae;--tint:var(--lilac)}
+.pack-hero{margin-bottom:22px}
+.pack-hero h1{margin:0;font-size:clamp(30px,4.6vw,46px)}
+.pack-kicker{margin-bottom:6px;color:#6240a0}
+.pack-status{padding:22px 24px;border-radius:22px;background:var(--wash);color:var(--ink)}
+.pack-status p{margin:0}
+.pack-status-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pack-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:10px 20px;border:1.5px solid var(--sky-line);border-radius:var(--radius);background:#fff;color:var(--navy);font-weight:800;text-decoration:none}
+.pack-status-actions .pack-action{margin:0}
+.pack-action:hover{border-color:var(--blue);color:var(--navy)}
+.pack-action.primary,.pack-status-actions .pack-action:first-child{border-color:var(--blue);background:var(--blue);box-shadow:0 3px 0 #14486f;color:#fff}
+.pack-action.primary:hover,.pack-status-actions .pack-action:first-child:hover{border-color:var(--blue-dark);background:var(--blue-dark);color:#fff}
+.owner-age-switch{margin-bottom:18px;padding:12px 18px;border-radius:16px;background:var(--wash)}
+.owner-age-switch label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.owner-age-switch select{width:auto;min-width:150px;margin:0}
+.owner-preview-note{color:var(--muted);font-size:var(--small)}
+/* Subjects: a picture and a name, filled with the subject's own colour when open */
+.pack-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.pack-tab{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:8px 10px;border:2px solid transparent;border-radius:20px;background:#f1f6fa;color:var(--navy);font:600 17.5px/1.15 var(--display);text-align:left;transition:background-color .16s,border-color .16s,transform .1s}
+.pack-tab img{flex:none;width:34px;height:34px}
+.pack-tab:hover{background:#e6eff6}
+.pack-tab:active{transform:translateY(2px)}
+.pack-tab.active{border-color:var(--tone);background:var(--tint)}
+.pack-intro{max-width:760px;margin-bottom:22px;color:var(--muted)}
+.pack-intro summary{width:fit-content;color:var(--muted);font-weight:700;font-size:var(--small)}
+.pack-intro p{margin:0 0 10px}
+.pack-games{margin-bottom:34px}
+.pack-games h2,.pack-list-head h2,.pack-worksheets h2{margin-bottom:14px;font-size:25px}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.game-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 16px;align-content:center;padding:18px;border-radius:24px;background:var(--tint);color:#455c6e;font-weight:500;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.game-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);color:#455c6e}
+.game-card:active{transform:none;box-shadow:none}
+.game-card strong{align-self:end;color:var(--navy);font:600 19px/1.25 var(--display)}
+.game-card>span:last-child{font-size:var(--small);line-height:1.4}
+.game-icon{grid-row:1/3;align-self:center;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#fff;box-shadow:0 4px 0 #173b5b1a;font-size:32px;transition:transform .2s var(--ease)}
+.game-card:hover .game-icon{transform:rotate(-5deg) scale(1.05)}
+.pack-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.pack-list-head h2{margin-bottom:4px}
+.pack-count{color:var(--muted)}
+.pack-area{border-top:1px solid var(--line)}
+.pack-area>summary{min-height:62px;color:var(--navy);font:600 19px/1.3 var(--display)}
+.pack-area>summary small{color:var(--muted);font:600 var(--small)/1.3 var(--body);white-space:nowrap}
+.pack-area>ul{margin-bottom:14px}
+.pack-worksheets{margin-top:30px}
+.worksheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.worksheet-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:22px;background:var(--cream)}
+.worksheet-card h3{margin-bottom:2px;font-size:18px}
+.worksheet-card p{margin:0;color:#5b5a49;font-size:var(--small);line-height:1.45}
+.worksheet-card button{flex:none;min-height:46px;padding:10px 20px;border:1.5px solid #ecd6ab;border-radius:14px;background:#fff;color:var(--navy);font-weight:800}
+.worksheet-card button:hover{border-color:var(--orange)}
+@media(max-width:900px){.game-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pack-tabs{grid-template-columns:1fr 1fr;gap:8px}.pack-tab{justify-content:flex-start;padding-inline:12px 6px;font-size:16.5px}.game-grid,.worksheet-grid{grid-template-columns:minmax(0,1fr)}.game-card{padding:15px 16px}}
 
-
-.flashcard-art{grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px}
-.flashcard-mascot{width:min(100%,116px);justify-self:center;filter:drop-shadow(0 6px 0 #d4e6f1)}
-.flashcard-mascot svg{display:block;width:100%;height:auto}
-.flashcard-orb{width:104px;height:104px;border-radius:32px}
-.number-card .flashcard-mascot svg path:first-child{fill:#8bbf9b;stroke:#477e5a}
-.number-card .flashcard-mascot svg path:nth-of-type(2){fill:#6da77d;stroke:#477e5a}
-
-
-
-.counting-game{margin:15px 0;padding:15px;border:1px solid #cfe2ef;border-radius:16px;background:#fff}
-.counting-game>p:first-child{margin:0 0 12px;color:#47667f;font-size:14px;font-weight:800}
-.counting-objects{display:flex;flex-wrap:wrap;gap:9px}
-.counting-object{display:grid;place-items:center;width:43px;height:43px;border:2px solid #c6deef;border-radius:13px;background:#eff8ff;color:#2878b9;font-size:23px;cursor:pointer}
-.counting-object.counted{background:#e6f5ec;border-color:#8bc6a1;color:#367e51;opacity:.75}
-.counting-object:disabled{cursor:default}
-.counting-progress{margin:11px 0 0;color:#286b4c;font-size:13px;font-weight:900}
-
-/* Premium collection presentation */
-.pack-page{background:radial-gradient(circle at 2% 18%,#fff1cc 0 4%,transparent 15%),radial-gradient(circle at 98% 38%,#e7ddff 0 5%,transparent 17%)}
-.pack-hero{position:relative;overflow:hidden;border:2px solid #d4e9f8;box-shadow:0 16px 36px #204e6b12}
-.pack-hero:after{content:"✦  ✧  ✦";position:absolute;right:22px;bottom:12px;color:#d9aa49;font-size:25px;letter-spacing:9px;opacity:.8}
-.pack-item{position:relative;overflow:hidden;border:2px solid #d9eafa;box-shadow:0 9px 20px #1d4a6810;background:linear-gradient(145deg,#fff,#f5faff)}
-.pack-item:before{content:"✦";position:absolute;right:14px;top:12px;color:#e5bd5e;font-size:20px}
-.pack-item button{margin-top:auto;background:linear-gradient(120deg,#286d9e,#4d91bf);color:#fff;box-shadow:0 4px 0 #1c4e74}
-.pack-games{margin:26px 0;padding:22px;border:2px solid #d7e9f5;border-radius:24px;background:linear-gradient(135deg,#fff,#f0f8ff 65%,#fff7e7);box-shadow:0 10px 25px #214d6d10}
-.pack-games>h2{margin:0 0 8px;color:#1b496b;font-size:25px}.pack-games>p{color:#597286;line-height:1.6}
-.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:17px}
-.game-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:210px;padding:17px;border:2px solid #d9eafa;border-radius:20px;background:linear-gradient(145deg,#fff,#f8fbff);box-shadow:0 7px 16px #1d4a680b}
-.game-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#d9efff,#fff0ca);font-size:26px}.game-card h3{margin:0;color:#1d4969;font-size:17px}.game-card p{margin:0;color:#62798b;font-size:13px;line-height:1.5}.game-card button{margin-top:auto;border:0;border-radius:99px;padding:10px 14px;background:#286d9e;color:white;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #1c4e74}
-.pack-worksheets{padding:23px;border:2px solid #dcebf5;border-radius:24px;background:linear-gradient(135deg,#fff,#fff8e9)}.pack-worksheets h2{color:#1b496b}
-.worksheet-card{position:relative;overflow:hidden;border:2px solid #d6e9f6;background:linear-gradient(145deg,#fff,#f4faff);box-shadow:0 8px 18px #214d6d10}.worksheet-card:after{content:"✿";position:absolute;right:13px;top:7px;color:#e4b954;font-size:29px}.worksheet-card button{background:linear-gradient(120deg,#286d9e,#4d91bf);box-shadow:0 4px 0 #1c4e74}
-@media(max-width:700px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:470px){.game-grid{grid-template-columns:1fr}}
-
-/* Montessori-inspired materials and print-safe sheets */
-.pack-materials{margin:20px 0;padding:20px;border:2px solid #d8e9f3;border-radius:22px;background:#fff}
-.pack-materials h3{margin-top:0;color:#214e6c}.material-shelf{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.material-object{display:grid;place-items:center;min-width:66px;min-height:66px;border:2px solid #d8e9f3;border-radius:18px;background:#fff;font-size:32px;box-shadow:0 3px 0 #e2edf4;cursor:pointer}
-.material-object:active{transform:translateY(2px);box-shadow:none}.material-object.selected{background:#eaf7ed;border-color:#79b88a}
-.material-tray{display:flex;flex-direction:column;gap:8px;min-width:120px;min-height:110px;padding:12px;border:2px dashed #a8c9dc;border-radius:18px;background:#f8fcff;text-align:center}
-.free-explore-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:20px 0;padding:18px 20px;border:2px solid #e6d7a8;border-radius:20px;background:#fffaf0}
-.free-explore-panel p{margin:4px 0;color:#5e6f7b}.free-explore-panel a{display:inline-block;padding:11px 16px;border-radius:99px;background:#fff;color:#275d80;border:1px solid #b8d5e7;font-weight:900;text-decoration:none}
-.worksheet-print{box-sizing:border-box!important;width:100%!important;min-height:260mm;padding:12mm!important;background:#fff!important;color:#202b33!important;border:2px solid #7ba9c5!important;border-radius:0!important;font-family:Arial,sans-serif!important}
-.worksheet-print:before{display:none!important}.worksheet-brandline{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:2px solid #d7e8f2;color:#28658b;font-size:10pt;font-weight:900;letter-spacing:1px}
-.worksheet-print h1{margin:13px 0 3px;text-align:left!important;color:#1d4968!important;font-size:25pt}.worksheet-subtitle{margin:0 0 10px;color:#577286;font-weight:700}.worksheet-name{padding:9px 0;border-bottom:1px dashed #a7bfce}.worksheet-instructions{padding:10px 12px;border-left:4px solid #8ab8d4;background:#f4f9fc;color:#304d61;line-height:1.5}
-.worksheet-print ol{padding-left:25px}.worksheet-task{margin:12px 0!important;padding:10px 12px!important;border:1px solid #d8e5ed!important;border-radius:9px!important;background:#fff!important;break-inside:avoid}.worksheet-task p{margin:0 0 6px;color:#202b33;font-weight:800}.worksheet-reference-objects{padding:7px 0;color:#263e50;font-size:23pt;letter-spacing:3px}.worksheet-response{height:45px;margin-top:7px;padding:5px;border:1px dashed #a8bdca;border-radius:7px;color:#9aabb6;font-size:9pt}.worksheet-grownup{margin-top:14px;padding:8px;border-top:1px dashed #aabfcd;color:#445b6b;font-size:9pt}.worksheet-footer{margin-top:12px;padding:10px;border:1px solid #e3c77f;border-radius:8px;background:#fffaf0;color:#75551e;text-align:center;font-weight:900}
-
-
-
-
-/* Reliable duplex card printing and fully populated worksheet layouts */
-.card-back-picture{display:grid;place-items:center;min-height:22mm;width:100%;font-size:34pt;letter-spacing:3px;color:#244e6b}
-.flashcard-back{display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:3mm;text-align:center}
-.flashcard-back .card-back-teach{max-width:100%;font-size:11pt;line-height:1.45;color:#294d65}
-.flashcard-print-set{display:none}
-.worksheet-task{list-style-position:outside}
-.worksheet-task-prompt{font-size:14pt!important;line-height:1.35!important;color:#173b5b!important}
-.worksheet-reference-objects{display:flex;flex-wrap:wrap;align-items:center;gap:7mm;min-height:25mm;padding:5mm 2mm!important;font-size:28pt!important;letter-spacing:0!important}
-.worksheet-object{display:inline-grid;place-items:center;min-width:15mm;min-height:15mm;padding:2mm;border:1px solid #d7e7f0;border-radius:4mm;background:#f8fcff}
-.worksheet-do-this{margin:2mm 0!important;padding:2mm 3mm;background:#eff7fc;color:#244d68;font-size:10pt;font-weight:800}
-.worksheet-response{height:auto!important;min-height:18mm;margin-top:2mm;padding:3mm!important;border:1px dashed #91afc1!important;background:#fff!important;color:#435d70!important;font-size:10pt!important}
-
-
-.worksheet-reference-objects{display:flex;flex-wrap:wrap;align-items:stretch;gap:5mm;min-height:25mm;padding:4mm 2mm!important}
-.worksheet-object{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2mm;min-width:20mm;min-height:23mm;padding:2mm!important;border:1px solid #d7e7f0;border-radius:3mm;background:#f8fcff}
-.worksheet-picture{font-size:25pt;line-height:1.2}.worksheet-object small{font-size:8pt;color:#35566e;font-weight:800}
-.worksheet-answer-row{display:flex;gap:8mm;margin:3mm 0}.worksheet-answer-row span{display:grid;place-items:center;width:9mm;height:9mm;border:1.5px solid #577b91;border-radius:50%;font-size:9pt;font-weight:900}
-.worksheet-do-this{padding:2mm 3mm!important;border-radius:2mm}
-
-
-/* Printing: one rule set for worksheets and cards */
+/* The printed worksheet. It stays hidden until the Print button is used. */
+.worksheet-print{display:none}
 @media print{
- @page{size:A4 portrait;margin:10mm}
- html,body{height:auto!important;min-height:0!important;background:#fff!important}
+ @page{size:A4 portrait;margin:12mm}
+ html,body{height:auto;min-height:0;background:#fff}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body.print-only-worksheet>:not(.worksheet-print),
- body.print-only-flashcards>:not(.flashcard-print-set),
- body.print-only-plus-cards>:not(.plus-card-print-set){display:none!important}
- body.print-only-worksheet>.worksheet-print{display:block!important;position:static!important;width:100%!important;min-height:0!important;padding:6mm!important;box-sizing:border-box!important;background:#fff!important}
- body.print-only-flashcards>.flashcard-print-set,
- body.print-only-plus-cards>.plus-card-print-set{display:block!important;width:90mm!important;margin:0 auto!important}
- .flashcard-print-set .flashcard-print,.plus-card-print-set .plus-print-face{display:flex!important;flex-direction:column;align-items:center;justify-content:space-around;width:90mm!important;height:125mm!important;margin:0!important;box-sizing:border-box!important;box-shadow:none!important;overflow:hidden!important;break-inside:avoid}
- .flashcard-print-set .flashcard-front,.plus-card-print-set .plus-print-front{break-after:page;page-break-after:always}
- .flashcard-print-set .flashcard-back{padding:8mm!important;border:3px double #477b9b!important;border-radius:8mm;background:#f7fbff!important;text-align:center;color:#234e6a}
- .worksheet-task{break-inside:avoid;margin:6px 0!important;padding:8px!important}
- .worksheet-reference-objects{min-height:0!important}
- .worksheet-response{min-height:12mm!important}
+ body.print-only-worksheet>:not(.worksheet-print){display:none!important}
+ body.print-only-worksheet>.worksheet-print{display:flex;flex-direction:column;min-height:270mm;background:#fff;color:#22333f}
+ .worksheet-brandline{display:flex;justify-content:space-between;gap:12px;padding-bottom:2.5mm;border-bottom:1.5px solid #cfe3f3;color:#1b5f96;font-size:10pt;font-weight:800}
+ .worksheet-print h1{margin:7mm 0 1.5mm;font-size:27pt;line-height:1.1}
+ .worksheet-subtitle{margin:0;color:#3f5566;font-size:12pt;line-height:1.45}
+ .worksheet-name{display:grid;grid-template-columns:2.2fr 1fr;gap:8mm;margin:8mm 0 6mm;font-size:11pt;font-weight:800}
+ .worksheet-name span{border-bottom:1.2px solid #7c97ab;padding-bottom:1mm}
+ .worksheet-print ol{flex:1;display:flex;flex-direction:column;gap:6mm;margin:0;padding:0;list-style:none;counter-reset:task}
+ .worksheet-task{position:relative;flex:1 0 auto;display:flex;flex-direction:column;padding-left:13mm;counter-increment:task;break-inside:avoid}
+ .worksheet-task::before{content:counter(task);position:absolute;left:0;top:0;display:grid;place-items:center;width:9mm;height:9mm;border-radius:50%;background:#1b5f96;color:#fff;font:700 13pt/1 var(--display)}
+ .worksheet-task-prompt{margin:1mm 0 3mm;color:#173b5b;font-size:15pt;font-weight:800;line-height:1.35}
+ .worksheet-reference-objects{display:flex;flex-wrap:wrap;gap:4mm;margin-bottom:3mm}
+ .worksheet-object{display:flex;flex-direction:column;align-items:center;gap:1mm;min-width:24mm;padding:2.5mm 3mm;border-radius:4mm;background:#eff6fc}
+ .worksheet-picture{font-size:30pt;line-height:1.15}
+ .worksheet-object small{font-size:10pt;font-weight:800}
+ .worksheet-do-this{margin:0 0 3mm;color:#3f5566;font-size:11pt}
+ .worksheet-answer-row{display:flex;gap:6mm;margin:0 0 3mm}
+ .worksheet-answer-row span{display:grid;place-items:center;width:10mm;height:10mm;border:1.5px solid #577b91;border-radius:50%;font-size:11pt;font-weight:800}
+ .worksheet-response{flex:1;min-height:18mm;padding:3mm 4mm;border:1.2px dashed #9db6c7;border-radius:4mm;color:#3f5566;font-size:10.5pt}
+ .open-task .worksheet-response{min-height:32mm}
+ .worksheet-grownup{margin:6mm 0 0;padding:3mm 4mm;border-radius:3mm;background:#fff6e2;color:#4c4326;font-size:10pt;line-height:1.45}
+ .worksheet-footer{margin-top:4mm;color:#3f5566;font-size:10.5pt;font-weight:800;text-align:center}
 }
-
-.owner-age-switch{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 18px;padding:14px 16px;border:1px solid #c9dfed;border-radius:16px;background:#f7fbff;color:#244d68;font-weight:800}.owner-age-switch label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.owner-age-switch select{min-width:150px;border:2px solid #9cc6e4;border-radius:12px;padding:9px 12px;background:#fff;color:#173b5b;font:800 15px Nunito,Arial,sans-serif}.owner-age-switch select:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
-
-/* Mobile refinements for the Plus collection controls. */
-.pack-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible;padding:5px 0 14px}
-.pack-tab{display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:10px 8px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25}
-.pack-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 22px}
-.pack-shortcuts p{display:flex;min-width:0;margin:0}
-.pack-shortcuts a.pack-action{display:flex;align-items:center;justify-content:center;flex:1 1 auto;width:100%;min-width:0;min-height:52px;padding:12px 15px;border:1px solid #c5dced;border-radius:15px;background:#e8f3fc;color:#205c8b;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:anywhere;line-height:1.35;box-shadow:0 4px 10px #173b5b0d}
-.pack-shortcuts a.pack-action:hover{background:#dceefa;color:#174d76;text-decoration:none}
-@media(max-width:600px){
- .pack-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .pack-tab{min-height:48px;padding:10px 9px;font-size:13px}
- .pack-shortcuts{grid-template-columns:1fr;gap:11px}
- .pack-shortcuts a.pack-action{min-height:50px}
-}
-@media(max-width:360px){.pack-tab{font-size:12px;padding-inline:6px}}

@@ -1,1 +1,62 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parent Account | ONI'S Smart Start</title><link rel="stylesheet" href="site-shell.css"><link rel="stylesheet" href="brand-polish.css?v=cb110367"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="interaction-fixes.css?v=1"><meta name="theme-color" content="#fffdf8"><link rel="stylesheet" href="premium-discovery.css?v=2"></head><body><header class="site-header"><a class="brand" href="index.html" aria-label="ONI'S Smart Start home"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="onis-way.html">The ONI'S Way™</a><a href="learning-corner.html">Learning Corner</a><a href="booking.html">Private tutoring</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans & packs</a><a href="plus-learning.html">My Plus Learning</a><a class="nav-cta" href="dashboard.html">Family dashboard</a><a href="admin.html" data-owner-nav hidden>Owner dashboard</a></nav></header><main class="account-page"><div class="account-heading"><span class="eyebrow">Parent space</span><h1>Your family's learning home</h1><p>Create a parent account to manage your children's learning profiles. Children do not need their own email addresses.</p></div><div class="account-card"><div class="account-tabs"><button class="account-tab active" data-mode="signup" type="button">Create account</button><button class="account-tab" data-mode="login" type="button">Log in</button></div><form id="accountForm"><label id="nameLabel">Parent's name<input id="parentName" autocomplete="name" required placeholder="Your full name"></label><label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label id="passwordLabel">Password<input id="password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></label><button class="button primary account-submit" id="accountSubmit" type="submit">Create parent account</button></form><button id="forgotPassword" class="text-link" type="button" hidden>Forgot password?</button><p id="accountMessage" class="account-message" aria-live="polite">Create your parent account or log in below. After signing up, check your email and confirm your address before logging in.</p><p class="privacy-note">Parent email is used for account access. Child profiles should use a first name or nickname and age only. Please do not enter sensitive information about a child.</p></div><div class="account-help"><h2>What will your account include?</h2><ul><li>Separate learning profiles for each child</li><li>Age-appropriate activity recommendations</li><li>Access to free activities and your family's learning tools</li><li>Free early access to THE ONI'S WAY™ learning tools</li><li>Premium membership and payment history</li><li>Parent controls for managing profiles</li></ul></div></main><footer><p>ONI'S Smart Start · No Child Is Dull.</p><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a></footer><script type="module" src="account.js"></script><script>const menuButton=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");menuButton?.addEventListener("click",()=>{const opened=mainNav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(opened));menuButton.setAttribute("aria-label",opened?"Close navigation":"Open navigation");});</script><script type="module" src="owner-nav.js"></script><script src="sound-effects.js" defer></script><script src="menu-outside-close.js?v=1" defer></script><script src="premium-discovery.js?v=3" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://smart-start.oni-smart-start-preview.workers.dev; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Parent Login | ONI'S Smart Start</title>
+<meta name="description" content="Log in or create a free parent account to save your child's progress at ONI'S Smart Start.">
+<meta name="theme-color" content="#eaf5ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://smart-start.oni-smart-start-preview.workers.dev" crossorigin>
+<link rel="stylesheet" href="site-shell.css?v=20261231">
+<link rel="stylesheet" href="account.css?v=20261231">
+<script src="smart-start-core.js?v=20261231" defer></script>
+<script src="script.js?v=20261231" defer></script>
+<script type="module" src="account.js?v=20261231"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+<nav id="mainNav" aria-label="Main">
+<a href="learning-corner.html">Learning Corner</a>
+<a href="onis-way.html">The ONI'S Way™</a>
+<a href="smart-start-plus.html">Smart Start Plus</a>
+<a href="booking.html">Tutoring</a>
+<a href="meet-mrs-oni.html" data-visitor-link>Meet Mrs Oni</a>
+<a href="plus-learning.html" data-family-link hidden>My Plus Learning</a>
+<a href="admin.html" data-owner-link hidden>Owner dashboard</a>
+<a class="nav-cta" href="account.html" data-account-link aria-current="page">Parent login</a>
+</nav>
+</header>
+<main id="main" class="account-page login-page">
+<div class="account-heading"><h1>Your family's learning home</h1></div>
+<div class="account-card">
+<div class="login-tabs" id="loginTabs" role="group" aria-label="Log in or create an account"><button type="button" data-mode="login" aria-pressed="true">Log in</button><button type="button" data-mode="join" aria-pressed="false">Create account</button></div>
+<form id="loginForm" novalidate>
+<p id="forgotIntro" hidden>We'll email you a code, then you can choose a new password.</p>
+<label id="nameField" hidden>Your name<input id="parentName" autocomplete="name" maxlength="60"></label>
+<label id="emailField">Email address<input id="email" type="email" autocomplete="username" inputmode="email" maxlength="254" required></label>
+<div id="codeField" hidden><p id="codeSent"></p><label>Code from the email<input id="emailCode" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="1234 5678"></label></div>
+<div id="passwordField"><label for="password" id="passwordLabel">Password</label><div class="password-box"><input id="password" type="password" autocomplete="current-password" maxlength="200" required aria-describedby="passwordHint"><button type="button" id="showPassword" aria-label="Show password">Show</button></div><p id="passwordHint" class="muted" hidden>At least 10 characters. Three random words work well.</p></div>
+<button class="button primary" id="loginSubmit" type="submit">Log in</button>
+</form>
+<p id="accountMessage" class="account-message" role="status"></p>
+<div class="login-more"><button type="button" class="text-link" id="forgotPassword">Forgot password?</button><button type="button" class="text-link" id="newCode" hidden>Send a new code</button><button type="button" class="text-link" id="backToLogin" hidden>Back to login</button></div>
+</div>
+<div class="account-help"><h2>A free account gives you</h2><ul class="tick-list"><li>A learning profile for your child</li><li>Saved progress and The ONI'S Way™ parent tools</li><li>Tutoring requests and payment updates in one place</li></ul><p class="privacy-note">Your password is scrambled on your own device, so we never see it. Children never need an email address. For their profile, use a first name or nickname and an age group only.</p></div>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div><strong>ONI'S Smart Start</strong><p class="footer-tagline">No Child Is Dull.</p></div>
+<nav class="footer-links" aria-label="More pages"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans and packs</a><a href="booking.html">Tutoring</a><a href="onis-way.html">The ONI'S Way™</a><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="curriculum.html">Curriculum guide</a></nav>
+<p class="footer-contact"><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><br>© <span id="year">2026</span> ONI'S Smart Start. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

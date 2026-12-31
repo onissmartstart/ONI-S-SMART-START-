@@ -1,43 +1,47 @@
-import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const URL="https://osowkxxfntwpauajaarc.supabase.co",KEY="sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9";
-const status=document.getElementById("bookingStatus"),form=document.getElementById("bookingForm");
-const slotSelect=document.getElementById("bookingSlot"),modeSelect=document.getElementById("bookingMode"),durationSelect=document.getElementById("bookingDuration");
-const supabase=createClient(URL,KEY);let allSlots=[];
-function showStatus(message){status.hidden=false;status.textContent=message;}
+/* Asking for a private lesson. Times are always Lagos time, wherever the parent is. */
+const SS=window.SmartStart,{invoke,el}=SS,$=id=>document.getElementById(id),parent={as:"parent"};
+const status=$("bookingStatus"),form=$("bookingForm"),slotSelect=$("bookingSlot"),modeSelect=$("bookingMode"),durationSelect=$("bookingDuration");
+let slots=[];
+const show=(text,href,label)=>{status.hidden=false;status.replaceChildren(text,...(href?[" ",el("a",{class:"button primary",href,text:label})]:[]));};
+const lagos=(date,options)=>new Date(date).toLocaleString("en-GB",{timeZone:"Africa/Lagos",...options});
+const time=date=>lagos(date,{hour:"numeric",minute:"2-digit"});
 function renderSlots(){
- const mode=modeSelect.value,duration=Number(durationSelect.value),matches=allSlots.filter(s=>(s.lesson_mode==="Both"||s.lesson_mode===mode)&&((new Date(s.ends_at)-new Date(s.starts_at))/60000)>=duration);
- slotSelect.replaceChildren();const first=document.createElement("option");first.value="";first.textContent=matches.length?"Choose an available date and time":"No available slots for this lesson type";slotSelect.append(first);
- matches.forEach(s=>{const a=new Date(s.starts_at),b=new Date(s.ends_at),o=document.createElement("option");o.value=s.id;o.textContent=a.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"Africa/Lagos"})+" · "+a.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"})+"–"+b.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"});slotSelect.append(o);});
- slotSelect.disabled=!matches.length;
+ const mode=modeSelect.value,length=Number(durationSelect.value)*60000,fits=slots.filter(s=>["Both",mode].includes(s.lesson_mode)&&new Date(s.ends_at)-new Date(s.starts_at)>=length);
+ slotSelect.replaceChildren(el("option",{value:"",text:fits.length?"Choose an available date and time":"No available times for this lesson"}),
+  ...fits.map(s=>el("option",{value:s.id,text:lagos(s.starts_at,{weekday:"short",day:"numeric",month:"short",year:"numeric"})+" · "+time(s.starts_at)+"–"+time(s.ends_at)})));
+ slotSelect.disabled=!fits.length;
+}
+async function loadSlots(){
+ const {data,error}=await invoke("tutoring",{action:"slots"},{...parent,retry:true});
+ if(error)return error;
+ slots=data.slots;renderSlots();
+ const note=$("noSlotsMessage");note.hidden=slots.length>0;note.textContent="There are no lesson times to choose from just now. Please check again soon, or email Mrs Oni at onissmartstart@gmail.com.";
+ return null;
 }
 async function init(){
- const {data:{user}}=await supabase.auth.getUser();
- if(!user){showStatus("Please log in first, then return here to request a tutoring slot.");const a=document.createElement("a");a.href="account.html";a.className="button primary";a.textContent="Parent login";status.append(" ",a);return;}
- const {data:children,error}=await supabase.from("child_profiles").select("id,nickname,age_band").eq("parent_id",user.id);
- if(error){showStatus(error.message);return;}
- if(!children?.length){showStatus("Please add your child's profile in the parent dashboard before booking.");const a=document.createElement("a");a.href="dashboard.html";a.className="button primary";a.textContent="Open dashboard";status.append(" ",a);return;}
- const child=document.getElementById("bookingChild");children.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.nickname+" ("+c.age_band+" years)";child.append(o);});
- const {data:slots,error:slotError}=await supabase.from("tutor_availability").select("id,starts_at,ends_at,lesson_mode").eq("status","available").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true});
- if(slotError){showStatus("We couldn't load available lesson times. Please try again later.");return;}
- allSlots=slots||[];renderSlots();modeSelect.addEventListener("change",renderSlots);durationSelect.addEventListener("change",renderSlots);status.hidden=true;form.hidden=false;
- if(!allSlots.length){const note=document.getElementById("noSlotsMessage");note.hidden=false;note.textContent="There are no published lesson times at the moment. Please check again soon or contact Ms. Oni at onissmartstart@gmail.com.";}
+ const login=()=>show("Log in to your parent account to see lesson times. We'll bring you straight back here.",SS.loginUrl(),"Parent login");
+ if(!SS.login())return login();
+ const [{data,error},slotError]=await Promise.all([invoke("family",{action:"me"},{...parent,retry:true}),loadSlots()]);
+ if(error||slotError)return (error||slotError).status===401?login():show((error||slotError).message);
+ if(!data.children.length)return show("Please add your child's profile in the parent dashboard before booking.","dashboard.html","Open dashboard");
+ $("bookingChild").replaceChildren(...data.children.map(c=>el("option",{value:c.id,text:c.nickname+" (ages "+c.age_band.replace("-","–")+")"})));
+ status.hidden=true;form.hidden=false;
 }
-form.addEventListener("submit",async e=>{
- e.preventDefault();const button=form.querySelector('button[type="submit"]');
- if(!slotSelect.value){showStatus("Please choose one of the available lesson times.");return;}
- button.disabled=true;button.textContent="Sending request…";
- const {data:bookingId,error}=await supabase.rpc("request_tutoring_slot",{p_child_id:document.getElementById("bookingChild").value,p_slot_id:slotSelect.value,p_subject:document.getElementById("bookingSubject").value,p_lesson_mode:modeSelect.value,p_frequency:document.getElementById("bookingFrequency").value,p_notes:document.getElementById("bookingNotes").value.trim(),p_lesson_duration_minutes:Number(durationSelect.value)});
+modeSelect.addEventListener("change",renderSlots);durationSelect.addEventListener("change",renderSlots);
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!slotSelect.value)return show("Please choose one of the available lesson times.");
+ const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent="Sending request…";
+ const {data,error}=await invoke("tutoring",{action:"request_slot",child_id:$("bookingChild").value,slot_id:slotSelect.value,subject:$("bookingSubject").value,lesson_mode:modeSelect.value,frequency:$("bookingFrequency").value,notes:$("bookingNotes").value.trim(),lesson_duration_minutes:Number(durationSelect.value)},parent);
  button.disabled=false;button.textContent="Send lesson request";
- if(error){showStatus(error.message.includes("slot")?"Sorry, that time has just been taken or is not available for this lesson type. Please choose another.":"We could not send the request: "+error.message);const {data:slots}=await supabase.from("tutor_availability").select("id,starts_at,ends_at,lesson_mode").eq("status","available").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true});allSlots=slots||[];renderSlots();return;}
- const {data:notification,error:notificationError}=await supabase.functions.invoke("notify-new-booking",{body:{booking_id:bookingId}});
- form.hidden=true;
- const success=document.createElement("section");success.className="account-card booking-success";success.setAttribute("role","status");
- const title=document.createElement("h2");title.textContent="Your request has been received!";
- const intro=document.createElement("p");intro.textContent="Thank you for your booking request. Mrs Oni will review your request and email you with feedback. You can also track your booking status on this website.";
- const ref=document.createElement("p");ref.className="privacy-note";ref.textContent="Booking reference: "+String(bookingId||"Submitted").toUpperCase();
- const steps=document.createElement("ol");["Ms. Oni will review the request.","You can check its status in your Parent Dashboard.","If accepted, you will receive bank transfer instructions. If declined, no payment is requested."].forEach(t=>{const li=document.createElement("li");li.textContent=t;steps.append(li);});
- const dashboard=document.createElement("a");dashboard.href="dashboard.html";dashboard.className="button primary";dashboard.textContent="View my booking status";
- const another=document.createElement("button");another.type="button";another.className="topic-start";another.textContent="Request another lesson";another.addEventListener("click",()=>{success.remove();form.reset();form.hidden=false;renderSlots();});
- const notice=document.createElement("p");notice.className="privacy-note";notice.textContent=notification?.sent?"Ms. Oni has also been notified by email.":"Your request is saved, but the email to Ms. Oni was not sent: "+(notification?.reason||notificationError?.message||"Please check the email service.");success.append(title,intro,notice,ref,steps,dashboard,another);form.parentElement.append(success);status.hidden=true;window.dispatchEvent(new Event("smartstart:success"));form.reset();renderSlots();
+ if(error){show(error.message);status.scrollIntoView({block:"center"});if(error.status===409)await loadSlots();return;}
+ const another=el("button",{type:"button",class:"topic-start",text:"Request another lesson"});
+ const success=el("section",{class:"booking-success",role:"status"},el("h2",{text:"Your request has been received!"}),
+  el("p",{text:"Thank you. There's nothing to pay yet. If Mrs Oni approves the lesson, she'll email you the account number and how to pay. You can follow your request in your family dashboard too."}),
+  el("p",{class:"privacy-note",text:data.sent?"Mrs Oni has also been notified by email.":"Your request is saved. The email alert to Mrs Oni didn't go through, but she will still see your request in her bookings."}),
+  el("p",{class:"privacy-note",text:"Booking reference: ONI-"+data.booking_id.slice(0,8).toUpperCase()}),
+  el("div",{class:"actions"},el("a",{class:"button primary",href:"dashboard.html",text:"View my booking status"}),another));
+ another.addEventListener("click",()=>{success.remove();form.hidden=false;});
+ form.reset();form.hidden=true;status.hidden=true;form.parentElement.append(success);window.dispatchEvent(new Event("smartstart:success"));loadSlots();
 });
 init();

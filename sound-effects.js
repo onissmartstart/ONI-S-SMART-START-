@@ -106,23 +106,17 @@
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "sound-toggle";
-  toggle.textContent = enabled ? "Sound on" : "Sound off";
-  toggle.setAttribute("aria-label", "Toggle interface sounds");
-  toggle.setAttribute("aria-pressed", String(enabled));
-  Object.assign(toggle.style, {
-    position: "fixed", right: "14px", bottom: "14px", zIndex: "9999",
-    border: "1px solid #d8e5f1", borderRadius: "999px", padding: "9px 13px",
-    background: "#fff", color: "#24445f",
-    font: "600 13px system-ui, sans-serif",
-    boxShadow: "0 2px 10px rgba(30,60,90,.16)", cursor: "pointer",
-    touchAction: "manipulation"
-  });
+  function showState() {
+    toggle.textContent = enabled ? "🔊" : "🔇";
+    toggle.setAttribute("aria-label", enabled ? "Turn sounds off" : "Turn sounds on");
+    toggle.title = enabled ? "Sounds are on" : "Sounds are off";
+  }
+  showState();
 
   toggle.addEventListener("click", () => {
     enabled = !enabled;
     try { localStorage.setItem("smartstart-sounds", enabled ? "on" : "off"); } catch (_) {}
-    toggle.textContent = enabled ? "Sound on" : "Sound off";
-    toggle.setAttribute("aria-pressed", String(enabled));
+    showState();
     if (enabled) playSequence(soundPatterns.correct);
     else stopPreviousSounds();
   });
@@ -146,7 +140,10 @@
 
   function addToggle() {
     if (document.body && !document.querySelector(".sound-toggle")) {
-      document.body.append(toggle);
+      const header = document.querySelector(".site-header"), menu = document.getElementById("menuToggle");
+      if (menu && !menu.hidden) menu.before(toggle);
+      else if (header) header.append(toggle);
+      else document.body.append(toggle);
     }
   }
   if (document.readyState === "loading") {

@@ -1,0 +1,6 @@
+# Local Cloudflare files and secrets: never commit these
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+.DS_Store
