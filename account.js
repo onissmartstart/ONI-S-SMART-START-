@@ -54,7 +54,7 @@ form.addEventListener("submit",async event=>{
   if(result.error){
    const code=result.error.code||"",detail=(result.error.message||"").toLowerCase();
    if(mode==="login"&&(code==="email_not_confirmed"||detail.includes("email not confirmed"))){
-    const resent=await client.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://onissmartstart.github.io/ONI-S-SMART-START-/account.html"}});
+    const resent=await client.auth.resend({type:"signup",email,options:{emailRedirectTo:accountEmailRedirect()}});
     message.textContent=resent.error?"Your email address still needs confirmation. We couldn't resend the confirmation email just now. Please try again shortly.":"Your email address hasn't been confirmed yet. We've requested a fresh confirmation email. Check your inbox and spam folder.";
    }else if(mode==="login"&&(code==="invalid_credentials"||detail.includes("invalid login credentials")))message.textContent="That email and password combination wasn't recognised. Check both and try again, or use Forgot password.";
    else if(mode==="signup"&&(code==="user_already_exists"||detail.includes("already registered")))message.textContent="An account may already exist with this email address. Choose Log in instead.";
