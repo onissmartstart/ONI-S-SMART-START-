@@ -1,7 +1,7 @@
 (function(){
  const p=new URLSearchParams(location.search);
  const get=k=>(p.get(k)||"").slice(0,1600);
- const clean=s=>String(s||"").trim().replace(/\\s+/g," ");
+ const clean=s=>String(s||"").trim().replace(/\s+/g," ");
  const topic=clean(get("topic"))||"this skill",skill=clean(get("skill"))||topic,dept=get("department"),age=get("age");
  const question=clean(get("question")||get("task")),passage=clean(get("passage")),answer=clean(get("answer")),wrong=clean(get("wrongAnswer"));
  const choices=get("choices").split(" | ").map(clean).filter(Boolean),teaching=clean(get("teaching")),example=clean(get("example")),explanation=clean(get("explanation")),type=get("type");
