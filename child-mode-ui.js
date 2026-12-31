@@ -12,10 +12,9 @@
  document.addEventListener("click",async event=>{
   const anchor=event.target.closest("a[href]");if(!anchor)return;
   const url=new URL(anchor.href,location.href),file=url.pathname.split("/").pop();
-  if(!["index.html","child-mode.html"].includes(file))return;
+  if(file!=="child-mode.html")return;
   event.preventDefault();event.stopImmediatePropagation();
-  const allowed=await window.OniChildGate?.ask("parent_verify");
-  if(allowed)location.assign(anchor.href);
+  location.assign(anchor.href);
  },true);
  fetch("https://osowkxxfntwpauajaarc.supabase.co/functions/v1/child-access",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_HHxxQ1_4vzQayQlF-iHR_w_BCNXwMe9","x-child-session":token},body:JSON.stringify({action:"validate"})}).then(response=>{
   if(response.status===401){sessionStorage.removeItem("onis_child_session");sessionStorage.removeItem("onis_child_profile");location.replace("child-mode.html");}
