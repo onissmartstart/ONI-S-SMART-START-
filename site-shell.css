@@ -218,5 +218,54 @@ details>summary:hover{color:var(--blue)}
 .tick-list li::before{content:"";position:absolute;left:5px;top:12px;width:7px;height:12px;border:solid var(--green);border-width:0 3px 3px 0;border-radius:1px;transform:rotate(42deg)}
 .back-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;font-weight:800;text-decoration:none}
 
+/* Gentle movement. Icons and toys bob slowly, each in its own time, and cards rise a little as they scroll in.
+   Questions, forms and reading text never move. It all stops for anyone whose device asks for less movement,
+   or who chooses "Pause the moving pictures" at the foot of the page. */
+@keyframes bob{0%,100%{translate:0 0;rotate:var(--lean,-1.2deg)}50%{translate:0 var(--rise,-6px);rotate:calc(var(--lean,-1.2deg)*-1)}}
+@keyframes drift-in{from{translate:0 26px}}
+.subject-icon,.little-activity-icon,.little-hero-art,.play-menu span,.child-mascot>span,.child-subject-card img,.game-icon,.pack-tab.active img,.achievement:not(.to-come) .achievement-icon{animation:bob 5.6s ease-in-out infinite;transition:scale .3s var(--ease)}
+:is(.subject-grid li,.collection,.little-activity,.game-card,.achievement,.child-subject-card):nth-child(2n) :is(.subject-icon,.little-activity-icon,.game-icon,.achievement-icon,img){animation-delay:-2s;animation-duration:6.4s;--lean:1.4deg}
+:is(.subject-grid li,.collection,.little-activity,.game-card,.achievement,.child-subject-card):nth-child(3n) :is(.subject-icon,.little-activity-icon,.game-icon,.achievement-icon,img){animation-delay:-3.7s;animation-duration:7s}
+.play-menu button:nth-child(2n) span{animation-delay:-2.3s;--lean:2deg}.play-menu button:nth-child(3) span{animation-delay:-3.6s}
+.little-hero-art{--rise:-8px;animation-duration:7s}
+@media(hover:hover) and (pointer:fine){
+ :is(.subject-card,.collection,.little-activity summary,.note-card,.child-subject-card,.play-menu button):hover :is(.subject-icon,.little-activity-icon,.note-icon,img,span:first-child){scale:1.1}
+ .little-activity,.link-rows a,.topic-card{transition:translate .25s var(--ease),background-color .16s}
+ .little-activity:not([open]):hover{translate:0 -3px}
+ .link-rows a:hover,.topic-card:hover{translate:4px 0}
+ .brand-logo{transition:rotate .5s var(--ease),scale .3s var(--ease)}.brand:hover .brand-logo{rotate:-8deg;scale:1.06}
+}
+@supports(animation-timeline:view()){
+ :is(.section-heading,.subject-grid li,.collection,.plan-card,.meet-card,.steps-row li,.way-steps li,.topic-family,.little-activity,.game-card,.guide-part,.link-rows li,.badge-grid>*){animation:drift-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+/* Toys: small blocks, beads and stars in the empty part of a page heading. script.js puts them there. */
+.with-toys{position:relative}
+.toys{position:absolute;inset:0 var(--inset) 0 auto;width:300px;pointer-events:none}
+.library-hero>.toys,.pack-hero>.toys{right:0}
+.toy{--s:70px;position:absolute;display:grid;place-items:center;width:var(--s);height:var(--s);pointer-events:auto;font:600 calc(var(--s)*.58)/1 var(--display);transform:translate(calc(var(--x,0)*var(--far)),calc(var(--y,0)*var(--far)));transition:transform .7s var(--ease),scale .3s var(--ease);animation:bob 6s ease-in-out infinite}
+.toy:hover{scale:1.14}
+.toy.block{border-radius:24%;background:#fff;box-shadow:0 5px 0 #173b5b1a;color:var(--c)}
+.toy.bead{border-radius:50%;background:radial-gradient(ellipse 14% 9% at 32% 28%,#ffffffb8 98%,#0000),radial-gradient(circle at 42% 42%,#0000 62%,#0000002e 63%),var(--c)}
+.toy svg{display:block;width:100%;height:100%;overflow:visible}
+.toys>:nth-child(1){--s:82px;--far:10px;--lean:-5deg;left:4%;top:46%}
+.toys>:nth-child(2){--s:66px;--far:-7px;--lean:4deg;left:42%;top:14%;animation-delay:-2.4s;animation-duration:7s}
+.toys>:nth-child(3){--s:58px;--far:14px;--lean:7deg;right:2%;top:30%;animation-delay:-1.2s;animation-duration:5.4s}
+.toys>:nth-child(4){--s:44px;--far:-12px;--lean:-6deg;right:22%;bottom:12%;animation-delay:-3.8s;animation-duration:6.6s}
+/* The Plus collection has a short heading, so its toys are small */
+.pack-hero>.toys>:nth-child(1){--s:50px;left:50%;top:2px}.pack-hero>.toys>:nth-child(2){--s:46px;left:auto;right:3%;top:18px}
+/* One on each side of a heading that sits in the middle */
+.toys.pair{--wide:min(1160px,100vw - 2*var(--gutter));inset:0 auto auto 50%;width:var(--wide);height:210px;margin-left:calc(var(--wide)/-2)}
+.toys.pair>:nth-child(1){--s:66px;left:5%;top:46%}.toys.pair>:nth-child(2){--s:54px;left:auto;right:6%;top:30%}
+@media(max-width:1239px){.toys{display:none}}
+/* Three name blocks that sit on the edge of the footer, on every screen size */
+.site-footer{position:relative}
+.name-blocks{position:absolute;right:max(var(--gutter),calc((100% - 1160px)/2));bottom:100%;display:flex;gap:5px;pointer-events:none}
+.name-blocks .toy{--s:38px;position:static;--rise:-5px;--lean:0deg;border-radius:10px 10px 7px 7px;background:var(--c);box-shadow:inset 0 -4px 0 #0000001f;color:#fff;font-size:22px;animation-duration:4.8s}
+.name-blocks :nth-child(2){animation-delay:-4.4s}.name-blocks :nth-child(3){animation-delay:-4s}
+@media(max-width:1080px){.name-blocks{bottom:auto;top:clamp(32px,4vw,48px)}}
+.calm-button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:14px;font-weight:700;text-decoration:underline;text-decoration-color:#a9cbe4;text-underline-offset:4px}
+.calm-button:hover{color:var(--navy)}
+.calm *,.calm *::before,.calm *::after{animation:none!important}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 @media print{.site-header,.site-footer,.plus-journey,.child-space-return,.skip-link{display:none!important}}
