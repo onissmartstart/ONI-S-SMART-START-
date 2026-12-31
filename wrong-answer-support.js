@@ -1,6 +1,6 @@
 /* Shared, child-friendly next steps after an incorrect answer. Kept separate from all question banks. */
 (function(){
- const root="topic-help.html";
+ const root="topic-help";
  const labels={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
  function url(page,context){
   const p=new URLSearchParams();
@@ -16,7 +16,7 @@
   const department=labels[context.department]?" "+labels[context.department]:"";
   const age=String(context.age||"").trim();
   const explanation=url(root,{topic,skill:context.skill||"",department:context.department||"",age,question:context.question||"",passage:context.passage||"",answer:context.answer||"",choices:Array.isArray(context.choices)?context.choices.join(" | "):context.choices||"",teaching:context.teaching||"",example:context.example||"",explanation:context.explanation||"",task:context.task||"",type:context.type||"",wrongAnswer:context.wrongAnswer||"",premium:context.premium?"1":"",child:context.childId||""});
-  const tutoring=url("booking.html",{topic,department:context.department||"",age});
+  const tutoring=url("booking",{topic,department:context.department||"",age});
   panel.replaceChildren();
   const heading=document.createElement("strong");heading.textContent="Let's learn this together";
   const copy=document.createElement("p");copy.textContent="Let’s go back to the exact question, understand the clue and work out why the correct answer fits.";

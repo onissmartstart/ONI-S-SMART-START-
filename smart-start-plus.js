@@ -23,10 +23,10 @@ async function init(){
  if(!SS.login())return say("Please log in to see your family's learning history.",SS.loginUrl(),"Parent login");
  const {data,error}=await SS.invoke("family",{action:"me"},{as:"parent",retry:true});
  if(error)return error.status===401?say("Please log in to see your family's learning history.",SS.loginUrl(),"Parent login"):void(status.textContent=error.message);
- if(!data.plus)return say("Badges and learning history come with Smart Start Plus.","pricing.html","See Smart Start Plus");
- if(!data.children.length)return say("Add a child profile first, then come back here.","dashboard.html","Open family dashboard");
+ if(!data.plus)return say("Badges and learning history come with Smart Start Plus.","pricing","See Smart Start Plus");
+ if(!data.children.length)return say("Add a child profile first, then come back here.","dashboard","Open family dashboard");
  const select=$("plusChild");select.append(...data.children.map(c=>SS.el("option",{value:c.id,text:c.nickname+" · Ages "+c.age_band.replace("-","–")})));
- if(data.children.some(c=>c.id===params.get("child")))select.value=params.get("child");
+ const known=SS.place().child;if(data.children.some(c=>c.id===known))select.value=known;
  status.hidden=true;content.hidden=false;await loadChild(select.value);select.addEventListener("change",()=>loadChild(select.value));
 }
 init();

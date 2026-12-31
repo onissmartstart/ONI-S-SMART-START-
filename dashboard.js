@@ -54,11 +54,11 @@ function showChildren({children,plus}){
    index>0&&!hasPlus?lockedProfile():childProfile(child)));
  });
 }
-const lockedProfile=()=>el("div",{class:"child-profile-body"},el("p",{class:"child-progress",text:"This profile is safely saved. To use it again, renew Smart Start Plus."}),el("a",{class:"dashboard-action-link",href:"pricing.html",text:"Renew Smart Start Plus"}));
+const lockedProfile=()=>el("div",{class:"child-profile-body"},el("p",{class:"child-progress",text:"This profile is safely saved. To use it again, renew Smart Start Plus."}),el("a",{class:"dashboard-action-link",href:"pricing",text:"Renew Smart Start Plus"}));
 function childProfile(child){
  const query="child="+encodeURIComponent(child.id);
- const subjects=[["english","English & Phonics"],["maths","Maths"],["reading","Reading"]].map(([name,label])=>el("a",{href:name+".html?age="+encodeURIComponent(child.age_band)+"&"+query,text:label}));
- const tools=[["learning-profile.html","Learning Profile","Find the starting point"],["progress-record.html","Progress Record","See finished activities"],["understanding-check.html","Understanding Check","Try a fresh example"]]
+ const subjects=[["english","English & Phonics"],["maths","Maths"],["reading","Reading"]].map(([name,label])=>el("a",{href:name+"?age="+encodeURIComponent(child.age_band)+"&"+query,text:label}));
+ const tools=[["learning-profile","Learning Profile","Find the starting point"],["progress-record","Progress Record","See finished activities"],["understanding-check","Understanding Check","Try a fresh example"]]
   .map(([page,label,hint])=>el("a",{class:"oni-tool-link",href:page+"?"+query},el("strong",{text:label}),el("span",{text:hint})));
  return el("div",{class:"child-profile-body"},
   el("small",{class:"child-progress",text:child.finished+(child.finished===1?" activity":" activities")+" finished"}),
@@ -86,7 +86,7 @@ function connectRow(child){
   if(error){note.textContent=error.message;return;}
   note.replaceChildren(el("span",{class:"pair-code",text:data.code.replace(/(\d{4})(?=\d)/,"$1 ")}),
    el("span",{text:"Type this code on the other device before "+new Date(data.expires_at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+". It works once, and the device stays connected for up to 30 days. "}),
-   el("a",{href:"child-mode.html",target:"_blank",rel:"noopener noreferrer",text:"Where to type it"}));
+   el("a",{href:"child-mode",target:"_blank",rel:"noopener noreferrer",text:"Where to type it"}));
  });
  return el("div",{class:"connect-row"},connect,note);
 }
@@ -108,7 +108,7 @@ function deviceList(child){
     item.remove();note.textContent="Connection ended. The device will need a new code to reconnect.";
    });
    const item=el("article",{class:"connected-device child-card"},el("p",{text:"Connected device · Last active "+seen(session.last_seen_at)+" · Expires "+longDate(session.expires_at)}),
-    el("div",{class:"child-learning-links"},el("a",{class:"topic-start dashboard-action-link",href:"progress-record.html?child="+encodeURIComponent(child.id),text:"View child progress"}),stop));
+    el("div",{class:"child-learning-links"},el("a",{class:"topic-start dashboard-action-link",href:"progress-record?child="+encodeURIComponent(child.id),text:"View child progress"}),stop));
    return item;
   }));
  });
@@ -149,7 +149,7 @@ function showDue(kind,lines){
 async function loadPlanPayments(){
  const {data}=await invoke("payments",{action:"my_requests"},{...parent,retry:true});
  const open=(data?.requests||[]).filter(r=>r.status==="pending");
- showDue("plans",open.length?[[open.length===1?"You have a payment waiting.":"You have "+open.length+" payments waiting.","If you've sent the money and your receipt, Mrs Oni will confirm it soon.",()=>el("a",{class:"button",href:"pricing.html",text:"See payment details"})]]:[]);
+ showDue("plans",open.length?[[open.length===1?"You have a payment waiting.":"You have "+open.length+" payments waiting.","If you've sent the money and your receipt, Mrs Oni will confirm it soon.",()=>el("a",{class:"button",href:"pricing",text:"See payment details"})]]:[]);
 }
 
 /* Tutoring */
@@ -180,5 +180,5 @@ function bookingCard(b,bank){
  return card;
 }
 refresh.addEventListener("click",loadBookings);
-$("signOut").addEventListener("click",async event=>{event.target.disabled=true;await SS.logout();location.href="account.html";});
+$("signOut").addEventListener("click",async event=>{event.target.disabled=true;await SS.logout();location.href="account";});
 loadDashboard();

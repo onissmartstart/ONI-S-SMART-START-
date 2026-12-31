@@ -52,7 +52,7 @@ if(wanted)wanted.classList.add("pack-selected");
 const waiting="smartstart-choice";
 document.querySelectorAll(".payment-choice").forEach(button=>button.addEventListener("click",()=>busy(button,async()=>{
  const {type,code}=button.dataset;
- if(!SS.login()){try{sessionStorage.setItem(waiting,type+":"+code);}catch{}location.href="account.html?next="+encodeURIComponent("pricing.html"+location.search+location.hash);return;}
+ if(!SS.login()){try{sessionStorage.setItem(waiting,type+":"+code);}catch{}location.href="account?next="+encodeURIComponent("pricing"+location.search+location.hash);return;}
  await choose(type,code);
 })));
 async function start(){

@@ -23,7 +23,7 @@ async function init(){
  if(!SS.login())return login();
  const [{data,error},slotError]=await Promise.all([invoke("family",{action:"me"},{...parent,retry:true}),loadSlots()]);
  if(error||slotError)return (error||slotError).status===401?login():show((error||slotError).message);
- if(!data.children.length)return show("Please add your child's profile in the parent dashboard before booking.","dashboard.html","Open dashboard");
+ if(!data.children.length)return show("Please add your child's profile in the parent dashboard before booking.","dashboard","Open dashboard");
  $("bookingChild").replaceChildren(...data.children.map(c=>el("option",{value:c.id,text:c.nickname+" (ages "+c.age_band.replace("-","–")+")"})));
  status.hidden=true;form.hidden=false;
  const query=new URLSearchParams(location.search),topic=query.get("topic"),department=query.get("department"),age=query.get("age");
@@ -42,7 +42,7 @@ form.addEventListener("submit",async event=>{
   el("p",{text:"Thank you. There's nothing to pay yet. If Mrs Oni approves the lesson, she'll email you the account number and how to pay. You can follow your request in your family dashboard too."}),
   el("p",{class:"privacy-note",text:data.sent?"Mrs Oni has also been notified by email.":"Your request is saved. The email alert to Mrs Oni didn't go through, but she will still see your request in her bookings."}),
   el("p",{class:"privacy-note",text:"Booking reference: ONI-"+data.booking_id.slice(0,8).toUpperCase()}),
-  el("div",{class:"actions"},el("a",{class:"button primary",href:"dashboard.html",text:"View my booking status"}),another));
+  el("div",{class:"actions"},el("a",{class:"button primary",href:"dashboard",text:"View my booking status"}),another));
  another.addEventListener("click",()=>{success.remove();form.hidden=false;});
  form.reset();form.hidden=true;status.hidden=true;form.parentElement.append(success);window.dispatchEvent(new Event("smartstart:success"));loadSlots();
 });

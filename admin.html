@@ -17,34 +17,34 @@
 <link rel="stylesheet" href="site-shell.css?v=20261231f">
 <link rel="stylesheet" href="account.css?v=20261231">
 <link rel="stylesheet" href="admin.css?v=20261231">
-<script src="smart-start-core.js?v=20261231f" defer></script>
-<script src="script.js?v=20261231f" defer></script>
-<script type="module" src="admin.js?v=20261231"></script>
+<script src="smart-start-core.js?v=20261231g" defer></script>
+<script src="script.js?v=20261231g" defer></script>
+<script type="module" src="admin.js?v=20261231g"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
+<a class="brand" href="./"><img class="brand-logo" src="assets/logo-96.webp" width="48" height="48" alt=""><span>ONI'S Smart Start</span></a>
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
 <nav id="mainNav" aria-label="Main">
-<a href="learning-corner.html">Learning Corner</a>
-<a href="onis-way.html">The ONI'S Way™</a>
-<a href="smart-start-plus.html">Smart Start Plus</a>
-<a href="booking.html">Tutoring</a>
-<a href="meet-mrs-oni.html" data-visitor-link>Meet Mrs Oni</a>
-<a href="plus-learning.html" data-family-link hidden>My Plus Learning</a>
-<a href="admin.html" aria-current="page" data-owner-link hidden>Owner dashboard</a>
-<a class="nav-cta" href="account.html" data-account-link>Parent login</a>
+<a href="learning-corner">Learning Corner</a>
+<a href="onis-way">The ONI'S Way™</a>
+<a href="plus">Smart Start Plus</a>
+<a href="booking">Tutoring</a>
+<a href="meet-mrs-oni" data-visitor-link>Meet Mrs Oni</a>
+<a href="plus-learning" data-family-link hidden>My Plus Learning</a>
+<a href="admin" aria-current="page" data-owner-link hidden>Owner dashboard</a>
+<a class="nav-cta" href="account" data-account-link>Parent login</a>
 </nav>
 </header>
 <main id="main" class="account-page admin-page"><div class="dashboard-toolbar"><h1>Owner dashboard</h1><button id="adminSignOut" class="topic-start" type="button" hidden>Log out</button></div><div id="adminMessage" class="account-message" role="status">Checking secure owner access…</div><section id="adminWorkspace" hidden><div class="owner-tabs" role="tablist" aria-label="Owner dashboard sections"><button type="button" class="owner-tab active" id="mainTabButton" role="tab" aria-selected="true" aria-controls="ownerMainTab">Dashboard</button><button type="button" class="owner-tab" id="parentsTabButton" role="tab" aria-selected="false" aria-controls="parentDirectoryTab">Parent directory</button></div><section class="owner-tab-panel" id="parentDirectoryTab" role="tabpanel" aria-labelledby="parentsTabButton" hidden><div class="account-card parent-directory"><div class="parent-directory-heading"><div><h2>Parent directory</h2><p>Search registered parents and their children.</p></div><span class="directory-count" id="parentDirectoryCount">Loading…</span></div><form class="directory-search" id="parentSearchForm" role="search"><label class="sr-only" for="parentSearch">Search parents or children</label><input id="parentSearch" type="search" placeholder="Name, email or child"><button type="submit" class="button primary">Search</button><button id="refreshParents" class="topic-start" type="button">Refresh</button></form><div id="parentDirectoryList" class="parent-directory-list" aria-live="polite"><p class="admin-empty">Parent contacts will appear here.</p></div></div></section><div id="ownerMainTab" role="tabpanel" aria-labelledby="mainTabButton"><div class="admin-stats"><article><span>New requests</span><strong id="pendingCount">0</strong></article><article><span>Awaiting payment</span><strong id="awaitingPaymentCount">0</strong></article><article><span>Paid lessons</span><strong id="confirmedCount">0</strong></article><article><span>Available slots</span><strong id="slotCount">0</strong></article></div><section class="account-card" id="premiumPaymentsSection"><div class="admin-section-head"><div><h2>Plus and pack payments</h2></div><button id="refreshPremium" class="topic-start" type="button">Refresh</button></div><p class="admin-note">Look in your bank account for the amount and reference below. Confirm only when the money is there, because confirming opens the plan or pack straight away.</p><div id="premiumRequestsList" class="admin-list"><p class="admin-empty">Loading payments…</p></div></section>
 <section class="account-card"><div class="admin-section-head"><div><h2>Tutoring requests</h2></div><button id="refreshAdmin" class="topic-start" type="button">Refresh</button></div><details class="fold"><summary>How tutoring requests work</summary><p>Online lessons use Zoom. Approve a request; the parent gets your bank details, the fee and a booking reference. When the money is in your account, select Money received, confirm lesson. Then create the Zoom meeting in your Zoom account, paste its link into the booking below and select Save &amp; Send to Parent. Home visits do not need Zoom.</p></details><div class="admin-filters" role="group" aria-label="Filter requests"><button type="button" data-filter="all" class="active">All</button><button type="button" data-filter="pending">New</button><button type="button" data-filter="awaiting_payment">Awaiting payment</button><button type="button" data-filter="confirmed">Paid / confirmed</button><button type="button" data-filter="declined">Declined</button></div><div id="bookingsList" class="admin-list"></div></section>
 <section class="account-card"><div class="admin-section-head"><div><h2>Manage available lesson times</h2><p class="muted">All times here are Lagos time.</p></div></div><form id="slotForm" class="slot-form"><label>Lesson date<input id="slotDate" type="date" required></label><label>Start time<input id="slotStart" type="time" required></label><label>End time<input id="slotEnd" type="time" required></label><label>Lesson type<select id="slotMode"><option value="Online">Online</option><option value="Home visit">Home visit</option><option value="Both">Either</option></select></label><button class="button primary" type="submit">Add available time</button></form><div id="slotsList" class="admin-list"></div></section>
 <section class="account-card" id="bankSection"><h2>Account number parents pay into</h2><p class="muted">Parents see this whenever they need to pay. Check it carefully before you save.</p><form id="bankForm" class="bank-form"><label>Account number<input id="bankAccountNumber" inputmode="numeric" maxlength="14" autocomplete="off" required></label><label>Bank<input id="bankName" maxlength="80" autocomplete="off" required></label><label>Account name<input id="bankAccountName" maxlength="120" autocomplete="off" required></label><button class="button primary" type="submit">Save account</button><p id="bankNote" class="account-message" role="status"></p></form></section>
-<section class="account-card"><h2>Quick links</h2><p class="muted"><strong id="ownerActivityCount">350</strong> free activities across three subjects and six age groups.</p><div class="actions"><a class="topic-start" href="english.html">English</a><a class="topic-start" href="maths.html">Maths</a><a class="topic-start" href="reading.html">Reading</a><a class="topic-start" href="premium-pack-2-3.html?age=2-3">Preview Plus collections</a><a class="topic-start" href="pricing.html">Plans and prices</a><a class="topic-start" href="curriculum.html">Curriculum guide</a></div></section></div></section></main>
+<section class="account-card"><h2>Quick links</h2><p class="muted"><strong id="ownerActivityCount">350</strong> free activities across three subjects and six age groups.</p><div class="actions"><a class="topic-start" href="english">English</a><a class="topic-start" href="maths">Maths</a><a class="topic-start" href="reading">Reading</a><a class="topic-start" href="collection?age=2-3">Preview Plus collections</a><a class="topic-start" href="pricing">Plans and prices</a><a class="topic-start" href="curriculum">Curriculum guide</a></div></section></div></section></main>
 <footer class="site-footer"><div class="footer-inner">
 <div><strong>ONI'S Smart Start</strong><p class="footer-tagline">No Child Is Dull.</p></div>
-<nav class="footer-links" aria-label="More pages"><a href="learning-corner.html">Learning Corner</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html">Plans and packs</a><a href="booking.html">Tutoring</a><a href="onis-way.html">The ONI'S Way™</a><a href="meet-mrs-oni.html">Meet Mrs Oni</a><a href="curriculum.html">Curriculum guide</a></nav>
+<nav class="footer-links" aria-label="More pages"><a href="learning-corner">Learning Corner</a><a href="plus">Smart Start Plus</a><a href="pricing">Plans and packs</a><a href="booking">Tutoring</a><a href="onis-way">The ONI'S Way™</a><a href="meet-mrs-oni">Meet Mrs Oni</a><a href="curriculum">Curriculum guide</a></nav>
 <p class="footer-contact"><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a><br>© <span id="year">2026</span> ONI'S Smart Start. All rights reserved.</p>
 </div></footer>
 </body>

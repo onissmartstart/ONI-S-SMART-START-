@@ -12,7 +12,7 @@ function activateOwnerTab(which){const isParents=which==="parents";mainTab.hidde
 mainTabButton?.addEventListener("click",()=>activateOwnerTab("main"));parentsTabButton?.addEventListener("click",()=>activateOwnerTab("parents"));
 document.getElementById("parentSearchForm")?.addEventListener("submit",e=>{e.preventDefault();document.getElementById("parentSearch")?.blur();renderParentsList();document.getElementById("parentDirectoryList")?.scrollIntoView({behavior:"smooth",block:"start"});});
 
-function showProblem(text){msg.hidden=false;msg.textContent=text;const link=document.createElement("a");link.href="account.html";link.className="button primary";link.textContent="Go to login";msg.append(" ",link);}
+function showProblem(text){msg.hidden=false;msg.textContent=text;const link=document.createElement("a");link.href="account";link.className="button primary";link.textContent="Go to login";msg.append(" ",link);}
 async function init(){
  if(!SS.login()){showProblem("Please log in with the owner's account.");return;}
  msg.textContent="Opening your owner dashboard…";
@@ -69,5 +69,5 @@ bankForm.addEventListener("submit",async e=>{
  const button=bankForm.querySelector("button");button.disabled=true;
  try{await callAdmin(details);bankNote.textContent="Saved. Parents will see this account from now on.";}catch(error){bankNote.textContent=error.message;}finally{button.disabled=false;}
 });
-logout.addEventListener("click",async()=>{logout.disabled=true;await SS.logout();location.href="account.html";});
+logout.addEventListener("click",async()=>{logout.disabled=true;await SS.logout();location.href="account";});
 document.getElementById("slotDate").min=lagosDay(new Date(Date.now()+86400000));init();

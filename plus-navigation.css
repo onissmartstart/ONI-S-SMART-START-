@@ -1,12 +1,17 @@
-/* The row of Plus tools under the header */
+/* The row of Plus tabs under the header. On a phone each tab is a picture with its name below. */
 .plus-journey{padding:8px var(--gutter);background:var(--lilac)}
 .child-space-return+.plus-journey{margin-top:12px}
 .plus-journey-inner{display:flex;align-items:center;gap:6px;max-width:1060px;margin:0 auto}
-.plus-journey a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:8px 18px;border-radius:99px;color:#4b3587;font-weight:800;font-size:16px;white-space:pre;text-decoration:none;transition:background-color .16s}
+.plus-journey a{display:inline-flex;align-items:center;flex:none;min-height:46px;padding:8px 18px;border-radius:99px;color:#4b3587;font-weight:800;font-size:16px;white-space:pre;text-decoration:none;transition:background-color .16s}
+.plus-journey i{margin-right:8px;font-size:19px;font-style:normal;line-height:1}
+.plus-journey b{font-weight:inherit}
 .plus-journey a:hover{background:#e0dcf8;color:#4b3587}
 .plus-journey a[aria-current=page]{background:var(--plus-dark);color:#fff}
 .plus-journey a:focus-visible{border-radius:99px}
-.plus-journey .plus-journey-family{margin-left:auto;padding-inline:10px;font-weight:700}
-@media(max-width:560px){.plus-journey{padding-inline:12px}.plus-journey-inner{gap:2px}.plus-journey a{padding:8px clamp(9px,3.4vw,14px);font-size:15.5px}.plus-journey a span{display:none}}
-@media(max-width:350px){.plus-journey{padding-inline:6px}.plus-journey-inner{gap:0}.plus-journey a{padding-inline:9px;font-size:15px}.plus-journey .plus-journey-family{padding-inline:6px}}
+.plus-journey .plus-journey-family{margin-left:auto;padding-inline:12px;font-weight:700}.plus-journey-family i{display:none}
+@media(max-width:700px){
+ .plus-journey{padding:6px 8px}.plus-journey-inner{gap:2px}
+ .plus-journey a,.plus-journey .plus-journey-family{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-width:0;min-height:58px;margin:0;padding:6px 2px;border-radius:16px;font-size:13px;font-weight:800}
+ .plus-journey i,.plus-journey-family i{display:block;margin:0;font-size:22px}.plus-journey a span,.plus-journey a b{display:none}.plus-journey-family{text-transform:capitalize}.plus-journey a:focus-visible{border-radius:16px}
+}
 @media print{.plus-journey{display:none}}

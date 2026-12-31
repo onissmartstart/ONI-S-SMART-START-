@@ -118,7 +118,7 @@
     try { localStorage.setItem("smartstart-sounds", enabled ? "on" : "off"); } catch (_) {}
     showState();
     if (enabled) playSequence(soundPatterns.correct);
-    else stopPreviousSounds();
+    else { stopPreviousSounds(); window.speechSynthesis?.cancel(); }
   });
 
   function playInterfacePress(event) {

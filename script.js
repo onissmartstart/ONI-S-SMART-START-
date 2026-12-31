@@ -14,7 +14,7 @@ if(button&&nav){
 const user=SS?.login()?.user;
 if(user){
  const account=document.querySelector("[data-account-link]");
- if(account){account.href="dashboard.html";account.textContent="Family dashboard";if(location.pathname.endsWith("/dashboard.html"))account.setAttribute("aria-current","page");}
+ if(account){account.href="dashboard";account.textContent="Family dashboard";if(/\/dashboard(\.html)?$/.test(location.pathname))account.setAttribute("aria-current","page");}
  const owner=user.owner,show=(name,yes)=>document.querySelectorAll("["+name+"]").forEach(link=>{link.hidden=!yes;});
  show("data-owner-link",owner);show("data-family-link",!owner);show("data-visitor-link",false);
 }
@@ -25,7 +25,7 @@ if(picker){
  const buttons=[...picker.querySelectorAll("[data-age]")],links=[...document.querySelectorAll("[data-subject-link]")];
  const choose=age=>{
   buttons.forEach(b=>{const active=b.dataset.age===age;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
-  links.forEach(link=>{link.href=link.dataset.subjectLink+".html?age="+encodeURIComponent(age);const label=link.querySelector("[data-age-label]");if(label)label.textContent="Ages "+age.replace("-","–");});
+  links.forEach(link=>{link.href=link.dataset.subjectLink+"?age="+encodeURIComponent(age);const label=link.querySelector("[data-age-label]");if(label)label.textContent="Ages "+age.replace("-","–");});
   try{sessionStorage.setItem("smartstart-age",age);}catch{}
  };
  buttons.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.age)));
@@ -40,7 +40,7 @@ const star=()=>{const node=make("toy star"),ns="http://www.w3.org/2000/svg",svg=
 /* Each heading gets toys that belong to it. Pages with questions are left out on purpose. */
 const TOYS=[[".english-hero",[block("a",BLUE),block("b",CORAL),star,bead(BLUE)]],[".maths-hero",[block("3",CORAL),block("+",BLUE),bead(CORAL),bead("#3f7fd0")]],[".reading-hero",[block("?",GREEN),star,block("!",CORAL),bead(GREEN)]],
  [".corner-hero",[block("a",BLUE),block("2",CORAL),star,bead(CORAL)]],[".price-head,.guide-head",[bead(BLUE),star,bead(CORAL),bead("#5ab37e")]],[".pack-hero",[bead(PURPLE),star]]];
-const PAIR=[star,bead(CORAL)],layers=[],asks=/\/(activity|premium-activity-2-3|understanding-check|topic-help|printables|learning-profile|play-studio|admin)\.html$/.test(location.pathname);
+const PAIR=[star,bead(CORAL)],layers=[],asks=/\/(activity|learn|understanding-check|topic-help|print|learning-profile|play|admin)(\.html)?$/.test(location.pathname);
 const layer=(host,toys,cls="")=>{const box=make(("toys "+cls).trim());box.setAttribute("aria-hidden","true");box.append(...toys.map(toy=>toy()));host.classList.add("with-toys");host.append(box);layers.push(box);};
 if(!asks){
  for(const [where,toys] of TOYS){const host=document.querySelector(where);if(host)layer(host,toys);}

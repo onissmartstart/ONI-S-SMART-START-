@@ -1,7 +1,7 @@
 // Plus plans and subject packs, paid by bank transfer. Nothing opens until the owner confirms the money arrived.
 import {Problem,isId,needOwner,needParent,note,now,text} from "./lib.js";
 
-// To change a price, change it here and in the matching text on pricing.html and smart-start-plus.html.
+// To change a price, change it here and in the matching text on pricing.html and plus.html.
 const PLANS={plus_monthly:{amount:600000,months:1},plus_six_months:{amount:3000000,months:6},plus_yearly:{amount:5000000,months:12}};
 const PACK_PRICE=1000000;
 const SHOWN="id,purchase_type,item_code,amount_kobo,reference,status,review_note,created_at";

@@ -13,7 +13,7 @@ if(child){
  else{
   const profiles=data.profiles,done=data.records.filter(r=>r.record_type==="activity");
   summary.append(total(profiles.length,"starting skill noted","starting skills noted"),total(done.length,"activity finished","activities finished"));
-  if(!profiles.length)comparisons.append(el("p",{class:"record-note"},"Do the Learning Profile first, and your child's starting point will show here. ",el("a",{href:"learning-profile.html?child="+encodeURIComponent(child.id),text:"Open the Learning Profile"})));
+  if(!profiles.length)comparisons.append(el("p",{class:"record-note"},"Do the Learning Profile first, and your child's starting point will show here. ",el("a",{href:"learning-profile?child="+encodeURIComponent(child.id),text:"Open the Learning Profile"})));
   // Each starting skill, next to how the latest matching activity went.
   profiles.forEach(p=>{
    const match=done.find(r=>same(r.skill)===same(p.skill));

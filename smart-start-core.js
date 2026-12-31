@@ -23,13 +23,30 @@ function store(name,value){
  attempt(()=>localStorage.setItem(name,value));attempt(()=>sessionStorage.removeItem(name));
  if(name===tokenKey)document.cookie=tokenKey+"="+encodeURIComponent(value)+"; Max-Age=2592000; Path=/; SameSite=Lax; Secure";
 }
+/* Which child this tab is about. A child's long code stays on the device, so links stay short and never carry it.
+   A link may still bring ?child=…: it is remembered here and taken out of the address. */
+const AGES=["2-3","3-4","4-5","5-6","6-7","7-8"],placeKey="smartstart-child",page=location.pathname.split("/").pop().replace(/\.html$/,"")||"index";
+const PLUS=["collection","activities","play","print","learn","learning-profile","progress-record","understanding-check"],CARRY=[...PLUS,"english","maths","reading","activity","topic-help","plus-progress"];
+const here=(()=>{
+ const url=new URL(location.href),child=url.searchParams.get("child"),age=url.searchParams.get("age"),read=box=>attempt(()=>JSON.parse(box().getItem(placeKey)));
+ if(child!==null){url.searchParams.delete("child");attempt(()=>history.replaceState(history.state,"",url));}
+ if(/^[0-9a-f-]{36}$/i.test(child||"")){const kept=JSON.stringify({child,age:AGES.includes(age)?age:"",family:login()?.user.id||""});attempt(()=>sessionStorage.setItem(placeKey,kept));attempt(()=>localStorage.setItem(placeKey,kept));}
+ // Pages that aren't about one child end that child's turn in this tab.
+ else if(!CARRY.includes(page))attempt(()=>sessionStorage.removeItem(placeKey));
+ const fits=kept=>kept?.child&&(!age||!kept.age||kept.age===age)&&(!kept.family||!login()||login().user.id===kept.family)?kept:null,profile=childToken()?childProfile():null;
+ const now=CARRY.includes(page)&&fits(read(()=>sessionStorage)),later=PLUS.includes(page)&&(fits(read(()=>localStorage))||(!login()&&profile&&fits({child:profile.id,age:profile.age_band})));
+ return {...(now||later||{child:"",age:""}),inTab:!!now||(!login()&&!!later)};
+})();
+/* {child, age} for this page. inTab is true when this tab came here from that child's own space. */
+function place(){const asked=new URLSearchParams(location.search).get("age");return {child:here.child||"",age:AGES.includes(asked)?asked:here.age||"2-3",inTab:here.inTab};}
+function forgetPlace(){attempt(()=>sessionStorage.removeItem(placeKey));attempt(()=>localStorage.removeItem(placeKey));}
 function childToken(){const value=saved(tokenKey);if(!/^[a-f0-9]{64}$/.test(value))return "";store(tokenKey,value);return value;}
 function childProfile(){return attempt(()=>JSON.parse(saved(profileKey)||"null"));}
 function saveChild(token,child){if(token)store(tokenKey,token);if(child)store(profileKey,JSON.stringify(child));}
 function clearChild(){
  for(const name of [tokenKey,profileKey]){attempt(()=>localStorage.removeItem(name));attempt(()=>sessionStorage.removeItem(name));}
  document.cookie=tokenKey+"=; Max-Age=0; Path=/; SameSite=Lax; Secure";
- forgetPacks();
+ forgetPacks();forgetPlace();
 }
 /* True only when this device is connected to the child whose page is open. */
 function isChildDevice(childId){return !!(childId&&childToken()&&childProfile()?.id===childId);}
@@ -42,7 +59,7 @@ function login(){
 }
 function saveLogin(value){attempt(()=>localStorage.setItem(loginKey,JSON.stringify(value)));}
 function clearLogin(){attempt(()=>localStorage.removeItem(loginKey));}
-async function logout(){try{await call("login",{action:"logout"},{as:"parent"});}catch{}clearLogin();forgetPacks();}
+async function logout(){try{await call("login",{action:"logout"},{as:"parent"});}catch{}clearLogin();forgetPacks();forgetPlace();}
 
 function problem(message,status,data){const error=new Error(message);error.status=status||0;error.data=data||null;return error;}
 /* Calls the server and returns its data, or throws an Error with a message people can act on.
@@ -77,7 +94,7 @@ const me=(brief=false)=>call("family",{action:"me",brief},{as:"parent",retry:tru
 const isOwner=()=>login()?.user.owner===true;
 
 /* Where to log in, and which page to come back to afterwards. account.js only accepts pages on its own list. */
-function loginUrl(){return "account.html?next="+encodeURIComponent(location.pathname.split("/").pop()+location.search);}
+function loginUrl(){return "account?next="+encodeURIComponent(page+location.search);}
 
 /* Builds an element from plain text. Pages never turn text into HTML, so typed names can't run as code. */
 function el(tag,props={},...children){
@@ -108,14 +125,14 @@ const saveActivity=(childId,record)=>learn({action:"progress",...record},{childI
 
 /* Lessons that have opened before are kept on this device, so they don't travel again until they change.
    The server still checks the family's access every time, and logging out or disconnecting removes them. */
-const SHELF="smart-start-lessons",place=code=>new URL("lessons-on-this-device/"+code,location.href).href;
+const SHELF="smart-start-lessons",slot=code=>new URL("lessons-on-this-device/"+code,location.href).href;
 const shelf=async use=>{try{return "caches" in window?await use(await caches.open(SHELF)):undefined;}catch{return undefined;}};
 function forgetPacks(){try{window.caches?.delete(SHELF).catch(()=>{});}catch{/* This browser keeps nothing. */}}
 
 /* Loads Plus collections in one request. Always resolves with one result for each subject: the content, or the real reason it didn't open. */
 async function packs(subjects,age,{childId="",owner=false}={}){
  const no=(reason,message)=>({ok:false,reason,message,content:null}),codes=subjects.map(subject=>subject+"_"+age.replace("-","_"));
- const kept=await Promise.all(codes.map(code=>shelf(box=>box.match(place(code))))),ask=have=>learn({action:"open_packs",packs:codes.map((code,i)=>({code,have:have&&kept[i]?.headers.get("x-version")||""}))},{childId,owner,retry:true});
+ const kept=await Promise.all(codes.map(code=>shelf(box=>box.match(slot(code))))),ask=have=>learn({action:"open_packs",packs:codes.map((code,i)=>({code,have:have&&kept[i]?.headers.get("x-version")||""}))},{childId,owner,retry:true});
  const read=(result,i)=>result.packs[codes[i]]?.same?kept[i].json().catch(()=>null):result.packs[codes[i]]?.content;
  let result,lessons;
  try{
@@ -126,15 +143,15 @@ async function packs(subjects,age,{childId="",owner=false}={}){
  return codes.map((code,i)=>{
   const {allowed,access,version,same}=result.packs[code]||{};
   if(allowed&&lessons[i]){
-   if(!same)shelf(box=>box.put(place(code),new Response(JSON.stringify(lessons[i]),{headers:{"Content-Type":"application/json","x-version":version}})));
+   if(!same)shelf(box=>box.put(slot(code),new Response(JSON.stringify(lessons[i]),{headers:{"Content-Type":"application/json","x-version":version}})));
    return {ok:true,reason:"",message:"",content:lessons[i]};
   }
-  if(kept[i])shelf(box=>box.delete(place(code)));
+  if(kept[i])shelf(box=>box.delete(slot(code)));
   if(access==="age_mismatch")return no("age_mismatch","This collection is for ages "+age.replace("-","–")+", but this child's profile is set to ages "+String(result.child_age||"").replace("-","–")+".");
   if(access==="unavailable"||access==="content_missing")return no("unavailable","This collection is still being prepared. Please check again soon.");
   return no("locked","This collection isn't unlocked for this family yet. If you have already paid, it opens as soon as your payment is confirmed.");
  });
 }
 const pack=async(subject,age,options)=>(await packs([subject],age,options))[0];
-window.SmartStart={server,login,saveLogin,logout,me,isOwner,loginUrl,el,call,invoke,saveActivity,pack,packs,childToken,childProfile,saveChild,clearChild,isChildDevice};
+window.SmartStart={server,page,place,login,saveLogin,logout,me,isOwner,loginUrl,el,call,invoke,saveActivity,pack,packs,childToken,childProfile,saveChild,clearChild,isChildDevice};
 })();

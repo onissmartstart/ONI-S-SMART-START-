@@ -6,7 +6,7 @@
  const question=clean(get("question")||get("task")),passage=clean(get("passage")),answer=clean(get("answer")),wrong=clean(get("wrongAnswer"));
  const choices=get("choices").split(" | ").map(clean).filter(Boolean),teaching=clean(get("teaching")),example=clean(get("example")),explanation=clean(get("explanation")),type=get("type");
  let premium=false;
- if(get("premium")==="1"&&window.SmartStart){try{const access=await window.SmartStart.pack(dept||"english",age||"2-3",{childId:get("child"),owner:await window.SmartStart.isOwner()});premium=!!access.ok;}catch(error){console.warn("Plus lesson access could not be checked:",error.message);}}
+ if(get("premium")==="1"&&window.SmartStart){try{const access=await window.SmartStart.pack(dept||"english",age||"2-3",{childId:window.SmartStart.place().child,owner:await window.SmartStart.isOwner()});premium=!!access.ok;}catch(error){console.warn("Plus lesson access could not be checked:",error.message);}}
  const plusLesson=document.getElementById("plusDeepLesson");
  const $=id=>document.getElementById(id),title=$("topicTitle"),intro=$("topicIntro"),steps=$("topicSteps"),practice=$("topicPractice"),original=$("topicQuestion"),tutor=$("topicTutoring"),again=$("topicTryAgain"),back=$("topicBack");
  const all=skill+" "+topic+" "+question+" "+teaching;
@@ -131,7 +131,7 @@
  if(wrong&&answer&&wrong.toLowerCase()!==answer.toLowerCase())add("Learn from the difference","Your choice was “"+wrong+"”. Compare it with “"+answer+"”. Which clue or step shows that the correct answer fits the whole question?");
  practice.textContent=question?"Now try the original question again without looking at the worked steps. Explain each step aloud. Then solve the new example using the same method.":"Practise "+skill+" with a new example. Explain how you know, not just what you chose.";
  if(original&&(question||passage)){original.hidden=false;original.textContent=(passage?"Passage: "+passage+"\n":"")+(question?"Question: "+question:"")+(wrong?"\nYour answer: "+wrong:"")+(choices.length?"\nOptions: "+choices.join(" · "):"");}
- const params=new URLSearchParams({topic:skill,department:dept,age});tutor.href="booking.html?"+params.toString();
- const activityPage={english:"english.html",maths:"maths.html",reading:"reading.html"}[dept]||"learning-corner.html";
+ const params=new URLSearchParams({topic:skill,department:dept,age});tutor.href="booking?"+params.toString();
+ const activityPage={english:"english",maths:"maths",reading:"reading"}[dept]||"learning-corner";
  again.href=activityPage+(age?"?age="+encodeURIComponent(age):"");back.href=again.href;document.title="Step-by-step help: "+skill+" | ONI'S Smart Start";
 })();

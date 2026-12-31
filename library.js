@@ -1,8 +1,8 @@
-/* Lists the free activities for one subject and age group. Each activity opens on activity.html. */
+/* Lists the free activities for one subject and age group. Each activity opens on activity. */
 const SS=window.SmartStart,{el}=SS,$=id=>document.getElementById(id);
-const file=location.pathname.toLowerCase(),params=new URLSearchParams(location.search);
+const file=SS.page,params=new URLSearchParams(location.search);
 const department=file.includes("maths")?"maths":file.includes("reading")?"reading":"english";
-const ages=["2-3","3-4","4-5","5-6","6-7","7-8"],child=params.get("child");
+const ages=["2-3","3-4","4-5","5-6","6-7","7-8"],child=SS.place().child;
 let remembered=null;try{remembered=sessionStorage.getItem("smartstart-age");}catch{}
 let age=ages.includes(params.get("age"))?params.get("age"):ages.find(a=>a===remembered)||ages[0];
 const families={
@@ -28,8 +28,8 @@ function render(){
   const items=groups.get(name);
   const list=el("ul",{class:"topic-list"});
   for(const {item,index} of items){
-   const link=new URLSearchParams({department,age,activity:index});if(child)link.set("child",child);
-   list.append(el("li",{},el("a",{class:"topic-card",href:"activity.html?"+link},el("strong",{text:item[0]}),el("span",{text:item[1]}))));
+   const link=new URLSearchParams({department,age,activity:index});
+   list.append(el("li",{},el("a",{class:"topic-card",href:"activity?"+link},el("strong",{text:item[0]}),el("span",{text:item[1]}))));
   }
   return el("section",{class:"topic-family"},el("h2",{text:name}),list);
  }));
@@ -46,6 +46,6 @@ async function checkPlan(){
  if(!child||SS.isChildDevice(child))return;
  if(!SS.login())return;
  const {children,plus}=await SS.me(true),mine=children.findIndex(c=>c.id===child);
- if(mine>0&&!plus)location.replace("pricing.html?notice=plus-required");
+ if(mine>0&&!plus)location.replace("pricing?notice=plus-required");
 }
 checkPlan().catch(error=>console.warn("Couldn't check the family's plan:",error.message));

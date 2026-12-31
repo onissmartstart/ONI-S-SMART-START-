@@ -1,7 +1,7 @@
 /* Print Studio: worksheets (one page each, with answers for grown-ups), question cards and stories. */
 (async function(){
 const SS=window.SmartStart,$=id=>document.getElementById(id),out=$("out"),msg=$("msg");
-const params=new URLSearchParams(location.search),childId=params.get("child")||"";
+const params=new URLSearchParams(location.search),{child:childId,age:startAge}=SS.place(),owner=SS.isOwner();
 const el=(tag,cls,...kids)=>{const node=document.createElement(tag);if(cls)node.className=cls;node.append(...kids.filter(kid=>kid!==undefined&&kid!==null));return node;};
 const button=(text,run,cls="")=>{const b=el("button",("button "+cls).trim(),text);b.type="button";b.addEventListener("click",run);return b;};
 const NAMES={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};
@@ -99,19 +99,32 @@ function renderCards(content,subject){
  msg.textContent=cards.length?"For the cards, print on both sides and choose “flip on the long edge”, so each answer lands behind its question.":"";
 }
 
-async function show(){
- const age=$("age").value,subject=$("sub").value,kind=$("kind").value;out.replaceChildren();$("print").disabled=true;msg.textContent="Getting your pages ready…";
- try{
-  const result=await SS.pack(subject,age,{childId,owner:await SS.isOwner()});if(!result.ok)throw new Error(result.message);
-  msg.textContent="";if(kind==="cards")renderCards(result.content,subject);else renderSheets(result.content);
-  await document.fonts?.ready;fit();$("print").disabled=false;$("show").classList.remove("primary");
- }catch(error){out.replaceChildren();msg.textContent=error.message||"We could not open this pack. Please sign in and try again.";}
+/* ----- Choosing what to print: a subject, then worksheets or cards, then one page or all of them ----- */
+let subject=NAMES[params.get("subject")]?params.get("subject"):"english",kind=params.get("kind")==="cards"?"cards":"sheets",all=params.has("kind"),turn=0;
+const ageBox=$("age"),go=extra=>{const next=new URL(location.href);for(const [key,value] of Object.entries(extra))value?next.searchParams.set(key,value):next.searchParams.delete(key);history.replaceState(null,"",next);window.PlusNav?.refresh();};
+ageBox.value=startAge;if(childId&&!owner)ageBox.closest("label").hidden=true;
+function drawTabs(){
+ $("subs").replaceChildren(...Object.keys(NAMES).map(key=>{const picture=SS.el("img",{src:"assets/subject-"+key+".svg",width:"34",height:"34",alt:""}),b=el("button","pack-tab "+key+(key===subject?" active":""),picture,NAMES[key]);b.type="button";b.setAttribute("aria-pressed",String(key===subject));b.addEventListener("click",()=>{subject=key;only=0;all=kind==="cards";go({subject,sheet:"",kind:all?kind:""});show();});return b;}));
+ $("kinds").replaceChildren(...[["sheets","Worksheets"],["cards","Cards and stories"]].map(([key,name])=>{const b=el("button","kind-tab"+(key===kind?" active":""),name);b.type="button";b.setAttribute("aria-pressed",String(key===kind));b.addEventListener("click",()=>{kind=key;only=0;all=key==="cards";go({kind:all?key:"",sheet:""});show();});return b;}));
 }
-const pick=(id,value)=>{if(value&&[...$(id).options].some(option=>option.value===value))$(id).value=value;};
-pick("age",params.get("age"));pick("sub",params.get("subject"));pick("kind",params.get("kind"));
-/* A new choice means new pages, so "Show the pages" leads again. */
-for(const id of ["age","sub","kind"])$(id).addEventListener("change",()=>{only=0;out.replaceChildren();msg.textContent="";$("print").disabled=true;$("show").classList.add("primary");});
-$("show").addEventListener("click",show);
-$("print").addEventListener("click",()=>{const title=document.title;document.title="ONI'S Smart Start · Ages "+$("age").value+" · "+NAMES[$("sub").value];addEventListener("afterprint",()=>{document.title=title;},{once:true});window.print();});
-if(params.get("subject"))show();
+async function show(){
+ const mine=++turn,age=ageBox.value,print=$("print"),back=$("show");drawTabs();out.replaceChildren();$("list").replaceChildren();print.disabled=true;print.hidden=back.hidden=true;msg.textContent="Getting your pages ready…";
+ try{
+  const result=await SS.pack(subject,age,{childId,owner});if(mine!==turn)return;if(!result.ok)throw new Error(result.message);
+  msg.textContent="";const sheets=(result.content.worksheets||[]).map(modern);
+  if(kind==="sheets"&&!only&&!all){
+   // First a list, so a family can open the one page it needs.
+   if(!sheets.length)throw new Error("Worksheets for this pack are not ready yet.");
+   const open=button("Print all "+sheets.length+" worksheets",()=>{all=true;go({kind:"sheets"});show();},"gold");
+   $("list").append(el("div","list-head",el("strong","",sheets.length+" worksheets, one page each"),open),el("ul","topic-list",...sheets.map((sheet,i)=>{const a=el("a","topic-card",el("strong","",sheet.title),el("span","",sheet.skill));a.href="print?"+new URLSearchParams({age,subject,sheet:i+1});return el("li","",a);})));return;
+  }
+  if(kind==="cards")renderCards(result.content,subject);else renderSheets(result.content);
+  await document.fonts?.ready;fit();print.hidden=false;print.disabled=false;print.textContent=only?"Print this worksheet":"Print all these pages";back.hidden=kind==="cards";
+ }catch(error){if(mine!==turn)return;out.replaceChildren();msg.textContent=error.message||"We could not open this pack. Please sign in and try again.";}
+}
+document.querySelector(".pack-kicker").textContent="Smart Start Plus · Ages "+startAge.replace("-","–");
+ageBox.addEventListener("change",()=>{only=0;all=kind==="cards";go({sheet:""});document.querySelector(".pack-kicker").textContent="Smart Start Plus · Ages "+ageBox.value.replace("-","–");show();});
+$("show").addEventListener("click",()=>{only=0;all=false;go({sheet:"",kind:""});show();});
+$("print").addEventListener("click",()=>{const title=document.title;document.title="ONI'S Smart Start · Ages "+ageBox.value+" · "+NAMES[subject];addEventListener("afterprint",()=>{document.title=title;},{once:true});window.print();});
+show();
 })();

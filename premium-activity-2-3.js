@@ -1,25 +1,23 @@
 (async function(){
- const SS=window.SmartStart,$=id=>document.getElementById(id),status=$("activityStatus"),root=$("premiumActivity"),params=new URLSearchParams(location.search),pack=["english","maths","reading","bonus"].includes(params.get("pack"))?params.get("pack"):"english",itemId=params.get("id"),gameId=params.get("game");let data={},gameData={};
- const token=SS.childToken(),childId=params.get("child")||"",age=(["2-3","3-4","4-5","5-6","6-7","7-8"].includes(params.get("age"))?params.get("age"):"2-3");
- const backLink=$("backLink");if(backLink)backLink.href="premium-pack-2-3.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):"");
+ const SS=window.SmartStart,$=id=>document.getElementById(id),status=$("activityStatus"),root=$("premiumActivity"),params=new URLSearchParams(location.search),pack=["english","maths","reading","bonus"].includes(params.get("pack"))?params.get("pack"):"english",itemId=params.get("id"),gameId=params.get("game");if(gameId){location.replace("play?"+new URLSearchParams({age:SS.place().age,subject:pack}));return;}let data={};
+ const token=SS.childToken(),{child:childId,age}=SS.place();
  const opened=await SS.pack(pack,age,{childId,owner:await SS.isOwner()});
  if(!opened.ok){
   status.textContent=opened.message+" ";
   const next=document.createElement(opened.reason==="offline"?"button":"a");next.className="pack-action primary";
   if(opened.reason==="offline"){next.type="button";next.textContent="Try again";next.addEventListener("click",()=>location.reload());}
-  else{next.href=opened.reason==="signin"?"account.html":opened.reason==="locked"?"pricing.html?age="+encodeURIComponent(age):"plus-learning.html";next.textContent=opened.reason==="signin"?"Parent login":opened.reason==="locked"?"See plans and packs":"Go to My Plus Learning";}
+  else{next.href=opened.reason==="signin"?"account":opened.reason==="locked"?"pricing?age="+encodeURIComponent(age):"plus-learning";next.textContent=opened.reason==="signin"?"Parent login":opened.reason==="locked"?"See plans and packs":"Go to My Plus Learning";}
   status.append(next);return;
  }
- data[pack]=opened.content.items||[];gameData=opened.content.games||{};
+ data[pack]=opened.content.items||[];
  const names={english:"English & Phonics",maths:"Maths",reading:"Reading",bonus:"My World"};document.title=names[pack]+" · Ages "+age+" | ONI'S Smart Start";
  if(!data||!data[pack]){status.textContent="This learning adventure could not be found.";return;}
  const item=(data[pack]||[]).find(x=>x.id===itemId);
- if(!item&&!gameId){status.textContent="This activity could not be found. Please return to your collection.";return;}
+ if(!item){status.textContent="This activity could not be found. Please return to your collection.";return;}
  status.hidden=true;root.hidden=false;
  const card=document.createElement("article");card.className="plus-activity-card";root.append(card);
  const ribbon=document.createElement("span");ribbon.className="plus-ribbon";ribbon.textContent=names[pack]+" · Ages "+age.replace("-","–");card.append(ribbon);
- const title=document.createElement("h1");title.textContent=gameId?gameData[gameId]?.title||gameTitle(gameId):item.title;card.append(title);
- function gameTitle(id){return ({ "sound-hunt":"Sound Scout Hunt","blend-builder":"Blend Builder","word-match":"Word Detective","count-and-tap":"Count & Tap","pattern-play":"Pattern Parade","shape-sort":"Shape Sorting Party","story-sequencer":"Story Sequencer","picture-clues":"Picture Clue Detective","what-happens-next":"What Happens Next?","body-bingo":"Body Parts Bingo","colour-search":"Colour Search","five-senses":"Five Senses Explorer"})[id]||"Learning Game";}
+ const title=document.createElement("h1");title.textContent=item.title;card.append(title);
  function say(t){if(!("speechSynthesis"in window))return;t=String(t).replace(/\/([a-z]+)\//gi,"$1").replace(/_{2,}/g," blank ").replace(/\p{Extended_Pictographic}\uFE0F?/gu,"");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.78;u.pitch=1.05;speechSynthesis.speak(u);}
  function panel(label,text,cls){const p=document.createElement("section");p.className=cls;const l=stepLabel(label);const body=document.createElement("p");body.textContent=text;p.append(l,body);return p;}
 /* "1 · Understand" becomes a number in a circle and a word. */
@@ -33,13 +31,6 @@
   if(pack==="bonus"||(!childId&&!token))return;
   try{await SS.saveActivity(childId,{department:pack,activity_key:"plus-"+age+":"+item.id,skill:item.area||"Smart Start Plus",activity_title:item.title,attempt_count:attempts,first_try_correct:attempts===1});}
   catch(error){feedback.append(document.createElement("br"),"Your answer is right, but we couldn't save it to your progress. "+error.message);}
- }
- if(gameId){
-  const game=gameData[gameId];
-  if(game?.pool)PlusGame.play(card,game,{id:gameId,age,say,shape,react,backHref:backLink?.href||"plus-learning.html",
-   help:(note,q,wrongAnswer)=>window.ONIWrongAnswerSupport?.show(note,{topic:game.title,skill:game.title,department:pack,age,question:q.task,answer:q.answer,choices:q.choices||[],explanation:q.why||"",task:q.task,type:q.format?.type||"choice",wrongAnswer,premium:true,childId,pack})});
-  else renderGame(gameId);
-  return;
  }
  card.append(panel("1 · Understand",item.teach||"Let's look carefully and learn together.", "teaching-panel"));
  // A story has its own book below, so it isn't printed twice.
@@ -134,31 +125,5 @@ function renderTracePractice(x){
   controls.append(check,reset);if(x.format?.type==="blend"){const chips=document.createElement("div");chips.className="sound-chips";chips.setAttribute("aria-label","Sounds to blend");x.format.sounds.forEach(sound=>{const chip=document.createElement("span");chip.className="sound-chip";chip.textContent=sound;chips.append(chip);});q.after(chips);area.append(label,q,hear,chips,tray,mat,feedback,controls);}
   else area.append(label,q,hear,tray,mat,feedback,controls);card.append(area);area.scrollIntoView({behavior:"smooth",block:"center"});
  }
- function finish(){const box=document.createElement("section");box.className="premium-finish";const h=document.createElement("h2");h.textContent="You're a Smart Start star!";const p=document.createElement("p");p.textContent="You listened, thought and tried.";const back=btn("Back to my collection",()=>location.href="premium-pack-2-3.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):""),"primary");box.append(h,p,back);return box;}
- function renderGame(id){
- const G=gameData;
- const g=G[id];if(!g){card.append(panel("Game unavailable","Please return to the collection and choose another adventure.","teaching-panel"));return;}
- const board=document.createElement("section");board.className="game-board";const story=document.createElement("p");story.className="game-story";story.textContent=g[0];card.append(story,board);
- const progress=document.createElement("div");progress.className="game-progress";const label=document.createElement("small");const track=document.createElement("div");track.className="game-progress-track";const fill=document.createElement("span");track.append(fill);progress.append(label,track);board.append(progress);
- let n=0;
- function round(){
-  board.querySelector(".game-round")?.remove();
-  if(n>=g[2].length){label.textContent="Mission complete";fill.style.width="100%";const done=document.createElement("section");done.className="premium-finish";const h=document.createElement("h2");h.textContent="Adventure complete!";const p=document.createElement("p");p.textContent="You found the clues and solved every challenge.";const again=btn("Play again",()=>{n=0;round();},"gold");const back=btn("Back to my collection",()=>location.href="premium-pack-2-3.html?age="+encodeURIComponent(age)+(childId?"&child="+encodeURIComponent(childId):""),"primary");done.append(h,p,again,back);board.append(done);return;}
-  const r=g[2][n],wrap=document.createElement("section");wrap.className="game-round";
-  label.textContent="Challenge "+(n+1)+" of "+g[2].length;fill.style.width=(n/g[2].length*100)+"%";
-  const q=document.createElement("h3");q.textContent=r[0];
-  const tray=document.createElement("div");tray.className="game-objects"+shape(r[1]);const target=document.createElement("div");target.className="game-target";const targetTitle=document.createElement("strong");targetTitle.textContent=id==="count-and-tap"?"Customer's basket":id==="word-match"?"Toy shop counter":id==="story-sequencer"?"Garden story board":"Your answer space";const hint=document.createElement("span");hint.textContent="Tap a card to put it here.";target.append(targetTitle,hint);
-  const feedback=document.createElement("p");feedback.className="game-feedback";feedback.setAttribute("aria-live","polite");
-  let selected=[];const multi=id==="count-and-tap";const tiles=[];
-  r[1].forEach((value,i)=>{const b=document.createElement("button");b.type="button";b.className="game-object";b.draggable=true;b.textContent=value;b.setAttribute("aria-label",value);b.addEventListener("click",()=>choose(i));b.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",String(i)));tiles.push(b);});[...tiles].sort(()=>Math.random()-.5).forEach(t=>tray.append(t));
-  function choose(i){if(multi){const at=selected.indexOf(i);if(at>=0)selected.splice(at,1);else selected.push(i);}else selected=[i];reset.hidden=!selected.length;feedback.className="game-feedback";feedback.textContent="";tiles.forEach((t,j)=>{t.classList.remove("not-yet");t.classList.toggle("selected",selected.includes(j));});target.querySelectorAll(".basket-chip").forEach(x=>x.remove());selected.forEach(j=>{const chip=document.createElement("span");chip.className="basket-chip";chip.textContent=r[1][j];target.append(chip);});}
-  target.addEventListener("dragover",e=>e.preventDefault());target.addEventListener("drop",e=>{e.preventDefault();const i=Number(e.dataTransfer.getData("text/plain"));if(Number.isInteger(i)&&i>=0&&i<tiles.length)choose(i);});
-  const actions=document.createElement("div");actions.className="plus-buttons";
-  const check=btn("Check my answer",()=>{if(!selected.length){feedback.textContent="Tap a card first.";return;}const right=multi?selected.length===r[2]&&selected.every(i=>r[1][i]===r[1][0]):selected[0]===r[2];react(tiles,right);if(right){feedback.textContent=r[3]+" ⭐";feedback.className="game-feedback success";tiles.forEach(t=>t.disabled=true);check.hidden=reset.hidden=true;actions.append(btn(n===g[2].length-1?"Finish adventure":"Next challenge →",()=>{n++;round();},"primary"));}else{feedback.textContent=multi?"Not yet. Count them again, then take one away or add one more.":"Not yet. Look at the clue again, then try a different card.";feedback.className="game-feedback try-again";window.ONIWrongAnswerSupport?.show(feedback,{topic:gameTitle(id),skill:gameTitle(id),department:pack,age,question:r[0],passage:g[0]||"",answer:Array.isArray(r[1])?r[1][r[2]]:"",choices:r[1]||[],teaching:g[1]||"",explanation:r[3]||"",task:r[0]||"",premium:true,childId,pack});}},"primary");
-  const reset=btn("Put them back",()=>{selected=[];reset.hidden=true;feedback.className="game-feedback";feedback.textContent="";tiles.forEach(t=>t.classList.remove("selected","not-yet"));target.querySelectorAll(".basket-chip").forEach(x=>x.remove());},"quiet");reset.hidden=true;
-  actions.append(check,reset);wrap.append(q,tray,target,feedback,actions);board.append(wrap);
- }
- round();
-}
-
+ function finish(){const box=document.createElement("section");box.className="premium-finish";const h=document.createElement("h2");h.textContent="You're a Smart Start star!";const p=document.createElement("p");p.textContent="You listened, thought and tried.";const back=btn("Back to activities",()=>location.href="activities?"+new URLSearchParams({age,subject:pack}),"primary");box.append(h,p,back);return box;}
 })();

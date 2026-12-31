@@ -2,8 +2,8 @@ const {invoke,childToken,saveChild,clearChild,el}=window.SmartStart;
 const pairPanel=document.getElementById("pairPanel"),learningPanel=document.getElementById("learningPanel"),message=document.getElementById("pairMessage");
 async function requestPersistentStorage(){try{if(navigator.storage?.persist)await navigator.storage.persist();}catch{}}
 requestPersistentStorage();
-function showChild(child){pairPanel.hidden=true;learningPanel.hidden=false;document.getElementById("childHeading").textContent="Hello, "+child.nickname+"!";document.getElementById("childIntro").textContent="Tap a picture to start.";const links=document.getElementById("childLinks");links.replaceChildren();const deps=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];deps.forEach(dep=>{links.append(subjectCard(dep+".html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id),dep,dep==="english"?"English & Phonics":dep==="maths"?"Maths":"Reading"));});
- links.append(subjectCard("premium-pack-2-3.html?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id),"plus","Smart Start Plus"));
+function showChild(child){pairPanel.hidden=true;learningPanel.hidden=false;document.getElementById("childHeading").textContent="Hello, "+child.nickname+"!";document.getElementById("childIntro").textContent="Tap a picture to start.";const links=document.getElementById("childLinks");links.replaceChildren();const deps=child.focus_department&&child.focus_department!=="balanced"?[child.focus_department]:["english","maths","reading"];deps.forEach(dep=>{links.append(subjectCard(dep+"?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id),dep,dep==="english"?"English & Phonics":dep==="maths"?"Maths":"Reading"));});
+ links.append(subjectCard("collection?age="+encodeURIComponent(child.age_band)+"&child="+encodeURIComponent(child.id),"plus","Smart Start Plus"));
 }
 /* A big picture and one name, so a child who can't read yet can still choose. */
 function subjectCard(href,picture,title){

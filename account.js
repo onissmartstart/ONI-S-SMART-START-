@@ -4,7 +4,7 @@
 const SS=window.SmartStart,$=id=>document.getElementById(id);
 const form=$("loginForm"),message=$("accountMessage"),submit=$("loginSubmit"),email=$("email"),password=$("password"),code=$("emailCode"),parentName=$("parentName");
 /* After login, only ever go to one of this site's own family pages. Anything else in the link is ignored. */
-const FAMILY_PAGES=/^(pricing|booking|dashboard|plus-learning|plus-progress|premium-pack-2-3|learning-profile|progress-record|understanding-check)\.html(\?[\w=&%.\-]*)?(#[\w-]*)?$/;
+const FAMILY_PAGES=/^(pricing|booking|dashboard|plus-learning|plus-progress|collection|activities|play|print|learn|learning-profile|progress-record|understanding-check)(\?[\w=&%.\-]*)?(#[\w-]*)?$/;
 const params=new URLSearchParams(location.search),asked=params.get("next")||"",next=FAMILY_PAGES.test(asked)?asked:"";
 const LEAST=10,ROUNDS=600000;
 const bytes=text=>new TextEncoder().encode(text),hex=buffer=>Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,"0")).join("");
@@ -65,7 +65,7 @@ async function enter(address,secret){
 }
 function open(result){
  SS.saveLogin(result);say("You're in. Opening your page…");
- location.replace(next||(result.user.owner?"admin.html":"dashboard.html"));
+ location.replace(next||(result.user.owner?"admin":"dashboard"));
 }
 
 form.addEventListener("submit",async event=>{
@@ -108,6 +108,6 @@ const already=SS.login();
 look({signup:"join",forgot:"forgot"}[params.get("mode")]||"login");
 if(already){
  if(mode==="forgot")email.value=already.user.email;
- else message.append("You're already logged in as "+already.user.email+". ",SS.el("a",{class:"text-link",href:next||"dashboard.html",text:"Open your family dashboard"}));
+ else message.append("You're already logged in as "+already.user.email+". ",SS.el("a",{class:"text-link",href:next||"dashboard",text:"Open your family dashboard"}));
 }
 form.hidden=false;
