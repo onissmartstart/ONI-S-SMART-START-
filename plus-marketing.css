@@ -34,3 +34,10 @@
 .premium-choice-grid p{flex:1;margin:9px 0 17px;color:#64778a;font-size:13px;line-height:1.6}
 .premium-choice-grid a{color:#286b9b;font-size:13px;font-weight:1000;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.premium-choice-guide{margin:28px 14px 18px;padding:25px 17px}.premium-choice-grid{grid-template-columns:1fr}.premium-choice-grid article{padding:17px}.premium-choice-grid p{margin-bottom:12px}}
+
+/* Make the individual-pack option a clear alternative to family membership. */
+.plus-single-pack-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin:14px 0 4px;padding:12px 18px;border:2px solid #d7e6f2;border-radius:14px;background:#fff;color:#285f9e!important;text-align:center;text-decoration:none!important;font-size:14px;font-weight:1000;line-height:1.35;box-shadow:0 5px 14px #173b5b10}
+.plus-single-pack-cta:hover{background:#eef7ff;border-color:#a8cce4;color:#174e7a!important}
+.plus-home-pack-link{display:inline-flex;align-items:center;min-height:42px;margin:10px 0 2px;padding:8px 13px;border:1px solid #d5e5f0;border-radius:12px;background:#fff;color:#285f9e!important;text-decoration:none!important;font-size:13px;font-weight:900}
+.plus-home-pack-link:hover{background:#f0f7fc}
+@media(max-width:600px){.plus-single-pack-cta,.plus-home-pack-link{width:100%;text-align:center;justify-content:center}}
