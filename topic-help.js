@@ -10,10 +10,13 @@
  const plusLesson=document.getElementById("plusDeepLesson");
  const $=id=>document.getElementById(id),title=$("topicTitle"),intro=$("topicIntro"),steps=$("topicSteps"),practice=$("topicPractice"),original=$("topicQuestion"),tutor=$("topicTutoring"),again=$("topicTryAgain"),back=$("topicBack");
  const all=skill+" "+topic+" "+question+" "+teaching;
- const maths=dept==="maths"||/math|count|number|add|subtract|multiply|divide|fraction|shape|pattern|measure|time|money|share/i.test(all);
- const phonics=/phon|sound|blend|cvc|digraph|vowel|letter|rhyme|syllable/i.test(all);
- const reading=dept==="reading"||/read|story|comprehension|infer|predict|retriev|character|sequence|passage|clue/i.test(all);
- const grammar=dept==="english"||/grammar|punct|sentence|noun|verb|adjective|pronoun|tense|capital|spelling|writing/i.test(all);
+ // The activity's stored department is authoritative. Keyword detection is only
+ // a fallback for older links that do not carry a recognised department.
+ const knownDepartment=["english","maths","reading","bonus"].includes(dept);
+ const maths=dept==="maths"||(!knownDepartment&&/math|count|number|add|subtract|multiply|divide|fraction|shape|pattern|measure|time|money|share/i.test(all));
+ const phonics=(dept==="english"||!knownDepartment)&&/phon|sound|blend|cvc|digraph|vowel|letter|rhyme|syllable/i.test(all);
+ const reading=dept==="reading"||(!knownDepartment&&/read|story|comprehension|infer|predict|retriev|character|sequence|passage|clue/i.test(all));
+ const grammar=(dept==="english"&&!phonics)||(!knownDepartment&&/grammar|punct|sentence|noun|verb|adjective|pronoun|tense|capital|spelling|writing/i.test(all));
  title.textContent=question?"Let's work through this step by step":"Let's understand "+skill.toLowerCase();
  intro.textContent=wrong?"You chose “"+wrong+"”. Let's learn the method, spot the clue and work out the answer together.":"We will learn what the question is asking, how to choose a method and how to check the answer.";
  steps.replaceChildren();
