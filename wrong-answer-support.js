@@ -15,11 +15,11 @@
   const topic=String(context.topic||"this skill").trim();
   const department=labels[context.department]?" "+labels[context.department]:"";
   const age=String(context.age||"").trim();
-  const explanation=url(root,{topic,department:context.department||"",age,question:context.question||"",passage:context.passage||""});
+  const explanation=url(root,{topic,department:context.department||"",age,question:context.question||"",task:context.task||"",passage:context.passage||"",teaching:context.teaching||"",example:context.example||"",answer:context.answer||"",choices:context.choices||"",feedback:context.feedback||""});
   const tutoring=url("booking.html",{topic,department:context.department||"",age});
   panel.replaceChildren();
   const heading=document.createElement("strong");heading.textContent="Let's learn this together";
-  const copy=document.createElement("p");copy.textContent="Getting one wrong is part of learning. Explore a short explanation for "+topic.toLowerCase()+", then practise it with support if needed.";
+  const copy=document.createElement("p");copy.textContent="Let’s go back to the exact question, see the clue or step that matters, and understand why the answer works.";
   const links=document.createElement("div");links.className="wrong-answer-links";
   const learn=document.createElement("a");learn.className="wrong-answer-learn";learn.href=explanation;learn.textContent="Learn this topic";
   const tutor=document.createElement("a");tutor.className="wrong-answer-tutor";tutor.href=tutoring;tutor.textContent="Learn with Mrs Oni";
