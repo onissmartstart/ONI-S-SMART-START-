@@ -48,7 +48,7 @@ document.querySelectorAll("[data-type][data-code]").forEach(button=>button.addEv
  const original=button.textContent;button.disabled=true;button.textContent="Preparing bank details…";message.textContent="";
  try{
   const {data:{session}}=await client.auth.getSession();
-  if(!session){message.textContent="Please log in to your parent account before choosing a paid option.";location.href="account.html";return;}
+  if(!session){message.textContent="Please log in to your parent account before choosing a paid option.";location.href="account.html?next="+encodeURIComponent("pricing.html"+location.search+location.hash);return;}
   const {data,error}=await client.functions.invoke("premium-access",{body:{action:"create_request",purchase_type:button.dataset.type,item_code:button.dataset.code}});
   if(error||!data?.request){message.textContent=data?.error||error?.message||"We could not prepare your payment request. Please try again.";return;}
   showBank(data);message.textContent=data.reused?"We found your existing payment request. Use the same reference and send your proof of payment.":"Your payment request has been created. Access is pending payment confirmation.";await loadHistory();
