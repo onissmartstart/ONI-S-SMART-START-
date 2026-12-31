@@ -130,3 +130,17 @@
 }
 
 .dashboard-content[hidden]{display:none!important}
+
+/* Independent dashboard accordions, including one per child profile. */
+.dashboard-category{border:1px solid #dce8f1;border-radius:18px;background:#fff;overflow:hidden}
+.dashboard-category>summary{padding:17px 20px;cursor:pointer;list-style:none;color:#234c69;font-size:15px;font-weight:900;background:#f7fbfe}
+.dashboard-category>summary::-webkit-details-marker,.child-profile-accordion>summary::-webkit-details-marker{display:none}
+.dashboard-category>summary:after,.child-profile-accordion>summary:after{content:"＋";float:right;color:#2878b9;font-size:18px;line-height:1}
+.dashboard-category[open]>summary:after,.child-profile-accordion[open]>summary:after{content:"−"}
+.dashboard-category>.dashboard-panel{border:0;border-top:1px solid #e8eff5;border-radius:0}
+.dashboard-category>.dashboard-panel.dashboard-children{background:#fbfdff}
+.child-profile-accordion{display:block;padding:0;overflow:hidden}
+.child-profile-accordion>summary{padding:15px 16px;cursor:pointer;list-style:none;background:#fff}
+.child-profile-accordion>.child-profile-body{display:flex;flex-direction:column;gap:12px;padding:0 16px 16px;border-top:1px solid #edf2f6}
+.child-profile-accordion .child-manage-details{margin-top:2px}
+@media(max-width:760px){.dashboard-category>summary{padding:15px}.child-profile-accordion>summary{padding:14px}.child-profile-accordion>.child-profile-body{padding:0 12px 13px}}
