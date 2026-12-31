@@ -5,6 +5,7 @@
  const topic=clean(get("topic"))||"this skill",skill=clean(get("skill"))||topic,dept=get("department"),age=get("age");
  const question=clean(get("question")||get("task")),passage=clean(get("passage")),answer=clean(get("answer")),wrong=clean(get("wrongAnswer"));
  const choices=get("choices").split(" | ").map(clean).filter(Boolean),teaching=clean(get("teaching")),example=clean(get("example")),explanation=clean(get("explanation")),type=get("type");
+ const premium=get("premium")==="1",plusLesson=document.getElementById("plusDeepLesson");
  const $=id=>document.getElementById(id),title=$("topicTitle"),intro=$("topicIntro"),steps=$("topicSteps"),practice=$("topicPractice"),original=$("topicQuestion"),tutor=$("topicTutoring"),again=$("topicTryAgain"),back=$("topicBack");
  const all=skill+" "+topic+" "+question+" "+teaching;
  const maths=dept==="maths"||/math|count|number|add|subtract|multiply|divide|fraction|shape|pattern|measure|time|money|share/i.test(all);
@@ -82,6 +83,39 @@
   if(answer)add("Check the answer",answer+". Explain which clue helped you decide.");
  }
  if(explanation)add("Why this answer fits",explanation);
+ if(premium&&plusLesson){
+  plusLesson.hidden=false;
+  const kicker=document.createElement("span");kicker.className="plus-lesson-kicker";kicker.textContent="Smart Start Plus · deeper understanding";
+  const heading=document.createElement("h2");heading.textContent="Let's master this skill";
+  const opening=document.createElement("p");opening.textContent="A strong learner does more than find the answer. They understand why the method works, recognise when to use it and can use it in a new situation.";
+  const grid=document.createElement("div");grid.className="plus-lesson-grid";
+  function lessonCard(label,copy){if(!copy)return;const c=document.createElement("article");c.className="plus-lesson-card";const h=document.createElement("h3");h.textContent=label;const p=document.createElement("p");p.textContent=copy;c.append(h,p);grid.append(c);}
+  if(maths){
+   const method=op==="add"?"Addition combines two or more quantities. The total must be at least as large as either starting group when the quantities are positive.":op==="subtract"?"Subtraction compares or removes quantities. The starting amount is the whole you begin with; the amount taken away is the part removed.":op==="multiply"?"Multiplication finds the total in equal groups. The number of groups and the number in each group describe different parts of the same situation.":op==="divide"?"Division shares a total into equal groups or finds how many equal groups can be made. Every group must receive the same amount.":"Choose a method only after deciding what relationship the question describes.";
+   lessonCard("The idea behind the method",method);
+   if(nums.length>=2&&op){const a=nums[0],b=nums[1],sym={add:"+",subtract:"−",multiply:"×",divide:"÷"}[op],result=op==="add"?a+b:op==="subtract"?a-b:op==="multiply"?a*b:a/b;lessonCard("Why these steps work","The question gives us "+a+" and "+b+". We represent those quantities with "+sym+" because "+(op==="add"?"we are joining the groups.":op==="subtract"?"we are finding what remains or the difference.":op==="multiply"?"we have equal groups.":"we are splitting a total into equal groups.")+" The number sentence is "+a+" "+sym+" "+b+" = "+result+".");}
+   lessonCard("A mistake to watch for",op==="add"?"Do not add every number you see automatically. Check that the story is joining quantities, rather than comparing or taking one away.":op==="subtract"?"Do not reverse the amounts without checking the story. Identify the starting whole before taking away or comparing.":op==="multiply"?"Do not confuse the number of groups with the number in each group. Draw the groups and label both numbers.":"Do not make unequal groups or leave objects out. Share one at a time and check that each group has the same amount.");
+   lessonCard("Check your reasoning","Estimate or model the answer before accepting it. Then use the opposite operation where possible. Ask: does this result make sense in the original story, and have I included the correct unit?");
+  }else if(phonics){
+   lessonCard("The idea behind the skill","A spoken word is made of sounds. Letters or letter teams represent those sounds. Count the sounds you hear, not simply the number of letters you see.");
+   lessonCard("How to work it out","Say the word naturally, stretch it slowly, identify each sound in order, then match each sound to its spelling. Blend the sounds again to check that they make the intended word.");
+   lessonCard("A mistake to watch for","Some sounds are represented by two letters, such as sh, ch or ck. Do not split a letter team into two separate sounds when it represents one sound.");
+   lessonCard("Check your reasoning","Try the same sound or spelling in a different word. If you can recognise it in an unfamiliar word, you are applying the skill rather than memorising one example.");
+  }else if(reading){
+   lessonCard("The idea behind the skill","A strong reading answer is supported by evidence. A sensible guess is not enough if the text gives us clues to check.");
+   lessonCard("How to work it out","Identify exactly what the question asks. Find the sentence or detail that relates to it, underline the evidence, then explain in your own words how that evidence supports your answer.");
+   lessonCard("A mistake to watch for","Do not choose an option because it repeats a word from the passage. Check whether the whole idea is supported by the text. For an inference, separate what the text says from what you can reasonably work out.");
+   lessonCard("Check your reasoning","Cover the answer choices and explain your answer using the passage. Then point to the words that helped you reach that conclusion.");
+  }else{
+   lessonCard("The idea behind the skill",teaching||"Understand what the skill is asking you to notice, explain or apply. Look for the rule or relationship that connects the information.");
+   lessonCard("How to work it out","Read the whole example, identify the feature being tested, apply the rule and check that your choice works in the full sentence or task.");
+   lessonCard("A mistake to watch for","Avoid choosing by appearance or by one familiar word alone. Check the full context and test whether the rule still works.");
+   lessonCard("Check your reasoning","Explain the rule in your own words, then test it with a different example. If you can explain why the answer works, you understand more than the answer itself.");
+  }
+  if(teaching&&!(maths||phonics||reading))lessonCard("Mrs Oni's teaching note",teaching);
+  plusLesson.append(kicker,heading,opening,grid);
+  const challenge=document.createElement("div");challenge.className="plus-lesson-challenge";const ch=document.createElement("strong");ch.textContent="Independent thinking challenge";const cp=document.createElement("p");cp.textContent=question?"Change one detail in the original question. What would happen to the answer, and which step would need to change? Explain your reasoning before calculating.":"Create your own example of "+skill+". Explain the rule, show how you applied it and check that your answer makes sense.";challenge.append(ch,cp);plusLesson.append(challenge);
+ }
  if(choices.length)add("Compare the choices",choices.map(c=>(c.toLowerCase()===answer.toLowerCase()?"✓ ":"• ")+c).join("   "));
  if(wrong&&answer&&wrong.toLowerCase()!==answer.toLowerCase())add("Learn from the difference","Your choice was “"+wrong+"”. Compare it with “"+answer+"”. Which clue or step shows that the correct answer fits the whole question?");
  practice.textContent=question?"Now try the original question again without looking at the worked steps. Explain each step aloud. Then solve the new example using the same method.":"Practise "+skill+" with a new example. Explain how you know, not just what you chose.";
