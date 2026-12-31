@@ -16,7 +16,7 @@ const interaction=window.ACTIVITY_INTERACTIONS?.[department+"|"+age+"|"+item[1]]
 const mix=list=>{const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
 $("activityQuestion").textContent=interaction.prompt||item[1];
 const passage=$("readingPassage");if(item[5]){passage.hidden=false;passage.textContent=item[5];}
-const options=$("activityOptions"),feedback=$("activityFeedback");let answered=false,attemptCount=1,explanationComplete=false;
+const options=$("activityOptions"),feedback=$("activityFeedback");let answered=false,attemptCount=1,explanationComplete=false,applicationComplete=false;
 /* On a small phone the message can land below the screen, so bring it into view. */
 const card=document.querySelector(".activity-card"),reveal=node=>requestAnimationFrame(()=>node.scrollIntoView({block:"nearest"}));
 function sayFeedback(message,correct){feedback.textContent=message;feedback.classList.toggle("is-right",!!correct);if(!correct)reveal(feedback);}
@@ -28,13 +28,24 @@ async function finishCorrect(message){
  if(answered)return;
  if(!explanationComplete){
   const prompt=document.createElement("section");prompt.className="activity-explanation";prompt.setAttribute("aria-labelledby","explainThinkingTitle");
-  const heading=document.createElement("h2");heading.id="explainThinkingTitle";heading.textContent="Show how you know";
-  const question=document.createElement("p");question.textContent=(age==="2-3"||age==="3-4")?"Grown-up, ask your child: “Can you show me or tell me how you knew?” Let them point, speak, demonstrate with an object or act it out.":"Before you finish, explain your thinking in your own words. What clue, rule or step helped you decide?";
+  const heading=document.createElement("h2");heading.id="explainThinkingTitle";heading.textContent="Question 2: Show how you know";
+  const question=document.createElement("p");question.textContent=(age==="2-3"||age==="3-4")?"Grown-up, ask your child: “Can you show me or tell me how you knew?” Let them point, speak, demonstrate with an object or act it out.":"Explain your thinking in your own words. What clue, rule or step helped you decide?";
   const hint=document.createElement("p");hint.className="task-guidance";hint.textContent="There may be more than one good way to explain. Understanding matters more than using perfect words.";
   const done=button("I've explained my thinking",()=>{explanationComplete=true;finishCorrect(message);});
   done.classList.add("check-answer");
   const retry=button("I need a little help",()=>{hint.textContent=teachingTip()+" Try explaining it again, or use an object or drawing to show your idea.";});
   prompt.append(heading,question,hint,done,retry);options.replaceChildren(prompt);feedback.textContent="Good answer. Now let's think about why it works.";reveal(prompt);done.focus({preventScroll:true});return;
+ }
+ if(!applicationComplete){
+  const prompt=document.createElement("section");prompt.className="activity-explanation";prompt.setAttribute("aria-labelledby","applyThinkingTitle");
+  const heading=document.createElement("h2");heading.id="applyThinkingTitle";heading.textContent="Question 3: Use what you learned";
+  const question=document.createElement("p");
+  question.textContent=department==="maths"?"Can you show the same idea using different objects, a drawing or a new number? Tell a grown-up what you did.":department==="english"?"Can you think of another word or sentence that uses this same sound, spelling or language idea? Say it aloud.":"Can you use the same clue-finding idea on a different story, picture or everyday situation? Tell a grown-up what clue you would look for.";
+  const hint=document.createElement("p");hint.className="task-guidance";hint.textContent="Try a new example, not just the same answer again. A drawing, objects, pointing or spoken explanation all count.";
+  const done=button("I've tried a new example",()=>{applicationComplete=true;finishCorrect(message);});
+  done.classList.add("check-answer");
+  const retry=button("Give me a hint",()=>{hint.textContent=teachingTip()+" Try changing one part of the example and explain what stays the same.";});
+  prompt.append(heading,question,hint,done,retry);options.replaceChildren(prompt);feedback.textContent="Now see if you can use the idea somewhere new.";reveal(prompt);done.focus({preventScroll:true});return;
  }
  answered=true;window.smartStartPlaySound?.("correct");sayFeedback(message||interaction.feedback||item[4]||"Correct! Well done. Keep shining!",true);$("activityStars").textContent="⭐ Stars: 1";options.querySelectorAll("button,input").forEach(x=>x.disabled=true);card.classList.add("done");$("nextActivity").hidden=false;$("nextActivity").focus({preventScroll:true});reveal(card.querySelector(".activity-bottom"));const childId=params.get("child");let earned=[];
  if(childId){
