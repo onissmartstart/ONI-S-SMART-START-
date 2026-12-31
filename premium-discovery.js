@@ -1,44 +1,142 @@
 (()=>{"use strict";
 const file=location.pathname.split("/").pop()||"index.html";
 const params=new URLSearchParams(location.search);
-const allowed=["2-3","3-4","4-5","5-6","6-7","7-8"];
-const validAge=value=>allowed.includes(value)?value:"3-4";
-const ageFromPage=()=>validAge(document.querySelector("#ageFilters .age-button.active")?.dataset.age||document.querySelector(".age-picker .age-button.active")?.dataset.age||params.get("age")||"3-4");
+const ages=["2-3","3-4","4-5","5-6","6-7","7-8"];
+const validAge=v=>ages.includes(v)?v:"3-4";
+const ageFromPage=()=>validAge(
+ document.querySelector("#ageFilters .age-button.active")?.dataset.age||
+ document.querySelector(".age-picker .age-button.active")?.dataset.age||
+ document.getElementById("age")?.value||params.get("age")||"3-4"
+);
 const childMode=()=>{try{return !!(params.get("child")&&sessionStorage.getItem("onis_child_session")&&JSON.parse(sessionStorage.getItem("onis_child_profile")||"null")?.id===params.get("child"));}catch{return false;}};
 if(childMode())return;
-const subjects={"english":{name:"English & Phonics",slug:"english"},"maths":{name:"Maths",slug:"maths"},"reading":{name:"Reading",slug:"reading"}};
+const subjects={
+ english:{name:"English & Phonics",slug:"english"},
+ maths:{name:"Maths",slug:"maths"},
+ reading:{name:"Reading",slug:"reading"},
+ bonus:{name:"My World",slug:"bonus"}
+};
 const packUrl=(subject,age)=>"pricing.html?age="+encodeURIComponent(validAge(age))+(subject?"&pack="+encodeURIComponent(subject):"")+"#individual-packs";
 const plusUrl="pricing.html#plus-plans";
-const makeCard=(kind,eyebrow,heading,copy,primaryText,primaryHref,secondaryText="Compare all options",secondaryHref=plusUrl)=>{const section=document.createElement("section");section.className="premium-discovery-card premium-discovery-"+kind;section.setAttribute("aria-label","Parent information about Smart Start Plus");section.innerHTML='<div class="premium-discovery-copy"><span class="premium-discovery-kicker"></span><h2></h2><p></p></div><div class="premium-discovery-actions"><a class="premium-discovery-primary"></a><a class="premium-discovery-secondary"></a></div><small>Free Explorer activities stay available. Paid access is activated after payment is confirmed.</small>';section.querySelector(".premium-discovery-kicker").textContent=eyebrow;section.querySelector("h2").textContent=heading;section.querySelector("p").textContent=copy;const a=section.querySelector(".premium-discovery-primary");a.textContent=primaryText;a.href=primaryHref;const b=section.querySelector(".premium-discovery-secondary");b.textContent=secondaryText;b.href=secondaryHref;return section;};
+function makeCard(kind,eyebrow,heading,copy,primaryText,primaryHref,secondaryText="Compare all options",secondaryHref=plusUrl){
+ const section=document.createElement("section");
+ section.className="premium-discovery-card premium-discovery-"+kind;
+ section.setAttribute("aria-label","Parent information about Smart Start Plus");
+ const content=document.createElement("div");content.className="premium-discovery-copy";
+ const kicker=document.createElement("span");kicker.className="premium-discovery-kicker";kicker.textContent=eyebrow;
+ const title=document.createElement("h2");title.textContent=heading;
+ const paragraph=document.createElement("p");paragraph.textContent=copy;
+ content.append(kicker,title,paragraph);
+ const actions=document.createElement("div");actions.className="premium-discovery-actions";
+ const primary=document.createElement("a");primary.className="premium-discovery-primary";primary.textContent=primaryText;primary.href=primaryHref;
+ const secondary=document.createElement("a");secondary.className="premium-discovery-secondary";secondary.textContent=secondaryText;secondary.href=secondaryHref;
+ actions.append(primary,secondary);
+ const note=document.createElement("small");note.textContent="Free Explorer activities stay available. Paid access is activated only after payment is confirmed.";
+ section.append(content,actions,note);
+ return section;
+}
+function revealAfterSuccess(feedback,card){
+ if(!feedback||!card)return;
+ card.hidden=true;
+ const reveal=()=>{
+  const text=(feedback.textContent||"").trim().toLowerCase();
+  const color=(feedback.style.color||"").replace(/\s/g,"").toLowerCase();
+  const success=color==="#287b52"||color==="rgb(40,123,82)"||/^(correct!|yes!|that's it!|that’s it!|well done|exactly)/.test(text);
+  if(success&&!card.dataset.revealed){card.dataset.revealed="true";card.hidden=false;card.classList.add("premium-discovery-revealed");}
+ };
+ new MutationObserver(reveal).observe(feedback,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style"]});
+ reveal();
+}
+function watchLockedMessage(node,buildCard){
+ if(!node)return;
+ let inserted=false;
+ const check=()=>{
+  if(inserted)return;
+  const text=(node.textContent||"").toLowerCase();
+  if(!/not unlocked|not released|please sign in|not available for this child|access.*locked|choose the correct child/.test(text))return;
+  const card=buildCard();if(!card)return;
+  inserted=true;node.insertAdjacentElement("afterend",card);
+ };
+ new MutationObserver(check).observe(node,{subtree:true,childList:true,characterData:true});
+ check();
+}
 if(["english.html","maths.html","reading.html"].includes(file)){
- const subject=subjects[file.replace(".html","")],age=ageFromPage(),target=document.querySelector(".library-intro");
- if(target){const card=makeCard("subject","FOR PARENTS · AGE-MATCHED LEARNING","Want a deeper "+subject.name+" collection?","The matching Plus pack includes 60 age-group activities, guided games, teaching prompts and printable practice. Buy this subject on its own for ₦10,000, or compare the family membership.", "Get "+subject.name+" · ₦10,000",packUrl(subject.slug,age),"See Smart Start Plus",plusUrl);target.insertAdjacentElement("afterend",card);
-  document.querySelectorAll("#ageFilters [data-age]").forEach(button=>button.addEventListener("click",()=>{const nextAge=validAge(button.dataset.age);const c=target.nextElementSibling;if(c?.classList.contains("premium-discovery-card"))c.querySelector(".premium-discovery-primary").href=packUrl(subject.slug,nextAge);}));
+ const key=file.replace(".html","");
+ const subject=subjects[key];
+ const practice=document.querySelector("#practiceArea");
+ if(subject&&practice){
+  const card=makeCard("success","YOU'VE GOT THE IDEA · KEEP GOING","Ready for a bigger challenge in "+subject.name+"?","The matching age-group pack adds 60 activities, three guided games, teaching prompts and printable practice. Get just this subject for ₦10,000, or compare the family membership.","Get "+subject.name+" · ₦10,000",packUrl(key,ageFromPage()),"Compare family Plus",plusUrl);
+  practice.insertAdjacentElement("afterend",card);
+  document.querySelectorAll("#ageFilters [data-age]").forEach(button=>button.addEventListener("click",()=>{card.querySelector(".premium-discovery-primary").href=packUrl(key,button.dataset.age);}));
+  revealAfterSuccess(document.getElementById("practiceFeedback"),card);
  }
 }
 if(file==="learning-corner.html"){
  const link=document.querySelector(".plus-corner-plans");
- const update=()=>{if(link)link.href="pricing.html?age="+encodeURIComponent(ageFromPage())+"#individual-packs";};
- update();document.querySelectorAll(".age-picker [data-age]").forEach(button=>button.addEventListener("click",()=>{if(link)link.href="pricing.html?age="+encodeURIComponent(validAge(button.dataset.age))+"#individual-packs";}));
+ const update=()=>{if(link)link.href=packUrl(null,ageFromPage());};
+ update();
+ document.querySelectorAll(".age-picker [data-age]").forEach(button=>button.addEventListener("click",()=>{if(link)link.href=packUrl(null,button.dataset.age);}));
 }
 if(file==="activity.html"){
+ const subjectKey=(params.get("department")||params.get("subject")||params.get("sub")||"").toLowerCase();
+ const key=Object.keys(subjects).find(k=>subjectKey.includes(k))||null;
  const target=document.querySelector(".activity-help")||document.querySelector(".activity-card");
- if(target){const subject=(params.get("subject")||params.get("sub")||"").toLowerCase();const key=Object.keys(subjects).find(k=>subject.includes(k))||null;const age=ageFromPage();const card=makeCard("activity","A NOTE FOR GROWN-UPS","Keep the learning going beyond this activity.","Explore deeper age-matched collections with guided games, teaching prompts and printable practice. Choose one subject pack or compare the full family membership.",key?"Explore "+subjects[key].name+" pack":"Explore age-matched packs",packUrl(key,age));target.insertAdjacentElement("afterend",card);}
+ if(target){
+  const card=makeCard("success","STARTER ACTIVITY COMPLETE","Keep the learning going beyond this challenge.","Explore the age-matched "+(key?subjects[key].name:"learning")+" collection with guided games, teaching prompts and printable practice. Choose one pack or compare the full family membership.",key?"Get "+subjects[key].name+" · ₦10,000":"Browse age-matched packs",packUrl(key,ageFromPage()),"Compare family Plus",plusUrl);
+  target.insertAdjacentElement("afterend",card);revealAfterSuccess(document.getElementById("activityFeedback"),card);
+ }
 }
 if(file==="dashboard.html"){
  const target=document.querySelector(".dashboard-plus-entry");
- if(target){const card=makeCard("dashboard","GROW YOUR CHILD'S LEARNING LIBRARY","Choose the level of support that suits your family.","Smart Start Plus brings the deeper English, Maths and Reading collections together. Prefer one area first? Buy a single age-group pack for ₦10,000.", "Compare Smart Start Plus",plusUrl,"Browse individual packs","pricing.html#individual-packs");target.insertAdjacentElement("afterend",card);}
+ if(target){
+  const card=makeCard("dashboard","GROW YOUR CHILD'S LEARNING LIBRARY","Choose the level of support that suits your family.","Smart Start Plus brings the deeper English, Maths and Reading collections together. Prefer to start with one area? Choose a single age-group pack for ₦10,000.","Compare Smart Start Plus",plusUrl,"Browse individual packs","pricing.html#individual-packs");
+  target.insertAdjacentElement("afterend",card);
+ }
 }
 if(file==="booking.html"){
  const target=document.querySelector(".account-heading");
- if(target){const card=makeCard("booking","LEARNING BETWEEN LESSONS","Build practice around your child's tutoring.","Alongside one-to-one support, your child can explore age-matched activities at home. Choose a single subject pack or compare the wider Plus collection.","Browse individual packs","pricing.html#individual-packs","Explore Smart Start Plus",plusUrl);target.insertAdjacentElement("afterend",card);}
+ if(target){
+  const card=makeCard("booking","LEARNING BETWEEN LESSONS","Build practice around your child's tutoring.","Alongside one-to-one support, your child can explore age-matched activities at home. Choose a single subject pack or compare the wider Plus collection.","Browse individual packs","pricing.html#individual-packs","Explore Smart Start Plus","smart-start-plus.html");
+  target.insertAdjacentElement("afterend",card);
+ }
 }
 if(file==="account.html"){
  const target=document.querySelector(".account-help");
- if(target){const card=makeCard("account","A GOOD PLACE TO BEGIN","Start with a free account. Add more when you're ready.","Your parent account keeps child profiles and learning access together. You can stay with free Explorer activities, choose one subject pack, or unlock the wider Plus experience.", "Compare plans and packs", "pricing.html","See what Plus includes","smart-start-plus.html");target.insertAdjacentElement("beforebegin",card);}
+ if(target){
+  const card=makeCard("account","A GOOD PLACE TO BEGIN","Start with a free account. Add more when you're ready.","Your parent account keeps child profiles and learning access together. Stay with free Explorer activities, choose one subject pack, or unlock the wider Plus family experience.","Compare plans and packs","pricing.html","See what Plus includes","smart-start-plus.html");
+  target.insertAdjacentElement("beforebegin",card);
+ }
 }
 if(file==="onis-way.html"){
  const target=document.querySelector(".way-example")||document.querySelector(".way-steps");
- if(target){const card=makeCard("method","FROM UNDERSTANDING TO PRACTICE","Ready to put the next skill into action?","Explore age-matched English, Maths and Reading activities. When your child is ready for more guided practice, Plus offers deeper collections and printables.", "Explore free activities","learning-corner.html","See Plus collections",plusUrl);target.insertAdjacentElement("afterend",card);}
+ if(target){
+  const card=makeCard("method","FROM UNDERSTANDING TO PRACTICE","Ready to put the next skill into action?","Explore age-matched English, Maths and Reading activities. When your child is ready for more guided practice, Plus offers deeper collections and printables.","Explore free activities","learning-corner.html","See Plus collections",plusUrl);
+  target.insertAdjacentElement("afterend",card);
+ }
+}
+if(file==="meet-mrs-oni.html"){
+ const target=document.querySelector(".meet-cta");
+ if(target){
+  const card=makeCard("trust","YOUR CHILD'S NEXT LITTLE STEP","Bring purposeful learning home, too.","Start with the free Learning Corner, then choose deeper age-matched subject packs or Smart Start Plus when your family is ready.","Explore free learning","learning-corner.html","See plans and packs","pricing.html");
+  target.insertAdjacentElement("beforebegin",card);
+ }
+}
+if(file==="printables.html"){
+ const msg=document.getElementById("msg");
+ watchLockedMessage(msg,()=>{
+  const subject=document.getElementById("sub")?.value||"english";
+  const name=subjects[subject]?.name||"learning";
+  return makeCard("locked","PRINT STUDIO ACCESS","Want to open these printable resources?","This collection is included with the matching Smart Start Plus learning pack. Choose the age group and subject you need; a single pack is ₦10,000.","Get "+name+" pack · ₦10,000",packUrl(subject,ageFromPage()),"Compare family Plus",plusUrl);
+ });
+}
+if(file==="play-studio.html"){
+ const play=document.getElementById("play"),menu=document.getElementById("menu");
+ let gameSubject="english";
+ const gameMap={"🔤 Movable alphabet":"english","🔵 Bead counting":"maths","🧺 Sorting trays":"bonus","🪜 Put in order":"reading"};
+ menu?.addEventListener("click",event=>{const button=event.target.closest("button");if(button&&gameMap[button.textContent.trim()])gameSubject=gameMap[button.textContent.trim()];});
+ watchLockedMessage(play,()=>{
+  const name=subjects[gameSubject]?.name||"learning";
+  return makeCard("locked","PLAY STUDIO ACCESS","Unlock more hands-on learning.","This Montessori-inspired game belongs to the age-matched learning pack. Choose just the relevant pack for ₦10,000, or compare family Plus.","Get "+name+" · ₦10,000",packUrl(gameSubject,ageFromPage()),"Compare family Plus",plusUrl);
+ });
 }
 })();
