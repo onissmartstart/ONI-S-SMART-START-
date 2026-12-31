@@ -6,7 +6,7 @@ const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YO
 const form=document.getElementById("accountForm"),message=document.getElementById("accountMessage"),submit=document.getElementById("accountSubmit"),forgot=document.getElementById("forgotPassword");
 const emailField=document.getElementById("email"),passwordField=document.getElementById("password"),client=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let mode="signup",busy=false;
-function accountEmailRedirect(){const next=new URLSearchParams(location.search).get("next");const safeNext=next&&/^pricing\\.html(?:[?#].*)?$/.test(next)?next:null;return "https://onissmartstart.github.io/ONI-S-SMART-START-/account.html"+(safeNext?"?next="+encodeURIComponent(safeNext):"");}
+function accountEmailRedirect(){const next=new URLSearchParams(location.search).get("next");const safeNext=next&&/^pricing\.html(?:[?#].*)?$/.test(next)?next:null;return "https://onissmartstart.github.io/ONI-S-SMART-START-/account.html"+(safeNext?"?next="+encodeURIComponent(safeNext):"");}
 function dashboardDestination(){const params=new URLSearchParams(location.search),tool=params.get("tool"),next=params.get("next"),child=params.get("child");if(next&&/^pricing\.html(?:[?#].*)?$/.test(next))return next;if(next==="learning-profile")return "learning-profile.html"+(child?"?child="+encodeURIComponent(child):"");if(tool==="learning-profile")return "learning-profile.html";return ["progress-record","understanding-check"].includes(tool)?"dashboard.html?tool="+encodeURIComponent(tool)+"#childrenList":"dashboard.html";}
 function setMode(next){
  mode=next;
