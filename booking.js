@@ -26,6 +26,8 @@ async function init(){
  if(!data.children.length)return show("Please add your child's profile in the parent dashboard before booking.","dashboard.html","Open dashboard");
  $("bookingChild").replaceChildren(...data.children.map(c=>el("option",{value:c.id,text:c.nickname+" (ages "+c.age_band.replace("-","–")+")"})));
  status.hidden=true;form.hidden=false;
+ const query=new URLSearchParams(location.search),topic=query.get("topic"),department=query.get("department"),age=query.get("age");
+ if(topic){const subject=department==="maths"?"Maths":department==="reading"?"Reading":department==="english"?"English & phonics":"";if(subject&&[...$("bookingSubject").options].some(option=>option.value===subject))$("bookingSubject").value=subject;$("bookingNotes").value=("I would like help with "+topic+(age?" (ages "+age.replace("-","–")+")":"")+".").slice(0,1000);}
 }
 modeSelect.addEventListener("change",renderSlots);durationSelect.addEventListener("change",renderSlots);
 form.addEventListener("submit",async event=>{
