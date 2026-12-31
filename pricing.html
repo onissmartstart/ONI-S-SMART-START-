@@ -7,7 +7,8 @@
 .individual-pack-selector .admin-note{margin:8px 0 0;color:#5d778a;font-size:13px;line-height:1.5}
 .individual-pack-grid .payment-choice{min-height:48px}
 .individual-pack-age:focus-visible{outline:3px solid #e7bf58;outline-offset:2px}
-</style></head>
+ .individual-pack-grid .plan-card.pack-selected{border:3px solid #d79b45;box-shadow:0 0 0 4px #f8e8cc,0 12px 28px #173b5b16;transform:translateY(-2px)}
+</style><link rel="stylesheet" href="premium-discovery.css?v=1"></head>
 <body>
 <header class="site-header"><a class="brand" href="index.html" aria-label="ONI'S Smart Start home"><img class="brand-logo" src="logo.png" alt="ONI'S Smart Start"></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="onis-way.html">The ONI'S Way™</a><a href="learning-corner.html">Learning Corner</a><a href="booking.html">Private tutoring</a><a href="smart-start-plus.html">Smart Start Plus</a><a href="pricing.html" aria-current="page">Plans & packs</a><a href="plus-learning.html">My Plus Learning</a><a class="nav-cta" href="account.html">Parent account</a><a href="admin.html" data-owner-nav hidden>Owner dashboard</a></nav></header>
 <main class="account-page">
@@ -20,7 +21,7 @@
 </div>
 <section class="plan-card" style="margin-top:28px"><span class="plan-label">EARLY-ACCESS BONUS · FREE FOR NOW</span><h2>THE ONI'S WAY™ learning tools</h2><p>The ONI'S Learning Profile, Progress Record and Understanding Check are part of THE ONI'S WAY™ and remain free for now. They are not Smart Start Plus benefits.</p><a class="button primary" href="onis-way.html">Explore THE ONI'S WAY™</a></section>
 <section class="library-intro" style="margin-top:42px"><div><span class="eyebrow">Buy only what you need</span><h2>Individual age-group learning packs</h2><p>Choose the age group first, then select the exact learning pack. Each purchase is a one-time ₦10,000 payment and unlocks only that pack for a child in the matching age group.</p></div></section>
-<section class="plan-card individual-pack-selector" style="margin-bottom:18px">
+<section id="individual-packs" class="plan-card individual-pack-selector" style="margin-bottom:18px">
 <label for="individualPackAge"><strong>Choose your child's age group</strong></label>
 <select id="individualPackAge" class="individual-pack-age">
 <option value="2-3">2–3 years</option><option value="3-4">3–4 years</option><option value="4-5">4–5 years</option><option value="5-6">5–6 years</option><option value="6-7">6–7 years</option><option value="7-8">7–8 years</option>
@@ -39,5 +40,5 @@
 <p id="pricingMessage" class="setup-note" role="status">Membership payments are by bank transfer and are activated only after Ms. Oni confirms receipt. Free activities remain available.</p>
 </main>
 <footer><p>ONI'S Smart Start · No Child Is Dull.</p><a href="mailto:onissmartstart@gmail.com">onissmartstart@gmail.com</a></footer>
-<script type="module" src="pricing.js?v=smartstartplus4"></script>
+<script type="module" src="pricing.js?v=smartstartplus5"></script>
 <script>const menuButton=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");menuButton?.addEventListener("click",()=>{const opened=mainNav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(opened));menuButton.setAttribute("aria-label",opened?"Close navigation":"Open navigation");});</script><script type="module" src="owner-nav.js"></script><script src="sound-effects.js" defer></script><script src="menu-outside-close.js?v=1" defer></script></body></html>
