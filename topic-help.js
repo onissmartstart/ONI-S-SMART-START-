@@ -35,7 +35,7 @@
      const bridge=Math.min(b,10-(a%10||0));if(a%10!==0&&bridge>0&&bridge<b)add("Make a ten first",a+" + "+bridge+" = "+(a+bridge)+". There are "+(b-bridge)+" more to add.");
     }
     if(op==="subtract"&&Number.isInteger(a)&&Number.isInteger(b)&&a>=b)add("Count back or take away","Start at "+a+" and take away "+b+". You can use counters, a number line or count backwards in steps.");
-    if(op==="multiply")add("Think in equal groups", "Make "+a+" groups with "+b+" in each group (or "+b+" groups of "+a). Add the equal groups to find the total.");
+    if(op==="multiply")add("Think in equal groups", "Make "+a+" groups with "+b+" in each group (or "+b+" groups of "+a+"). Add the equal groups to find the total.");
     if(op==="divide")add("Share into equal groups","Draw "+b+" groups and share "+a+" objects one at a time. Check that every group has the same amount.");
     if(Number.isFinite(result))add("Calculate and check",a+" "+symbol+" "+b+" = "+result+". Check by using the opposite operation where possible.");
    }else add("Work it out","Use counters, a drawing or a number line to show the quantities. Complete the number sentence and check that your result answers the question.");
