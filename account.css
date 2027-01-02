@@ -84,6 +84,11 @@ form label{display:block;margin-bottom:16px}
 #childPlanHint{margin:18px 4px 0}
 #panelChildren>.fold{margin-top:10px;padding:0 clamp(18px,3vw,30px);border:0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #e3edf4}
 #panelChildren>.fold[open]{padding-bottom:4px}
+.child-card-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.child-card-heading strong{margin-right:2px}
+.child-edit-icon{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;margin-left:auto;padding:0;border:1px solid #d7e5ee;border-radius:50%;background:#f4f8fb;color:var(--blue);font:700 19px/1 var(--body);cursor:pointer;transition:background-color .16s,transform .16s,border-color .16s}
+.child-edit-icon:hover{transform:translateY(-1px);border-color:var(--blue);background:var(--sky)}
+.child-edit-icon:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .child-edit-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;align-items:center;margin:2px 0 18px}
 .child-edit-fields label{margin:0}
 .child-edit-fields .topic-start{justify-self:start}
