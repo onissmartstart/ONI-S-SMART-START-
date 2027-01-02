@@ -49,9 +49,18 @@ function showChildren({children,plus}){
   const id="childProfilePanel"+index,tab=el("button",{type:"button",class:"children-profile-tab"+(index?"":" active"),role:"tab","aria-controls":id,"aria-selected":String(!index),text:child.nickname});
   tab.addEventListener("click",()=>[...names.children].forEach((other,i)=>{const active=i===index;other.classList.toggle("active",active);other.setAttribute("aria-selected",String(active));panels.children[i].hidden=!active;}));
   names.append(tab);
-  panels.append(el("article",{class:"child-card personalised-child child-profile-panel",id,role:"tabpanel",hidden:index>0},
-   el("div",{class:"child-card-heading"},el("strong",{text:child.nickname}),el("span",{text:ages(child.age_band)})),
-   index>0&&!hasPlus?lockedProfile():childProfile(child)));
+  const body=index>0&&!hasPlus?lockedProfile():childProfile(child);
+  const heading=el("div",{class:"child-card-heading"},
+   el("strong",{text:child.nickname}),el("span",{text:ages(child.age_band)}));
+  if(index===0||hasPlus){
+   const edit=el("button",{type:"button",class:"child-edit-icon","aria-label":"Edit "+child.nickname+"'s profile",title:"Edit child profile",text:"✎"});
+   edit.addEventListener("click",()=>{
+    const details=body.querySelector("details.fold");
+    if(details){details.open=true;details.scrollIntoView({behavior:"smooth",block:"nearest"});details.querySelector("select")?.focus({preventScroll:true});}
+   });
+   heading.append(edit);
+  }
+  panels.append(el("article",{class:"child-card personalised-child child-profile-panel",id,role:"tabpanel",hidden:index>0},heading,body));
  });
 }
 const lockedProfile=()=>el("div",{class:"child-profile-body"},el("p",{class:"child-progress",text:"This profile is safely saved. To use it again, renew Smart Start Plus."}),el("a",{class:"dashboard-action-link",href:"pricing",text:"Renew Smart Start Plus"}));
