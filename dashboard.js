@@ -78,13 +78,16 @@ function childProfile(child){
 }
 function profileForm(child){
  const choice=(options,value)=>{const select=el("select",{class:"child-setting"},...options.map(([v,label])=>el("option",{value:v,text:label})));select.value=value;return select;};
+ const age=choice(["2-3","3-4","4-5","5-6","6-7","7-8"].map(v=>[v,v.replace("-", "–")+" years"]),child.age_band);
  const focus=choice(focusOptions,child.focus_department||"balanced"),goal=choice([3,5,7,10].map(n=>[n,n+" activities"]),String(child.weekly_target||5)),note=el("small",{class:"muted",role:"status"});
  const save=action("Save child profile",async()=>{
   save.disabled=true;save.textContent="Saving…";
-  const {error}=await invoke("family",{action:"update_child",child_id:child.id,focus_department:focus.value,weekly_target:Number(goal.value)},parent);
-  save.disabled=false;save.textContent="Save child profile";note.textContent=error?error.message:"Profile saved.";
+  const {error}=await invoke("family",{action:"update_child",child_id:child.id,age_band:age.value,focus_department:focus.value,weekly_target:Number(goal.value)},parent);
+  save.disabled=false;save.textContent="Save child profile";
+  note.textContent=error?error.message:(age.value!==child.age_band?"Age group updated. Learning activities will now follow the new age group. Existing progress has been kept.":"Profile saved.");
+  if(!error){const {data}=await invoke("family",{action:"me"},{...parent,retry:true});if(data)showChildren(data);}
  });
- return el("div",{class:"child-edit-fields"},el("label",{},"Learning focus",focus),el("label",{},"Weekly activity goal",goal),save,note);
+ return el("div",{class:"child-edit-fields"},el("label",{},"Age group",age),el("label",{},"Learning focus",focus),el("label",{},"Weekly activity goal",goal),el("small",{class:"muted",text:"Changing the age group updates the learning content. Completed activities and progress records are retained."}),save,note);
 }
 function connectRow(child){
  const note=el("small",{class:"child-progress",role:"status",text:"Get a one-time code to open this child's learning space on a phone or tablet."});
