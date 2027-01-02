@@ -39,9 +39,10 @@ export async function family(body,request,env){
    return {child};
   }
   case "update_child":{
-   oneOf(body.focus_department,[...SUBJECTS,"balanced"],"Choose a learning focus.");oneOf(body.weekly_target,[3,5,7,10],"Choose a weekly goal.");
+   oneOf(body.age_band,AGES,"Choose an age group.");oneOf(body.focus_department,[...SUBJECTS,"balanced"],"Choose a learning focus.");oneOf(body.weekly_target,[3,5,7,10],"Choose a weekly goal.");
    await ownChild(env,parent.id,body.child_id);
-   await db.prepare("update children set focus_department=?,weekly_target=? where id=?").bind(body.focus_department,body.weekly_target,body.child_id).run();
+   // Update only the child's settings. Learning profiles, activity records and badges remain untouched.
+   await db.prepare("update children set age_band=?,focus_department=?,weekly_target=? where id=?").bind(body.age_band,body.focus_department,body.weekly_target,body.child_id).run();
    return {success:true};
   }
   case "set_pin":{
